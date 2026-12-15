@@ -50,6 +50,7 @@
 
 - The calendar leaves 40 pixels above each group's title, up from 24, so the title sits closer to the group it names (22 pixels below it) than to the one before. The first group's title has the same 40 pixels below the chart's subtitle, up from 13.
 - Multi-line chart text (subtitles, the calendar's month-over-year dates) is spaced at 1.5 times its size, as WCAG 1.4.8 recommends. Subtitles were 1.3. The gap between a chart's title and its subtitle matches, up from about half.
+- On the website, each chart's numbers are collapsed under "Show the numbers in this chart" instead of always showing as an "In numbers" list. They are still there for anyone who opens them, as the chart's long text alternative.
 - Calendar rows read "**Aquarium** (Syracuse)": the name in bold and the town in parentheses beside it, instead of the town after the date on the right.
 - Python 3.12 or later is required (`requires-python`, ruff's target), matching what CI tests. It was 3.11, which nothing tested.
 - CI checks type hints with `mypy` (`cew/`, `pipeline.py`, `scripts/`). Its 88 first findings were missing annotations and gaps in libraries' type information, not bugs; they were fixed without changing output.
