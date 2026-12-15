@@ -48,6 +48,7 @@
 
 ### Changed
 
+- On the website, each chart's numbers are collapsed under "Show the numbers in this chart" instead of always showing as an "In numbers" list. They are still there for anyone who opens them, as the chart's long text alternative.
 - Calendar rows read "**Aquarium** (Syracuse)": the name in bold and the town in parentheses beside it, instead of the town after the date on the right.
 - Python 3.12 or later is required (`requires-python`, ruff's target), matching what CI tests. It was 3.11, which nothing tested.
 - CI checks type hints with `mypy` (`cew/`, `pipeline.py`, `scripts/`). Its 88 first findings were missing annotations and gaps in libraries' type information, not bugs; they were fixed without changing output.

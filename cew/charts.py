@@ -1753,7 +1753,7 @@ def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
     """The charts section of an edition's site page.
 
     Each chart is embedded interactively, with its title for screen
-    readers and its numbers as a list underneath.
+    readers and its numbers in a collapsed list underneath.
 
     Args:
         charts: Charts for the edition.
@@ -1770,8 +1770,17 @@ def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
     return "\n".join(lines)
 
 
+NUMBERS_SUMMARY_HTML = "<details><summary>Show the numbers in this chart</summary>"
+"""Opens the collapsed list of a chart's numbers under it on a site page.
+
+The list is the chart's long text alternative (W3C, complex images). It
+is collapsed so the page stays easy to scan; a details element keeps it
+available to everyone (DAISY Knowledge Base, details element).
+"""
+
+
 def chart_embed(chart: ChartInfo, edition_id: str) -> list[str]:
-    """One chart on a site page: interactive, then its numbers as a list and a link to the image.
+    """One chart on a site page: interactive, then its numbers in a collapsed list and a link to the image.
 
     Args:
         chart: The chart.
@@ -1783,13 +1792,14 @@ def chart_embed(chart: ChartInfo, edition_id: str) -> list[str]:
     height = max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT
     prefix = f"../charts/{edition_id}/{chart.name}"
     width = "" if chart.fluid else "max-width:720px"
+    items = "".join(f"<li>{html.escape(line)}</li>" for line in chart.lines)
     return [
         f'<iframe src="{prefix}.html" title="{chart.title}" width="100%" height="{height}" '
         f'style="border:0;{width}" loading="lazy"></iframe>',
         "",
-        "In numbers:",
-        "",
-        *[f"- {line}" for line in chart.lines],
+        NUMBERS_SUMMARY_HTML,
+        f"<ul>{items}</ul>",
+        "</details>",
         "",
         f"[Chart image]({prefix}.png)",
         "",
