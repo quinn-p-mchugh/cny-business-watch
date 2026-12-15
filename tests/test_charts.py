@@ -119,7 +119,8 @@ def test_stale_chart_files_are_removed(tmp_path):
 def test_site_markdown(nov_charts):
     md = site_markdown(list(nov_charts.values()), "2026-11-23")
     assert '<iframe src="../charts/2026-11-23/sectors.html"' in md
-    assert "- Manufacturing: 19 openings, 3 closings," in md
+    assert "<details><summary>Show the numbers in this chart</summary>" in md
+    assert "<li>Manufacturing: 19 openings, 3 closings," in md
 
 
 def test_plural():

@@ -201,9 +201,9 @@ Every chart is made for every edition and shown on the site. The draft includes 
 - Openings and closings sit in separate panels or rows with text labels, so color is never the only cue.
 - Every bar and point is labeled. The blue and orange pair was checked for colorblind readers.
 - Large text on a solid white background, readable on a phone and in dark-mode email.
-- Each mark has its own screen-reader label, and every chart's numbers are written out as text.
+- Each mark has its own screen-reader label, and every chart's numbers are written out as text. On the site they sit under each chart, collapsed behind "Show the numbers in this chart".
 
-Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `docs/charts/<edition>/` into the post, set its alt text to the line given, and paste its "In numbers" line as the caption.
+Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `docs/charts/<edition>/` into the post, and set its alt text to the line given.
 
 **Drill-down.** On the site, every bar and point is a link. A bar such as "Openings" in Manufacturing opens the employer table filtered to those entries; an employer's bar or point opens its company profile. Under each chart, "Show the employers behind each bar or point" lists the same links as plain text, for keyboard and screen-reader users (chart marks themselves cannot take keyboard focus). The chart library is saved once in `docs/charts/vendor/` and served from the site, so charts load no code from outside servers.
 

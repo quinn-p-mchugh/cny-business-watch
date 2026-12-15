@@ -499,7 +499,7 @@ def chart_gallery(inp: NewsletterInput, settings: Settings) -> str:
     lines = [
         "## More charts you can add",
         "",
-        "Copy a chart's image and its *In numbers* line into the post. To make one permanent, add its name "
+        "Copy a chart's image into the post. To make one permanent, add its name "
         "to `[charts] include` in `newsletter.toml`. When you paste an image into Substack, set its alt "
         "text to the line given.",
         "",
