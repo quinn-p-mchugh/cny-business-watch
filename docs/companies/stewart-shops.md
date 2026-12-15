@@ -1,8 +1,8 @@
 ---
-title: "Stewart’s Shops"
+title: "Stewart's Shops"
 ---
 
-# Stewart’s Shops
+# Stewart's Shops
 
 First listed on November 23, 2026. It is in the latest report.
 
@@ -10,7 +10,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-stewart-shops), the latest.*
 
-A **Stewart’s Shops** gas station and convenience store is being proposed at 3566 Route 31 in Clay (Onondaga County).
+A **Stewart's Shops** gas station and convenience store is being proposed at 3566 Route 31 in Clay (Onondaga County).
 
 ## Key facts
 

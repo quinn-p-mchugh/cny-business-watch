@@ -106,7 +106,7 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     )
     body = text.split("\n---\n")[0]
     assert "MICRON TECHNOLOGY" not in body and "updated 2026-11-23" not in body  # no shouting names or ISO dates
-    assert "—" not in text and " · " not in text.split("---")[0]
+    assert "—" not in text and "’" not in text and " · " not in text.split("---")[0]
     assert "AI model" not in text
     assert any("OPENROUTER_API_KEY" in n for n in notes)
     assert any("[survey] url" in n for n in notes)
@@ -259,7 +259,7 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     aquarium = next(r for r in shown if r["label"] == "Aquarium (Syracuse)")
     assert (aquarium["start"], aquarium["end"], aquarium["exact"]) == ("2026-09-22", "2026-12-20", False)
     joes = next(
-        r for r in shown if r["label"] == "Trader Joe’s (Camillus)"
+        r for r in shown if r["label"] == "Trader Joe's (Camillus)"
     )  # "by the end of 2026": a deadline, not a day
     assert (joes["start"], joes["end"], joes["exact"]) == ("2026-11-23", "2026-12-31", False)
     assert next(r for r in shown if r["label"] == "FedEx (North Syracuse)")["exact"]
@@ -276,7 +276,7 @@ def test_hiring_now_comes_before_jobs_announced_and_skips_old_news(nov2026, monk
     seekers = text[text.index("## Hiring now") : text.index("## Layoffs")]
     now = seekers[: seekers.index("### Jobs announced, hiring later")]
     pay = "$18 to $21 an hour, plus an additional $10 an hour for working on Sundays."
-    assert f"**Trader Joe’s (Camillus)**: {pay}" in now
+    assert f"**Trader Joe's (Camillus)**: {pay}" in now
     assert "**Micron Technology Inc. (Clay)**" in now  # its October 2026 job fair is recent
     assert "**Carvana**" not in now and "Interstate 81" not in now  # no hiring yet; a 2024 job fair
     assert "330 temporary construction jobs" in seekers
@@ -296,7 +296,7 @@ def test_readable_names_and_dates():
     from cew.prose import display_name, long_date
 
     names = ("TRADER JOE’S", "SRC, INC.", "NEW YORK BUS SALES", "THE CASTLE", "JMA WIRELESS")
-    expected = ["Trader Joe’s", "SRC, Inc.", "New York Bus Sales", "The Castle", "JMA Wireless"]
+    expected = ["Trader Joe's", "SRC, Inc.", "New York Bus Sales", "The Castle", "JMA Wireless"]
     assert [display_name(n) for n in names] == expected
     assert long_date("2026-11-23") == "November 23, 2026"
 
@@ -623,7 +623,7 @@ def test_calendar_page_links_names_and_fills_the_window(nov2026):
     spec = chart.to_dict()
     page = chart_page(spec, info, "lib.js", "table.html")
     assert info.fluid and "view.width = Math.max(240, document.documentElement.clientWidth" in page
-    assert label_links(spec)["Trader Joe’s (Camillus)"].endswith("/companies/trader-joe.html")
+    assert label_links(spec)["Trader Joe's (Camillus)"].endswith("/companies/trader-joe.html")
     assert "TOWN_IN_LABEL.exec(label.textContent)" in page  # bold names, plain towns
     panels = {"data": {"values": [{"label": "Retail", "href": "a"}, {"label": "Retail", "href": "b"}]}}
     assert label_links(panels) == {}  # one label, two links: none is right

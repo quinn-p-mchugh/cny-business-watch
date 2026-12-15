@@ -62,6 +62,7 @@
 
 ### Changed
 
+- Business names use straight apostrophes ("Trader Joe's"), as DOL's paragraphs do, everywhere they appear: newsletter, report, company pages, charts, and the CSV. The PDF's headings printed them curly (’). Tests fail if a curly apostrophe appears in the report, the newsletter, or a chart page.
 - The maintainers' "Numbers not recognized" list uses the report's layout: the business and town in bold, then DOL's sentence quoted under it, with the number in bold.
 - The calendar leaves 40 pixels above each group's title, up from 24, so the title sits closer to the group it names (22 pixels below it) than to the one before. The first group's title has the same 40 pixels below the chart's subtitle, up from 13.
 - Multi-line chart text (subtitles, the calendar's month-over-year dates) is spaced at 1.5 times its size, as WCAG 1.4.8 recommends. Subtitles were 1.3. The gap between a chart's title and its subtitle matches, up from about half.

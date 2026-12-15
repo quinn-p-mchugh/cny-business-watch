@@ -73,7 +73,7 @@ def test_report_is_the_newsletter_with_every_entry(monkeypatch):
         assert report.count(f'<span id="entry-{key.lower()}"></span>') == 1  # every entry, once
     assert "A will open in **March** 2027." in report  # whole paragraph, changed words marked
     assert "And " not in report.split("\n---\n")[0]  # no limits
-    assert "—" not in report  # published as-is, so no em dashes
+    assert "—" not in report and "’" not in report  # published as-is: no em dashes or curly apostrophes
 
 
 def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
@@ -86,7 +86,7 @@ def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
     if os.environ.get("UPDATE_GOLDEN"):
         GOLDEN.write_text(report, encoding="utf-8")
     assert report == GOLDEN.read_text(encoding="utf-8")
-    assert "—" not in report
+    assert "—" not in report and "’" not in report
 
 
 def test_entries_in_different_towns_are_different_sites():

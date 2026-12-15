@@ -70,6 +70,8 @@ def display_name(name: str) -> str:
     """Write a company name the way readers expect to see it.
 
     Names already in mixed case (set in `config/names.toml`) are kept.
+    Curly apostrophes from the PDF's headings are made straight, as in
+    the report's paragraphs.
 
     Args:
         name: The name as stored.
@@ -79,7 +81,7 @@ def display_name(name: str) -> str:
 
     Examples:
         >>> display_name("TRADER JOE’S")
-        'Trader Joe’s'
+        "Trader Joe's"
         >>> display_name("SRC, INC.")
         'SRC, Inc.'
         >>> display_name("LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC")
@@ -89,6 +91,7 @@ def display_name(name: str) -> str:
         >>> display_name("FedEx")
         'FedEx'
     """
+    name = name.replace("’", "'")
     if name != name.upper():
         return name
     words = name.split(" ")

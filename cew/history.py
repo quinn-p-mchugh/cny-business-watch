@@ -21,7 +21,7 @@ class HistoryRow:
 
     Attributes:
         key: Entry key.
-        company: Name as printed in the latest edition that has it.
+        company: Name as printed in the latest edition that has it, with straight apostrophes.
         section: Section value in that edition.
         stage: Stage id in that edition.
         category: Industry category in that edition.
@@ -91,7 +91,7 @@ def build_history(editions: list[Edition]) -> list[HistoryRow]:
             row = rows.get(e.key)
             rows[e.key] = HistoryRow(
                 key=e.key,
-                company=e.company,
+                company=e.company.replace("’", "'"),
                 section=e.section.value,
                 stage=e.stage,
                 category=e.category,

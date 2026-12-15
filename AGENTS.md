@@ -100,7 +100,7 @@ This covers the newsletter, the report, company pages, and chart text.
   - DOL's sentence is always quoted under the line.
 - **Never use color or an emoji alone to carry meaning** ([WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html)).
 - **Use the serial (Oxford) comma:** "jobs, workers, and pay" ([APA Style](https://apastyle.apa.org/style-grammar-guidelines/punctuation/serial-comma)).
-- **No em dashes. House rule.** Tests fail if one appears in the report, the newsletter, or a chart page.
+- **No em dashes or curly apostrophes. House rule.** Write `'`, not `’`. Tests fail if either appears in the report, the newsletter, or a chart page.
 - **Dates:**
   - Write dates in full in text: "October 1, 2026".
   - Charts use short months, "Oct 1, 2026", through `short_months` in `cew/prose.py`. The GOV.UK style guide allows truncated months "when space is an issue" ([GOV.UK A to Z](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)). Alt text keeps full months.

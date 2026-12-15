@@ -124,7 +124,7 @@ def test_every_figure_and_date_is_in_the_reports_words(path):
 def test_review_notes_name_what_was_picked(nov2026):
     from cew.checks import review_notes
 
-    notes = review_notes(nov2026, "**Fairfield Inn & Suites (Clay)**, **Trader Joe’s (Camillus)**")
+    notes = review_notes(nov2026, "**Fairfield Inn & Suites (Clay)**, **Trader Joe's (Camillus)**")
     assert notes == ["Check Fairfield Inn & Suites: dollar figure shown is '$24.1 million project', the largest of 2."]
 
 

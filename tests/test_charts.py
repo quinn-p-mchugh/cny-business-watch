@@ -64,7 +64,7 @@ def test_every_mark_has_a_screen_reader_label_and_labels_are_not_read_twice(nov_
     assert 'aria-label="Manufacturing: 19 openings"' in svg
     assert "text mark" not in svg
     svg = vlc.vegalite_to_svg(nov_charts["upcoming"].spec)
-    assert 'aria-label="Trader Joe’s: Opening soon, by the end of 2026"' in svg
+    assert 'aria-label="Trader Joe\'s: Opening soon, by the end of 2026"' in svg
 
 
 def test_colors_and_text_size(nov_charts):
@@ -135,7 +135,7 @@ def test_table_page(nov2026):
     assert 'role="status" aria-live="polite"' in page
     assert '<th scope="row">TTM Technologies</th>' in page
     assert "<script src" not in page and "<link" not in page  # self-contained
-    assert "—" not in page
+    assert "—" not in page and "’" not in page  # no em dashes or curly apostrophes
 
 
 def test_bars_link_to_the_filtered_table_and_profiles(nov_charts):
