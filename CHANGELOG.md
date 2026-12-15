@@ -48,6 +48,7 @@
 
 ### Changed
 
+- Charts leave 6 pixels between the title and the subtitle, up from Vega's default of 3, so the heading is less cramped. It stays half the space between the heading and the chart, so the two lines still read as one heading.
 - Calendar rows read "**Aquarium** (Syracuse)": the name in bold and the town in parentheses beside it, instead of the town after the date on the right.
 - Python 3.12 or later is required (`requires-python`, ruff's target), matching what CI tests. It was 3.11, which nothing tested.
 - CI checks type hints with `mypy` (`cew/`, `pipeline.py`, `scripts/`). Its 88 first findings were missing annotations and gaps in libraries' type information, not bugs; they were fixed without changing output.

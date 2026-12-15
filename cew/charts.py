@@ -191,6 +191,14 @@ class ChartContext:
 # ---------------------------------------------------------------- helpers
 
 
+SUBTITLE_GAP = 6
+"""Pixels between a chart's title and its subtitle (Vega's default is 3, which looks cramped).
+
+Half the space below the heading (the title's `offset`, 12), so the title
+and subtitle still read as one unit, apart from the chart (proximity).
+"""
+
+
 def _theme() -> dict:
     """Vega-Lite config shared by every chart.
 
@@ -203,7 +211,8 @@ def _theme() -> dict:
         "padding": 12,
         "view": {"stroke": None},
         "title": {"fontSize": 18, "fontWeight": 600, "color": INK, "anchor": "start", "offset": 12,
-                  "subtitleFontSize": 14, "subtitleColor": SECONDARY_INK, "subtitleLineHeight": 18},
+                  "subtitleFontSize": 14, "subtitleColor": SECONDARY_INK, "subtitleLineHeight": 18,
+                  "subtitlePadding": SUBTITLE_GAP},
         "axis": {"labelFontSize": 14, "titleFontSize": 14, "labelColor": INK, "titleColor": SECONDARY_INK,
                  "domainColor": BASELINE, "tickColor": BASELINE, "grid": False, "labelLimit": LABEL_WIDTH},
         "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": INK, "titleFontSize": 0},
