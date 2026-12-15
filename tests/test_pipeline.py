@@ -49,3 +49,13 @@ def test_newsletter_drafts_the_latest_edition_and_says_why_ai_is_off(built):
     assert draft == root / "newsletter" / "2026-11-23.md"
     assert "No OPENROUTER_API_KEY secret is set" in (root / "newsletter-notes.md").read_text()
     assert not (root / "problems.md").exists()
+
+
+def test_launch_edition_is_compared_with_nothing():
+    from cew.models import Edition
+
+    editions = [Edition(day, day, "x", 1, []) for day in ("2025-01-22", "2026-11-23", "2027-01-20")]
+    assert pipeline.previous_edition(editions, 0, "") is None
+    assert pipeline.previous_edition(editions, 1, "") is editions[0]
+    assert pipeline.previous_edition(editions, 1, "2026-11-23") is None  # the launch issue
+    assert pipeline.previous_edition(editions, 2, "2026-11-23") is editions[1]  # later issues compare as usual

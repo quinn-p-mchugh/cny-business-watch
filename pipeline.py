@@ -248,14 +248,35 @@ def edition_input(
         The newsletter input, with its charts.
     """
     edition_id = editions[index].edition_id
-    inp = newsletter_input(site, editions, index, [], slugs)
+    inp = newsletter_input(site, editions, index, [], slugs, settings.launch.edition)
     cal = calendar(inp, settings, find_updates(inp, settings.changes.redline))
     ctx = chart_context(editions[: index + 1], settings, slugs.get(edition_id, {}))
     charts = write_charts(paths.charts / edition_id, ctx, [cal] if cal else [])
     return replace(inp, charts=charts)
 
 
-def newsletter_input(site: SiteInfo, editions: list[Edition], index: int, charts: list, slugs: dict) -> NewsletterInput:
+def previous_edition(editions: list[Edition], index: int, launch: str) -> Edition | None:
+    """The edition an edition is compared with: the one before it, if any.
+
+    The launch edition (`[launch] edition` in newsletter.toml) is compared
+    with nothing, so its issue shows where things stand.
+
+    Args:
+        editions: Publishable editions, oldest first.
+        index: Which edition.
+        launch: The launch edition's id, or "".
+
+    Returns:
+        The previous edition, or None.
+    """
+    if not index or editions[index].edition_id == launch:
+        return None
+    return editions[index - 1]
+
+
+def newsletter_input(
+    site: SiteInfo, editions: list[Edition], index: int, charts: list, slugs: dict, launch: str = ""
+) -> NewsletterInput:
     """Everything the newsletter and the full report are built from, for one edition.
 
     Both use this, so they always describe an edition from the same data.
@@ -266,12 +287,13 @@ def newsletter_input(site: SiteInfo, editions: list[Edition], index: int, charts
         index: Which edition.
         charts: Charts written for it.
         slugs: Company page slugs by edition id, then entry key (see `profile_slugs`).
+        launch: The launch edition's id, which is compared with nothing; "" for none.
 
     Returns:
         The input.
     """
     edition = editions[index]
-    previous = editions[index - 1] if index else None
+    previous = previous_edition(editions, index, launch)
     target = edition.edition_id
     tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
     return NewsletterInput(
@@ -325,7 +347,7 @@ def chart_context(editions: list[Edition], settings: Settings, profiles: dict[st
     Returns:
         The chart context.
     """
-    previous = editions[-2] if len(editions) > 1 else None
+    previous = previous_edition(editions, len(editions) - 1, settings.launch.edition)
     return ChartContext(
         editions=editions,
         comparison=compare_editions(previous, editions[-1]),

@@ -127,7 +127,7 @@ A scannable guide built around what changed since the last report, in this order
 
 **Status marks.** Each status has an emoji (`[status_marks]`) and always its name too, so nobody has to know the emoji to read it. Set a mark to `""` to show only the name. Screen readers read both, for example "new button New".
 
-**Gaps in the archive.** When the previous archived report is more than 45 days older (`gap_days`), the counts say reports in between are missing, since the changes then add up several reports.
+**Gaps in the archive.** When the previous archived report is more than 45 days older (`gap_days`), the counts say reports in between are missing, since the changes then add up several reports. **The launch issue.** `[launch] edition` names the edition the newsletter starts with (November 23, 2026, because the archive is missing the reports before it back to January 2025). That edition is compared with nothing: its issue, report page, table, and charts show where things stand, and `[launch] about` replaces the "How this works" note for that one issue. Later editions compare with the one before.
 
 AI paragraphs are off by default (`words = 0` in each section). `[layout] order` in `newsletter.toml` lists the parts and their order.
 

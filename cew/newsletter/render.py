@@ -242,7 +242,7 @@ def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str
         )
     else:
         lines.append(
-            f"You can [search every business in this report]({table}), read [the full report]({inp.report_url}) "
+            f"You can [search every business in this report]({table}), read [the full report]({inp.report_url}), "
             f"or see [the state's original PDF]({inp.pdf_url})."
         )
     if writer.used_models:

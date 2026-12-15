@@ -977,6 +977,9 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
 def about_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     """A short note under the title: what this is, and what each status means.
 
+    The launch issue, which compares with no earlier report, uses
+    `[launch] about` instead when it is set.
+
     Args:
         inp: Newsletter input.
         settings: Newsletter settings.
@@ -984,11 +987,14 @@ def about_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     Returns:
         Markdown lines, or none when `[about] text` is empty.
     """
-    if not settings.about:
+    launch = settings.launch
+    is_launch = inp.comparison.baseline and inp.edition.edition_id == launch.edition
+    about = launch.about if is_launch and launch.about else settings.about
+    if not about:
         return []
     m = settings.marks
     text = fill(
-        settings.about.strip(),
+        about.strip(),
         new=f"**{m.tag('new')}**",
         updated=f"**{m.tag('updated')}**",
         dropped=f"**{m.tag('dropped')}**",

@@ -92,8 +92,13 @@ def newsletter_input(nov2026):
 
 
 def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
+    from dataclasses import replace
+
+    from cew.newsletter.config import LaunchSettings
+
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    # Without a launch edition, so the usual note on the statuses shows.
+    text, notes = render_newsletter(newsletter_input(nov2026), replace(SETTINGS, launch=LaunchSettings()))
     assert "From the state's report updated November 23, 2026." in text
     assert "**How this works.**" in text and "**🔄 Updated** means a fact changed" in text
     assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc. (Clay)**: 9,000 direct jobs" in text
@@ -654,3 +659,17 @@ def test_event_lines_put_the_date_first_and_name_the_business():
     assert _event_line(Event(e, "", "", "A hearing is planned."), held=False) == (
         "- **Date not given:** A hearing is planned. (listed under **Micron**)"
     )
+
+
+def test_launch_issue_uses_its_own_note_and_lists_no_changes(nov2026, monkeypatch):
+    from dataclasses import replace
+
+    from cew.newsletter.config import LaunchSettings
+
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    inp = newsletter_input(nov2026)  # compared with no earlier report
+    text, _ = render_newsletter(inp, replace(SETTINGS, launch=LaunchSettings("2026-11-23", "Launch note.")))
+    assert "Launch note." in text and "**How this works.**" not in text
+    assert "🆕 New" not in text and "Off the list" not in text and "Also changed since" not in text
+    other, _ = render_newsletter(inp, replace(SETTINGS, launch=LaunchSettings("2025-01-22", "Launch note.")))
+    assert "Launch note." not in other and "**How this works.**" in other  # another edition keeps the usual note

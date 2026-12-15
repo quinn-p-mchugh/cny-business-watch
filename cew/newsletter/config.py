@@ -94,6 +94,26 @@ class SurveySettings:
 
 
 @dataclass(frozen=True)
+class LaunchSettings:
+    """The edition the newsletter starts with, shown as where things stand rather than what changed.
+
+    The archive can have a long gap before the first issue, so comparing
+    it with the report before would add up many reports' worth of changes.
+    That edition's issue, report page, table, and charts treat it as a
+    first report; later editions compare with the one before as usual.
+
+    Attributes:
+        edition: The edition id, such as "2026-11-23"; empty to compare
+            every edition with the one before.
+        about: The note under the title for that issue, in place of
+            `[about] text`; empty to keep `[about] text`.
+    """
+
+    edition: str = ""
+    about: str = ""
+
+
+@dataclass(frozen=True)
 class PitchSettings:
     """A note on who makes the newsletter and how to work with them.
 
@@ -403,6 +423,7 @@ class Settings:
         full: True for the full report on the website: the same parts as
             the newsletter, but every entry, whole paragraphs, and no AI
             (see `full_report_settings`).
+        launch: The edition the newsletter starts with.
     """
 
     root: Path
@@ -431,6 +452,7 @@ class Settings:
     llm: LlmSettings
     audiences: tuple[Audience, ...] = field(default_factory=tuple)
     full: bool = False
+    launch: LaunchSettings = field(default_factory=LaunchSettings)
 
     def read_prompt(self, relative: str) -> str:
         """Read a prompt template.
@@ -587,4 +609,5 @@ def load_settings(path: Path) -> Settings:
         charts=_charts(raw.get("charts", {})),
         llm=llm,
         audiences=audiences,
+        launch=LaunchSettings(**raw.get("launch", {})),
     )

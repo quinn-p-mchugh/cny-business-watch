@@ -10,6 +10,7 @@
 - The newsletter's "Happened, or old news" line names at most `[changes] max_dropped` businesses (10) and links to the full report for the rest. November 2026 listed 41 names in one paragraph. The full report still lists every one.
 - The closings orange in charts is `#e5652a`, 3.37:1 against white, so it meets the 3:1 that WCAG 1.4.11 asks of chart marks. It was `#f47230`, 2.88:1.
 - "How this works" says the newsletter is independent, not affiliated with or endorsed by the Department of Labor.
+- The newsletter's closing links use the serial comma ("read the full report, or see the state's original PDF").
 - Pay given as a premium ("an additional $10 an hour" for Sundays) is added to the base pay, not offered as an alternative to it.
 - Building projects show their largest dollar figure, the project's cost, not the first one the report mentions (often a tax break).
 - Figures that start a sentence are written in lower case mid-list ("and another 10 new jobs").
@@ -28,6 +29,7 @@
 
 ### Added
 
+- A launch issue (`[launch]` in `newsletter.toml`). The archive is missing the reports between January 2025 and November 2026, so the first issue would have added up almost two years of changes (68 new, 6 updated, 73 off the list). The November 23, 2026 edition now shows where things stand instead: its issue, report page, table, and charts treat it as a first report, and its "How this works" note says changes start with the state's next update. Later editions compare with the one before as usual.
 - A calendar near the top of the newsletter and full report ("What happens when"): every dated entry on one timeline, grouped by type, placed by the same functions as the sections. Entries no section shows are grouped by stage (`[charts.calendar_groups]`), and each row says what its date marks ("Opened: September 14, 2026"). Vague dates and deadlines are bars, exact days dots. It opens on a configurable window (`calendar_days_back`, `calendar_days_ahead`); on the website it fills the window and can be dragged and zoomed to any date, with names, bars, dots, and date labels linked to company pages. Each group has its own date axis; past items are filled in a faded tint (outline in full color), future ones in full color. The newsletter's image shows the window, with later items listed as text underneath.
 - The newsletter is built around what changed since the last report. Each business is one line: name and town first, "(new)" or "(updated)", what changed, then pay, jobs, workers, or dollars, DOL's first sentence, and a date or next step.
 - Field-level change detection (`cew/newsletter/changes.py`). An item counts as updated only when its stage, promised date, jobs, workers affected, pay, dollar figure, WARN notice, or section changed, and the line names the change with the old value struck through ("Expected date moved from ~~November 2024~~ to **January 9, 2025**"). Wording-only edits are counted, not listed. `[changes] redline` turns the strikethrough off.
