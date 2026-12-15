@@ -26,7 +26,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 - **Address:** 801 Hiawatha Boulevard East
 - **Part of the report:** Openings and expansions
 - **Stage:** Opening soon
-- **Expected:** August 2024
+- **Expected:** September 2025
 
 ## Figures in the latest entry
 

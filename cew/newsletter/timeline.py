@@ -4,10 +4,11 @@ The rows come from the same functions as the newsletter's sections
 (`candidates`, `blocks`, `find_events`), so the calendar never dates a
 business differently from them.
 
-Both versions hold every dated entry. The website's is interactive: it
-opens on a window (`[charts] calendar_days_back` to `calendar_days_ahead`)
-and can be dragged or zoomed to any date. The newsletter's image shows
-the entries in that window.
+Both versions open on a window (`[charts] calendar_days_back` to
+`calendar_days_ahead`) and leave out entries dated before it. The
+website's is interactive: it can be dragged or zoomed to later dates. The
+newsletter's image shows the entries in the window and lists later ones
+as text.
 """
 
 from __future__ import annotations
@@ -311,11 +312,12 @@ def image_rows(rows: list[dict], first: str, last: str) -> list[dict]:
 
 
 def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[dict]:
-    """The website's rows: every entry dated this year or recently, placed as the full report places it.
+    """The website's rows: every entry dated within the window or later, placed as the full report places it.
 
-    Dates older than `[charts] recent_years` before the report's year (the
-    same threshold the sections use for old news) are left out, so a 2019
-    opening the report still carries does not crowd the calendar.
+    Rows that end before the window starts (`[charts] calendar_days_back`)
+    are left out: the calendar opens on the window, so they would show as
+    names with no mark beside them. Later rows stay, so dragging the
+    calendar forward reveals them.
 
     Args:
         inp: Newsletter input.
@@ -323,11 +325,11 @@ def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> lis
         updates: Field-level changes.
 
     Returns:
-        Rows, not clipped, so dragging the calendar reveals them.
+        Rows, not clipped.
     """
-    oldest = str(int(inp.edition.edition_date[:4]) - settings.charts.recent_years)
+    first, _ = window(inp, settings)
     rows = dated_rows(all_pairs(inp, full_report_settings(settings), updates, True))
-    return label_rows([r for r in rows if r["end"][:4] >= oldest])
+    return label_rows([r for r in rows if r["end"] >= first])
 
 
 def later_line(row: dict) -> str:

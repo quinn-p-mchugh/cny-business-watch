@@ -18,7 +18,7 @@ Cor Development Co. plans to build a high-end **Tempo by Hilton** hotel in the S
 - **Where:** Syracuse, Onondaga County
 - **Part of the report:** Openings and expansions
 - **Stage:** Planned
-- **Expected:** in 2025
+- **Expected:** spring 2026
 
 ## Figures in the latest entry
 

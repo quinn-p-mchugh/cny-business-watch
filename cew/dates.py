@@ -5,6 +5,10 @@ from __future__ import annotations
 import calendar
 import re
 from datetime import date, timedelta
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 MONTHS = {name.lower(): number for number, name in enumerate(calendar.month_name) if name}
 """Month name (lower case) to month number."""
@@ -186,14 +190,19 @@ def latest_year(text: str) -> int | None:
     return max(years) if years else None
 
 
-def promised_date(text: str) -> tuple[str, str]:
-    """Find the first date an entry promises something by.
+def promised_date(text: str, as_of: date | None = None) -> tuple[str, str]:
+    """Find the next date an entry promises something by.
 
     Uses the same rules as `is_stale`: future wording, then a date after it,
-    outside reported speech. The date may be past or future.
+    outside reported speech. An entry often gives several milestones
+    ("construction should begin in March 2025 and be completed by November
+    2026"). The next one still ahead of `as_of` is the date to watch; if all
+    have passed, the last one is the promise most recently missed. Without
+    `as_of`, the first promise is returned.
 
     Args:
         text: Entry text.
+        as_of: The edition's update date, or None.
 
     Returns:
         The period's last day as an ISO date and the date as printed, or
@@ -202,6 +211,29 @@ def promised_date(text: str) -> tuple[str, str]:
     Examples:
         >>> promised_date("Work began in 2024. The store will open in spring 2027.")
         ('2027-06-20', 'spring 2027')
+        >>> text = "Construction should begin in March 2025 and be completed by November 2026."
+        >>> promised_date(text, date(2026, 11, 23))
+        ('2026-11-30', 'November 2026')
+        >>> promised_date(text, date(2027, 1, 1))
+        ('2026-11-30', 'November 2026')
+    """
+    found = list(promises(text))
+    if not found:
+        return "", ""
+    if as_of is None:
+        return found[0]
+    ahead = [p for p in found if p[0] >= as_of.isoformat()]
+    return ahead[0] if ahead else found[-1]
+
+
+def promises(text: str) -> Iterator[tuple[str, str]]:
+    """Every date an entry promises something by, in the order written.
+
+    Args:
+        text: Entry text.
+
+    Yields:
+        tuple[str, str]: The period's last day as an ISO date, and the date as printed.
     """
     for sentence in split_sentences(text):
         if REPORTED_SPEECH.search(sentence):
@@ -212,8 +244,7 @@ def promised_date(text: str) -> tuple[str, str]:
         for match in DATE_PATTERN.finditer(sentence, cue.start()):
             end = period_end(match)
             if end:
-                return end.isoformat(), match.group(0)
-    return "", ""
+                yield end.isoformat(), match.group(0)
 
 
 def stale_sentences(text: str, as_of: date) -> list[str]:

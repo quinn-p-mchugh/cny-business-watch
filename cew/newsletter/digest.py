@@ -19,7 +19,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from cew.changes import DONE_STAGES, change_text, deltas, is_pending, word_diff
+from cew.changes import DONE_STAGES, change_text, deltas, is_pending, largest_phrase, word_diff
 from cew.charts import is_recent
 from cew.compare import same_text
 from cew.dates import OVERDUE_GRACE_DAYS, is_overdue, split_sentences
@@ -193,8 +193,8 @@ def _money(entry: Entry) -> list[str]:
     Returns:
         A one-item list such as ["$130 million"], or an empty list.
     """
-    facts = entry.facts_of("money")
-    return [max(facts, key=lambda f: f.value_max or f.value or 0).phrase] if facts else []
+    phrase = largest_phrase(entry, "money")
+    return [phrase] if phrase else []
 
 
 FIGURES = {

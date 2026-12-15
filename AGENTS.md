@@ -111,7 +111,7 @@ This covers the newsletter, the report, company pages, and chart text.
 - **Two-part text alternative.** Give every chart a short alt text and a long text version of its data ([W3C, complex images](https://www.w3.org/WAI/tutorials/images/complex/)). `ChartInfo` in `cew/charts.py` carries both.
 - **3:1 contrast.** Marks needed to read a chart need 3:1 contrast against the background, unless text labels give the same information ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)). The closings orange, `#e5652a`, is 3.37:1 against white.
 - **Desaturate context.** Emphasize what readers care about and desaturate the rest ([Datawrapper](https://www.datawrapper.de/blog/emphasize-with-color-in-data-visualizations)). On the calendar, items ahead are full color and past items have a faded fill with a full-color outline.
-- **One window, two views.** The calendar opens on a window set in `newsletter.toml`: 90 days back and 365 ahead. The website version scrolls beyond it; the newsletter image lists later items as text under it. **House rule.**
+- **One window, two views.** The calendar opens on a window set in `newsletter.toml`: 90 days back and 365 ahead. Entries dated before it are left out of both. The website version scrolls forward beyond it; the newsletter image lists later items as text under it. **House rule.**
 
 ## Code
 

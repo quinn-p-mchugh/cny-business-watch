@@ -11,6 +11,10 @@
 - The closings orange in charts is `#e5652a`, 3.37:1 against white, so it meets the 3:1 that WCAG 1.4.11 asks of chart marks. It was `#f47230`, 2.88:1.
 - "How this works" says the newsletter is independent, not affiliated with or endorsed by the Department of Labor.
 - The newsletter's closing links use the serial comma ("read the full report, or see the state's original PDF").
+- A promised date is the next one still ahead of the report, not the first the paragraph gives. Hidden Level's "begin in March 2025 and be completed by November 2026" is now due November 2026, not overdue since March 2025. Micron is no longer "Was due January 16, 2026"; its next date is 2030. When every date has passed, the last one shows: New York Bus Sales was due September 2025 (the move), not August 2024.
+- A date counts as moved only when the old paragraph did not already promise it, so a milestone passing is not an update. The old date shown comes from the same sentence: Micron's initial production "moved from ~~in 2027~~ to **in 2030**", not from 2025.
+- Dollar figures keep the kind of money the report names right after them: "$15,000 contract" (White Pine Science & Technology Park), "$820,000 in tax breaks" (New York Bus Sales), "$51 million U.S. Navy radar contract" (Saab). Before, they read as a project's cost.
+- The website calendar leaves out entries dated before its window, as the newsletter image does. They opened as names with no mark beside them (15 rows in November 2026). Later dates still scroll into view.
 - Pay given as a premium ("an additional $10 an hour" for Sundays) is added to the base pay, not offered as an alternative to it.
 - Building projects show their largest dollar figure, the project's cost, not the first one the report mentions (often a tax break).
 - Figures that start a sentence are written in lower case mid-list ("and another 10 new jobs").

@@ -25,7 +25,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 - **Where:** Syracuse, Onondaga County
 - **Part of the report:** Openings and expansions
 - **Stage:** Planned
-- **Expected:** March 2025
+- **Expected:** November 2026
 
 ## Figures in the latest entry
 

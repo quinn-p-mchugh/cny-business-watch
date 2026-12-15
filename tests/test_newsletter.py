@@ -248,11 +248,11 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     keys = {r["description"] for r in rows}
     assert len(keys) == len(rows) and len({r["label"] for r in rows}) == len(rows)  # each business once
     lanes = {r["lane"] for r in rows}
-    assert {"Openings and expansions", "Earlier layoffs and closings"} <= lanes  # entries no section shows
+    assert "Openings and expansions" in lanes  # entries no section shows
     seven = next(r for r in rows if r["label"] == "7 Brew")
     assert (seven["lane"], seven["when"]) == ("Openings and expansions", "Opened: September 14, 2026 · Oswego")
-    assert min(r["start"] for r in rows) < first  # the website keeps dates outside the window
-    assert min(r["end"] for r in rows) >= "2025"  # but not old news: recent_years = 1
+    assert min(r["end"] for r in rows) >= first  # rows ending before the window would show no mark
+    assert max(r["end"] for r in rows) > last  # later dates stay, for dragging forward
     shown = image_rows(rows, first, last)
     assert shown and all(first <= r["start"] <= r["end"] <= last for r in shown)
     aquarium = next(r for r in shown if r["label"] == "Aquarium")
@@ -299,14 +299,19 @@ def test_readable_names_and_dates():
 
 
 def test_figures_read_right(nov2026, monkeypatch):
+    from dataclasses import replace
+
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     building = text[text.index("## Projects and construction") : text.index("## Coming up")]
     assert "**Fairfield Inn & Suites (Clay)**: $24.1 million." in building  # the project, not its tax break
-    coming = text[text.index("## Coming up") : text.index("\n---\n")]
+    longer = replace(SETTINGS, promises=replace(SETTINGS.promises, max_upcoming=10))
+    full_list, _ = render_newsletter(newsletter_input(nov2026), longer)
+    coming = full_list[full_list.index("## Coming up") : full_list.index("\n---\n")]
     # Opened already; spring 2027 is when it reaches 75 employees, so the date reads "due", not "opened".
     assert "Spring 2027: **Gradiant Corp. (Syracuse)**, due." in coming
-    assert "- And " in coming and "more in [the full report](report)." in coming
+    short = text[text.index("## Coming up") : text.index("\n---\n")]
+    assert "- And " in short and "more in [the full report](report)." in short
 
 
 def test_line_keeps_possessive_in_the_reports_sentence():
@@ -654,3 +659,16 @@ def test_event_lines_put_the_date_first_and_name_the_business():
     assert _event_line(Event(e, "", "", "A hearing is planned."), held=False) == (
         "- **Date not given:** A hearing is planned. (listed under **Micron**)"
     )
+
+
+def test_a_passed_milestone_is_not_a_changed_date():
+    from conftest import make_entry
+
+    from cew.changes import deltas
+
+    text = "Construction should begin in March 2025 and be completed by November 2026."
+    old = make_entry("HQ", text, expected_when="March 2025")  # the next date in January 2025
+    new = make_entry("HQ", text, expected_when="November 2026")  # the next date in November 2026
+    assert deltas(old, new) == []
+    later = make_entry("HQ", text.replace("November 2026", "June 2027"), expected_when="June 2027")
+    assert [(d.was, d.now) for d in deltas(old, later)] == [("November 2026", "June 2027")]  # same milestone

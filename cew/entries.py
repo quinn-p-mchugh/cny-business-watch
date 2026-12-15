@@ -180,7 +180,7 @@ def enrich(entry: Entry, as_of: date) -> None:
 
     Args:
         entry: An entry with `text` set.
-        as_of: The edition's update date, for stale-date checks.
+        as_of: The edition's update date, for stale-date checks and the next promised date.
     """
     entry.text = extract.normalize(entry.text)
     entry.county = extract.find_county(entry.text)
@@ -188,7 +188,7 @@ def enrich(entry: Entry, as_of: date) -> None:
     entry.county = entry.county or extract.town_county(entry.town)
     entry.addresses = extract.find_addresses(entry.text)
     entry.category = categorize(entry.text)
-    entry.expected_date, entry.expected_when = promised_date(entry.text)
+    entry.expected_date, entry.expected_when = promised_date(entry.text, as_of)
     entry.event_date, entry.event_when = event_date(entry.text)
     entry.facts = extract_facts(entry.text, entry.section, entry.name_as_printed or entry.company)
     entry.stage = stage_of(entry.text, entry.section)

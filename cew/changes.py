@@ -14,9 +14,10 @@ import difflib
 import re
 from dataclasses import dataclass
 
+from cew.dates import promises, split_sentences
 from cew.events import stage_label
 from cew.models import Entry, Section
-from cew.prose import pay_phrase
+from cew.prose import money_phrase, pay_phrase
 
 DONE_STAGES = {"opened": "open", "closed": "closed", "completed": "complete", "laid_off": "laid off"}
 """Stages that mean a promise was kept, with the word for the state they reach."""
@@ -56,8 +57,8 @@ def _largest(entry: Entry, kind: str) -> float:
     return max((f.value_max or f.value or 0 for f in entry.facts_of(kind)), default=0)
 
 
-def _largest_phrase(entry: Entry, kind: str) -> str:
-    """The phrase of the largest figure of one kind, or "".
+def largest_phrase(entry: Entry, kind: str) -> str:
+    """The phrase of the largest figure of one kind, or "", with the kind of money for dollar figures.
 
     Args:
         entry: An entry.
@@ -67,7 +68,10 @@ def _largest_phrase(entry: Entry, kind: str) -> str:
         The phrase.
     """
     facts = entry.facts_of(kind)
-    return max(facts, key=lambda f: f.value_max or f.value or 0).phrase if facts else ""
+    if not facts:
+        return ""
+    largest = max(facts, key=lambda f: f.value_max or f.value or 0)
+    return money_phrase(largest) if kind == "money" else largest.phrase
 
 
 def deltas(old: Entry, new: Entry) -> list[Delta]:
@@ -93,9 +97,83 @@ def deltas(old: Entry, new: Entry) -> list[Delta]:
     if old.stage and new.stage and old.stage != new.stage:
         found.append(Delta("stage", stage_label(old.stage), stage_label(new.stage)))
     done = new.stage in DONE_STAGES and old.stage != new.stage
-    if old.expected_when != new.expected_when and new.expected_when and not done:
-        found.append(Delta("date", old.expected_when, new.expected_when))
+    if date_moved(old, new) and not done:
+        found.append(Delta("date", previous_promise(old, new), new.expected_when))
     return found + _figure_deltas(old, new)
+
+
+def date_moved(old: Entry, new: Entry) -> bool:
+    """Whether the date a business promises changed, not just which promise comes next.
+
+    Each report shows the next date still ahead, so when an earlier
+    milestone passes, the shown date moves on although the paragraph did
+    not change ("begin in March 2025 and be completed by November 2026").
+    The date moved only when the old paragraph never promised the new one.
+
+    Args:
+        old: The entry in the previous report.
+        new: The entry in this report.
+
+    Returns:
+        True when the new date is one the old paragraph did not give.
+
+    Examples:
+        >>> from cew.models import Entry, Section
+        >>> text = "Construction should begin in March 2025 and be completed by November 2026."
+        >>> old = Entry("A", "A", Section.EXPANSIONS, text, expected_when="March 2025")
+        >>> new = Entry("A", "A", Section.EXPANSIONS, text, expected_when="November 2026")
+        >>> date_moved(old, new)
+        False
+    """
+    if not new.expected_when or old.expected_when == new.expected_when:
+        return False
+    return new.expected_when not in {when for _, when in promises(old.text)}
+
+
+def previous_promise(old: Entry, new: Entry) -> str:
+    """What the old paragraph promised for the milestone the new date is for.
+
+    Milestones are matched by the words before the date in their sentence,
+    so "Initial production will start in 2030" pairs with "Initial
+    production will start in 2027", not with an earlier construction date.
+
+    Args:
+        old: The entry in the previous report.
+        new: The entry in this report.
+
+    Returns:
+        The old date as printed, or the old entry's own date when no
+        sentence matches.
+
+    Examples:
+        >>> from cew.models import Entry, Section
+        >>> old = Entry("A", "A", Section.EXPANSIONS, "It will build in 2025. Production will start in 2027.")
+        >>> new = Entry("A", "A", Section.EXPANSIONS, "It will build on May 1, 2026. Production will start in 2030.",
+        ...             expected_when="in 2030")
+        >>> previous_promise(old, new)
+        'in 2027'
+    """
+    lead = _lead(new.text, new.expected_when)
+    for _, when in promises(old.text):
+        if lead and _lead(old.text, when) == lead:
+            return when
+    return old.expected_when
+
+
+def _lead(text: str, when: str) -> str:
+    """The words before a date in the first sentence that gives it.
+
+    Args:
+        text: Entry text.
+        when: The date as printed.
+
+    Returns:
+        The words, or "" when no sentence has the date.
+    """
+    for sentence in split_sentences(text):
+        if when in sentence:
+            return sentence[: sentence.index(when)].strip()
+    return ""
 
 
 def _figure_deltas(old: Entry, new: Entry) -> list[Delta]:
@@ -110,14 +188,14 @@ def _figure_deltas(old: Entry, new: Entry) -> list[Delta]:
     """
     found: list[Delta] = []
     if _largest(old, "jobs_new") != _largest(new, "jobs_new") and new.facts_of("jobs_new"):
-        found.append(Delta("jobs", _largest_phrase(old, "jobs_new"), _largest_phrase(new, "jobs_new")))
+        found.append(Delta("jobs", largest_phrase(old, "jobs_new"), largest_phrase(new, "jobs_new")))
     if new.section is Section.LAYOFFS and new.workers_affected and old.workers_affected != new.workers_affected:
         was = f"{old.workers_affected:,}" if old.workers_affected else ""
         found.append(Delta("workers", was, f"{new.workers_affected:,}"))
     if pay_phrase(old) != pay_phrase(new) and pay_phrase(new):
         found.append(Delta("pay", pay_phrase(old).removeprefix("pay of "), pay_phrase(new).removeprefix("pay of ")))
     if _largest(old, "money") != _largest(new, "money") and new.facts_of("money"):
-        found.append(Delta("money", _largest_phrase(old, "money"), _largest_phrase(new, "money")))
+        found.append(Delta("money", largest_phrase(old, "money"), largest_phrase(new, "money")))
     if new.warn_notice and not old.warn_notice:
         found.append(Delta("warn", "", "filed"))
     return found

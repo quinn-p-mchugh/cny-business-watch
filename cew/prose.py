@@ -206,6 +206,40 @@ def premium_condition(fact: Fact) -> str:
     return " " + match.group(1).strip() if match else ""
 
 
+_AID = r"(?:[\w.]+\s+){0,2}?(?:tax breaks|tax credits|grants?|funding|incentives)"
+"""A kind of public money or tax break, such as "state grants" or "tax credits"."""
+
+MONEY_KIND = re.compile(rf"\s+(in\s+{_AID}(?:\s+and\s+{_AID})?" r"|(?:[\w.]+\s+){0,3}?(?:contract|grant|loan))\b")
+"""Words right after a dollar figure that say it is not a project's cost: "contract", "in tax breaks"."""
+
+
+def money_phrase(fact: Fact) -> str:
+    """A dollar figure with what kind of money it is, when the report says so right after it.
+
+    Without the kind, "$15,000" reads as what a project costs, when the
+    report says it is "a $15,000 contract" for planning work.
+
+    Args:
+        fact: A money fact.
+
+    Returns:
+        For example "$15,000 contract", "$820,000 in tax breaks", or the
+        figure as printed when no kind follows it.
+
+    Examples:
+        >>> from cew.models import Fact
+        >>> money_phrase(Fact("money", 15000, phrase="$15,000",
+        ...     sentence="OCIDA has awarded a $15,000 contract to an engineering firm."))
+        '$15,000 contract'
+        >>> money_phrase(Fact("money", 13e6, phrase="$13 million",
+        ...     sentence="It announced a $13 million investment in its brewery."))
+        '$13 million'
+    """
+    _, found, after = fact.sentence.partition(fact.phrase)
+    match = MONEY_KIND.match(after) if found and fact.phrase else None
+    return f"{fact.phrase} {match.group(1)}" if match else fact.phrase
+
+
 def pay_phrase(entry: Entry, limit: int = 2) -> str:
     """The entry's pay as a phrase, with premiums added rather than offered as an alternative.
 

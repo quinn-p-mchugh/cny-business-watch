@@ -84,7 +84,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/facts.py` | Every number in an entry, and what it counts |
 | `cew/categories.py` | Industry category |
 | `cew/events.py` | Stage and stated reason |
-| `cew/dates.py` | Promised dates, event dates, and overdue promises |
+| `cew/dates.py` | Promised dates (the next one ahead of the report), event dates, and overdue promises |
 | `cew/parse.py` | One PDF to an `Edition` |
 | `cew/checks.py` | Sanity checks that hold back a bad parse |
 | `cew/compare.py` | Added, removed, changed, renamed, and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |

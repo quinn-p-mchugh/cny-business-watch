@@ -75,3 +75,22 @@ def test_jobs_facts(nov2026):
     assert by_key["MARQUARDT SWITCHES"].facts_of("jobs_retained")[0].value == 60
     unclassified = [f for e in nov2026.entries for f in e.facts_of("other")]
     assert len(unclassified) <= 3
+
+
+def test_promised_date_is_the_next_milestone(nov2026):
+    # Checked against the PDF: each paragraph gives an earlier date that has passed.
+    by_key = nov2026.by_key()
+    assert by_key["HIDDEN LEVEL INC"].expected_when == "November 2026"  # not "begin in March 2025"
+    assert by_key["MICRON TECHNOLOGY INC"].expected_when == "in 2030"  # initial production, not January 16, 2026
+    assert by_key["NEW YORK BUS SALES"].expected_when == "September 2025"  # the move, not August 2024
+    assert by_key["TEMPO BY HILTON"].expected_when == "spring 2026"  # construction, not "later in 2025"
+
+
+def test_money_says_what_kind_it_is(nov2026):
+    from cew.changes import largest_phrase
+
+    by_key = nov2026.by_key()
+    assert largest_phrase(by_key["WHITE PINE SCIENCE & TECHNOLOGY PARK"], "money") == "$15,000 contract"
+    assert largest_phrase(by_key["NEW YORK BUS SALES"], "money") == "$820,000 in tax breaks"
+    assert largest_phrase(by_key["SAAB"], "money") == "$51 million U.S. Navy radar contract"
+    assert largest_phrase(by_key["ANHEUSER BUSCH"], "money") == "$13 million"  # a project's cost stays bare
