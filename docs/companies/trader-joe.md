@@ -24,7 +24,7 @@ A new **Trader Joe’s** grocery store will open at 3515 W. Genesee Street in th
 ## Figures in the latest entry
 
 - **Pay:** $18 to $21 an hour
-- **Pay:** an additional $10 an hour
+- **Pay:** an additional $10 an hour for working on Sundays
 
 Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-trader-joe).
 

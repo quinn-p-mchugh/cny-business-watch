@@ -21,7 +21,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** more than $20 million
+- **Money:** more than $20 million in a new coating operation
 - **New jobs:** 30 new jobs
 - **Jobs kept:** 145 existing positions
 

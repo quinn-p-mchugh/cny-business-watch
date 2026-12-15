@@ -21,7 +21,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $13 million
+- **Money:** $13 million investment
 - **Current jobs:** more than 450 people
 
 Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-anheuser-busch).

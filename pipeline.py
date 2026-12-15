@@ -31,7 +31,7 @@ from pathlib import Path
 
 from cew.archive import archive_pdf, archived_pdfs
 from cew.charts import VENDOR_DIR, ChartContext, site_markdown, write_charts
-from cew.checks import edition_problems
+from cew.checks import edition_problems, review_notes
 from cew.compare import compare_editions
 from cew.fetch import download_current
 from cew.history import build_history, write_history_csv
@@ -421,6 +421,7 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
     slugs = profile_slugs(track_companies(editions))
     inp = edition_input(paths, site, settings, editions, index, slugs)
     text, notes = render_newsletter(inp, settings)
+    notes += review_notes(inp.edition, text)
     out = paths.newsletter / f"{target}.md"
     write_newsletter(out, text)
     gallery = chart_gallery(inp, settings)

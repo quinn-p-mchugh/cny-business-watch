@@ -81,12 +81,12 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/entries.py` | Paragraphs to entries, joining entries split across columns; fills in each entry |
 | `cew/extract.py` | Company (with `config/names.toml` corrections), county, town, addresses, union |
 | `cew/nlp.py` | Loads spaCy's English model once |
-| `cew/facts.py` | Every number in an entry, and what it counts |
+| `cew/facts.py` | Every number in an entry, what it counts, and the words the parse ties to it |
 | `cew/categories.py` | Industry category |
 | `cew/events.py` | Stage and stated reason |
 | `cew/dates.py` | Promised dates (the next one ahead of the report), event dates, and overdue promises |
 | `cew/parse.py` | One PDF to an `Edition` |
-| `cew/checks.py` | Sanity checks that hold back a bad parse |
+| `cew/checks.py` | Sanity checks that hold back a bad parse; figures not in the report's words, and figures picked from several, for the draft's notes |
 | `cew/compare.py` | Added, removed, changed, renamed, and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |
 | `cew/stats.py` | Counts for tables and the feed |
 | `cew/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |

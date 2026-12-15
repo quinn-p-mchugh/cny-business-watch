@@ -29,13 +29,13 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $130 million
+- **Money:** $130 million expansion
 - **New jobs:** 400 new jobs
 - **Pay:** $53,000 to $112,000 a year
 - **Current jobs:** over 500 local workers
-- **Money:** up to $17 million
-- **Money:** $5 million
-- **Money:** $30 million
+- **Money:** up to $17 million in tax credits
+- **Money:** $5 million grant
+- **Money:** $30 million grant
 
 ## History
 

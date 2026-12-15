@@ -21,7 +21,7 @@ Listed in 2 reports since January 22, 2025. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $120 million
+- **Money:** $120 million expansion
 - **Size or length:** more than 252,000 feet
 - **New jobs:** 224 new jobs
 

@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from cew.dates import promises, split_sentences
 from cew.events import stage_label
 from cew.models import Entry, Section
-from cew.prose import money_phrase, pay_phrase
+from cew.prose import pay_phrase
 
 DONE_STAGES = {"opened": "open", "closed": "closed", "completed": "complete", "laid_off": "laid off"}
 """Stages that mean a promise was kept, with the word for the state they reach."""
@@ -58,7 +58,7 @@ def _largest(entry: Entry, kind: str) -> float:
 
 
 def largest_phrase(entry: Entry, kind: str) -> str:
-    """The phrase of the largest figure of one kind, or "", with the kind of money for dollar figures.
+    """The phrase of the largest figure of one kind, or "".
 
     Args:
         entry: An entry.
@@ -68,10 +68,7 @@ def largest_phrase(entry: Entry, kind: str) -> str:
         The phrase.
     """
     facts = entry.facts_of(kind)
-    if not facts:
-        return ""
-    largest = max(facts, key=lambda f: f.value_max or f.value or 0)
-    return money_phrase(largest) if kind == "money" else largest.phrase
+    return max(facts, key=lambda f: f.value_max or f.value or 0).phrase if facts else ""
 
 
 def deltas(old: Entry, new: Entry) -> list[Delta]:

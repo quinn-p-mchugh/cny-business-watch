@@ -22,8 +22,8 @@ First listed on November 23, 2026. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $24 million
-- **Money:** up to $500 million
+- **Money:** $24 million contract
+- **Money:** up to $500 million contract
 - **Current jobs:** around 950 people
 - **New jobs:** 28 open jobs
 

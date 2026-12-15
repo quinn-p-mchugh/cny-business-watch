@@ -30,7 +30,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $820,000
+- **Money:** $820,000 in tax breaks
 - **Jobs kept:** 80 employees
 - **New jobs:** 22 new jobs
 

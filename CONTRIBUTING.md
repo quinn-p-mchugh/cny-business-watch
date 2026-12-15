@@ -6,6 +6,8 @@ New here? Read [How it works](README.md#how-it-works) in the README, then [ARCHI
 
 DOL writes the report in Word and edits it by hand. Most breakages come from a layout change. The pipeline then holds the edition back and opens a "Pipeline needs a look" issue, so nothing wrong is published.
 
+Smaller problems show up as "Check ..." lines in the newsletter draft's notes: a figure picked from several, or one not found in the report's words. Fix the cause in the parse (`cew/facts.py`, `cew/dates.py`) so it holds for every report, not with a rule for one business; `tests/test_regression_nov2026.py` checks every archived edition.
+
 1. **Reproduce it.** Copy the PDF from `archive/` and run:
 
    ```bash

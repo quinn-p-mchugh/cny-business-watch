@@ -21,7 +21,7 @@ It was reported on July 20, 2022, that Onondaga County has entered a contract to
 ## Figures in the latest entry
 
 - **Money:** $8 million
-- **Money:** $400 million
+- **Money:** $400 million project
 - **New jobs:** approximately 950 construction jobs
 - **Jobs:** almost 1,500 on-site jobs
 

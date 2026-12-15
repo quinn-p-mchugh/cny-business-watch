@@ -28,7 +28,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $150 million
+- **Money:** $150 million expansion project
 - **New jobs:** 74 new jobs
 - **Pay:** $70,000 a year
 - **Current jobs:** 91 people

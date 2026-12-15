@@ -22,7 +22,7 @@ Cor Development Co. plans to build a high-end **Tempo by Hilton** hotel in the S
 
 ## Figures in the latest entry
 
-- **Money:** $83 million
+- **Money:** $83 million hotel
 - **Rooms:** 227 rooms
 
 Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-tempo-by-hilton).

@@ -122,6 +122,7 @@ This covers the newsletter, the report, company pages, and chart text.
   - `tests/test_docstrings.py` currently requires a docstring on every function and class.
 - **Prefer small, focused functions** ([Google Python Style Guide, 3.18](https://google.github.io/styleguide/pyguide.html#318-function-length)). Here `ruff` fails a function with more than 25 statements, 6 arguments, or a complexity above 8 (`pyproject.toml`). Split at a natural seam instead of raising the limit.
 - **No duplicated logic** ([Beck's design rules](https://martinfowler.com/bliki/BeckDesignRules.html)). Before writing a helper, search `cew/` for one that already does the job.
+- **Grounded or flagged. House rule.** Every figure and date shown must be the report's own words (`ungrounded` in `cew/checks.py`, tested on every archived edition). When the parser picks one of several, `review_notes` flags it in the draft's notes. Fix a wrong figure in the parse so it holds for every report; do not add a word list or a rule for one case.
 - **Pin a fix with a test.** For a parser or data fix, add a regression test with counts checked by hand against the PDF (CONTRIBUTING.md, "When the parser breaks").
 
 ## Sources

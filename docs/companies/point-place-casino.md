@@ -29,7 +29,7 @@ The Oneida Indian Nation-owned **Point Place Casino** at 450 State Route 31 in B
 
 ## Figures in the latest entry
 
-- **Money:** $50 million
+- **Money:** $50 million expansion
 - **Rooms:** 100-room
 
 ## History

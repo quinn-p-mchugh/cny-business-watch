@@ -21,9 +21,9 @@ It was reported on January 28, 2022, that **Dunn Tire Corp.** is planning to bui
 
 ## Figures in the latest entry
 
-- **Money:** $5.9 million
+- **Money:** $5.9 million tire warehouse
 - **New jobs:** 50 people
-- **Money:** $572,325
+- **Money:** $572,325 in tax breaks
 
 ## History
 

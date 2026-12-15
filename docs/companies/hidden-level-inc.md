@@ -29,9 +29,9 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $45 million
+- **Money:** $45 million expansion
 - **New jobs:** 100 more jobs
-- **Money:** more than $2 million
+- **Money:** more than $2 million in tax breaks
 
 ## History
 

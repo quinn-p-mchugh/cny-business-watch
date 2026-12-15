@@ -97,7 +97,8 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     assert "From the state's report updated November 23, 2026." in text
     assert "**How this works.**" in text and "**🔄 Updated** means a fact changed" in text
     assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc. (Clay)**: 9,000 direct jobs" in text
-    assert "- **Project:** **Anheuser-Busch (Baldwinsville)**: $13 million.\n\n  > Anheuser-Busch has" in text
+    project = "- **Project:** **Anheuser-Busch (Baldwinsville)**: $13 million investment."
+    assert project + "\n\n  > Anheuser-Busch has" in text
     assert "(🆕 New)" not in text  # a first report has nothing to compare
     assert (
         "- **Carvana (Cicero)**: $17 to $35 an hour; 200 full-time jobs.\n\n  > Online used-car retailer Carvana"
@@ -304,7 +305,7 @@ def test_figures_read_right(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     building = text[text.index("## Projects and construction") : text.index("## Coming up")]
-    assert "**Fairfield Inn & Suites (Clay)**: $24.1 million." in building  # the project, not its tax break
+    assert "**Fairfield Inn & Suites (Clay)**: $24.1 million project." in building  # the project, not its tax break
     longer = replace(SETTINGS, promises=replace(SETTINGS.promises, max_upcoming=10))
     full_list, _ = render_newsletter(newsletter_input(nov2026), longer)
     coming = full_list[full_list.index("## Coming up") : full_list.index("\n---\n")]

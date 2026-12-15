@@ -21,8 +21,8 @@ New York State is giving **Schneider Packaging Equipment Co.** in Brewerton (Ono
 
 ## Figures in the latest entry
 
-- **Money:** $500,000
-- **Money:** $500,000
+- **Money:** $500,000 grant
+- **Money:** $500,000 in Excelsior tax credits
 - **New jobs:** 20 jobs
 - **Current jobs:** 145 people
 

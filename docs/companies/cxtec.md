@@ -24,7 +24,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 - **Jobs:** 100 jobs
 - **New jobs:** 25 new jobs
 - **Money:** up to $1 million
-- **Money:** up to $1 million
+- **Money:** up to $1 million in tax credits
 
 ## History
 

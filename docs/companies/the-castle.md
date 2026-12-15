@@ -22,11 +22,11 @@ Developers Chino and Evelyn Ingram of Simply Ingram LLC plan to turn a vacant ch
 
 ## Figures in the latest entry
 
-- **Money:** $8 million
+- **Money:** $8 million event venue
 - **New jobs:** 13
 - **New jobs:** 29 part-time workers
-- **Money:** $1.2 million
-- **Money:** $1 million
+- **Money:** $1.2 million state grant
+- **Money:** $1 million grant
 
 ## History
 

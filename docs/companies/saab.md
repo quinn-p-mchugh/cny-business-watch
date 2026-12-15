@@ -22,7 +22,7 @@ On August 18, 2026, defense and aerospace contractor **Saab** opened its new Asp
 
 ## Figures in the latest entry
 
-- **Money:** $51 million
+- **Money:** $51 million U.S. Navy radar contract
 - **Current jobs:** 650 people
 
 Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-saab).

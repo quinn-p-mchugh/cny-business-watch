@@ -194,7 +194,7 @@ def _money(entry: Entry) -> list[str]:
         A one-item list such as ["$130 million"], or an empty list.
     """
     phrase = largest_phrase(entry, "money")
-    return [phrase] if phrase else []
+    return [readable_text(phrase, entry)] if phrase else []
 
 
 FIGURES = {

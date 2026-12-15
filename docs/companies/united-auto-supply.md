@@ -22,9 +22,9 @@ First listed on November 23, 2026. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $20 million
+- **Money:** $20 million expansion
 - **New jobs:** 100 new jobs
-- **Money:** $1.5 million
+- **Money:** $1.5 million in tax exemptions
 - **Current jobs:** 600 people
 
 Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-united-auto-supply).

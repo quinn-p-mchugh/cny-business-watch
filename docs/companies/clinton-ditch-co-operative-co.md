@@ -21,7 +21,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $41 million
+- **Money:** $41 million expansion
 - **New jobs:** 15 new jobs
 - **Current jobs:** 299 people
 

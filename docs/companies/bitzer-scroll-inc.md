@@ -21,7 +21,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## Figures in the latest entry
 
-- **Money:** $5 million
+- **Money:** $5 million federal grant
 - **New jobs:** 20 new jobs
 - **Current jobs:** 150 people
 

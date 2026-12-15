@@ -16,7 +16,7 @@ from functools import cache
 from pathlib import Path
 
 from cew.extract import NAMES_CONFIG
-from cew.models import Entry, Fact
+from cew.models import Entry
 
 SMALL_WORDS = frozenset({"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"})
 """Words kept lower case inside a name ("Laboratory Alliance of Central New York")."""
@@ -181,65 +181,6 @@ ADDED_PAY = ("an additional", "additional", "another", "an extra", "extra")
 """Qualifiers that mark a pay figure as a premium on top of base pay."""
 
 
-PREMIUM_CONDITION = re.compile(r"\s+((?:for|on|during|when|if)\b[^.,;:]*)")
-"""The words right after a premium that say when it is paid, such as "for working on Sundays"."""
-
-
-def premium_condition(fact: Fact) -> str:
-    """When a pay premium is paid, as the report words it, so it is not read as base pay.
-
-    Args:
-        fact: A wage fact given as a premium ("an additional $10 an hour").
-
-    Returns:
-        For example " for working on Sundays", or "" when the sentence
-        gives no condition right after the figure.
-
-    Examples:
-        >>> from cew.models import Fact
-        >>> premium_condition(Fact("wage", 10, phrase="an additional $10 an hour",
-        ...     sentence="Pay is $18 an hour with an additional $10 an hour for working on Sundays."))
-        ' for working on Sundays'
-    """
-    _, found, after = fact.sentence.partition(fact.phrase)
-    match = PREMIUM_CONDITION.match(after) if found else None
-    return " " + match.group(1).strip() if match else ""
-
-
-_AID = r"(?:[\w.]+\s+){0,2}?(?:tax breaks|tax credits|grants?|funding|incentives)"
-"""A kind of public money or tax break, such as "state grants" or "tax credits"."""
-
-MONEY_KIND = re.compile(rf"\s+(in\s+{_AID}(?:\s+and\s+{_AID})?" r"|(?:[\w.]+\s+){0,3}?(?:contract|grant|loan))\b")
-"""Words right after a dollar figure that say it is not a project's cost: "contract", "in tax breaks"."""
-
-
-def money_phrase(fact: Fact) -> str:
-    """A dollar figure with what kind of money it is, when the report says so right after it.
-
-    Without the kind, "$15,000" reads as what a project costs, when the
-    report says it is "a $15,000 contract" for planning work.
-
-    Args:
-        fact: A money fact.
-
-    Returns:
-        For example "$15,000 contract", "$820,000 in tax breaks", or the
-        figure as printed when no kind follows it.
-
-    Examples:
-        >>> from cew.models import Fact
-        >>> money_phrase(Fact("money", 15000, phrase="$15,000",
-        ...     sentence="OCIDA has awarded a $15,000 contract to an engineering firm."))
-        '$15,000 contract'
-        >>> money_phrase(Fact("money", 13e6, phrase="$13 million",
-        ...     sentence="It announced a $13 million investment in its brewery."))
-        '$13 million'
-    """
-    _, found, after = fact.sentence.partition(fact.phrase)
-    match = MONEY_KIND.match(after) if found and fact.phrase else None
-    return f"{fact.phrase} {match.group(1)}" if match else fact.phrase
-
-
 def pay_phrase(entry: Entry, limit: int = 2) -> str:
     """The entry's pay as a phrase, with premiums added rather than offered as an alternative.
 
@@ -256,7 +197,7 @@ def pay_phrase(entry: Entry, limit: int = 2) -> str:
     """
     wages = entry.facts_of("wage")
     base = [f.phrase for f in wages if f.qualifier.lower() not in ADDED_PAY][:limit]
-    added = [f.phrase + premium_condition(f) for f in wages if f.qualifier.lower() in ADDED_PAY][:1]
+    added = [f.phrase for f in wages if f.qualifier.lower() in ADDED_PAY][:1]
     if not base:
         return join_words(added)
     return "pay of " + join_words(base, "or") + "".join(f", plus {a}" for a in added)

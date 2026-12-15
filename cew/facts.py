@@ -446,7 +446,7 @@ def classify(doc: Doc, span: NumberSpan, section: Section, rules: Rules) -> Fact
     sentence = span.anchor.sent.text.strip()
     fact = Fact(kind="other", value=span.value, value_max=span.value_max, qualifier=qualifier, sentence=sentence)
     if span.money:
-        end = _classify_money(doc, span, start, fact, rules)
+        end = _what_money_is(doc, span, _classify_money(doc, span, start, fact, rules))
     else:
         end = _classify_count(doc, span, fact, section, rules)
     fact.phrase = _lower_sentence_start(doc, start, span.start, doc[start:end].text)
@@ -471,6 +471,52 @@ def _classify_money(doc: Doc, span: NumberSpan, start: int, fact: Fact, rules: R
     is_wage = after.startswith(rules.wage_after) or bool(before & rules.wage_before)
     fact.kind, fact.unit = ("wage" if is_wage else "money"), "USD"
     return min(len(doc), span.end + 2) if is_wage else span.end
+
+
+CLAUSES = {"acl", "relcl", "advcl", "ccomp", "xcomp", "appos", "punct"}
+"""Dependencies that start a clause or aside, where a figure's own words end."""
+
+
+def _what_money_is(doc: Doc, span: NumberSpan, end: int) -> int:
+    """Extend a dollar figure to the words the sentence ties to it, so it says what the money is.
+
+    Uses the parse, not word lists: the noun the figure modifies ("a $15,000
+    contract"), or a phrase right after it that hangs off the figure or off
+    the verb it is the object of ("$820,000 in tax breaks", "an additional
+    $10 an hour for working on Sundays"). The phrase stays the report's own
+    words, so it can be checked against the paragraph.
+
+    Args:
+        doc: Parsed text.
+        span: The number.
+        end: The index after the figure.
+
+    Returns:
+        The index after the figure's words.
+    """
+    noun = counted_noun(span.anchor)
+    if noun is not None and 0 <= noun.i - end < ADDRESS_LOOKAHEAD and not noun.text.isupper():  # not a company name
+        return noun.i + 1
+    if end < len(doc) and doc[end].dep_ == "prep" and doc[end].head in (span.anchor, span.anchor.head):
+        return _phrase_end(doc[end])
+    return end
+
+
+def _phrase_end(token: Token) -> int:
+    """The index after a token's phrase, leaving out clauses, asides, and a noun's own add-ons.
+
+    "in tax breaks for the project" stops at "tax breaks": "for the
+    project" says what the breaks are for, not what the money is.
+
+    Args:
+        token: The phrase's first token.
+
+    Returns:
+        The index after its last word.
+    """
+    skip = CLAUSES | ({"prep"} if token.pos_ in ("NOUN", "PROPN") else set())
+    ends = [_phrase_end(c) for c in token.children if c.i > token.i and c.dep_ not in skip]
+    return max([token.i + 1, *ends])
 
 
 def _classify_count(doc: Doc, span: NumberSpan, fact: Fact, section: Section, rules: Rules) -> int:

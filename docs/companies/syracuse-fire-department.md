@@ -21,7 +21,7 @@ On September 5, 2024, it was announced that the Federal Emergency Management Age
 
 ## Figures in the latest entry
 
-- **Money:** nearly $7.6 million
+- **Money:** nearly $7.6 million grant
 - **New jobs:** up to 20 new firefighters
 
 ## History

@@ -23,7 +23,7 @@ The **Rescue Mission** will build an $11 million Mission Exchange Building at 12
 
 ## Figures in the latest entry
 
-- **Money:** $11 million
+- **Money:** $11 million Mission Exchange Building
 - **New jobs:** 10 to 14 new jobs
 
 Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-rescue-mission).

@@ -9,7 +9,10 @@ and the workflow opens an issue.
 
 from __future__ import annotations
 
-from cew.models import Edition, Section
+from cew.changes import largest_phrase
+from cew.dates import promises
+from cew.models import Edition, Entry, Section
+from cew.prose import display_name
 
 MIN_ENTRIES = 30
 """Real editions have had about 100 entries. Far fewer means the parser broke."""
@@ -41,3 +44,49 @@ def edition_problems(edition: Edition) -> list[str]:
     if total and low / total > MAX_LOW_CONFIDENCE_SHARE:
         problems.append(f"{low} of {total} entries have no company name.")
     return problems
+
+
+def ungrounded(entry: Entry) -> list[str]:
+    """Figures and dates of an entry that are not word for word in its paragraph.
+
+    Every figure the newsletter shows comes from these, so one missing from
+    the paragraph means the parser invented or garbled it.
+
+    Args:
+        entry: A parsed entry.
+
+    Returns:
+        The phrases not found, ignoring case.
+    """
+    text = entry.text.lower().replace("’", "'")
+    found = [f.phrase for f in entry.facts] + [entry.expected_when, entry.event_when]
+    return [p for p in found if p and p.lower().replace("’", "'") not in text]
+
+
+def review_notes(edition: Edition, draft: str) -> list[str]:
+    """Lines of a draft to check by hand: a figure not in the report's words, or one picked from several.
+
+    The parser never guesses silently: when a paragraph gives several
+    promised dates or dollar figures, the draft shows one, and this says
+    which and why so a person can confirm it.
+
+    Args:
+        edition: The edition the draft is for.
+        draft: The draft's Markdown; only businesses it names are checked.
+
+    Returns:
+        One note per business to check.
+    """
+    notes = []
+    shown = [e for e in edition.entries if any(m + display_name(e.company) in draft for m in ("**", "["))]
+    for e in shown:
+        reasons = [f"not in the report's words: {p!r}" for p in ungrounded(e)]
+        dates = [when for _, when in promises(e.text)]
+        if len(dates) > 1:
+            reasons.append(f"date shown is {e.expected_when!r}, one of {len(dates)} the report gives")
+        money = {f.phrase for f in e.facts_of("money")}
+        if len(money) > 1:
+            reasons.append(f"dollar figure shown is {largest_phrase(e, 'money')!r}, the largest of {len(money)}")
+        if reasons:
+            notes.append(f"Check {display_name(e.company)}: {'; '.join(reasons)}.")
+    return notes

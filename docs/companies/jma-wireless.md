@@ -22,11 +22,11 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $25 million
+- **Money:** $25 million investment
 - **Current jobs:** 200 jobs
-- **Money:** $24 million
+- **Money:** $24 million expansion
 - **New jobs:** 40 more jobs
-- **Money:** nearly $44 million
+- **Money:** nearly $44 million federal grant
 - **New jobs:** 30 new jobs
 
 ## History

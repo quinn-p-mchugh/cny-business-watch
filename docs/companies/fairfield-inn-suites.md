@@ -23,8 +23,8 @@ Liverpool Lodging Ventures LLC is planning to build a 162-room, dual-branded Mar
 
 - **Rooms:** 162-room
 - **Locations:** two hotels
-- **Money:** $2.5 million
-- **Money:** $24.1 million
+- **Money:** $2.5 million in tax breaks
+- **Money:** $24.1 million project
 
 Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-fairfield-inn-suites).
 

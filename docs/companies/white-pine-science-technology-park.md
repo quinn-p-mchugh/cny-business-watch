@@ -29,7 +29,7 @@ The Onondaga County Industrial Development Agency (OCIDA) is planning the develo
 ## Figures in the latest entry
 
 - **Land:** 105-acre
-- **Money:** $15,000
+- **Money:** $15,000 contract
 
 ## History
 

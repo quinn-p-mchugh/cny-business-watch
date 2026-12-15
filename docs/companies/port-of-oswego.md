@@ -28,9 +28,9 @@ The **Port of Oswego** (Oswego County) will use a $4 million federal grant for i
 
 ## Figures in the latest entry
 
-- **Money:** $4 million
+- **Money:** $4 million federal grant
 - **New jobs:** 19 new jobs
-- **Money:** more than $11 million
+- **Money:** more than $11 million in federal funding
 
 ## History
 

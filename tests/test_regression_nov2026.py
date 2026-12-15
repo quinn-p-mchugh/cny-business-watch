@@ -5,7 +5,12 @@ Workers affected rose from 528 to 538 when number classification moved to
 spaCy, which reads ZERRILLO GARDENS' "operates with 10 staff members".
 """
 
-from cew.models import Section
+import json
+
+import pytest
+from conftest import ROOT
+
+from cew.models import Edition, Section
 from cew.stats import edition_stats
 
 
@@ -93,4 +98,21 @@ def test_money_says_what_kind_it_is(nov2026):
     assert largest_phrase(by_key["WHITE PINE SCIENCE & TECHNOLOGY PARK"], "money") == "$15,000 contract"
     assert largest_phrase(by_key["NEW YORK BUS SALES"], "money") == "$820,000 in tax breaks"
     assert largest_phrase(by_key["SAAB"], "money") == "$51 million U.S. Navy radar contract"
-    assert largest_phrase(by_key["ANHEUSER BUSCH"], "money") == "$13 million"  # a project's cost stays bare
+    assert largest_phrase(by_key["ANHEUSER BUSCH"], "money") == "$13 million investment"
+    assert largest_phrase(by_key["AQUARIUM"], "money") == "$85 million"  # not the company's own name in capitals
+
+
+@pytest.mark.parametrize("path", sorted((ROOT / "data" / "editions").glob("*.json")), ids=lambda p: p.stem)
+def test_every_figure_and_date_is_in_the_reports_words(path):
+    # Holds for every archived edition, so a new report's edge cases are caught without a rule per case.
+    from cew.checks import ungrounded
+
+    edition = Edition.from_dict(json.loads(path.read_text(encoding="utf-8")))
+    assert {e.key: ungrounded(e) for e in edition.entries if ungrounded(e)} == {}
+
+
+def test_review_notes_name_what_was_picked(nov2026):
+    from cew.checks import review_notes
+
+    notes = review_notes(nov2026, "**Fairfield Inn & Suites (Clay)**, **Trader Joe’s (Camillus)**")
+    assert notes == ["Check Fairfield Inn & Suites: dollar figure shown is '$24.1 million project', the largest of 2."]

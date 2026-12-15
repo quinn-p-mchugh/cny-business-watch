@@ -30,7 +30,7 @@ In November 2019, a proposed five-story, nearly 3.8-million-square-foot distribu
 
 - **Floors:** five-story
 - **Building size:** nearly 3.8-million-square-foot
-- **Money:** $350 million
+- **Money:** $350 million project
 - **New jobs:** 1,500 workers
 - **Percentage:** Ninety percent
 - **New jobs:** another 1,000 workers

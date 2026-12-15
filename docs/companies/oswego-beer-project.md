@@ -22,7 +22,7 @@ Developer Strategic Domains LLC plans to open a craft brewery called **Oswego Be
 
 ## Figures in the latest entry
 
-- **Money:** $500,000
+- **Money:** $500,000 in state grants and tax credits
 
 ## History
 

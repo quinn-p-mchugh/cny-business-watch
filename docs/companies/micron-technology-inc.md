@@ -32,9 +32,9 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 - **New jobs:** 9,000 direct jobs
 - **New jobs:** an additional 40,000 spin-off jobs
-- **Money:** $100 billion
+- **Money:** $100 billion over 20 years
 - **New jobs:** more than 20 local high-paying positions
-- **Money:** $1 billion
+- **Money:** $1 billion job
 - **Land:** 1,400-acre
 - **Locations:** two chipmaking factories
 - **Locations:** two fabrication plants

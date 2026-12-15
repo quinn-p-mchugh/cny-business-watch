@@ -30,7 +30,7 @@ The first two contracts have been awarded on the $2.25 billion **Interstate 81**
 ## Figures in the latest entry
 
 - **Contracts or grants:** two contracts
-- **Money:** $2.25 billion
+- **Money:** $2.25 billion INTERSTATE 81 road construction project
 - **Locations:** Two outreach centers
 - **Contracts or grants:** eight contracts
 - **Percentage:** 15%
