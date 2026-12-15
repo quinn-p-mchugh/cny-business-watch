@@ -12,13 +12,12 @@ the entries in that window.
 
 from __future__ import annotations
 
-from collections import Counter
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from cew.changes import DONE_STAGES
+from cew.changes import DONE_STAGES, date_moved
 from cew.charts import calendar_chart
-from cew.dates import earliest_date
+from cew.dates import DATE_PATTERN, earliest_date
 from cew.events import stage_label
 from cew.models import Entry
 from cew.newsletter.config import full_report_settings
@@ -35,7 +34,7 @@ if TYPE_CHECKING:
     from cew.newsletter.render import NewsletterInput
 
 NAME_CHARS = 26
-"""Row labels longer than this are cut with an ellipsis; the town goes after the date."""
+"""Names longer than this are cut with an ellipsis in row labels; the town follows in parentheses."""
 
 OTHER_LANE = "Other news with a date"
 """Row title for dated entries that no section shows and no `[charts] calendar_groups` group takes."""
@@ -47,9 +46,7 @@ TITLE = "What happens when: job fairs, hiring, layoffs, and projects"
 def item_span(item: Item, as_of: str) -> tuple[str, str, str]:
     """When an item happens: the first and last day it could mean, and the date in words.
 
-    A season or month covers its whole span; a deadline ("by the end of
-    2026") runs from the report's date to the deadline; an exact day is
-    one day.
+    See `span_start` for where each kind of date begins.
 
     Args:
         item: An item.
@@ -69,8 +66,39 @@ def item_span(item: Item, as_of: str) -> tuple[str, str, str]:
         when = e.event_when
     else:
         when = long_date(end)
-    start = min(as_of, end) if when.lower().startswith("by ") else earliest_date(when, end)
-    return start, end, when[:1].upper() + when[1:]
+    return span_start(when, end, as_of), end, when[:1].upper() + when[1:]
+
+
+def span_start(when: str, end: str, as_of: str) -> str:
+    """The first day a date could mean, where its calendar bar begins.
+
+    A season, month, or year covers its whole span ("in 2025" is all of
+    2025, not a dot on December 31). A deadline still ahead ("by the end
+    of 2026") runs from the report's date to the deadline; one already
+    passed covers the period it names. An exact day is one day.
+
+    Args:
+        when: The date as the report words it, such as "spring 2027".
+        end: Its last day, ISO.
+        as_of: The report's date, ISO.
+
+    Returns:
+        The first day, ISO; `end` for an exact day.
+
+    Examples:
+        >>> span_start("in 2025", "2025-12-31", "2026-11-23")
+        '2025-01-01'
+        >>> span_start("by the end of 2026", "2026-12-31", "2026-11-23")
+        '2026-11-23'
+        >>> span_start("By 2025", "2025-12-31", "2026-11-23")
+        '2025-01-01'
+        >>> span_start("June 22, 2026", "2026-06-22", "2026-11-23")
+        '2026-06-22'
+    """
+    if when.lower().startswith("by ") and as_of < end:
+        return as_of
+    match = DATE_PATTERN.search(when)
+    return f"{end[:4]}-01-01" if match and match.group("year") else earliest_date(when, end)
 
 
 def window(inp: NewsletterInput, settings: Settings) -> tuple[str, str]:
@@ -172,35 +200,81 @@ def make_row(lane: str, item: Item, span: tuple[str, str, str], what: str) -> di
             the group title already says (job fairs and events).
 
     Returns:
-        The row. Its "when" reads like "Opened: September 14, 2026 · Oswego".
+        The row. Its "when" reads like "Opened: September 14, 2026"; the
+        town goes in the row's label (see `label_rows`).
     """
     start, end, when = span
     e = item.entry
     status = item.status if item.status in ("new", "updated") else ""
     name, place = display_name(e.company), where(e)
     dated = f"{what}: {when}" if what else when
-    description = f"{name}{f' ({place})' if place else ''}, {dated}" + (f", {status}." if status else ".")
     return {
-        "lane": lane, "name": name, "place": place, "start": start, "end": end, "exact": start == end,
-        "what": what, "date": when, "when": f"{dated} · {place}" if place else dated, "status": status,
-        "href": item.url,
-        "description": description,
+        "key": e.key, "lane": lane, "name": name, "place": place, "start": start, "end": end,
+        "exact": start == end, "what": what, "date": when, "dated": dated,
+        "when": dated, "status": status, "href": item.url,
+        "description": describe(name, place, dated, status),
+    }  # fmt: skip
+
+
+def describe(name: str, place: str, dated: str, status: str) -> str:
+    """A calendar item as one sentence, for the tooltip and the text version.
+
+    Args:
+        name: The business's name.
+        place: Its town, or "".
+        dated: What the date marks and the date, such as "Opened: October 2026".
+        status: "new", "updated", "moved, was summer 2026", or "".
+
+    Returns:
+        The sentence, such as "Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026.".
+    """
+    return f"{name}{f' ({place})' if place else ''}, {dated}" + (f", {status}." if status else ".")
+
+
+def with_move(row: dict, entry: Entry, old: Entry | None, before: str) -> dict:
+    """A row with its date's position in the previous report, when that date moved.
+
+    The row's status becomes "moved, was summer 2026", and it gains the
+    old span ("was_start", "was_end", "was_exact") for the gray outline,
+    and "was_report", the previous report's date in words, for the key.
+    Rows dated by something other than the promised date (a job fair)
+    are left as they are.
+
+    Args:
+        row: A row from `make_row`.
+        entry: Its entry in this report.
+        old: The same business in the previous report, or None.
+        before: The previous report's date, ISO.
+
+    Returns:
+        The row, changed or not.
+    """
+    if old is None or not date_moved(old, entry) or entry.expected_date != row["end"]:
+        return row
+    status = f"moved, was {old.expected_when}"
+    start = span_start(old.expected_when, old.expected_date, before)
+    return {
+        **row, "status": status, "description": describe(row["name"], row["place"], row["dated"], status),
+        "ghost": True, "was_start": start, "was_end": old.expected_date, "was_exact": start == old.expected_date,
+        "was_report": long_date(before),
     }  # fmt: skip
 
 
 def label_rows(rows: list[dict]) -> list[dict]:
-    """Give each row its label: the name, cut to fit, with the town when two rows share a name.
+    """Give each row its label: the name, cut to fit, then the town in parentheses.
+
+    The town is what tells two businesses of the same name apart, so the
+    label is unique on the calendar.
 
     Args:
         rows: Rows from `make_row`.
 
     Returns:
-        The same rows, each with a "label" unique on the calendar.
+        The same rows, each with a "label" such as "Aquarium (Syracuse)".
     """
-    counts = Counter(r["name"] for r in rows)
     for r in rows:
         name = r["name"] if len(r["name"]) <= NAME_CHARS else r["name"][: NAME_CHARS - 1].rstrip(" ,") + "…"
-        r["label"] = f"{name} ({r['place']})" if counts[r["name"]] > 1 and r["place"] else name
+        r["label"] = f"{name} ({r['place']})" if r["place"] else name
     return rows
 
 
@@ -296,9 +370,17 @@ def clipped(row: dict, first: str, last: str) -> dict:
         last: Its last day, ISO.
 
     Returns:
-        The clipped copy; "when" still gives the full date in words.
+        The clipped copy; "when" still gives the full date in words. A
+        moved date's gray outline is cut the same way, or dropped when it
+        falls outside the window.
     """
-    return {**row, "start": max(row["start"], first), "end": min(row["end"], last)}
+    cut = {**row, "start": max(row["start"], first), "end": min(row["end"], last)}
+    if row.get("ghost"):
+        if row["was_start"] <= last and row["was_end"] >= first:
+            cut.update(was_start=max(row["was_start"], first), was_end=min(row["was_end"], last))
+        else:
+            cut["ghost"] = False  # the old date is outside the image; the label still says it moved
+    return cut
 
 
 def image_rows(rows: list[dict], first: str, last: str) -> list[dict]:
@@ -332,6 +414,9 @@ def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> lis
     """
     oldest = str(int(inp.edition.edition_date[:4]) - settings.charts.recent_years)
     rows = dated_rows(all_pairs(inp, full_report_settings(settings), updates, True))
+    if inp.previous is not None:
+        current, before = inp.edition.by_key(), inp.previous.edition_date
+        rows = [with_move(r, current[r["key"]], updates.previous.get(r["key"]), before) for r in rows]
     return label_rows([r for r in rows if r["end"][:4] >= oldest])
 
 

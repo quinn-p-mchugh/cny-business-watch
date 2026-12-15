@@ -215,3 +215,33 @@ def test_images_pin_today_to_the_edition_date(nov_charts):
     pinned = json.dumps(fixed_today(nov_charts["projects"].spec, "2026-11-23"))
     assert "now()" not in pinned and "datetime(2026, 10, 23)" in pinned
     assert "Today, Nov 23, 2026" in vlc.vegalite_to_svg(json.loads(pinned))
+
+
+def test_timelines_show_where_a_moved_date_was(nov2026):
+    """The projects timeline marks the old date and says it moved, from the same test as the newsletter."""
+    from dataclasses import replace
+
+    from cew.changes import date_moved
+
+    old = [replace(e, expected_when="summer 2026", expected_date="2026-09-22") if e.key == "AQUARIUM" else e
+           for e in nov2026.entries]  # fmt: skip
+    before = replace(nov2026, edition_id="2026-06-01", edition_date="2026-06-01", entries=old)
+    aquarium = nov2026.by_key()["AQUARIUM"]
+    assert date_moved(before.by_key()["AQUARIUM"], aquarium)
+    assert not date_moved(None, aquarium) and not date_moved(aquarium, aquarium)
+    chart, info = CHARTS["projects"](ChartContext([before, nov2026], compare_editions(before, nov2026)))
+    assert "Aquarium: Proposed, fall 2026 (moved, was summer 2026)." in info.lines
+    spec = json.dumps(chart.to_dict())
+    assert '"was_date": "2026-09-22"' in spec
+    assert "Gray dashed circle and arrow: the date in the report of Jun 1, 2026, and where it moved." in spec
+    vlc.vegalite_to_svg(json.loads(spec))  # draws
+
+
+def test_calendar_names_are_bold_and_towns_plain():
+    from cew.charts import plain_towns
+
+    svg = '<text font-weight="bold">Aquarium (Syracuse)</text><text font-weight="bold">Impel</text><text>Oct</text>'
+    assert plain_towns(svg) == (
+        '<text font-weight="bold" xml:space="preserve">Aquarium<tspan font-weight="normal"> (Syracuse)</tspan></text>'
+        '<text font-weight="bold">Impel</text><text>Oct</text>'
+    )

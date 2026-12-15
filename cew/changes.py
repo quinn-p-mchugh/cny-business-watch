@@ -226,6 +226,24 @@ def change_text(old: Entry, new: Entry, redline: bool = True, limit: int = 2) ->
     return "; ".join(texts) + "." if texts else ""
 
 
+def date_moved(old: Entry | None, new: Entry) -> bool:
+    """Whether a business's promised date moved, from one date to another, since the previous report.
+
+    The same test as the "Expected date moved" line (`deltas`), so charts
+    and text agree. A date added where there was none is not a move.
+
+    Args:
+        old: The entry in the previous report, or None if it is new.
+        new: The entry in this report.
+
+    Returns:
+        True if both reports give a date and the date changed.
+    """
+    if old is None or not old.expected_date or not new.expected_date:
+        return False
+    return any(d.field == "date" for d in deltas(old, new))
+
+
 def is_pending(entry: Entry) -> bool:
     """Whether an entry was last listed as not yet done ("will open", "proposed", "closing").
 

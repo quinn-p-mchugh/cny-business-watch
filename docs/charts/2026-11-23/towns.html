@@ -42,10 +42,25 @@ box.addEventListener("click", e => {
   if (e.detail !== 0 && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) {
     e.stopPropagation(); e.preventDefault(); return;
   }
-  const label = e.target.closest(".role-axis-label text");
+  const label = e.target.closest(".role-axis-label text");  // its text includes a town split off below
   const href = label && LABEL_LINKS[label.textContent];
   if (href) window.top.location.href = href;
 }, true);
+// Names are drawn bold; set each town in parentheses back to normal weight, as plain_towns does for the image.
+// Vega redraws labels when the chart moves, so this runs after every change.
+const TOWN_IN_LABEL = new RegExp("^(.*\\S) (\\([^()]*\\))$");
+function plainTowns() {
+  for (const label of box.querySelectorAll('.role-axis-label text[font-weight="bold"]')) {
+    const found = label.querySelector("tspan") ? null : TOWN_IN_LABEL.exec(label.textContent);
+    if (!found) continue;
+    const town = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+    town.setAttribute("font-weight", "normal");
+    town.textContent = " " + found[2];
+    label.textContent = found[1];
+    label.appendChild(town);
+  }
+}
+new MutationObserver(plainTowns).observe(box, {childList: true, subtree: true, characterData: true});
 function draw(spec) {
   return vegaEmbed("#chart", spec, {renderer: "svg", actions: false, loader: {target: "_top"}})
     .catch(err => { document.getElementById("chart").innerHTML =
