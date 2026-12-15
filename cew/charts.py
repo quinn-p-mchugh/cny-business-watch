@@ -191,6 +191,37 @@ class ChartContext:
 # ---------------------------------------------------------------- helpers
 
 
+LINE_SPACING = 1.5
+"""Line height of multi-line chart text (subtitles, two-line date labels) as a multiple of its size.
+
+WCAG 1.4.8 (AAA) asks for line spacing of at least space-and-a-half.
+"""
+
+SECTION_GAP = 36
+"""Pixels between the calendar's groups, above each group's title.
+
+Larger than the space below the title (its padding plus half a row,
+about 22 pixels), so a title sits with the group it names, not the one
+before it (Butterick, Practical Typography, "Space above and below").
+"""
+
+
+def leading(size: int) -> int:
+    """The line height for text of one size, at `LINE_SPACING`.
+
+    Args:
+        size: Font size in pixels.
+
+    Returns:
+        Line height in whole pixels.
+
+    Examples:
+        >>> leading(14)
+        21
+    """
+    return round(size * LINE_SPACING)
+
+
 def _theme() -> dict:
     """Vega-Lite config shared by every chart.
 
@@ -203,8 +234,9 @@ def _theme() -> dict:
         "padding": 12,
         "view": {"stroke": None},
         "title": {"fontSize": 18, "fontWeight": 600, "color": INK, "anchor": "start", "offset": 12,
-                  "subtitleFontSize": 14, "subtitleColor": SECONDARY_INK, "subtitleLineHeight": 18},
-        "axis": {"labelFontSize": 14, "titleFontSize": 14, "labelColor": INK, "titleColor": SECONDARY_INK,
+                  "subtitleFontSize": 14, "subtitleColor": SECONDARY_INK, "subtitleLineHeight": leading(14)},
+        "axis": {"labelFontSize": 14, "labelLineHeight": leading(14), "titleFontSize": 14, "labelColor": INK,
+                 "titleColor": SECONDARY_INK,
                  "domainColor": BASELINE, "tickColor": BASELINE, "grid": False, "labelLimit": LABEL_WIDTH},
         "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": INK, "titleFontSize": 0},
         "text": {"fontSize": 14, "color": INK},
@@ -1194,7 +1226,8 @@ def calendar_chart(
     header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=15,
                         labelFontWeight=600, labelPadding=6)  # fmt: skip
     chart = (
-        layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data))
+        layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data),
+                     spacing=SECTION_GAP)
         .resolve_scale(y="independent")
         .resolve_axis(x="independent")
         .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), *key]))
