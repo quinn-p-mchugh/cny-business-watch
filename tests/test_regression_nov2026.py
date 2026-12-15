@@ -102,6 +102,16 @@ def test_money_says_what_kind_it_is(nov2026):
     assert largest_phrase(by_key["AQUARIUM"], "money") == "$85 million"  # not the company's own name in capitals
 
 
+def test_job_count_reaches_its_noun(nov2026):
+    entry = nov2026.by_key()["THE CASTLE"]
+    assert [f.phrase for f in entry.facts_of("jobs_new")] == [
+        "13 full-time and 29 part-time workers",
+        "29 part-time workers",
+    ]
+    assert [f.value for f in entry.facts_of("jobs_new")] == [13, 29]  # both count toward totals
+    assert [f.phrase for f in entry.shown_facts("jobs_new")] == ["13 full-time and 29 part-time workers"]
+
+
 @pytest.mark.parametrize("path", sorted((ROOT / "data" / "editions").glob("*.json")), ids=lambda p: p.stem)
 def test_every_figure_and_date_is_in_the_reports_words(path):
     # Holds for every archived edition, so a new report's edge cases are caught without a rule per case.

@@ -179,7 +179,9 @@ def _fact_lines(entry: Entry) -> list[str]:
     Returns:
         Markdown list lines.
     """
-    return [f"- **{FACT_LABELS[f.kind].capitalize()}:** {f.phrase}" for f in entry.facts if f.kind in FACT_LABELS]
+    return [
+        f"- **{FACT_LABELS[f.kind].capitalize()}:** {f.phrase}" for f in entry.shown_facts() if f.kind in FACT_LABELS
+    ]
 
 
 def edition_heading(edition: Edition) -> str:

@@ -24,7 +24,7 @@ Developer Norm Swanson is proposing to build an 88-room Hilton Brand hotel calle
 
 - **Rooms:** 88-room
 - **Money:** $1.2 million in tax breaks
-- **New jobs:** 34
+- **New jobs:** 34 full-time or full-time equivalent jobs
 - **New jobs:** 49 jobs
 
 ## History

@@ -495,11 +495,34 @@ def _what_money_is(doc: Doc, span: NumberSpan, end: int) -> int:
         The index after the figure's words.
     """
     noun = counted_noun(span.anchor)
-    if noun is not None and 0 <= noun.i - end < ADDRESS_LOOKAHEAD and not noun.text.isupper():  # not a company name
-        return noun.i + 1
+    if noun is not None and not noun.text.isupper():  # not a company name in capitals
+        end = max(end, _noun_end(span, noun))
+        if end > span.end:
+            return end
     if end < len(doc) and doc[end].dep_ == "prep" and doc[end].head in (span.anchor, span.anchor.head):
         return _phrase_end(doc[end])
     return end
+
+
+def _noun_end(span: NumberSpan, noun: Token | None) -> int:
+    """The index after the noun a number counts, when it is near or every word between belongs to its phrase.
+
+    "80 of those employees" reaches "employees" because it is close.
+    "13 full-time and 29 part-time workers" reaches "workers", since the
+    parse ties every word between to it.
+
+    Args:
+        span: The number.
+        noun: The noun it counts, or None.
+
+    Returns:
+        The index after the noun, or after the number.
+    """
+    if noun is None or noun.i < span.end:
+        return span.end
+    between = noun.doc[span.end : noun.i]
+    near = len(between) < ADDRESS_LOOKAHEAD
+    return noun.i + 1 if near or all(noun in t.ancestors for t in between) else span.end
 
 
 def _phrase_end(token: Token) -> int:
@@ -549,10 +572,7 @@ def _classify_count(doc: Doc, span: NumberSpan, fact: Fact, section: Section, ru
         fact.kind = jobs_kind(noun, verb, fact.qualifier, section, rules)
     elif kind:
         fact.kind = kind
-    end = span.end
-    if noun is not None and 0 <= noun.i - end < ADDRESS_LOOKAHEAD:
-        end = noun.i + 1
-    return end
+    return _noun_end(span, noun)
 
 
 def _lower_sentence_start(doc: Doc, start: int, number_start: int, phrase: str) -> str:

@@ -22,7 +22,7 @@ It was reported on September 14, 2021, that Onondaga County Executive Ryan McMah
 ## Figures in the latest entry
 
 - **Money:** $25 million
-- **New jobs:** 400
+- **New jobs:** 400 full-time direct and spin-off jobs
 
 ## History
 

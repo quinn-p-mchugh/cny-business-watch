@@ -163,7 +163,7 @@ def _jobs_new(entry: Entry, limit: int) -> list[str]:
         Phrases such as "330 temporary construction jobs".
     """
     phrases = []
-    for f in entry.facts_of("jobs_new")[:limit]:
+    for f in entry.shown_facts("jobs_new")[:limit]:
         phrase = f.phrase
         if "construction" in phrase.lower() and "temporary" not in phrase.lower():
             phrase = phrase.replace("construction", "temporary construction", 1)

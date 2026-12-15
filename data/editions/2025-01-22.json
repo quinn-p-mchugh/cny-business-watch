@@ -2961,7 +2961,7 @@
      "qualifier": "",
      "unit": "job",
      "verb": "open",
-     "phrase": "34",
+     "phrase": "34 full-time or full-time equivalent jobs",
      "sentence": "It would open with 34 full-time or full-time equivalent jobs, including managerial, service, and clerical positions."
     },
     {
@@ -2980,7 +2980,7 @@
    "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
-    "34",
+    "34 full-time or full-time equivalent jobs",
     "49 jobs"
    ],
    "money_mentions": [
@@ -3034,7 +3034,7 @@
      "qualifier": "",
      "unit": "job",
      "verb": "create",
-     "phrase": "400",
+     "phrase": "400 full-time direct and spin-off jobs",
      "sentence": "A consultant predicted by the fourth year of operation, the facility could create the equivalent of 400 full-time direct and spin-off jobs."
     }
    ],
@@ -3043,7 +3043,7 @@
    "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
-    "400"
+    "400 full-time direct and spin-off jobs"
    ],
    "money_mentions": [
     "$25 million"
@@ -3350,7 +3350,7 @@
      "qualifier": "",
      "unit": "worker",
      "verb": "employ",
-     "phrase": "13",
+     "phrase": "13 full-time and 29 part-time workers",
      "sentence": "The facility will employ 13 full-time and 29 part-time workers."
     },
     {
@@ -3389,7 +3389,7 @@
    "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
-    "13",
+    "13 full-time and 29 part-time workers",
     "29 part-time workers"
    ],
    "money_mentions": [

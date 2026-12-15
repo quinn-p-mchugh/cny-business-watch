@@ -159,6 +159,24 @@ class Entry:
         """
         return [f for f in self.facts if f.kind in kinds]
 
+    def shown_facts(self, *kinds: str) -> list[Fact]:
+        """Return the facts to show, leaving out one already inside an earlier phrase.
+
+        "29 part-time workers" stays out after "13 full-time and 29 part-time
+        workers", but still counts in totals through `facts_of`.
+
+        Args:
+            *kinds: Fact kinds, or none for every fact.
+
+        Returns:
+            Facts in reading order.
+        """
+        shown: list[Fact] = []
+        for f in self.facts_of(*kinds) if kinds else self.facts:
+            if not any(f.phrase in s.phrase for s in shown):
+                shown.append(f)
+        return shown
+
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Entry:
         """Rebuild an entry from `to_dict` output.
