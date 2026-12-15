@@ -67,7 +67,7 @@ In words:
 3. **Check.** `checks.py` holds back an edition that parsed badly, so it never reaches a report or the newsletter.
 4. **Analyze.** `compare.py` matches entries to the previous edition by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each company's history.
 5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, company profiles, knowledge graph, and `llms.txt`.
-6. **Newsletter.** `previous_edition` in `pipeline.py` picks the edition each one is compared with: the one before, except for the launch edition (`[launch]`), which is compared with nothing. `select.py` and `sections.py` choose and word each section's entries. `writer.py` asks free models through `openrouter.py` for short paragraphs and rejects any that use a number or name not in the data. `render.py` assembles the draft.
+6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries. `writer.py` asks free models through `openrouter.py` for short paragraphs and rejects any that use a number or name not in the data. `render.py` assembles the draft.
 
 Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `newsletter.toml`, and `prompts/`.
 
