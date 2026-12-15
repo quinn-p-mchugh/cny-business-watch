@@ -195,6 +195,8 @@ LINE_SPACING = 1.5
 """Line height of multi-line chart text (subtitles, two-line date labels) as a multiple of its size.
 
 WCAG 1.4.8 (AAA) asks for line spacing of at least space-and-a-half.
+The gap between a chart's title and its subtitle is the same extra room
+(`leading(14) - 14`), so the heading's lines are evenly spaced.
 """
 
 SECTION_GAP = 36
@@ -203,6 +205,14 @@ SECTION_GAP = 36
 Larger than the space below the title (its padding plus half a row,
 about 22 pixels), so a title sits with the group it names, not the one
 before it (Butterick, Practical Typography, "Space above and below").
+"""
+
+FIRST_SECTION_GAP = SECTION_GAP + 3
+"""The title's offset above the calendar's first group: the same visible space as between groups.
+
+The subtitle's last line leaves 3 pixels less room under its letters
+than the date labels above the other group titles do (measured on the
+rendered image), so its offset adds them back.
 """
 
 
@@ -234,7 +244,8 @@ def _theme() -> dict:
         "padding": 12,
         "view": {"stroke": None},
         "title": {"fontSize": 18, "fontWeight": 600, "color": INK, "anchor": "start", "offset": 12,
-                  "subtitleFontSize": 14, "subtitleColor": SECONDARY_INK, "subtitleLineHeight": leading(14)},
+                  "subtitleFontSize": 14, "subtitleColor": SECONDARY_INK, "subtitleLineHeight": leading(14),
+                  "subtitlePadding": leading(14) - 14},
         "axis": {"labelFontSize": 14, "labelLineHeight": leading(14), "titleFontSize": 14, "labelColor": INK,
                  "titleColor": SECONDARY_INK,
                  "domainColor": BASELINE, "tickColor": BASELINE, "grid": False, "labelLimit": LABEL_WIDTH},
@@ -1230,7 +1241,7 @@ def calendar_chart(
                      spacing=SECTION_GAP)
         .resolve_scale(y="independent")
         .resolve_axis(x="independent")
-        .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), *key]))
+        .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), *key], offset=FIRST_SECTION_GAP))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['lane']}: {r['description']}" for r in rows]
