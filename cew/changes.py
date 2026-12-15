@@ -360,7 +360,7 @@ def word_diff(old: str, new: str, shorten: bool = True) -> str:
         if op == "equal":
             same = a[i1:i2]
             if shorten and len(same) > UNCHANGED_RUN_LIMIT:
-                same = [*same[:UNCHANGED_KEEP], "…", *same[-UNCHANGED_KEEP:]]
+                same = [*same[:UNCHANGED_KEEP], "...", *same[-UNCHANGED_KEEP:]]
             parts.append(" ".join(same))
         if op in ("delete", "replace"):
             parts.append("~~" + " ".join(a[i1:i2]) + "~~")

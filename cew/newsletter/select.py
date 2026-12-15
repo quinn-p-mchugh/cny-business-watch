@@ -175,7 +175,7 @@ def context_sentence(entry: Entry) -> str:
     sentence = sentences[0] if sentences else entry.text
     if len(sentence) <= CONTEXT_CHARS:
         return sentence
-    return sentence[:CONTEXT_CHARS].rsplit(" ", 1)[0].rstrip(",;") + "…"
+    return sentence[:CONTEXT_CHARS].rsplit(" ", 1)[0].rstrip(",;") + "..."
 
 
 def model_data(item: Item) -> dict:

@@ -17,7 +17,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-daldrop-sbb), where Daldrop SBB had its previous entry.*
 
 - **In short:** Only the wording changed. No dates, figures, or stages changed.
-- **Exact wording** (crossed out: removed; bold: added): Daldrop SBB, a cleanroom manufacturer for … consolidate those operations into the new ~~site when it is complete later in 2023.~~ **site.** Empire State Development is offering the … firm is committed to adding at ~~last~~ **least** 20 new jobs.
+- **Exact wording** (crossed out: removed; bold: added): Daldrop SBB, a cleanroom manufacturer for ... consolidate those operations into the new ~~site when it is complete later in 2023.~~ **site.** Empire State Development is offering the ... firm is committed to adding at ~~last~~ **least** 20 new jobs.
 
 ## Key facts
 
@@ -42,7 +42,7 @@ No change from the report before.
 
 ### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-daldrop-sbb)
 
-What changed (removed words struck through, added words in bold): Daldrop SBB, a cleanroom manufacturer for … consolidate those operations into the new ~~site when it is complete later in 2023.~~ **site.** Empire State Development is offering the … firm is committed to adding at ~~last~~ **least** 20 new jobs.
+What changed (removed words struck through, added words in bold): Daldrop SBB, a cleanroom manufacturer for ... consolidate those operations into the new ~~site when it is complete later in 2023.~~ **site.** Empire State Development is offering the ... firm is committed to adding at ~~last~~ **least** 20 new jobs.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

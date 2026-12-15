@@ -17,7 +17,7 @@ Onondaga County Executive Ryan McMahon proposed building an $85 million **Aquari
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-aquarium), where Aquarium had its previous entry.*
 
 - **In short:** Expected date moved from ~~summer 2026~~ to **fall 2026**.
-- **Exact wording** (crossed out: removed; bold: added): Onondaga County Executive Ryan McMahon ~~has~~ proposed building an $85 million Aquarium … was approved by the county legislature. ~~Preparation work on the land has started.~~ Work on the foundation began in May 2024 and the aquarium is slated to open in ~~summer~~ **fall** 2026. The 80,000-square-foot aquarium ~~would~~ **will** create hundreds of construction jobs and permanent jobs. **ZoOceanarium is the company that will run the aquarium for the county.**
+- **Exact wording** (crossed out: removed; bold: added): Onondaga County Executive Ryan McMahon ~~has~~ proposed building an $85 million Aquarium ... was approved by the county legislature. ~~Preparation work on the land has started.~~ Work on the foundation began in May 2024 and the aquarium is slated to open in ~~summer~~ **fall** 2026. The 80,000-square-foot aquarium ~~would~~ **will** create hundreds of construction jobs and permanent jobs. **ZoOceanarium is the company that will run the aquarium for the county.**
 
 ## Key facts
 
@@ -45,7 +45,7 @@ No change from the report before.
 
 ### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-aquarium)
 
-What changed (removed words struck through, added words in bold): Onondaga County Executive Ryan McMahon ~~has~~ proposed building an $85 million Aquarium … was approved by the county legislature. ~~Preparation work on the land has started.~~ Work on the foundation began in May 2024 and the aquarium is slated to open in ~~summer~~ **fall** 2026. The 80,000-square-foot aquarium ~~would~~ **will** create hundreds of construction jobs and permanent jobs. **ZoOceanarium is the company that will run the aquarium for the county.**
+What changed (removed words struck through, added words in bold): Onondaga County Executive Ryan McMahon ~~has~~ proposed building an $85 million Aquarium ... was approved by the county legislature. ~~Preparation work on the land has started.~~ Work on the foundation began in May 2024 and the aquarium is slated to open in ~~summer~~ **fall** 2026. The 80,000-square-foot aquarium ~~would~~ **will** create hundreds of construction jobs and permanent jobs. **ZoOceanarium is the company that will run the aquarium for the county.**
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

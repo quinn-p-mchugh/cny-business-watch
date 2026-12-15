@@ -52,7 +52,9 @@ def test_compare_classifies_changes():
 def test_word_diff():
     assert word_diff("opens in 2026", "opens in 2027") == "opens in ~~2026~~ **2027**"
     long = " ".join(["word"] * 30)
-    assert "…" in word_diff(long + " a", long + " b") and "…" not in word_diff(long + " a", long + " b", shorten=False)
+    assert "..." in word_diff(long + " a", long + " b") and "..." not in word_diff(
+        long + " a", long + " b", shorten=False
+    )
 
 
 def report_input(new, old=None):
@@ -73,7 +75,7 @@ def test_report_is_the_newsletter_with_every_entry(monkeypatch):
         assert report.count(f'<span id="entry-{key.lower()}"></span>') == 1  # every entry, once
     assert "A will open in **March** 2027." in report  # whole paragraph, changed words marked
     assert "And " not in report.split("\n---\n")[0]  # no limits
-    assert "—" not in report and "’" not in report  # published as-is: no em dashes or curly apostrophes
+    assert not {"—", "’", "…"} & set(report)  # published as-is: no em dashes, curly apostrophes, or ellipsis characters
 
 
 def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
@@ -86,7 +88,7 @@ def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
     if os.environ.get("UPDATE_GOLDEN"):
         GOLDEN.write_text(report, encoding="utf-8")
     assert report == GOLDEN.read_text(encoding="utf-8")
-    assert "—" not in report and "’" not in report
+    assert not {"—", "’", "…"} & set(report)
 
 
 def test_entries_in_different_towns_are_different_sites():

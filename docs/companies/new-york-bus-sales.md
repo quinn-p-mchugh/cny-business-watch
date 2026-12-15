@@ -17,7 +17,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-new-york-bus-sales), where New York Bus Sales had its previous entry.*
 
 - **In short:** Only the wording changed. No dates, figures, or stages changed.
-- **Exact wording** (crossed out: removed; bold: added): New York Bus Sales will move … in tax breaks. Renovation and construction ~~on~~ **of** the building in Syracuse will begin … employees and create 22 new jobs.
+- **Exact wording** (crossed out: removed; bold: added): New York Bus Sales will move ... in tax breaks. Renovation and construction ~~on~~ **of** the building in Syracuse will begin ... employees and create 22 new jobs.
 
 ## Key facts
 
@@ -46,7 +46,7 @@ No change from the report before.
 
 ### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-new-york-bus-sales)
 
-What changed (removed words struck through, added words in bold): New York Bus Sales will move … in tax breaks. Renovation and construction ~~on~~ **of** the building in Syracuse will begin … employees and create 22 new jobs.
+What changed (removed words struck through, added words in bold): New York Bus Sales will move ... in tax breaks. Renovation and construction ~~on~~ **of** the building in Syracuse will begin ... employees and create 22 new jobs.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

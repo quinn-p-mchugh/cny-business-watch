@@ -17,7 +17,7 @@ The Oneida Indian Nation-owned **Point Place Casino** at 450 State Route 31 in B
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-point-place-casino), where Point Place Casino had its previous entry.*
 
 - **In short:** Went from expanding to complete.
-- **Exact wording** (crossed out: removed; bold: added): The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion … gaming floor and a new restaurant.
+- **Exact wording** (crossed out: removed; bold: added): The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion ... gaming floor and a new restaurant.
 
 ## Key facts
 
@@ -44,7 +44,7 @@ No change from the report before.
 
 ### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-point-place-casino)
 
-What changed (removed words struck through, added words in bold): The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion … gaming floor and a new restaurant.
+What changed (removed words struck through, added words in bold): The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion ... gaming floor and a new restaurant.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

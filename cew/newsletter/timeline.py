@@ -275,7 +275,7 @@ def label_rows(rows: list[dict]) -> list[dict]:
         The same rows, each with a "label" such as "Aquarium (Syracuse)".
     """
     for r in rows:
-        name = r["name"] if len(r["name"]) <= NAME_CHARS else r["name"][: NAME_CHARS - 1].rstrip(" ,") + "…"
+        name = r["name"] if len(r["name"]) <= NAME_CHARS else r["name"][: NAME_CHARS - 3].rstrip(" ,") + "..."
         r["label"] = f"{name} ({r['place']})" if r["place"] else name
     return rows
 

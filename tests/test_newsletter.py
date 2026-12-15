@@ -106,7 +106,7 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     )
     body = text.split("\n---\n")[0]
     assert "MICRON TECHNOLOGY" not in body and "updated 2026-11-23" not in body  # no shouting names or ISO dates
-    assert "—" not in text and "’" not in text and " · " not in text.split("---")[0]
+    assert not {"—", "’", "…"} & set(text) and " · " not in text.split("---")[0]
     assert "AI model" not in text
     assert any("OPENROUTER_API_KEY" in n for n in notes)
     assert any("[survey] url" in n for n in notes)

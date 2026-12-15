@@ -17,7 +17,7 @@ The first two contracts have been awarded on the $2.25 billion **Interstate 81**
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-interstate-81), where Interstate 81 had its previous entry.*
 
 - **In short:** Only the wording changed. No dates, figures, or stages changed.
-- **Exact wording** (crossed out: removed; bold: added): The first two contracts have been … to CNY Alliance in July 2024. **A fifth contract was awarded to Salt City Constructors, LLC in April 2025. Contract 6A was awarded to Lancaster Development and Tully Construction in September 2026.** Two outreach centers are available to … its staff from local disadvantaged areas.
+- **Exact wording** (crossed out: removed; bold: added): The first two contracts have been ... to CNY Alliance in July 2024. **A fifth contract was awarded to Salt City Constructors, LLC in April 2025. Contract 6A was awarded to Lancaster Development and Tully Construction in September 2026.** Two outreach centers are available to ... its staff from local disadvantaged areas.
 
 ## Key facts
 
@@ -47,7 +47,7 @@ No change from the report before.
 
 ### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-interstate-81)
 
-What changed (removed words struck through, added words in bold): The first two contracts have been … to CNY Alliance in July 2024. **A fifth contract was awarded to Salt City Constructors, LLC in April 2025. Contract 6A was awarded to Lancaster Development and Tully Construction in September 2026.** Two outreach centers are available to … its staff from local disadvantaged areas.
+What changed (removed words struck through, added words in bold): The first two contracts have been ... to CNY Alliance in July 2024. **A fifth contract was awarded to Salt City Constructors, LLC in April 2025. Contract 6A was awarded to Lancaster Development and Tully Construction in September 2026.** Two outreach centers are available to ... its staff from local disadvantaged areas.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

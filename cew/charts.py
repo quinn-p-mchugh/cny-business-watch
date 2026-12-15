@@ -300,7 +300,7 @@ def _name(entry: Entry) -> str:
         The name, at most `NAME_CHARS` long.
     """
     name = display_name(entry.company)
-    return name if len(name) <= NAME_CHARS else name[: NAME_CHARS - 1].rstrip(" ,") + "…"
+    return name if len(name) <= NAME_CHARS else name[: NAME_CHARS - 3].rstrip(" ,") + "..."
 
 
 def _business(entries: list[Entry]) -> list[Entry]:

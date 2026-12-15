@@ -17,7 +17,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 *Compared with the [report of December 19, 2024](../editions/2024-12-19.html#entry-tropical-smoothie), where Tropical Smoothie had its previous entry.*
 
 - **In short:** Only the wording changed. No dates, figures, or stages changed.
-- **Exact wording** (crossed out: removed; bold: added): Tropical Smoothie CAFÉ opened two more … other location in a new plaza ~~opening~~ at the corner of Erie Boulevard … offers smoothies, wraps, sandwiches, and flatbreads.
+- **Exact wording** (crossed out: removed; bold: added): Tropical Smoothie CAFÉ opened two more ... other location in a new plaza ~~opening~~ at the corner of Erie Boulevard ... offers smoothies, wraps, sandwiches, and flatbreads.
 
 ## Key facts
 
@@ -39,7 +39,7 @@ Listed under openings and expansions. Tropical Smoothie CAFÉ opened two more lo
 
 ### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-tropical-smoothie)
 
-What changed (removed words struck through, added words in bold): Tropical Smoothie CAFÉ opened two more … other location in a new plaza ~~opening~~ at the corner of Erie Boulevard … offers smoothies, wraps, sandwiches, and flatbreads.
+What changed (removed words struck through, added words in bold): Tropical Smoothie CAFÉ opened two more ... other location in a new plaza ~~opening~~ at the corner of Erie Boulevard ... offers smoothies, wraps, sandwiches, and flatbreads.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

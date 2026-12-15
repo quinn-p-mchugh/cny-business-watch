@@ -75,7 +75,7 @@ def section_warnings(edition: Edition) -> list[str]:
         return []
     lines = ["## Parser warnings", ""]
     lines += [f"- {w}" for w in edition.warnings]
-    lines += [f"- No company name found in: {e.text[:LOW_CONFIDENCE_PREVIEW]}…" for e in low]
+    lines += [f"- No company name found in: {e.text[:LOW_CONFIDENCE_PREVIEW]}..." for e in low]
     return [*lines, ""]
 
 

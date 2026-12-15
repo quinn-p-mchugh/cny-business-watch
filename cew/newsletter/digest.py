@@ -239,7 +239,7 @@ def short_sentence(entry: Entry, limit: int = SENTENCE_CHARS) -> str:
     text = readable_text(sentences[0] if sentences else entry.text, entry)
     if len(text) <= limit:
         return text
-    return text[:limit].rsplit(" ", 1)[0].rstrip(",;") + "…"
+    return text[:limit].rsplit(" ", 1)[0].rstrip(",;") + "..."
 
 
 def next_step(entry: Entry) -> str:

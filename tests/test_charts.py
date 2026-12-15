@@ -135,7 +135,7 @@ def test_table_page(nov2026):
     assert 'role="status" aria-live="polite"' in page
     assert '<th scope="row">TTM Technologies</th>' in page
     assert "<script src" not in page and "<link" not in page  # self-contained
-    assert "—" not in page and "’" not in page  # no em dashes or curly apostrophes
+    assert not {"—", "’", "…"} & set(page)  # no em dashes, curly apostrophes, or ellipsis characters
 
 
 def test_bars_link_to_the_filtered_table_and_profiles(nov_charts):

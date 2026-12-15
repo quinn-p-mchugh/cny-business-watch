@@ -17,7 +17,7 @@ In November 2019, a proposed five-story, nearly 3.8-million-square-foot distribu
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-trammell-crow-co), where Trammell Crow Co. had its previous entry.*
 
 - **In short:** Only the wording changed. No dates, figures, or stages changed.
-- **Exact wording** (crossed out: removed; bold: added): In November 2019, a proposed five-story, … began construction in the spring of ~~2020 and will complete the building in winter 2021.~~ **2020.** It was announced on May 18, … the largest warehouses in the world.
+- **Exact wording** (crossed out: removed; bold: added): In November 2019, a proposed five-story, ... began construction in the spring of ~~2020 and will complete the building in winter 2021.~~ **2020.** It was announced on May 18, ... the largest warehouses in the world.
 
 ## Key facts
 
@@ -51,7 +51,7 @@ No change from the report before.
 
 ### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-trammell-crow-co)
 
-What changed (removed words struck through, added words in bold): In November 2019, a proposed five-story, … began construction in the spring of ~~2020 and will complete the building in winter 2021.~~ **2020.** It was announced on May 18, … the largest warehouses in the world.
+What changed (removed words struck through, added words in bold): In November 2019, a proposed five-story, ... began construction in the spring of ~~2020 and will complete the building in winter 2021.~~ **2020.** It was announced on May 18, ... the largest warehouses in the world.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
