@@ -94,12 +94,12 @@ def deltas(old: Entry, new: Entry) -> list[Delta]:
     if old.stage and new.stage and old.stage != new.stage:
         found.append(Delta("stage", stage_label(old.stage), stage_label(new.stage)))
     done = new.stage in DONE_STAGES and old.stage != new.stage
-    if date_moved(old, new) and not done:
-        found.append(Delta("date", previous_promise(old, new), new.expected_when))
+    if promise_changed(old, new) and not done:
+        found.append(Delta("date", previous_promise(old, new)[1], new.expected_when))
     return found + _figure_deltas(old, new)
 
 
-def date_moved(old: Entry, new: Entry) -> bool:
+def promise_changed(old: Entry, new: Entry) -> bool:
     """Whether the date a business promises changed, not just which promise comes next.
 
     Each report shows the next date still ahead, so when an earlier
@@ -119,7 +119,7 @@ def date_moved(old: Entry, new: Entry) -> bool:
         >>> text = "Construction should begin in March 2025 and be completed by November 2026."
         >>> old = Entry("A", "A", Section.EXPANSIONS, text, expected_when="March 2025")
         >>> new = Entry("A", "A", Section.EXPANSIONS, text, expected_when="November 2026")
-        >>> date_moved(old, new)
+        >>> promise_changed(old, new)
         False
     """
     if not new.expected_when or old.expected_when == new.expected_when:
@@ -127,7 +127,7 @@ def date_moved(old: Entry, new: Entry) -> bool:
     return new.expected_when not in {when for _, when in promises(old.text)}
 
 
-def previous_promise(old: Entry, new: Entry) -> str:
+def previous_promise(old: Entry, new: Entry) -> tuple[str, str]:
     """What the old paragraph promised for the milestone the new date is for.
 
     Milestones are matched by the words before the date in their sentence,
@@ -139,8 +139,8 @@ def previous_promise(old: Entry, new: Entry) -> str:
         new: The entry in this report.
 
     Returns:
-        The old date as printed, or the old entry's own date when no
-        sentence matches.
+        The old date, ISO, and as printed; or the old entry's own date
+        when no sentence matches.
 
     Examples:
         >>> from cew.models import Entry, Section
@@ -148,13 +148,13 @@ def previous_promise(old: Entry, new: Entry) -> str:
         >>> new = Entry("A", "A", Section.EXPANSIONS, "It will build on May 1, 2026. Production will start in 2030.",
         ...             expected_when="in 2030")
         >>> previous_promise(old, new)
-        'in 2027'
+        ('2027-12-31', 'in 2027')
     """
     lead = _lead(new.text, new.expected_when)
-    for _, when in promises(old.text):
+    for iso, when in promises(old.text):
         if lead and _lead(old.text, when) == lead:
-            return when
-    return old.expected_when
+            return iso, when
+    return old.expected_date, old.expected_when
 
 
 def _lead(text: str, when: str) -> str:
@@ -299,6 +299,24 @@ def change_text(old: Entry, new: Entry, redline: bool = True, limit: int = 2) ->
     texts = [delta_text(d, old, redline, new) for d in deltas(old, new)[:limit]]
     texts = texts[:1] + [t[:1].lower() + t[1:] for t in texts[1:]]
     return "; ".join(texts) + "." if texts else ""
+
+
+def date_moved(old: Entry | None, new: Entry) -> bool:
+    """Whether a business's promised date moved, from one date to another, since the previous report.
+
+    The same test as the "Expected date moved" line (`deltas`), so charts
+    and text agree. A date added where there was none is not a move.
+
+    Args:
+        old: The entry in the previous report, or None if it is new.
+        new: The entry in this report.
+
+    Returns:
+        True if both reports give a date and the date changed.
+    """
+    if old is None or not old.expected_date or not new.expected_date:
+        return False
+    return any(d.field == "date" for d in deltas(old, new))
 
 
 def is_pending(entry: Entry) -> bool:

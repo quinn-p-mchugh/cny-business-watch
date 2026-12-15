@@ -40,12 +40,13 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlencode
 
 import altair as alt
 import vl_convert as vlc
 
+from cew.changes import date_moved, previous_promise
 from cew.compare import Comparison
 from cew.dates import latest_year
 from cew.events import pipeline_stages, stage_label
@@ -62,6 +63,12 @@ INK = "#191919"
 SECONDARY_INK = "#555555"
 """Axis and subtitle text; 7.5:1 on white."""
 
+MOVED_COLOR = SECONDARY_INK
+"""A moved date's old position and its arrow: gray, so it reads as context, and 7.5:1 on white."""
+
+ARROW_OFFSET = -11
+"""How far above a row's center, in pixels, the arrow from an old date to the new one runs, clear of the bar."""
+
 BASELINE = "#c2c2c2"
 SURFACE = "#ffffff"
 FONT = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
@@ -76,6 +83,15 @@ PNG_SCALE = 2
 """PNG pixel density, for sharp images on high-resolution screens."""
 
 ROW_HEIGHT = 30
+NAME_WEIGHT: Literal["bold"] = "bold"
+"""Weight of a calendar row's name. Its town, in parentheses after it, is set back to normal (`plain_towns`)."""
+
+TOWN_IN_LABEL = re.compile(r"^(.*\S) (\([^()]*\))$")
+"""A bold axis label's name and its town in parentheses, as in "Aquarium (Syracuse)"."""
+
+NAME_LIMIT = 320
+"""Widest a calendar row's name may be, in pixels: room for a shortened name and its town, so Vega-Lite
+never cuts the town off (and the label still matches its link)."""
 MAX_ROWS = 12
 """Most rows in one chart; the rest fold into "Everything else" or are left out."""
 
@@ -175,6 +191,47 @@ class ChartContext:
 # ---------------------------------------------------------------- helpers
 
 
+LINE_SPACING = 1.5
+"""Line height of multi-line chart text (subtitles, two-line date labels) as a multiple of its size.
+
+WCAG 1.4.8 (AAA) asks for line spacing of at least space-and-a-half.
+The gap between a chart's title and its subtitle is the same extra room
+(`leading(14) - 14`), so the heading's lines are evenly spaced.
+"""
+
+SECTION_GAP = 36
+"""Pixels between the calendar's groups, above each group's title.
+
+Larger than the space below the title (its padding plus half a row,
+about 22 pixels), so a title sits with the group it names, not the one
+before it (Butterick, Practical Typography, "Space above and below").
+"""
+
+FIRST_SECTION_GAP = SECTION_GAP + 3
+"""The title's offset above the calendar's first group: the same visible space as between groups.
+
+The subtitle's last line leaves 3 pixels less room under its letters
+than the date labels above the other group titles do (measured on the
+rendered image), so its offset adds them back.
+"""
+
+
+def leading(size: int) -> int:
+    """The line height for text of one size, at `LINE_SPACING`.
+
+    Args:
+        size: Font size in pixels.
+
+    Returns:
+        Line height in whole pixels.
+
+    Examples:
+        >>> leading(14)
+        21
+    """
+    return round(size * LINE_SPACING)
+
+
 def _theme() -> dict:
     """Vega-Lite config shared by every chart.
 
@@ -187,8 +244,10 @@ def _theme() -> dict:
         "padding": 12,
         "view": {"stroke": None},
         "title": {"fontSize": 18, "fontWeight": 600, "color": INK, "anchor": "start", "offset": 12,
-                  "subtitleFontSize": 14, "subtitleColor": SECONDARY_INK, "subtitleLineHeight": 18},
-        "axis": {"labelFontSize": 14, "titleFontSize": 14, "labelColor": INK, "titleColor": SECONDARY_INK,
+                  "subtitleFontSize": 14, "subtitleColor": SECONDARY_INK, "subtitleLineHeight": leading(14),
+                  "subtitlePadding": leading(14) - 14},
+        "axis": {"labelFontSize": 14, "labelLineHeight": leading(14), "titleFontSize": 14, "labelColor": INK,
+                 "titleColor": SECONDARY_INK,
                  "domainColor": BASELINE, "tickColor": BASELINE, "grid": False, "labelLimit": LABEL_WIDTH},
         "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": INK, "titleFontSize": 0},
         "text": {"fontSize": 14, "color": INK},
@@ -636,16 +695,7 @@ def _timeline(
     upcoming = sorted((e for e in entries if e.expected_date >= now), key=lambda e: e.expected_date)
     passed = sorted((e for e in entries if e.expected_date < now), key=lambda e: e.expected_date, reverse=True)
     entries = sorted((upcoming + passed)[:MAX_ROWS], key=lambda e: e.expected_date)
-    rows: list[dict[str, Any]] = []
-    for e in entries:
-        past = e.expected_date < today.isoformat()
-        stage = stage_label(e.stage) or ("Opening" if e.section is Section.EXPANSIONS else "Closing")
-        text = f"{stage}, {e.expected_when}" + (" (date passed)" if past else "")
-        rows.append({
-            "label": _name(e), "date": e.expected_date, "kind": _kind(e.section), "text": text,
-            "when": short_months(f"{stage}, {e.expected_when}"), "company": display_name(e.company),
-            "href": ctx.profile_url(e),
-        })  # fmt: skip
+    rows = [_timeline_row(e, ctx) for e in entries]
     order = [r["label"] for r in rows]
     # "Date passed" and the hollow marker are worked out when the chart is
     # drawn, against the same "today" as the today line, so they always agree.
@@ -674,14 +724,110 @@ def _timeline(
         tooltip=[alt.Tooltip("label:N", title="Employer"), alt.Tooltip("shown:N", title="When")],
     )  # fmt: skip
     labels = base.mark_text(align="left", dx=12, fontSize=13, color=INK, aria=False).encode(y=y, x=x, text="shown:N")
+    moves = _timeline_moves(base.encode(y=y, href=alt.Href("href:N")))
+    key = [_moved_key(long_date(ctx.editions[-2].edition_date), "circle")] if any(r.get("ghost") for r in rows) else []
     chart = (
-        (today_line() + points + labels)
+        alt.layer(today_line(), *moves, points, labels)
         .properties(width=WIDTH - LABEL_WIDTH - 60, height=ROW_HEIGHT * len(rows),
-                    title=alt.TitleParams(title, subtitle=short_months(subtitle)))
+                    title=alt.TitleParams(title, subtitle=[short_months(subtitle), *key]))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['label']}: {r['text']}." for r in rows]
     return chart, _info(name, title, subtitle, lines, audience, "Timeline")
+
+
+def _timeline_row(e: Entry, ctx: ChartContext) -> dict[str, Any]:
+    """One timeline point, with its date in the previous report if that date moved.
+
+    Args:
+        e: An entry with an `expected_date`.
+        ctx: Chart context, for the edition date, the previous report, and profile links.
+
+    Returns:
+        The row; a moved date adds "ghost" and "was_date".
+    """
+    past = e.expected_date < ctx.today.isoformat()
+    stage = stage_label(e.stage) or ("Opening" if e.section is Section.EXPANSIONS else "Closing")
+    old = _previous_entry(ctx, e)
+    was_date, was = previous_promise(old, e) if old is not None and date_moved(old, e) else ("", "")
+    moved = f" (moved, was {was})" if was else ""
+    row: dict[str, Any] = {
+        "label": _name(e), "date": e.expected_date, "kind": _kind(e.section),
+        "text": f"{stage}, {e.expected_when}{moved}" + (DATE_PASSED if past else ""),
+        "when": short_months(f"{stage}, {e.expected_when}{moved}"), "company": display_name(e.company),
+        "href": ctx.profile_url(e),
+    }  # fmt: skip
+    if moved:
+        row.update(ghost=True, was_date=was_date)
+    return row
+
+
+def _previous_entry(ctx: ChartContext, entry: Entry) -> Entry | None:
+    """The same business in the report before the charted one.
+
+    Args:
+        ctx: Chart context.
+        entry: An entry in the charted edition.
+
+    Returns:
+        The previous report's entry, or None if it is new or there is no previous report.
+    """
+    if ctx.comparison.baseline or len(ctx.editions) < 2:
+        return None
+    return ctx.editions[-2].by_key().get(ctx.comparison.matches.get(entry.key, ""))
+
+
+def _moved_key(before: str, shape: str) -> str:
+    """The key line for moved dates.
+
+    Args:
+        before: The previous report's date in words.
+        shape: What the old date is drawn as: "circle", or "outline" for the calendar's bars and dots.
+
+    Returns:
+        The line, such as "Gray dashed circle and arrow: the date in the report
+        of Jan 22, 2025, and where it moved."
+    """
+    return f"Gray dashed {shape} and arrow: the date in the report of {short_months(before)}, and where it moved."
+
+
+def _move_arrow(moved: alt.Chart, was: str, now: str, clip: dict[str, Any]) -> list[alt.Chart]:
+    """An arrow from a moved date's old position to its new one, just above the row.
+
+    Args:
+        moved: The moved rows, with their row position, link, and tooltip encoded.
+        was: Field holding the old date.
+        now: Field holding the new date.
+        clip: Extra mark properties, to hide marks outside the dates shown.
+
+    Returns:
+        The line and its arrowhead, as layers.
+    """
+    paint = {"fill": alt.value(MOVED_COLOR), "stroke": alt.value(MOVED_COLOR)}
+    line = moved.mark_rule(strokeWidth=1.5, yOffset=ARROW_OFFSET, aria=False, **clip).encode(
+        x=alt.X(f"{was}:T", title=None), x2=f"{now}:T", **paint
+    )
+    head = moved.mark_point(filled=True, size=50, opacity=1, yOffset=ARROW_OFFSET, aria=False, **clip).encode(
+        x=alt.X(f"{now}:T", title=None),
+        shape=alt.condition(f"datum.{now} < datum.{was}", alt.value("triangle-left"), alt.value("triangle-right")),
+        **paint,
+    )
+    return [line, head]
+
+
+def _timeline_moves(base: alt.Chart) -> list[alt.Chart]:
+    """A timeline's moved dates: a gray dashed circle at the old date and an arrow to the new one.
+
+    Args:
+        base: The timeline's rows, with their row position and link encoded.
+
+    Returns:
+        The layers, to draw under the points.
+    """
+    moved = base.transform_filter("datum.ghost")
+    was = moved.mark_point(size=160, strokeWidth=1.5, strokeDash=[3, 2], opacity=1, aria=False, cursor="pointer")
+    was = was.encode(x=alt.X("was_date:T", title=None), color=alt.value(MOVED_COLOR))
+    return [was, *_move_arrow(moved, "was_date", "date", {})]
 
 
 DATE_PASSED = " (date passed)"
@@ -1052,9 +1198,11 @@ def calendar_chart(
 ) -> tuple[alt.TopLevelMixin, ChartInfo]:
     """One calendar of dated items, in titled groups (job fairs, hiring, layoffs, projects), with a today line.
 
-    A vague date ("spring 2027", "March 2027", "by the end of 2026") is a
-    bar from the first to the last day it could mean; an exact day is a
-    dot. Each item is labeled with its date in words and its status, so
+    A vague date ("spring 2027", "March 2027", "in 2025", "by the end of
+    2026") is a bar from the first to the last day it could mean; an exact
+    day is a dot. A date that moved since the previous report also has a
+    gray dashed outline where it was, and an arrow to where it is now.
+    Each item is labeled with its date in words and its status, so
     neither the bar nor the color carries meaning alone. Each group has
     its own date axis, so dates can be read anywhere on a long calendar.
     Bars, dots, and date labels link to the company's page, and on the
@@ -1063,9 +1211,11 @@ def calendar_chart(
     Args:
         rows: One dict per item: "lane", "label" (unique), "start" and
             "end" (ISO), "exact" (a single known day), "when" (the date in
-            words), "status" ("" or a word such as "new"), "href" (a link,
-            or ""), and "description" (a sentence). Rows are drawn in the
-            order given.
+            words), "status" ("" or words such as "new"), "href" (a link,
+            or ""), and "description" (a sentence); a moved date adds
+            "ghost", "was_start", "was_end", "was_exact", and "was_report"
+            (see `cew.newsletter.timeline.with_move`). Rows are drawn in
+            the order given.
         start: First day shown when the chart opens, ISO.
         end: Last day shown when the chart opens, ISO.
         title: Takeaway title.
@@ -1083,13 +1233,16 @@ def calendar_chart(
     layers = _calendar_layers(lanes, start, end, interactive)
     if interactive:
         layers = layers.add_params(alt.selection_interval(bind="scales", encodings=["x"], name="move"))
+    before = next((r["was_report"] for r in rows if r.get("ghost")), "")
+    key = [_calendar_key(interactive), *([_moved_key(before, "outline")] if before else [])]
     header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=15,
                         labelFontWeight=600, labelPadding=6)  # fmt: skip
     chart = (
-        layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data))
+        layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data),
+                     spacing=SECTION_GAP)
         .resolve_scale(y="independent")
         .resolve_axis(x="independent")
-        .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), _calendar_key(interactive)]))
+        .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), *key], offset=FIRST_SECTION_GAP))
         .configure(**_theme())
     )  # fmt: skip
     lines = [f"{r['lane']}: {r['description']}" for r in rows]
@@ -1118,8 +1271,9 @@ def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) 
     """
     scale = alt.Scale(domain=[start, end])
     x = alt.X("start:T", title=None, scale=scale, axis=_calendar_axis())
-    y = alt.Y("label:N", sort=alt.EncodingSortField("order"), title=None,
-              axis=alt.Axis(ticks=False, domain=False, labelPadding=8, labelFontSize=14))  # fmt: skip
+    names = alt.Axis(ticks=False, domain=False, labelPadding=8, labelFontSize=14, labelLimit=NAME_LIMIT,
+                     labelFontWeight=NAME_WEIGHT)  # fmt: skip
+    y = alt.Y("label:N", sort=alt.EncodingSortField("order"), title=None, axis=names)
     lane_scale = alt.Scale(domain=lanes, range=list(LANE_COLORS[: len(lanes)]))
     stroke = alt.Stroke("lane:N", scale=lane_scale, legend=None)
     # Past items (ended before today) are filled in a faded tint of their color, items still ahead in full.
@@ -1155,9 +1309,43 @@ def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) 
     today = alt.Chart().transform_aggregate(rows="count()").transform_calculate(today="now()").mark_rule(
         color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5, aria=False, **clip
     ).encode(x=alt.X("today:T", scale=scale))  # fmt: skip
-    return alt.layer(today, span, dot.encode(x=x), dates).properties(
+    moves = _calendar_moves(base.transform_filter("datum.ghost"), scale, clip)
+    return alt.layer(today, *moves, span, dot.encode(x=x), dates).properties(
         width=WIDTH - LABEL_WIDTH - 60, height=alt.Step(ROW_HEIGHT)
     )
+
+
+def _calendar_moves(moved: alt.Chart, scale: alt.Scale, clip: dict[str, Any]) -> list[alt.Chart]:
+    """The calendar's moved dates: a gray dashed outline where the date was, and an arrow to where it is.
+
+    The outline is a bar or a dot, as the old date would have been drawn.
+    It links to the company like the item's other marks, but is hidden
+    from screen readers, since the item's sentence already says where its
+    date was.
+
+    Args:
+        moved: The moved rows, with their row position, link, and tooltip encoded.
+        scale: The date scale, so the outline lines up with the other marks.
+        clip: Extra mark properties, to hide marks outside the dates shown.
+
+    Returns:
+        The layers, to draw under the item's own marks.
+    """
+    look = {"fill": alt.value(SURFACE), "stroke": alt.value(MOVED_COLOR)}
+    x = alt.X("was_start:T", scale=scale, title=None)
+    bar = (
+        moved.transform_filter("!datum.was_exact")
+        .mark_bar(height=10, cornerRadius=5, strokeWidth=1.5, strokeDash=[4, 3], cursor="pointer", aria=False, **clip)
+        .encode(x=x, x2="was_end:T", **look)
+    )
+    dot = (
+        moved.transform_filter("datum.was_exact")
+        .mark_point(
+            filled=True, size=100, strokeWidth=1.5, strokeDash=[2, 2], opacity=1, cursor="pointer", aria=False, **clip
+        )
+        .encode(x=x, **look)
+    )
+    return [bar, dot, *_move_arrow(moved, "was_end", "end", clip)]
 
 
 def _in_view(interactive: bool) -> dict:
@@ -1188,7 +1376,7 @@ def _calendar_key(interactive: bool) -> str:
     move = " Drag sideways or scroll to see other dates." if interactive else ""
     return (
         "Dashed line: today. Faded marks have passed. Bars are seasons, months, "
-        f"or deadlines; dots are exact days.{move}"
+        f"years, or deadlines; dots are exact days.{move}"
     )
 
 
@@ -1353,6 +1541,7 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str
     )
     spec_json = json.dumps(spec, ensure_ascii=False).replace("</", "<\\/")
     labels_json = json.dumps(label_links(spec), ensure_ascii=False).replace("</", "<\\/")
+    town_json = json.dumps(TOWN_IN_LABEL.pattern)
     embed = _fluid_embed(spec_json, info) if info.fluid else f"draw({spec_json});"
     return f"""<!doctype html>
 <html lang="en">
@@ -1398,10 +1587,25 @@ box.addEventListener("click", e => {{
   if (e.detail !== 0 && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) {{
     e.stopPropagation(); e.preventDefault(); return;
   }}
-  const label = e.target.closest(".role-axis-label text");
+  const label = e.target.closest(".role-axis-label text");  // its text includes a town split off below
   const href = label && LABEL_LINKS[label.textContent];
   if (href) window.top.location.href = href;
 }}, true);
+// Names are drawn bold; set each town in parentheses back to normal weight, as plain_towns does for the image.
+// Vega redraws labels when the chart moves, so this runs after every change.
+const TOWN_IN_LABEL = new RegExp({town_json});
+function plainTowns() {{
+  for (const label of box.querySelectorAll('.role-axis-label text[font-weight="bold"]')) {{
+    const found = label.querySelector("tspan") ? null : TOWN_IN_LABEL.exec(label.textContent);
+    if (!found) continue;
+    const town = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+    town.setAttribute("font-weight", "normal");
+    town.textContent = " " + found[2];
+    label.textContent = found[1];
+    label.appendChild(town);
+  }}
+}}
+new MutationObserver(plainTowns).observe(box, {{childList: true, subtree: true, characterData: true}});
 function draw(spec) {{
   return vegaEmbed("#chart", spec, {{renderer: "svg", actions: false, loader: {{target: "_top"}}}})
     .catch(err => {{ document.getElementById("chart").innerHTML =
@@ -1495,12 +1699,50 @@ def save(
     library = f"../{VENDOR_DIR}/{vendor_script(folder.parent)}"
     paths = {ext: folder / f"{info.name}.{ext}" for ext in ("png", "html")}
     png_spec = spec if image is None else image.properties(description=info.alt).to_dict()
-    png = vlc.vegalite_to_png(fixed_today(png_spec, edition_date), scale=PNG_SCALE)
+    svg = vlc.vegalite_to_svg(fixed_today(png_spec, edition_date))
+    png = vlc.svg_to_png(plain_towns(svg), scale=PNG_SCALE)
     write_if_changed(paths["png"], png)
     write_if_changed(paths["html"], chart_page(spec, info, library, table_url).encode("utf-8"))
     info.files.update(paths)
     info.spec = spec
     return info
+
+
+def plain_towns(svg: str) -> str:
+    """Set the town in each bold axis label back to normal weight: "**Aquarium** (Syracuse)".
+
+    Vega-Lite draws an axis label in one weight, so the calendar's names
+    are drawn bold and the town is split off here, for the image. The
+    chart page does the same in the browser (`chart_page`).
+
+    Args:
+        svg: A chart drawn as SVG.
+
+    Returns:
+        The SVG, with each bold label's town in a normal-weight `tspan`;
+        `xml:space` keeps the space before it, which the image renderer
+        would otherwise drop.
+
+    Examples:
+        >>> plain_towns('<text font-weight="bold">Aquarium (Syracuse)</text>')
+        '<text font-weight="bold" xml:space="preserve">Aquarium<tspan font-weight="normal"> (Syracuse)</tspan></text>'
+    """
+
+    def split(label: re.Match[str]) -> str:
+        """One label, split if it ends with a town.
+
+        Args:
+            label: A bold `<text>` element: its attributes and its text.
+
+        Returns:
+            The element.
+        """
+        found = TOWN_IN_LABEL.match(label[2])
+        if not found:
+            return label[0]
+        return f'<text{label[1]} xml:space="preserve">{found[1]}<tspan font-weight="normal"> {found[2]}</tspan></text>'
+
+    return re.sub(r'<text([^>]*font-weight="bold"[^>]*)>([^<]*)</text>', split, svg)
 
 
 def write_if_changed(path: Path, data: bytes) -> None:
@@ -1556,7 +1798,7 @@ def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
     """The charts section of an edition's site page.
 
     Each chart is embedded interactively, with its title for screen
-    readers and its numbers as a list underneath.
+    readers and its numbers in a collapsed list underneath.
 
     Args:
         charts: Charts for the edition.
@@ -1573,8 +1815,17 @@ def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
     return "\n".join(lines)
 
 
+NUMBERS_SUMMARY_HTML = "<details><summary>Show the numbers in this chart</summary>"
+"""Opens the collapsed list of a chart's numbers under it on a site page.
+
+The list is the chart's long text alternative (W3C, complex images). It
+is collapsed so the page stays easy to scan; a details element keeps it
+available to everyone (DAISY Knowledge Base, details element).
+"""
+
+
 def chart_embed(chart: ChartInfo, edition_id: str) -> list[str]:
-    """One chart on a site page: interactive, then its numbers as a list and a link to the image.
+    """One chart on a site page: interactive, then its numbers in a collapsed list and a link to the image.
 
     Args:
         chart: The chart.
@@ -1586,13 +1837,14 @@ def chart_embed(chart: ChartInfo, edition_id: str) -> list[str]:
     height = max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT
     prefix = f"../charts/{edition_id}/{chart.name}"
     width = "" if chart.fluid else "max-width:720px"
+    items = "".join(f"<li>{html.escape(line)}</li>" for line in chart.lines)
     return [
         f'<iframe src="{prefix}.html" title="{chart.title}" width="100%" height="{height}" '
         f'style="border:0;{width}" loading="lazy"></iframe>',
         "",
-        "In numbers:",
-        "",
-        *[f"- {line}" for line in chart.lines],
+        NUMBERS_SUMMARY_HTML,
+        f"<ul>{items}</ul>",
+        "</details>",
         "",
         f"[Chart image]({prefix}.png)",
         "",
