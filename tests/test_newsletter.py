@@ -249,17 +249,19 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     assert len(keys) == len(rows) and len({r["label"] for r in rows}) == len(rows)  # each business once
     lanes = {r["lane"] for r in rows}
     assert {"Openings and expansions", "Earlier layoffs and closings"} <= lanes  # entries no section shows
-    seven = next(r for r in rows if r["label"] == "7 Brew")
-    assert (seven["lane"], seven["when"]) == ("Openings and expansions", "Opened: September 14, 2026 · Oswego")
+    seven = next(r for r in rows if r["label"] == "7 Brew (Oswego)")  # the town goes with the name
+    assert (seven["lane"], seven["when"]) == ("Openings and expansions", "Opened: September 14, 2026")
     assert min(r["start"] for r in rows) < first  # the website keeps dates outside the window
     assert min(r["end"] for r in rows) >= "2025"  # but not old news: recent_years = 1
     shown = image_rows(rows, first, last)
     assert shown and all(first <= r["start"] <= r["end"] <= last for r in shown)
-    aquarium = next(r for r in shown if r["label"] == "Aquarium")
+    aquarium = next(r for r in shown if r["label"] == "Aquarium (Syracuse)")
     assert (aquarium["start"], aquarium["end"], aquarium["exact"]) == ("2026-09-22", "2026-12-20", False)
-    joes = next(r for r in shown if r["label"] == "Trader Joe’s")  # "by the end of 2026": a deadline, not a day
+    joes = next(
+        r for r in shown if r["label"] == "Trader Joe’s (Camillus)"
+    )  # "by the end of 2026": a deadline, not a day
     assert (joes["start"], joes["end"], joes["exact"]) == ("2026-11-23", "2026-12-31", False)
-    assert next(r for r in shown if r["label"] == "FedEx")["exact"]
+    assert next(r for r in shown if r["label"] == "FedEx (North Syracuse)")["exact"]
     later = {**rows[0], "start": "2028-03-20", "end": "2028-06-20", "date": "Spring 2028", "what": "Planned",
              "lane": "Other projects", "place": "Clay", "status": ""}  # fmt: skip
     assert later_notes([*rows, later], last)[-2].startswith("- **Spring 2028:** ")
@@ -579,7 +581,8 @@ def test_calendar_page_links_names_and_fills_the_window(nov2026):
     spec = chart.to_dict()
     page = chart_page(spec, info, "lib.js", "table.html")
     assert info.fluid and "view.width = Math.max(240, document.documentElement.clientWidth" in page
-    assert label_links(spec)["Trader Joe’s"].endswith("/companies/trader-joe.html")
+    assert label_links(spec)["Trader Joe’s (Camillus)"].endswith("/companies/trader-joe.html")
+    assert "TOWN_IN_LABEL.exec(label.textContent)" in page  # bold names, plain towns
     panels = {"data": {"values": [{"label": "Retail", "href": "a"}, {"label": "Retail", "href": "b"}]}}
     assert label_links(panels) == {}  # one label, two links: none is right
     assert 'const label = e.target.closest(".role-axis-label text");' in page
@@ -618,3 +621,49 @@ def test_event_lines_put_the_date_first_and_name_the_business():
     assert _event_line(Event(e, "", "", "A hearing is planned."), held=False) == (
         "- **Date not given:** A hearing is planned. (listed under **Micron**)"
     )
+
+
+def test_calendar_draws_a_year_as_the_whole_year(nov2026):
+    """ "In 2025" and "by 2025" are bars over all of 2025, not dots on December 31, which would read as exact days."""
+    from cew.newsletter.digest import find_updates
+    from cew.newsletter.timeline import site_rows
+
+    inp = newsletter_input(nov2026)
+    rows = {r["name"]: r for r in site_rows(inp, SETTINGS, find_updates(inp, True))}
+    for name in ("Tempo by Hilton", "Empire Polymer Solutions", "Marquardt Switches"):
+        row = rows[name]
+        assert (row["start"], row["end"], row["exact"]) == ("2025-01-01", "2025-12-31", False), name
+
+
+def moved_aquarium(nov2026):
+    """The November 2026 report, after one whose aquarium was due in summer 2026 rather than fall."""
+    from dataclasses import replace
+
+    old = [replace(e, expected_when="summer 2026", expected_date="2026-09-22") if e.key == "AQUARIUM" else e
+           for e in nov2026.entries]  # fmt: skip
+    before = replace(nov2026, edition_id="2026-06-01", edition_date="2026-06-01", entries=old)
+    tracks = {t.latest.key: t for t in track_companies([before, nov2026])}
+    site = SiteInfo("owner/repo")
+    return NewsletterInput(nov2026, before, compare_editions(before, nov2026), tracks, site, "report", "pdf")
+
+
+def test_calendar_shows_where_a_moved_date_was(nov2026):
+    """A moved date keeps its old span for a gray outline, says so in words, and loses the outline off the image."""
+    from cew.newsletter.digest import find_updates
+    from cew.newsletter.timeline import calendar, clipped, site_rows
+
+    inp = moved_aquarium(nov2026)
+    rows = site_rows(inp, SETTINGS, find_updates(inp, True))
+    aquarium = next(r for r in rows if r["name"] == "Aquarium")
+    assert aquarium["status"] == "moved, was summer 2026"
+    assert aquarium["description"] == "Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026."
+    assert (aquarium["was_start"], aquarium["was_end"], aquarium["was_exact"]) == ("2026-06-21", "2026-09-22", False)
+    assert aquarium["was_report"] == "June 1, 2026"
+    assert sum(1 for r in rows if r.get("ghost")) == 1  # nothing else moved
+    assert clipped(aquarium, "2026-09-01", "2027-01-01")["was_start"] == "2026-09-01"
+    assert not clipped(aquarium, "2026-10-01", "2027-01-01")["ghost"]  # old date outside the image
+    chart, info, _ = calendar(inp, SETTINGS, find_updates(inp, True))
+    spec = str(chart.to_dict())
+    assert "Gray dashed outline and arrow: the date in the report of Jun 1, 2026, and where it moved." in spec
+    assert "'strokeDash': [4, 3]" in spec and "triangle-right" in spec
+    assert "Hiring and openings: Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026." in info.lines
