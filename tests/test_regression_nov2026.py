@@ -126,3 +126,11 @@ def test_review_notes_name_what_was_picked(nov2026):
 
     notes = review_notes(nov2026, "**Fairfield Inn & Suites (Clay)**, **Trader Joe’s (Camillus)**")
     assert notes == ["Check Fairfield Inn & Suites: dollar figure shown is '$24.1 million project', the largest of 2."]
+
+
+def test_unrecognized_numbers_are_bold_in_the_quote(nov2026):
+    from cew.report import section_unclassified
+
+    text = "\n".join(section_unclassified(nov2026))
+    assert "- **Onondaga Community College (Syracuse)**\n\n  > The college is recruiting" in text
+    assert "spring semester in **26 of its departments**." in text

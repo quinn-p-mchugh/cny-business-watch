@@ -7,8 +7,10 @@ separate page, linked from the bottom of the report.
 
 from __future__ import annotations
 
+import re
+
 from cew.models import Edition
-from cew.prose import display_name, long_date, readable_text
+from cew.prose import long_date, name_and_place, readable_text
 
 LOW_CONFIDENCE_PREVIEW = 80
 
@@ -35,8 +37,28 @@ def section_unclassified(edition: Edition) -> list[str]:
         "add its noun or verb to `config/facts.toml`.",
         "",
     ]
-    lines += [f'- **{display_name(e.company)}**: "{f.phrase}", in: {readable_text(f.sentence, e)}' for e, f in rows]
-    return [*lines, ""]
+    for e, f in rows:
+        sentence = readable_text(f.sentence, e)
+        quote = _bold_phrase(sentence, f.phrase)
+        head = name_and_place(e) + ("" if quote != sentence else f': "{f.phrase}"')  # not found: name it here
+        lines += [f"- {head}", "", f"  > {quote}", ""]
+    return lines
+
+
+def _bold_phrase(sentence: str, phrase: str) -> str:
+    """The sentence with a number's words in bold, as the report quotes DOL's sentence.
+
+    Args:
+        sentence: The sentence the number is in.
+        phrase: The number's words.
+
+    Returns:
+        Markdown; the sentence unchanged if the phrase is not in it.
+    """
+    found = re.search(re.escape(phrase), sentence, re.IGNORECASE)
+    if found is None:
+        return sentence
+    return f"{sentence[: found.start()]}**{found.group()}**{sentence[found.end() :]}"
 
 
 def section_warnings(edition: Edition) -> list[str]:
