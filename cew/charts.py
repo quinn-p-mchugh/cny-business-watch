@@ -1373,7 +1373,7 @@ def _calendar_key(interactive: bool) -> str:
     Returns:
         The line.
     """
-    move = " Drag sideways or scroll to see other dates." if interactive else ""
+    move = " Drag or scroll to see later dates." if interactive else ""
     return (
         "Dashed line: today. Faded marks have passed. Bars are seasons, months, "
         f"years, or deadlines; dots are exact days.{move}"
