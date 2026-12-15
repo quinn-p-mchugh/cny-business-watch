@@ -108,14 +108,14 @@ In words:
 
 A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business starts with its name and town in bold, "**Carvana (Cicero)**", then what changed, the figures a reader acts on (pay, jobs, workers affected, dollars), and a date or next step. DOL's own first sentence is quoted directly under it, inside the same bullet.
 
-1. **How this works:** a short note for new and returning readers on where the list comes from and what New, Updated, and Off the list mean (`[about]`).
+1. **How this works:** a short note for new and returning readers on where the list comes from, what New, Updated, and Off the list mean, and that the newsletter is independent of the Department of Labor (`[about]`).
 2. **In 60 seconds:** how many businesses are new, updated, and off the list since the last report, then the top hiring, layoff, and project item and the biggest change, grouped under "🆕 New" and "🔄 Updated" like the sections, each with its figures and a sentence on what it is.
 3. **What happens when:** a calendar of every dated entry, with a today line. Rows are grouped like the sections (job fairs, hiring, layoffs, projects); entries no section shows are grouped by stage (`[charts.calendar_groups]`: openings, earlier layoffs and closings, other projects, contracts and sales). Each row says what its date marks ("Opened: September 14, 2026", "Proposed: Fall 2026"). Vague dates (a season, a month, "by the end of 2026") are bars; exact days are dots. It opens on a window, 90 days back to a year ahead (`[charts] calendar_days_back` and `calendar_days_ahead`). Each group has its own date axis; items that have passed are filled in a faded tint of their color, as calendars dim past events, and items still ahead in full color. On the website it fills the window and is interactive: drag the dates sideways or scroll to zoom to any date, and each name, bar, dot, and date label links to its company page (hover for the full sentence). A future date on a business whose stage already happened ("opened", but "spring 2027") reads "Due". The newsletter's image shows every entry in the window, and items later than the window are listed as text under it.
 4. **Hiring now:** employers the report says are hiring, recruiting, or holding a job fair within the last 90 days, pay first. Then **Jobs announced, hiring later**, with construction-only jobs marked as temporary.
 5. **Job fairs and other events:** upcoming job fairs, public hearings, and similar events, date first, with a link to the state's Central New York career fair directory.
 6. **Layoffs:** "Upcoming" and "Past" (90 days), with workers affected, WARN notice, reason, and date, and where laid-off workers can get help.
 7. **Projects and construction:** "Approved or under construction" and "Proposed or planned", with the project's cost and its next step, such as a planning board review.
-8. **Also changed since the last report:** what the sections above don't show. That covers updates that fit no section or were cut by its limits, the businesses that left the report (split into "never confirmed", last listed as not yet done, and the rest), and a count of wording-only edits.
+8. **Also changed since the last report:** what the sections above don't show. That covers updates that fit no section or were cut by its limits, the businesses that left the report (split into "never confirmed", last listed as not yet done, and the rest, each kind cut at `max_dropped` with a link to the full report), and a count of wording-only edits.
 9. **Coming up:** at most five dates in the next six months.
 10. A footer with links to the searchable table, the full report, and DOL's PDF, and a reader survey link when `[survey] url` is set.
 
@@ -199,7 +199,7 @@ Every chart is made for every edition and shown on the site. The draft includes 
 **Accessibility.** Charts are made with [Altair](https://altair-viz.github.io/) (Vega-Lite) and saved in `docs/charts/<edition>/` as a PNG, an interactive page, and JSON:
 
 - Openings and closings sit in separate panels or rows with text labels, so color is never the only cue.
-- Every bar and point is labeled. The blue and orange pair was checked for colorblind readers.
+- Every bar and point is labeled. The blue and orange pair was checked for colorblind readers, and both have at least 3:1 contrast against white ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)).
 - Large text on a solid white background, readable on a phone and in dark-mode email.
 - Each mark has its own screen-reader label, and every chart's numbers are written out as text.
 

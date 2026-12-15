@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from cew.changes import DONE_STAGES
 from cew.dates import DATE_PATTERN, earliest_date, is_overdue, period_end, split_sentences
 from cew.events import stage_label
 from cew.models import Entry
@@ -54,7 +55,7 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         lines += [f"Due in the next {p.upcoming_days // 30} months:", ""]
         lines += [
             f"- {e.expected_when[:1].upper() + e.expected_when[1:]}: {name_and_place(e, inp.profile_url(e.key))}, "
-            f"{(stage_label(e.stage) or 'expected').lower()}."
+            f"{(future_mark(e.stage) or 'expected').lower()}."
             for e in upcoming[: p.max_upcoming]
         ]
         lines += more_line(len(upcoming) - p.max_upcoming, inp.report_url)
@@ -71,6 +72,36 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         lines += more_line(len(overdue) - p.max_overdue, inp.report_url)
         lines.append("")
     return lines
+
+
+UPCOMING_WORDS = {"closed": "Closing", "laid_off": "Layoffs"}
+"""What a future date marks on an entry whose stage says it already closed or laid people off."""
+
+
+def future_mark(stage: str) -> str:
+    """What a date still ahead marks on an entry at a stage, in a word or two.
+
+    A future date on an entry whose stage says it already happened
+    ("opened", but "spring 2027") is a promise about something else, such
+    as reaching a staff count or a second location, so it reads "Due"
+    rather than "Opened". A future date on a closing or layoff still says
+    which ("Layoffs", "Closing").
+
+    Args:
+        stage: The entry's stage.
+
+    Returns:
+        The words, or "" when there is no stage.
+
+    Examples:
+        >>> future_mark("opened")
+        'Due'
+        >>> future_mark("planned")
+        'Planned'
+    """
+    if stage in DONE_STAGES:
+        return UPCOMING_WORDS.get(stage, "Due")
+    return stage_label(stage)
 
 
 def more_line(hidden: int, report_url: str) -> list[str]:

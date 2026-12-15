@@ -101,7 +101,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/newsletter/select.py` | Picks and formats each audience's entries |
 | `cew/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", and "What changed" |
 | `cew/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items |
-| `cew/newsletter/sections.py` | Events and coming up |
+| `cew/newsletter/sections.py` | Events and coming up, and what a future date marks (`future_mark`, shared with the calendar) |
 | `cew/newsletter/openrouter.py` | Lists free models and calls them |
 | `cew/newsletter/writer.py` | Asks for paragraphs and rejects ones that break the rules |
 | `cew/newsletter/plain.py` | The line under each section heading saying who it is for |

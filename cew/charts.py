@@ -55,8 +55,8 @@ from cew.prose import display_name, long_date, short_months
 OPENINGS_COLOR = "#257de0"
 """Blue, categorical slot 1. 3.9:1 on white."""
 
-CLOSINGS_COLOR = "#f47230"
-"""Orange, categorical slot 2. 2.9:1 on white, so every mark carries a label."""
+CLOSINGS_COLOR = "#e5652a"
+"""Orange, categorical slot 2. 3.4:1 on white, above the 3:1 WCAG 1.4.11 asks of chart marks."""
 
 INK = "#191919"
 SECONDARY_INK = "#555555"

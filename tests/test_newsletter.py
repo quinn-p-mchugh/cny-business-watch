@@ -272,7 +272,8 @@ def test_hiring_now_comes_before_jobs_announced_and_skips_old_news(nov2026, monk
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     seekers = text[text.index("## Hiring now") : text.index("## Layoffs")]
     now = seekers[: seekers.index("### Jobs announced, hiring later")]
-    assert "**Trader Joe’s (Camillus)**: $18 to $21 an hour, plus an additional $10 an hour." in now
+    pay = "$18 to $21 an hour, plus an additional $10 an hour for working on Sundays."
+    assert f"**Trader Joe’s (Camillus)**: {pay}" in now
     assert "**Micron Technology Inc. (Clay)**" in now  # its October 2026 job fair is recent
     assert "**Carvana**" not in now and "Interstate 81" not in now  # no hiring yet; a 2024 job fair
     assert "330 temporary construction jobs" in seekers
@@ -303,7 +304,8 @@ def test_figures_read_right(nov2026, monkeypatch):
     building = text[text.index("## Projects and construction") : text.index("## Coming up")]
     assert "**Fairfield Inn & Suites (Clay)**: $24.1 million." in building  # the project, not its tax break
     coming = text[text.index("## Coming up") : text.index("\n---\n")]
-    assert "Spring 2027: **Gradiant Corp. (Syracuse)**, opened." in coming  # due within six months of its start
+    # Opened already; spring 2027 is when it reaches 75 employees, so the date reads "due", not "opened".
+    assert "Spring 2027: **Gradiant Corp. (Syracuse)**, due." in coming
     assert "- And " in coming and "more in [the full report](report)." in coming
 
 
@@ -331,7 +333,19 @@ def test_pay_premium_is_added_not_offered_instead():
     text = "Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays."
     entry = make_entry("TJ", text)
     entry.facts = extract_facts(text, entry.section, "")
-    assert pay_phrase(entry) == "pay of $18 to $21 an hour, plus an additional $10 an hour"
+    assert pay_phrase(entry) == "pay of $18 to $21 an hour, plus an additional $10 an hour for working on Sundays"
+
+
+def test_pay_premium_without_a_condition_stays_as_printed():
+    from conftest import make_entry
+
+    from cew.facts import extract_facts
+    from cew.prose import pay_phrase
+
+    text = "Workers earn $20 an hour, with an additional $2 an hour."
+    entry = make_entry("SHOP", text)
+    entry.facts = extract_facts(text, entry.section, "")
+    assert pay_phrase(entry) == "pay of $20 an hour, plus an additional $2 an hour"
 
 
 def test_layoffs_split_into_upcoming_and_recent_past(nov2026, monkeypatch):
@@ -401,6 +415,28 @@ def test_what_changed_names_the_change_and_skips_wording_only():
     assert f"**Happened, or old news:** [Nexgen]({page}/nexgen.html)." in text  # names only in the newsletter
     full = "\n".join(changes_section(inp, full_report_settings(SETTINGS), updates, set()))
     assert f"- **[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**." in full
+
+
+def test_old_news_names_are_cut_at_max_dropped():
+    from dataclasses import replace
+
+    from conftest import make_entry
+
+    from cew.models import Edition
+    from cew.newsletter.config import full_report_settings
+    from cew.newsletter.digest import changes_section, find_updates
+
+    old = Edition("2024-12-19", "2024-12-19", "x", 1, [
+        make_entry(name, f"{name} closed its store.", stage="closed") for name in ("ALPHA", "BETA", "GAMMA")
+    ])  # fmt: skip
+    new = Edition("2025-01-22", "2025-01-22", "x", 1, [])
+    inp = NewsletterInput(new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf")
+    updates = find_updates(inp, redline=True)
+    settings = replace(SETTINGS, changes=replace(SETTINGS.changes, max_dropped=2))
+    text = "\n".join(changes_section(inp, settings, updates, set()))
+    assert "**Happened, or old news:** Alpha, Beta, and 1 more in [the full report](report)." in text
+    full = "\n".join(changes_section(inp, full_report_settings(settings), updates, set()))
+    assert "Gamma" in full  # the full report lists every one
 
 
 @pytest.mark.parametrize(

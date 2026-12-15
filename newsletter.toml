@@ -64,7 +64,8 @@ Each issue tells you what changed since the state's last update, so you don't ha
 yourself. {new} means the business wasn't on the last list. {updated} means a fact changed, such as a \
 date, a job count, or a project's stage; the old value is crossed out. {dropped} means the state stopped \
 listing it, which usually means it's old news, not that plans fell through. Everything else was on the \
-last list too and hasn't changed."""
+last list too and hasn't changed. This is an independent newsletter, not affiliated with or endorsed by the \
+Department of Labor."""
 
 [status_marks]
 # Emoji shown before the words "New", "Updated", "Off the list", and "Still

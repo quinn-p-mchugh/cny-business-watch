@@ -16,7 +16,7 @@ from functools import cache
 from pathlib import Path
 
 from cew.extract import NAMES_CONFIG
-from cew.models import Entry
+from cew.models import Entry, Fact
 
 SMALL_WORDS = frozenset({"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"})
 """Words kept lower case inside a name ("Laboratory Alliance of Central New York")."""
@@ -181,6 +181,31 @@ ADDED_PAY = ("an additional", "additional", "another", "an extra", "extra")
 """Qualifiers that mark a pay figure as a premium on top of base pay."""
 
 
+PREMIUM_CONDITION = re.compile(r"\s+((?:for|on|during|when|if)\b[^.,;:]*)")
+"""The words right after a premium that say when it is paid, such as "for working on Sundays"."""
+
+
+def premium_condition(fact: Fact) -> str:
+    """When a pay premium is paid, as the report words it, so it is not read as base pay.
+
+    Args:
+        fact: A wage fact given as a premium ("an additional $10 an hour").
+
+    Returns:
+        For example " for working on Sundays", or "" when the sentence
+        gives no condition right after the figure.
+
+    Examples:
+        >>> from cew.models import Fact
+        >>> premium_condition(Fact("wage", 10, phrase="an additional $10 an hour",
+        ...     sentence="Pay is $18 an hour with an additional $10 an hour for working on Sundays."))
+        ' for working on Sundays'
+    """
+    _, found, after = fact.sentence.partition(fact.phrase)
+    match = PREMIUM_CONDITION.match(after) if found else None
+    return " " + match.group(1).strip() if match else ""
+
+
 def pay_phrase(entry: Entry, limit: int = 2) -> str:
     """The entry's pay as a phrase, with premiums added rather than offered as an alternative.
 
@@ -193,11 +218,11 @@ def pay_phrase(entry: Entry, limit: int = 2) -> str:
 
     Returns:
         For example "pay of $18 to $21 an hour, plus an additional $10 an
-        hour", or "" when no pay is stated.
+        hour for working on Sundays", or "" when no pay is stated.
     """
     wages = entry.facts_of("wage")
     base = [f.phrase for f in wages if f.qualifier.lower() not in ADDED_PAY][:limit]
-    added = [f.phrase for f in wages if f.qualifier.lower() in ADDED_PAY][:1]
+    added = [f.phrase + premium_condition(f) for f in wages if f.qualifier.lower() in ADDED_PAY][:1]
     if not base:
         return join_words(added)
     return "pay of " + join_words(base, "or") + "".join(f", plus {a}" for a in added)

@@ -16,14 +16,13 @@ from collections import Counter
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from cew.changes import DONE_STAGES
 from cew.charts import calendar_chart
 from cew.dates import earliest_date
 from cew.events import stage_label
 from cew.models import Entry
 from cew.newsletter.config import full_report_settings
 from cew.newsletter.digest import Updates, blocks, candidates
-from cew.newsletter.sections import find_events
+from cew.newsletter.sections import find_events, future_mark
 from cew.newsletter.select import Item, entry_status, item_date
 from cew.prose import display_name, linked, long_date, where
 
@@ -248,10 +247,6 @@ def all_pairs(inp: NewsletterInput, settings: Settings, updates: Updates, comple
     return pairs
 
 
-UPCOMING_WORDS = {"closed": "Closing", "laid_off": "Layoffs"}
-"""What a future date marks on an entry whose stage says it already closed or laid people off."""
-
-
 def date_marks(entry: Entry, span: tuple[str, str, str], as_of: str) -> str:
     """What an item's date marks, in a word or two, such as "Opened" or "Proposed".
 
@@ -268,8 +263,8 @@ def date_marks(entry: Entry, span: tuple[str, str, str], as_of: str) -> str:
     Returns:
         The words, or "" when the entry has no stage.
     """
-    if entry.stage in DONE_STAGES and span[1] > as_of:
-        return UPCOMING_WORDS.get(entry.stage, "Due")
+    if span[1] > as_of:
+        return future_mark(entry.stage)
     return stage_label(entry.stage)
 
 

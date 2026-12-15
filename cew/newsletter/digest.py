@@ -960,7 +960,9 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
         group = [e for e in gone if is_pending(e) == pending]
         if group and not pending and not settings.full:
             # What happened is old news: the newsletter names these; the full report gives each a line.
-            lines += [f"**{title}:** {_dropped_names(inp, group)}.", ""]
+            hidden = len(group) - cfg.max_dropped
+            more = f", and {hidden} more in [the full report]({inp.report_url})" if hidden > 0 else ""
+            lines += [f"**{title}:** {_dropped_names(inp, group[: cfg.max_dropped])}{more}.", ""]
         elif group:
             lines += [f"**{title}**", ""]
             for e in group[: cfg.max_dropped]:

@@ -4,6 +4,12 @@
 
 ### Fixed
 
+- "Coming up" no longer calls a future date on a business that already opened "opened": Gradiant Corp. opened its office, and spring 2027 is when it reaches 75 employees, so the line now ends "due", as the calendar does. Both use one function, `future_mark` in `cew/newsletter/sections.py`.
+- A pay premium keeps the condition the report gives for it: Trader Joe's reads "plus an additional $10 an hour for working on Sundays", not "plus an additional $10 an hour", which read as base pay.
+- Names that came out wrong in normal capitalization are corrected in `config/names.toml`: GameStop, McGraw Box Brewing, O'Reilly Auto Parts, sweetFrog, WellNow Urgent Care, Home2 Suites by Hilton, and OHB.
+- The newsletter's "Happened, or old news" line names at most `[changes] max_dropped` businesses (10) and links to the full report for the rest. November 2026 listed 41 names in one paragraph. The full report still lists every one.
+- The closings orange in charts is `#e5652a`, 3.37:1 against white, so it meets the 3:1 that WCAG 1.4.11 asks of chart marks. It was `#f47230`, 2.88:1.
+- "How this works" says the newsletter is independent, not affiliated with or endorsed by the Department of Labor.
 - Pay given as a premium ("an additional $10 an hour" for Sundays) is added to the base pay, not offered as an alternative to it.
 - Building projects show their largest dollar figure, the project's cost, not the first one the report mentions (often a tax break).
 - Figures that start a sentence are written in lower case mid-list ("and another 10 new jobs").

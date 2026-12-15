@@ -1,8 +1,8 @@
 ---
-title: "Gamestop"
+title: "GameStop"
 ---
 
-# Gamestop
+# GameStop
 
 First listed on January 22, 2025. It is not in the latest report; it was last listed on January 22, 2025.
 
@@ -10,7 +10,7 @@ First listed on January 22, 2025. It is not in the latest report; it was last li
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-gamestop). Later reports no longer list it.*
 
-Video game retailer **Gamestop** has closed stores in Camillus, Clay, Oswego, and Cortland.
+Video game retailer **GameStop** has closed stores in Camillus, Clay, Oswego, and Cortland.
 
 ## Key facts
 
