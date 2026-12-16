@@ -10,7 +10,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-anheuser-busch), the latest.*
 
-**Anheuser-Busch** has announced a $13 million investment in its Baldwinsville (Onondaga County) brewery to expand production of its Michelob ULTRA beer and add its fast-growing Cutwater brand of canned cocktails. The investment in the plant will also expand local manufacturing skills training. A new center at the facility will train employees in mechanical, electrical, digital and operational areas. The local brewery employs more than 450 people.
+> **Anheuser-Busch** has announced a $13 million investment in its Baldwinsville (Onondaga County) brewery to expand production of its Michelob ULTRA beer and add its fast-growing Cutwater brand of canned cocktails. The investment in the plant will also expand local manufacturing skills training. A new center at the facility will train employees in mechanical, electrical, digital and operational areas. The local brewery employs more than 450 people.
 
 ## Key facts
 

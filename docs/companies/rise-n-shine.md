@@ -10,7 +10,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-rise-n-shine), the latest.*
 
-**Rise N Shine** diner will open a new location at 3946 State Route 31 in Clay (Onondaga County).
+> **Rise N Shine** diner will open a new location at 3946 State Route 31 in Clay (Onondaga County).
 
 ## Key facts
 

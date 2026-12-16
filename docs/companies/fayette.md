@@ -10,7 +10,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-fayette). Later reports no longer list it.*
 
-**Fayette's** will open an ice cream and frozen yogurt shop in the Towne Center at Fayetteville (Onondaga County).
+> **Fayette's** will open an ice cream and frozen yogurt shop in the Towne Center at Fayetteville (Onondaga County).
 
 ## Key facts
 
@@ -23,7 +23,9 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-fayette)
 
-Listed under openings and expansions. Fayette's will open an ice cream and frozen yogurt shop in the Towne Center at Fayetteville (Onondaga County).
+Listed under openings and expansions.
+
+> Fayette's will open an ice cream and frozen yogurt shop in the Towne Center at Fayetteville (Onondaga County).
 
 ### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-fayette)
 

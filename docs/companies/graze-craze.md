@@ -10,7 +10,7 @@ Listed in 2 reports since January 22, 2025. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-graze-craze), the latest.*
 
-A **Graze Craze** store opened in the Clay Marketplace at 4599 State Route 31 in the town of Clay (Onondaga County). It specializes in made-to-order charcuterie boards with ingredients like meats, cheeses, fruits, vegetables, sauces, dips, and jams.
+> A **Graze Craze** store opened in the Clay Marketplace at 4599 State Route 31 in the town of Clay (Onondaga County). It specializes in made-to-order charcuterie boards with ingredients like meats, cheeses, fruits, vegetables, sauces, dips, and jams.
 
 ## Key facts
 
@@ -24,7 +24,9 @@ A **Graze Craze** store opened in the Clay Marketplace at 4599 State Route 31 in
 
 ### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-graze-craze)
 
-Listed under openings and expansions. A Graze Craze store opened in the Clay Marketplace at 4599 State Route 31 in the town of Clay (Onondaga County). It specializes in made-to-order charcuterie boards with ingredients like meats, cheeses, fruits, vegetables, sauces, dips, and jams.
+Listed under openings and expansions.
+
+> A Graze Craze store opened in the Clay Marketplace at 4599 State Route 31 in the town of Clay (Onondaga County). It specializes in made-to-order charcuterie boards with ingredients like meats, cheeses, fruits, vegetables, sauces, dips, and jams.
 
 ### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-graze-craze)
 

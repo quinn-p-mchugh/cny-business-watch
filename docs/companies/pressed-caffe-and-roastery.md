@@ -10,7 +10,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-pressed-caffe-and-roastery), the latest.*
 
-**Pressed Caffe and Roastery** coffee shop opened at 1625 Milton Avenue in Solvay (Onondaga County) in October 2026.
+> **Pressed Caffe and Roastery** coffee shop opened at 1625 Milton Avenue in Solvay (Onondaga County) in October 2026.
 
 ## Key facts
 

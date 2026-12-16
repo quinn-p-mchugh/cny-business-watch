@@ -10,7 +10,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-forever-21). Later reports no longer list it.*
 
-The **Forever 21** clothing and accessories store at Destiny USA mall in Syracuse (Onondaga County) closed on March 31, 2024.
+> The **Forever 21** clothing and accessories store at Destiny USA mall in Syracuse (Onondaga County) closed on March 31, 2024.
 
 ## Key facts
 
@@ -23,7 +23,9 @@ The **Forever 21** clothing and accessories store at Destiny USA mall in Syracus
 
 ### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-forever-21)
 
-Listed under layoffs and closings. The Forever 21 clothing and accessories store at Destiny USA mall in Syracuse (Onondaga County) closed on March 31, 2024.
+Listed under layoffs and closings.
+
+> The Forever 21 clothing and accessories store at Destiny USA mall in Syracuse (Onondaga County) closed on March 31, 2024.
 
 ### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-forever-21)
 

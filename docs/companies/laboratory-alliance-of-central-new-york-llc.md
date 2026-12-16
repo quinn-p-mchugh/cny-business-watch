@@ -10,7 +10,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-laboratory-alliance-of-central-new-york-llc), the latest.*
 
-According to a WARN notice filed with the state, **Laboratory Alliance of Central New York, LLC** laid off 45 of its workers on March 16, 2026, due to the sale of its business. The company is located at 113 Innovation Lane in Liverpool (Onondaga County).
+> According to a WARN notice filed with the state, **Laboratory Alliance of Central New York, LLC** laid off 45 of its workers on March 16, 2026, due to the sale of its business. The company is located at 113 Innovation Lane in Liverpool (Onondaga County).
 
 ## Key facts
 

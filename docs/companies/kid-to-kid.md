@@ -10,7 +10,7 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-kid-to-kid). Later reports no longer list it.*
 
-**Kid to Kid** children's merchandise consignment store will open in the Bear Road Plaza at 709 N. Main Street in North Syracuse (Onondaga County) on April 11, 2024.
+> **Kid to Kid** children's merchandise consignment store will open in the Bear Road Plaza at 709 N. Main Street in North Syracuse (Onondaga County) on April 11, 2024.
 
 ## Key facts
 
@@ -25,7 +25,9 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-kid-to-kid)
 
-Listed under openings and expansions. Kid to Kid children's merchandise consignment store will open in the Bear Road Plaza at 709 N. Main Street in North Syracuse (Onondaga County) on April 11, 2024.
+Listed under openings and expansions.
+
+> Kid to Kid children's merchandise consignment store will open in the Bear Road Plaza at 709 N. Main Street in North Syracuse (Onondaga County) on April 11, 2024.
 
 ### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-kid-to-kid)
 

@@ -10,14 +10,16 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-white-pine-science-technology-park), the latest.*
 
-The Onondaga County Industrial Development Agency (OCIDA) is planning the development of an industrial park called **White Pine Science & Technology Park** on Route 31 in Clay (Onondaga County). The 105-acre industrial park will be for spinoff development connected to Micron Technology's planned semiconductor plant nearby. OCIDA has awarded a $15,000 contract to the Barton and Loguidice engineering firm for planning, environmental and engineering services related to the industrial park.
+> The Onondaga County Industrial Development Agency (OCIDA) is planning the development of an industrial park called **White Pine Science & Technology Park** on Route 31 in Clay (Onondaga County). The 105-acre industrial park will be for spinoff development connected to Micron Technology's planned semiconductor plant nearby. OCIDA has awarded a $15,000 contract to the Barton and Loguidice engineering firm for planning, environmental and engineering services related to the industrial park.
 
 ## What changed
 
 *Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-white-pine-science-technology-park), where White Pine Science & Technology Park had its previous entry.*
 
 - **In short:** Only the wording changed. No dates, figures, or stages changed.
-- **Exact wording** (crossed out: removed; bold: added): The Onondaga County Industrial Development Agency ... 31 in Clay (Onondaga County). The **105-acre** industrial park will be for spinoff ... services related to the industrial park.
+- **Exact wording** (crossed out: removed; bold: added):
+
+  > The Onondaga County Industrial Development Agency ... 31 in Clay (Onondaga County). The **105-acre** industrial park will be for spinoff ... services related to the industrial park.
 
 ## Key facts
 
@@ -35,7 +37,9 @@ The Onondaga County Industrial Development Agency (OCIDA) is planning the develo
 
 ### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-white-pine-science-technology-park)
 
-Listed under openings and expansions. The Onondaga County Industrial Development Agency (OCIDA) is planning the development of an industrial park called White Pine Science & Technology Park on Route 31 in Clay (Onondaga County). The industrial park will be for spinoff development connected to Micron Technology's planned semiconductor plant nearby. OCIDA has awarded a $15,000 contract to the Barton and Loguidice engineering firm for planning, environmental and engineering services related to the industrial park.
+Listed under openings and expansions.
+
+> The Onondaga County Industrial Development Agency (OCIDA) is planning the development of an industrial park called White Pine Science & Technology Park on Route 31 in Clay (Onondaga County). The industrial park will be for spinoff development connected to Micron Technology's planned semiconductor plant nearby. OCIDA has awarded a $15,000 contract to the Barton and Loguidice engineering firm for planning, environmental and engineering services related to the industrial park.
 
 ### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-white-pine-science-technology-park)
 
@@ -43,7 +47,9 @@ No change from the report before.
 
 ### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-white-pine-science-technology-park)
 
-What changed (removed words struck through, added words in bold): The Onondaga County Industrial Development Agency ... 31 in Clay (Onondaga County). The **105-acre** industrial park will be for spinoff ... services related to the industrial park.
+What changed (removed words struck through, added words in bold):
+
+> The Onondaga County Industrial Development Agency ... 31 in Clay (Onondaga County). The **105-acre** industrial park will be for spinoff ... services related to the industrial park.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 

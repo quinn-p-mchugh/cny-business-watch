@@ -10,7 +10,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-the-pink-telegram), the latest.*
 
-**The Pink Telegram** stationary shop opened on November 7, 2026, at 451 S. Main Street in North Syracuse (Onondaga County). The shop sells fine paper goods, journals, fountain pens, school supplies, cards, stickers and more. The shop will also host workshops and classes in card making and calligraphy.
+> **The Pink Telegram** stationary shop opened on November 7, 2026, at 451 S. Main Street in North Syracuse (Onondaga County). The shop sells fine paper goods, journals, fountain pens, school supplies, cards, stickers and more. The shop will also host workshops and classes in card making and calligraphy.
 
 ## Key facts
 

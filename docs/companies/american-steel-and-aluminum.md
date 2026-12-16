@@ -10,7 +10,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-american-steel-and-aluminum), the latest.*
 
-**American Steel and Aluminum** is doubling its manufacturing capacity due to the demand for steel products used in data centers. The company recently acquired additional manufacturing space on Wetzel Road in Clay (Onondaga County). The company manufactures steel frames that hold the racks of computers in data centers. They also produce steel tubing that carries the refrigerants that cool the computer equipment. The company currently employs 51 local people and will hire an additional 25 to 50 people over the next year to meet this growing demand. The company is looking to hire welders, material handlers, CAD programmers, machine operators, truck drivers, sales, accounting, quality control and other positions.
+> **American Steel and Aluminum** is doubling its manufacturing capacity due to the demand for steel products used in data centers. The company recently acquired additional manufacturing space on Wetzel Road in Clay (Onondaga County). The company manufactures steel frames that hold the racks of computers in data centers. They also produce steel tubing that carries the refrigerants that cool the computer equipment. The company currently employs 51 local people and will hire an additional 25 to 50 people over the next year to meet this growing demand. The company is looking to hire welders, material handlers, CAD programmers, machine operators, truck drivers, sales, accounting, quality control and other positions.
 
 ## Key facts
 

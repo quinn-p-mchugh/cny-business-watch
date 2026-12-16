@@ -239,7 +239,9 @@ def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
     old, new = readable_text(before.entry.text, before.entry), readable_text(now.entry.text, now.entry)
     lines += [
         f"- **In short:** {facts}",
-        f"- **Exact wording** (crossed out: removed; bold: added): {word_diff(old, new)}",
+        "- **Exact wording** (crossed out: removed; bold: added):",
+        "",
+        f"  > {word_diff(old, new)}",
         "",
     ]
     return lines
@@ -262,7 +264,8 @@ def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
         source = f"*From the state Department of Labor's {report}, the latest.*"
     else:
         source = f"*From the state Department of Labor's {report}. Later reports no longer list it.*"
-    return ["## Latest entry", "", source, "", bold_name(readable_text(last.entry.text, last.entry), last.entry), ""]
+    quote = bold_name(readable_text(last.entry.text, last.entry), last.entry)
+    return ["## Latest entry", "", source, "", f"> {quote}", ""]
 
 
 def _timeline(track: Track, link: Link) -> list[str]:
@@ -284,13 +287,13 @@ def _timeline(track: Track, link: Link) -> list[str]:
         lines += [f"### [{heading}]({url})" if url else f"### {heading}", ""]
         text = readable_text(e.text, e)
         if previous is None:
-            lines.append(f"Listed under {SECTION_PLAIN[e.section]}. {text}")
+            lines += [f"Listed under {SECTION_PLAIN[e.section]}.", "", f"> {text}"]
         elif same_text(previous.text, e.text):
             lines.append("No change from the report before.")
         else:
             moved = "" if previous.section is e.section else f"Moved to {SECTION_PLAIN[e.section]}. "
             diff = word_diff(readable_text(previous.text, previous), text)
-            lines.append(f"{moved}What changed (removed words struck through, added words in bold): {diff}")
+            lines += [f"{moved}What changed (removed words struck through, added words in bold):", "", f"> {diff}"]
         lines.append("")
         previous = e
     return lines

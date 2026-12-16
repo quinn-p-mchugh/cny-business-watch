@@ -10,7 +10,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-tempo-by-hilton), the latest.*
 
-Cor Development Co. plans to build a high-end **Tempo by Hilton** hotel in the Syracuse Inner Harbor (Onondaga County). The $83 million hotel would have 227 rooms, a restaurant and a patio bar. Cor will apply for site approval of the hotel later in 2025. Construction could begin in spring 2026.
+> Cor Development Co. plans to build a high-end **Tempo by Hilton** hotel in the Syracuse Inner Harbor (Onondaga County). The $83 million hotel would have 227 rooms, a restaurant and a patio bar. Cor will apply for site approval of the hotel later in 2025. Construction could begin in spring 2026.
 
 ## Key facts
 

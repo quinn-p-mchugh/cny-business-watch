@@ -10,7 +10,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-mcfarland-johnson), the latest.*
 
-Binghamton-based construction engineering firm **McFarland Johnson** has opened an office in the Sherwood Office Park in Salina (Onondaga County) with five employees. The company is conducting stormwater inspections for Micron Technology's construction site in Clay (Onondaga County).
+> Binghamton-based construction engineering firm **McFarland Johnson** has opened an office in the Sherwood Office Park in Salina (Onondaga County) with five employees. The company is conducting stormwater inspections for Micron Technology's construction site in Clay (Onondaga County).
 
 ## Key facts
 

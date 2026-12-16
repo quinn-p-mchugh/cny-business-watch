@@ -10,7 +10,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-american-freight-furniture-and-mattress), the latest.*
 
-Discount furniture and mattress chain **American Freight Furniture and Mattress** is going out of business and closing two local Onondaga County stores. The stores are located at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East in Syracuse. The closings are due to "sustained inflation and macroeconomic challenges facing the large durable goods sector."
+> Discount furniture and mattress chain **American Freight Furniture and Mattress** is going out of business and closing two local Onondaga County stores. The stores are located at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East in Syracuse. The closings are due to "sustained inflation and macroeconomic challenges facing the large durable goods sector."
 
 ## Key facts
 
@@ -29,7 +29,9 @@ Discount furniture and mattress chain **American Freight Furniture and Mattress*
 
 ### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-american-freight-furniture-and-mattress)
 
-Listed under layoffs and closings. Discount furniture and mattress chain American Freight Furniture and Mattress is going out of business and closing two local Onondaga County stores. The stores are located at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East in Syracuse. The closings are due to "sustained inflation and macroeconomic challenges facing the large durable goods sector."
+Listed under layoffs and closings.
+
+> Discount furniture and mattress chain American Freight Furniture and Mattress is going out of business and closing two local Onondaga County stores. The stores are located at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East in Syracuse. The closings are due to "sustained inflation and macroeconomic challenges facing the large durable goods sector."
 
 ### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-american-freight-furniture-and-mattress)
 
