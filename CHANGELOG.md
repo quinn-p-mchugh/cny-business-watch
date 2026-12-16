@@ -64,7 +64,7 @@
 
 ### Changed
 
-- The full report's links into the searchable table sit under the section they belong to, after "Search and sort these in a table:", instead of in one "Browse the table" line at the top. Projects and construction gets two: "Approved or under construction" and "Proposed or planned". The links to new and updated businesses, under "In 60 seconds", name the earlier report's date ("New since January 22, 2025"), not "the last report". The links are set by `table_views` in `newsletter.toml`.
+- The full report's links into the searchable table sit under the section they belong to, after "Search and sort these in a table:", instead of in one "Browse the table" line at the top. Projects and construction gets two: "Approved or under construction" and "Proposed or planned". The links to new and updated businesses are gone. The links are set by `table_views` in `newsletter.toml`.
 - A filter in a link to the searchable table can name several values joined by `|`, such as `?stage=Proposed|Planned`, and matches any of them. The list shows a choice for just that link ("Proposed or Planned").
 - Shortened quotes and names end with three periods ("...") instead of the single ellipsis character (…). Tests fail if one appears in the report, the newsletter, or a chart page.
 - Business names use straight apostrophes ("Trader Joe's"), as DOL's paragraphs do, everywhere they appear: newsletter, report, company pages, charts, and the CSV. The PDF's headings printed them curly (’). Tests fail if a curly apostrophe appears in the report, the newsletter, or a chart page.

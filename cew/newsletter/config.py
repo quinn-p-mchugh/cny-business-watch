@@ -36,7 +36,7 @@ class TableView:
     """A link to the searchable table, filtered and sorted for one section.
 
     Attributes:
-        label: The link text; "{since}" becomes the previous report's date.
+        label: The link text.
         query: (parameter, value) pairs for the link, from `TABLE_PARAMS`.
             Several values for one filter are joined with "|".
     """
@@ -436,9 +436,6 @@ class Settings:
         changes: "What changed" settings.
         survey: Reader survey link.
         brief_items: Most bullets in "In 60 seconds".
-        brief_views: Links under "In 60 seconds" to the searchable table;
-            in the full report only, and only when there is a report to
-            compare with.
         table_views_label: The words before each line of table links.
         marks: Emoji for each status.
         pitch: Who makes the newsletter, at its top and end and in the site footer.
@@ -473,7 +470,6 @@ class Settings:
     changes: ChangeSettings
     survey: SurveySettings
     brief_items: int
-    brief_views: tuple[TableView, ...]
     table_views_label: str
     marks: StatusMarks
     pitch: PitchSettings
@@ -633,7 +629,6 @@ def load_settings(path: Path) -> Settings:
         changes=ChangeSettings(**raw.get("changes", {})),
         survey=SurveySettings(**raw.get("survey", {})),
         brief_items=raw.get("brief", {}).get("max_items", 5),
-        brief_views=_table_views(raw.get("brief", {}).get("table_views", []), "[brief]"),
         table_views_label=layout.get("table_views_label", "Search and sort these in a table:"),
         marks=_marks(raw.get("status_marks", {})),
         pitch=PitchSettings(**raw.get("pitch", {})),
