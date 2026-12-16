@@ -336,6 +336,25 @@ def test_line_keeps_possessive_in_the_reports_sentence():
     )
 
 
+def test_shortened_quote_links_to_the_full_entry():
+    from cew.models import Entry, Section
+    from cew.newsletter.config import StatusMarks
+    from cew.newsletter.digest import BRIEF_SENTENCE_CHARS, LineStyle, brief_bullet, line
+    from cew.newsletter.select import Item
+
+    first = "Acme has announced a $13 million investment in its Salina plant " + "to make more widgets " * 10 + "."
+    entry = Entry("ACME", "ACME", Section.EXPANSIONS, first + " It will train workers.", town="Salina")
+    link = " [Read DOL's full entry on Acme](acme.html)"
+    item = Item(entry, "new", url="acme.html")
+    assert line(item, (), "2026-11-23").endswith("..." + link)  # cut: the link follows the "..."
+    brief = brief_bullet("Project", item, (), StatusMarks())
+    assert brief.endswith("..." + link) and len(brief.split("\n  > ")[1]) < BRIEF_SENTENCE_CHARS + len(link) + 1
+    whole = Entry("ACME", "ACME", Section.EXPANSIONS, "Acme will train workers.", town="Salina")
+    assert line(Item(whole, "new", url="acme.html"), (), "2026-11-23").endswith("> Acme will train workers.")
+    assert "Read DOL" not in line(Item(entry, "new"), (), "2026-11-23")  # no page, no link
+    assert "Read DOL" not in LineStyle("2026-11-23", full=True).line(item, ())  # the full report quotes it all
+
+
 def test_pay_premium_is_added_not_offered_instead():
     from conftest import make_entry
 

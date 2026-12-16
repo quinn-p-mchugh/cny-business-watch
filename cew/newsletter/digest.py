@@ -243,6 +243,23 @@ def short_sentence(entry: Entry, limit: int = SENTENCE_CHARS) -> str:
     return text[:limit].rsplit(" ", 1)[0].rstrip(",;") + "..."
 
 
+def full_entry_link(item: Item, quote: str) -> str:
+    """A link to the company page after a quote that is not DOL's whole paragraph, or "".
+
+    Args:
+        item: The item; its url is the company page.
+        quote: The quote as shown.
+
+    Returns:
+        " [Read DOL's full entry on Carvana](...)", or "" when the quote is
+        the whole paragraph or there is no page.
+    """
+    whole = readable_text(item.entry.text, item.entry)
+    if not item.url or " ".join(quote.split()) == " ".join(whole.split()):
+        return ""
+    return f" [Read DOL's full entry on {display_name(item.entry.company)}]({item.url})"
+
+
 def next_step(entry: Entry) -> str:
     """A later sentence saying what a project waits on, such as a board review, or "".
 
@@ -344,6 +361,8 @@ class LineStyle:
         """
         e = item.entry
         quote = self.quote(e)
+        if not self.full:
+            quote += full_entry_link(item, quote)
         update = self.updates.text.get(e.key, "") if item.status == "updated" else ""
         parts = [update] if update else []
         figs = figures(e, fields)
@@ -651,6 +670,7 @@ def brief_bullet(
         text = "; ".join(figs)
         parts.append(text[:1].upper() + text[1:] + ".")
     sentence = short_sentence(item.entry, BRIEF_SENTENCE_CHARS)
+    sentence += full_entry_link(item, sentence)
     return _with_quote(f"- **{label}:** {_head(item, marks, show_status)}", parts, sentence)
 
 

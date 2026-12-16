@@ -106,7 +106,7 @@ In words:
 
 ## What the newsletter contains
 
-A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business starts with its name and town in bold, "**Carvana (Cicero)**", then what changed, the figures a reader acts on (pay, jobs, workers affected, dollars), and a date or next step. DOL's own first sentence is quoted directly under it, inside the same bullet.
+A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business starts with its name and town in bold, "**Carvana (Cicero)**", then what changed, the figures a reader acts on (pay, jobs, workers affected, dollars), and a date or next step. DOL's own first sentence is quoted directly under it, inside the same bullet; when that is not the whole paragraph, the quote ends with a link to the business's page, "Read DOL's full entry on Carvana".
 
 1. **How this works:** a short note for new and returning readers on where the list comes from, what New, Updated, and Off the list mean, and that the newsletter is independent of the Department of Labor (`[about]`).
 2. **In 60 seconds:** how many businesses are new, updated, and off the list since the last report, then the top hiring, layoff, and project item and the biggest change, grouped under "🆕 New" and "🔄 Updated" like the sections, each with its figures and a sentence on what it is.

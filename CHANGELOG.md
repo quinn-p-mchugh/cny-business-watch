@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- A quote in the newsletter that is not DOL's whole paragraph ends with a link to the business's page, such as "...and add... [Read DOL's full entry on Anheuser-Busch](...)". Quotes are cut near 220 characters (160 in "In 60 seconds") and show only the first sentence, and nothing said where the rest was. The full report quotes every paragraph whole, so its lines have no link; its "In 60 seconds" bullets do.
 - "Coming up" no longer calls a future date on a business that already opened "opened": Gradiant Corp. opened its office, and spring 2027 is when it reaches 75 employees, so the line now ends "due", as the calendar does. Both use one function, `future_mark` in `cew/newsletter/sections.py`.
 - Names that came out wrong in normal capitalization are corrected in `config/names.toml`: GameStop, McGraw Box Brewing, O'Reilly Auto Parts, sweetFrog, WellNow Urgent Care, Home2 Suites by Hilton, and OHB.
 - The newsletter's "Happened, or old news" line names at most `[changes] max_dropped` businesses (10) and links to the full report for the rest. November 2026 listed 41 names in one paragraph. The full report still lists every one.
