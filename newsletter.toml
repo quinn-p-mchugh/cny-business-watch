@@ -86,6 +86,13 @@ listed = ""
 # "In 60 seconds": what changed since the last report, then the top item
 # of each section below, and the biggest change. The most bullets shown:
 max_items = 5
+# Links under the heading to the searchable table, in the full report on
+# the website only, and only when there is an earlier report to compare
+# with. "{since}" becomes that report's date. See [[audience]] for filters.
+table_views = [
+    { label = "New since {since}", status = "New" },
+    { label = "Updated since {since}", status = "Updated" },
+]
 
 [changes]
 # "Also changed": the changes the sections above don't show. That is
@@ -150,6 +157,8 @@ allowed_names = [
 #   changes    also changed: other updates, and businesses that left the report
 #   promises   coming up: dates in the next few months
 #   charts     the chart(s) chosen below
+# The words before each line of links to the searchable table (table_views).
+table_views_label = "Search and sort these in a table:"
 order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutting", "audience:building", "changes", "promises"]
 
 [charts]
@@ -266,6 +275,13 @@ grace_days = 14
 #   max_new, max_updated, max_listed  the same, for this subsection only
 #   max_age_days  above 0 to leave out items dated more than this many days
 #               before the report
+#
+# table_views lists links under a section's heading to the searchable table,
+# in the full report on the website only. Each has a label and the table's
+# filters: kind, category, county, town, stage, theme, status, pay ("yes"),
+# q (search words), and sort (such as "jobs-desc" or "date-asc"). Values
+# are the words the table shows. A list, such as stage = ["Proposed",
+# "Planned"], matches any of them.
 
 [[audience]]
 id = "hiring"
@@ -280,6 +296,10 @@ sections = ["expansions"]
 fields = ["wage", "jobs_new", "role", "expected"]
 rank_by = "new_jobs"
 recent_only = true
+table_views = [
+    { label = "Hiring, with pay stated", kind = "Opening", pay = "yes" },
+    { label = "Most new jobs", kind = "Opening", sort = "jobs-desc" },
+]
 
 [[audience.group]]
 title = ""
@@ -310,6 +330,7 @@ focus = "which employers are closing or laying people off, how many workers are 
 sections = ["layoffs"]
 fields = ["jobs_lost", "warn", "reason", "expected"]
 rank_by = "workers_affected"
+table_views = [{ label = "Layoffs and closings, newest first", kind = "Closing", sort = "date-desc" }]
 # Layoffs dated more than this many days before the report are left out;
 # the "Past" heading says so.
 past_days = 90
@@ -337,6 +358,10 @@ fields = ["money", "jobs_new", "expected", "next_step"]
 rank_by = "money"
 recent_only = true
 max_new = 6
+table_views = [
+    { label = "Approved or under construction", kind = "Opening", stage = ["Approved", "Under construction", "Opening soon", "Expanding"] },
+    { label = "Proposed or planned", kind = "Opening", stage = ["Proposed", "Planned"] },
+]
 
 [[audience.group]]
 title = "Approved or under construction"
