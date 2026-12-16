@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- A quote in the newsletter that is not DOL's whole paragraph ends with a link to the business's page, such as "...and add... [Read DOL's full entry on Anheuser-Busch](...)". Quotes are cut near 220 characters (160 in "In 60 seconds") and show only the first sentence, and nothing said where the rest was. The full report quotes every paragraph whole, so its lines have no link; its "In 60 seconds" bullets do.
 - "Coming up" no longer calls a future date on a business that already opened "opened": Gradiant Corp. opened its office, and spring 2027 is when it reaches 75 employees, so the line now ends "due", as the calendar does. Both use one function, `future_mark` in `cew/newsletter/sections.py`.
 - Names that came out wrong in normal capitalization are corrected in `config/names.toml`: GameStop, McGraw Box Brewing, O'Reilly Auto Parts, sweetFrog, WellNow Urgent Care, Home2 Suites by Hilton, and OHB.
 - The newsletter's "Happened, or old news" line names at most `[changes] max_dropped` businesses (10) and links to the full report for the rest. November 2026 listed 41 names in one paragraph. The full report still lists every one.
@@ -64,6 +65,8 @@
 
 - The company profiles page (`docs/companies/`) is a searchable, filterable, sortable table instead of a list of names. It has one row per business with its latest entry, the same filters as an edition's table (industry, county, town, and more), a "Latest report" filter (still listed or off the list), and First listed and Last listed columns. What is happening, jobs, pay, and date are left out as news from one report; profiles and report tables keep them, and search still finds words from the entry. The 78 businesses no longer listed could only be found one report at a time before. It reuses the edition table's code (`companies_page` in `cew/table.py`).
 - Both tables say the industry is our best guess from the report's wording, since DOL does not give one.
+- The full report's links into the searchable table sit under the section they belong to, after "Search and sort these in a table:", instead of in one "Browse the table" line at the top. Projects and construction gets two: "Approved or under construction" and "Proposed or planned". The links to new and updated businesses are gone. The links are set by `table_views` in `newsletter.toml`.
+- A filter in a link to the searchable table can name several values joined by `|`, such as `?stage=Proposed|Planned`, and matches any of them. The list shows a choice for just that link ("Proposed or Planned").
 - Shortened quotes and names end with three periods ("...") instead of the single ellipsis character (…). Tests fail if one appears in the report, the newsletter, or a chart page.
 - Business names use straight apostrophes ("Trader Joe's"), as DOL's paragraphs do, everywhere they appear: newsletter, report, company pages, charts, and the CSV. The PDF's headings printed them curly (’). Tests fail if a curly apostrophe appears in the report, the newsletter, or a chart page.
 - The maintainers' "Numbers not recognized" list uses the report's layout: the business and town in bold, then DOL's sentence quoted under it, with the number in bold.

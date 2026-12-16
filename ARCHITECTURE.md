@@ -99,7 +99,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/knowledge.py` | Company histories, profile pages, graph, and `llms.txt` |
 | `cew/newsletter/config.py` | Reads and checks `newsletter.toml` |
 | `cew/newsletter/select.py` | Picks and formats each audience's entries |
-| `cew/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", and "What changed" |
+| `cew/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "What changed", and the full report's links to the filtered table |
 | `cew/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items, with each moved date's old span (`with_move`, using `cew.changes.date_moved`) |
 | `cew/newsletter/sections.py` | Events and coming up, and what a future date marks (`future_mark`, shared with the calendar) |
 | `cew/newsletter/openrouter.py` | Lists free models and calls them |

@@ -18,6 +18,7 @@ from collections import Counter
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
+from urllib.parse import urlencode
 
 from cew.changes import DONE_STAGES, change_text, deltas, is_pending, largest_phrase, word_diff
 from cew.charts import is_recent
@@ -51,7 +52,7 @@ from cew.prose import (
 )
 
 if TYPE_CHECKING:
-    from cew.newsletter.config import Audience, Group, Settings
+    from cew.newsletter.config import Audience, Group, Settings, TableView
     from cew.newsletter.render import NewsletterInput
 
 SENTENCE_CHARS = 220
@@ -242,6 +243,23 @@ def short_sentence(entry: Entry, limit: int = SENTENCE_CHARS) -> str:
     return text[:limit].rsplit(" ", 1)[0].rstrip(",;") + "..."
 
 
+def full_entry_link(item: Item, quote: str) -> str:
+    """A link to the company page after a quote that is not DOL's whole paragraph, or "".
+
+    Args:
+        item: The item; its url is the company page.
+        quote: The quote as shown.
+
+    Returns:
+        " [Read DOL's full entry on Carvana](...)", or "" when the quote is
+        the whole paragraph or there is no page.
+    """
+    whole = readable_text(item.entry.text, item.entry)
+    if not item.url or " ".join(quote.split()) == " ".join(whole.split()):
+        return ""
+    return f" [Read DOL's full entry on {display_name(item.entry.company)}]({item.url})"
+
+
 def next_step(entry: Entry) -> str:
     """A later sentence saying what a project waits on, such as a board review, or "".
 
@@ -343,6 +361,8 @@ class LineStyle:
         """
         e = item.entry
         quote = self.quote(e)
+        if not self.full:
+            quote += full_entry_link(item, quote)
         update = self.updates.text.get(e.key, "") if item.status == "updated" else ""
         parts = [update] if update else []
         figs = figures(e, fields)
@@ -650,6 +670,7 @@ def brief_bullet(
         text = "; ".join(figs)
         parts.append(text[:1].upper() + text[1:] + ".")
     sentence = short_sentence(item.entry, BRIEF_SENTENCE_CHARS)
+    sentence += full_entry_link(item, sentence)
     return _with_quote(f"- **{label}:** {_head(item, marks, show_status)}", parts, sentence)
 
 
@@ -707,6 +728,24 @@ def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) 
             "archive, so these numbers may add up several reports' worth of changes."
         )
     return text
+
+
+def table_views_line(views: tuple[TableView, ...], inp: NewsletterInput, settings: Settings) -> list[str]:
+    """Links under a section heading to the searchable table, filtered for that section.
+
+    Args:
+        views: The section's table views.
+        inp: Newsletter input.
+        settings: Newsletter settings; only the full report has these links.
+
+    Returns:
+        Markdown lines, or none.
+    """
+    if not settings.full or not views:
+        return []
+    table = f"../tables/{inp.edition.edition_id}.html"
+    links = [f"[{v.label}]({table}?{urlencode(v.query)})" for v in views]
+    return [f"**{settings.table_views_label}** " + " | ".join(links), ""]
 
 
 def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[str]:

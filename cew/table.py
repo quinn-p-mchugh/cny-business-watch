@@ -211,7 +211,7 @@ SCRIPT = """
     let shown = 0;
     for (const row of rows) {
       const ok = (!q || (row.textContent + " " + (row.dataset.text || "")).toLowerCase().includes(q))
-        && filters.every(f => !form[f].value || row.dataset[f] === form[f].value)
+        && filters.every(f => !form[f].value || form[f].value.split("|").includes(row.dataset[f]))
         && (!form.pay || !form.pay.checked || row.dataset.pay === "yes");
       row.hidden = !ok;
       if (ok) shown++;
@@ -244,8 +244,18 @@ SCRIPT = """
   const given = new URLSearchParams(location.search);
   if (given.get("q")) form.q.value = given.get("q");
   for (const f of filters) {
-    const v = given.get(f);
-    if (v && Array.from(form[f].options).some(o => o.value === v)) form[f].value = v;
+    if (!given.get(f)) continue;
+    // A link can ask for several values at once ("Approved|Planned"), as the
+    // report's sections do. Values this edition doesn't have are dropped, and
+    // the list gets a choice for the rest, such as "Approved or Planned".
+    const known = Array.from(form[f].options).map(o => o.value);
+    const parts = given.get(f).split("|").filter(p => known.includes(p));
+    const v = parts.join("|");
+    if (parts.length > 1 && !known.includes(v)) {
+      const last = parts.pop();
+      form[f].add(new Option(parts.join(", ") + (parts.length > 1 ? ", or " : " or ") + last, v));
+    }
+    if (v) form[f].value = v;
   }
   if (form.pay) form.pay.checked = given.get("pay") === "yes";
   const wanted = /^(company|kind|stage|category|jobs|date|first|last)-(asc|desc)$/.exec(given.get("sort") || "");
