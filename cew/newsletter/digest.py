@@ -724,8 +724,7 @@ def table_views_line(views: tuple[TableView, ...], inp: NewsletterInput, setting
     if not settings.full or not views:
         return []
     table = f"../tables/{inp.edition.edition_id}.html"
-    since = long_date(inp.previous.edition_date) if inp.previous else ""
-    links = [f"[{fill(v.label, since=since)}]({table}?{urlencode(v.query)})" for v in views]
+    links = [f"[{v.label}]({table}?{urlencode(v.query)})" for v in views]
     return [f"**{settings.table_views_label}** " + " | ".join(links), ""]
 
 
@@ -767,8 +766,7 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     picks = picks[: max(0, settings.brief_items - len(counts))]
     if not picks and not counts:
         return []
-    views = table_views_line(settings.brief_views, inp, settings) if compare else []
-    lines = ["## In 60 seconds", "", *views, *counts]
+    lines = ["## In 60 seconds", "", *counts]
     if not compare:
         return [*lines, *[b for _, b in picks], ""]
     return [*lines, *_by_status(picks, settings.marks), ""]

@@ -86,13 +86,6 @@ listed = ""
 # "In 60 seconds": what changed since the last report, then the top item
 # of each section below, and the biggest change. The most bullets shown:
 max_items = 5
-# Links under the heading to the searchable table, in the full report on
-# the website only, and only when there is an earlier report to compare
-# with. "{since}" becomes that report's date. See [[audience]] for filters.
-table_views = [
-    { label = "New since {since}", status = "New" },
-    { label = "Updated since {since}", status = "Updated" },
-]
 
 [changes]
 # "Also changed": the changes the sections above don't show. That is
