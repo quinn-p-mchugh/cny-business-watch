@@ -133,6 +133,8 @@ def test_companies_table_has_every_business_with_when_it_was_listed():
     assert 'data-noun="businesses"' in page
     assert ">Pay</th>" not in page and 'name="pay"' not in page
     assert 'data-key="date"' not in page and 'data-key="jobs"' not in page
+    assert "What is happening" not in page
+    assert 'data-text="ACME will open a store at 12 Main Street' in acme  # search still finds the entry's words
     assert "form.pay && form.pay.checked" in page  # the script copes without the Pay stated filter
     assert "Industry is our best guess from the report's wording" in page
     assert not {"—", "’", "…"} & set(page)

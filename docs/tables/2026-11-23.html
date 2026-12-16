@@ -189,7 +189,7 @@ Use the column buttons to sort.</caption>
     const q = form.q.value.trim().toLowerCase();
     let shown = 0;
     for (const row of rows) {
-      const ok = (!q || row.textContent.toLowerCase().includes(q))
+      const ok = (!q || (row.textContent + " " + (row.dataset.text || "")).toLowerCase().includes(q))
         && filters.every(f => !form[f].value || row.dataset[f] === form[f].value)
         && (!form.pay || !form.pay.checked || row.dataset.pay === "yes");
       row.hidden = !ok;

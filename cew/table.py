@@ -97,7 +97,7 @@ def row_html(entry: Entry, status: str = "", profile: str = "", listing: Listing
             companies table, "Still listed" or "Off the list"; or "".
         profile: Link to the employer's profile page, or "".
         listing: When the business was first and last listed; adds those
-            two columns in place of Jobs, Pay, and Date. None on an edition's table.
+            two columns in place of What is happening, Jobs, Pay, and Date. None on an edition's table.
 
     Returns:
         The row's HTML.
@@ -122,7 +122,8 @@ def row_html(entry: Entry, status: str = "", profile: str = "", listing: Listing
         "data-status": status,
     }
     if listing:
-        attrs |= {"data-first": listing.first, "data-last": listing.last}
+        # The entry's words, so search still finds them without the "What is happening" column.
+        attrs |= {"data-first": listing.first, "data-last": listing.last, "data-text": readable_text(entry.text, entry)}
     attr_text = " ".join(f'{k}="{e(v)}"' for k, v in attrs.items())
     cells = [
         f'<th scope="row"><a href="{e(profile)}">{e(display_name(entry.company))}</a></th>'
@@ -142,6 +143,7 @@ def row_html(entry: Entry, status: str = "", profile: str = "", listing: Listing
     ]
     if listing:
         del cells[6:9]  # jobs, pay, and date are one report's news, not a directory's
+        del cells[2]  # what is happening: on the profile, a click away
         cells += [f"<td>{e(long_date(listing.first[:10]))}</td>", f"<td>{e(long_date(listing.last[:10]))}</td>"]
     return f"<tr {attr_text}>" + "".join(cells) + "</tr>"
 
@@ -208,7 +210,7 @@ SCRIPT = """
     const q = form.q.value.trim().toLowerCase();
     let shown = 0;
     for (const row of rows) {
-      const ok = (!q || row.textContent.toLowerCase().includes(q))
+      const ok = (!q || (row.textContent + " " + (row.dataset.text || "")).toLowerCase().includes(q))
         && filters.every(f => !form[f].value || row.dataset[f] === form[f].value)
         && (!form.pay || !form.pay.checked || row.dataset.pay === "yes");
       row.hidden = !ok;
@@ -302,11 +304,11 @@ COLUMNS: list[tuple[str, str | None]] = [
 """Every table's columns: heading and sort key (None when the column cannot be sorted)."""
 
 COMPANY_COLUMNS: list[tuple[str, str | None]] = [
-    *(c for c in COLUMNS if c[0] not in ("Jobs (as stated)", "Pay", "Date")),
+    *(c for c in COLUMNS if c[0] not in ("What is happening", "Jobs (as stated)", "Pay", "Date")),
     ("First listed", "first"),
     ("Last listed", "last"),
 ]
-"""The companies table's columns: an edition's, without Jobs, Pay, and Date, which are one report's news."""
+"""The companies table's columns: an edition's, without the entry's news (what is happening, jobs, pay, date)."""
 
 
 @dataclass(frozen=True)
@@ -480,8 +482,9 @@ def companies_page(tracks: list[Track], latest_edition: str) -> str:
         title=COMPANIES_TITLE,
         nav='<a href="../">Back to the home page</a>',
         intro=f"""<p>Every business the reports have listed, {len(shown)} in all, as of the latest report
-({e(latest)}). Each row shows the business's most recent entry. Select a name to see what the reports say
-about it and how that changed from one report to the next. {INDUSTRY_NOTE}</p>""",
+({e(latest)}). Each row shows where the business stood in the last report that listed it.
+Select a name to see what the reports say about it and how that changed from one report to the next.
+{INDUSTRY_NOTE}</p>""",
         status_filter=f'<label>Latest report<select name="status">{_options([STILL_LISTED, OFF_THE_LIST])}'
         "</select></label>",
         caption=f"Every business listed in any report, with its latest entry, as of {latest}.",
