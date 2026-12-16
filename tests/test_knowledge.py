@@ -114,3 +114,40 @@ def test_profile_shows_latest_entry_then_what_changed():
     gone = company_profile(track, "2027-01-20")  # no longer listed: its last update still shows
     assert "December 17, 2026. Later reports no longer list it.*" in gone
     assert "## What changed" in gone
+
+
+def test_companies_table_has_every_business_with_when_it_was_listed():
+    from cew.table import companies_page
+
+    editions = three_editions()
+    page = companies_page(track_companies(editions), editions[-1].edition_id)
+    assert page.count("<tr data-kind=") == 2
+    assert '<th scope="row"><a href="acme.html">Acme Inc</a></th>' in page
+    acme = page[page.index('data-company="Acme Inc"') :].split("</tr>")[0]
+    assert 'data-status="Off the list"' in acme
+    assert 'data-first="2026-11-23" data-last="2026-12-17"' in acme
+    assert "<td>November 23, 2026</td><td>December 17, 2026</td>" in acme
+    assert 'data-status="Still listed"' in page.split('data-company="Beta"')[1].split("</tr>")[0]
+    for name in ("town", "county", "category", "status"):
+        assert f'name="{name}"' in page
+    assert 'data-key="first">First listed' in page and 'data-key="last">Last listed' in page
+    assert 'data-noun="businesses"' in page
+    assert ">Pay</th>" not in page and 'name="pay"' not in page
+    assert 'data-key="date"' not in page and 'data-key="jobs"' not in page
+    assert "What is happening" not in page
+    assert 'data-text="ACME will open a store at 12 Main Street' in acme  # search still finds the entry's words
+    assert "form.pay && form.pay.checked" in page  # the script copes without the Pay stated filter
+    assert "Industry is our best guess from the report's wording" in page
+    assert not {"—", "’", "…"} & set(page)
+
+
+def test_site_serves_the_companies_table_not_the_plain_list(tmp_path):
+    from cew.site import write_config
+    from cew.table import write_companies_table
+
+    editions = three_editions()
+    path = write_companies_table(tmp_path, track_companies(editions), editions[-1].edition_id, "<footer>f</footer>")
+    assert path == tmp_path / "companies" / "index.html"
+    assert "<footer>f</footer>\n</main>" in path.read_text()
+    write_config(tmp_path)
+    assert "exclude:\n  - companies/index.md\n" in (tmp_path / "_config.yml").read_text()

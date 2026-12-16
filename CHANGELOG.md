@@ -64,6 +64,8 @@
 
 ### Changed
 
+- The company profiles page (`docs/companies/`) is a searchable, filterable, sortable table instead of a list of names. It has one row per business with its latest entry, the same filters as an edition's table (industry, county, town, and more), a "Latest report" filter (still listed or off the list), and First listed and Last listed columns. What is happening, jobs, pay, and date are left out as news from one report; profiles and report tables keep them, and search still finds words from the entry. The 78 businesses no longer listed could only be found one report at a time before. It reuses the edition table's code (`companies_page` in `cew/table.py`).
+- Both tables say the industry is our best guess from the report's wording, since DOL does not give one.
 - The full report's links into the searchable table sit under the section they belong to, after "Search and sort these in a table:", instead of in one "Browse the table" line at the top. Projects and construction gets two: "Approved or under construction" and "Proposed or planned". The links to new and updated businesses are gone. The links are set by `table_views` in `newsletter.toml`.
 - A filter in a link to the searchable table can name several values joined by `|`, such as `?stage=Proposed|Planned`, and matches any of them. The list shows a choice for just that link ("Proposed or Planned").
 - Shortened quotes and names end with three periods ("...") instead of the single ellipsis character (…). Tests fail if one appears in the report, the newsletter, or a chart page.

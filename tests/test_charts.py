@@ -132,6 +132,7 @@ def test_table_page(nov2026):
     page = table_page(nov2026, "../editions/2026-11-23.html")
     assert page.count("<tr data-kind=") == 104
     assert '<label>Industry<select name="category">' in page
+    assert '<th scope="col">Pay</th>' in page and 'data-key="date">Date' in page and 'name="pay"' in page
     assert 'role="status" aria-live="polite"' in page
     assert '<th scope="row">TTM Technologies</th>' in page
     assert "<script src" not in page and "<link" not in page  # self-contained
