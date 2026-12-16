@@ -62,6 +62,8 @@
 
 ### Changed
 
+- The company profiles page (`docs/companies/`) is a searchable, filterable, sortable table instead of a list of names. It has one row per business with its latest entry, the same filters as an edition's table (industry, county, town, and more), a "Latest report" filter (still listed or off the list), and First listed and Last listed columns. The 78 businesses no longer listed could only be found one report at a time before. It reuses the edition table's code (`companies_page` in `cew/table.py`).
+- Both tables say the industry is our best guess from the report's wording, since DOL does not give one.
 - Shortened quotes and names end with three periods ("...") instead of the single ellipsis character (…). Tests fail if one appears in the report, the newsletter, or a chart page.
 - Business names use straight apostrophes ("Trader Joe's"), as DOL's paragraphs do, everywhere they appear: newsletter, report, company pages, charts, and the CSV. The PDF's headings printed them curly (’). Tests fail if a curly apostrophe appears in the report, the newsletter, or a chart page.
 - The maintainers' "Numbers not recognized" list uses the report's layout: the business and town in bold, then DOL's sentence quoted under it, with the number in bold.

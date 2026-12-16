@@ -52,7 +52,7 @@ from cew.parse import NotTheReportError, parse_pdf
 from cew.report import maintainer_notes
 from cew.site import SiteInfo, footer_html, write_layout, write_site
 from cew.stats import one_line_summary
-from cew.table import table_link, write_table
+from cew.table import table_link, write_companies_table, write_table
 
 DEFAULT_REPO = "quinn-p-mchugh/cny-employer-watch"
 """Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
@@ -387,7 +387,9 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         return
     write_history_csv(build_history(editions), paths.root / "docs" / "data" / "entries.csv")
     settings = load_settings(paths.root / "newsletter.toml")
-    slugs = profile_slugs(write_knowledge(paths.root, site, editions))
+    tracks = write_knowledge(paths.root, site, editions)
+    write_companies_table(paths.root / "docs", tracks, editions[-1].edition_id, footer_html(settings.pitch.site))
+    slugs = profile_slugs(tracks)
     reports, summaries, extras = {}, {}, {}
     for i, ed in enumerate(editions):
         reports[ed.edition_id], summaries[ed.edition_id], extras[ed.edition_id] = build_edition(

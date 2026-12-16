@@ -10,16 +10,40 @@ result count. Without JavaScript the full table still shows.
 from __future__ import annotations
 
 import html
+from dataclasses import dataclass
 from pathlib import Path
 
 from cew.charts import jobs_added, jobs_lost
 from cew.compare import Comparison
 from cew.events import stage_label
+from cew.knowledge import Track
 from cew.models import Edition, Entry, Section
 from cew.newsletter.select import context_sentence, named_roles
-from cew.prose import display_name, readable_text
+from cew.prose import display_name, long_date, readable_text
 
 PAGE_TITLE = "Every business"
+
+COMPANIES_TITLE = "Company profiles"
+"""Title of the table of every business across all reports (`docs/companies/index.html`)."""
+
+INDUSTRY_NOTE = "Industry is our best guess from the report's wording; DOL does not give one."
+"""Said on every table, since the Industry column and filter are ours, not DOL's."""
+
+STILL_LISTED, OFF_THE_LIST = "Still listed", "Off the list"
+"""Values of the companies table's "Latest report" filter."""
+
+
+@dataclass(frozen=True)
+class Listing:
+    """When a business was first and last listed, for the companies table.
+
+    Attributes:
+        first: Id of the first edition that listed it.
+        last: Id of the last edition that listed it.
+    """
+
+    first: str
+    last: str
 
 
 def _when(entry: Entry) -> tuple[str, str]:
@@ -64,13 +88,16 @@ def reason_theme_label(entry: Entry) -> str:
     return entry.reason_theme or ("Other reason" if entry.reason else "")
 
 
-def row_html(entry: Entry, status: str = "", profile: str = "") -> str:
+def row_html(entry: Entry, status: str = "", profile: str = "", listing: Listing | None = None) -> str:
     """One table row, with data attributes for filtering and sorting.
 
     Args:
         entry: An entry.
-        status: "New", "Updated", or "Listed" since the last edition, or "".
+        status: "New", "Updated", or "Listed" since the last edition; on the
+            companies table, "Still listed" or "Off the list"; or "".
         profile: Link to the employer's profile page, or "".
+        listing: When the business was first and last listed; adds those
+            two columns. None on an edition's table.
 
     Returns:
         The row's HTML.
@@ -94,6 +121,8 @@ def row_html(entry: Entry, status: str = "", profile: str = "") -> str:
         "data-theme": reason_theme_label(entry),
         "data-status": status,
     }
+    if listing:
+        attrs |= {"data-first": listing.first, "data-last": listing.last}
     attr_text = " ".join(f'{k}="{e(v)}"' for k, v in attrs.items())
     cells = [
         f'<th scope="row"><a href="{e(profile)}">{e(display_name(entry.company))}</a></th>'
@@ -111,6 +140,8 @@ def row_html(entry: Entry, status: str = "", profile: str = "") -> str:
         f"<td>{e(pay)}</td>",
         f"<td>{e(date_text)}</td>",
     ]
+    if listing:
+        cells += [f"<td>{e(long_date(listing.first[:10]))}</td>", f"<td>{e(long_date(listing.last[:10]))}</td>"]
     return f"<tr {attr_text}>" + "".join(cells) + "</tr>"
 
 
@@ -182,7 +213,7 @@ SCRIPT = """
       row.hidden = !ok;
       if (ok) shown++;
     }
-    count.textContent = shown + " of " + rows.length + " entries shown";
+    count.textContent = shown + " of " + rows.length + " " + count.dataset.noun + " shown";
     const params = new URLSearchParams();
     if (form.q.value.trim()) params.set("q", form.q.value.trim());
     for (const f of filters) if (form[f].value) params.set(f, form[f].value);
@@ -214,7 +245,7 @@ SCRIPT = """
     if (v && Array.from(form[f].options).some(o => o.value === v)) form[f].value = v;
   }
   form.pay.checked = given.get("pay") === "yes";
-  const wanted = /^(company|kind|stage|category|jobs|date)-(asc|desc)$/.exec(given.get("sort") || "");
+  const wanted = /^(company|kind|stage|category|jobs|date|first|last)-(asc|desc)$/.exec(given.get("sort") || "");
   if (wanted) sortBy(wanted[1], wanted[2] === "asc");
   form.addEventListener("input", apply);
   form.addEventListener("submit", e => e.preventDefault());
@@ -263,64 +294,53 @@ def entry_statuses(edition: Edition, comparison: Comparison | None) -> dict[str,
     return {e.key: "New" if e.key in added else "Updated" if e.key in changed else "Listed" for e in edition.entries}
 
 
-def table_page(
-    edition: Edition, back_link: str, comparison: Comparison | None = None, profiles: dict[str, str] | None = None
-) -> str:
-    """Build the page.
+COLUMNS: list[tuple[str, str | None]] = [
+    ("Employer", "company"), ("Type", "kind"), ("What is happening", None), ("Stage", "stage"),
+    ("Industry", "category"), ("Place", None), ("Jobs (as stated)", "jobs"), ("Pay", None), ("Date", "date"),
+]  # fmt: skip
+"""Every table's columns: heading and sort key (None when the column cannot be sorted)."""
+
+LISTING_COLUMNS: list[tuple[str, str | None]] = [("First listed", "first"), ("Last listed", "last")]
+"""Columns the companies table adds."""
+
+
+@dataclass(frozen=True)
+class Page:
+    """The parts of a table page that differ between tables.
+
+    Attributes:
+        title: Page title and heading.
+        nav: HTML links above the heading.
+        intro: HTML paragraph under the heading.
+        status_filter: HTML for an extra filter, or "".
+        caption: The table's caption text.
+        noun: What a row is, plural, for the result count ("entries").
+    """
+
+    title: str
+    nav: str
+    intro: str
+    status_filter: str
+    caption: str
+    noun: str
+
+
+def _filters(entries: list[Entry], status_filter: str) -> str:
+    """The filter form's fields, with choices drawn from the entries shown.
 
     Args:
-        edition: The edition.
-        back_link: Relative link to the edition's report page.
-        comparison: The edition compared with the previous one, for the status filter.
-        profiles: Entry key to company profile slug, for links on employer names.
+        entries: The table's entries.
+        status_filter: HTML for an extra filter, or "".
 
     Returns:
-        A complete HTML document.
+        HTML for the form's contents.
     """
-    profiles = profiles or {}
-    statuses = entry_statuses(edition, comparison)
-    entries = [e for e in edition.entries if e.section is not Section.LABOR_DISPUTES]
     towns = sorted({e.town for e in entries if e.town})
     themes = sorted({reason_theme_label(e) for e in entries if reason_theme_label(e)})
-    status_filter = (
-        f'<label>Since last edition<select name="status">{_options(["New", "Updated", "Listed"])}</select></label>'
-        if statuses
-        else ""
-    )
     cats = sorted({e.category for e in entries if e.category})
     counties = sorted({e.county or "Not stated" for e in entries})
     stages = sorted({stage_label(e.stage) for e in entries if e.stage})
-    headers = "".join(
-        _sort_header(label, key)
-        for label, key in [
-            ("Employer", "company"), ("Type", "kind"), ("What is happening", None), ("Stage", "stage"),
-            ("Industry", "category"), ("Place", None), ("Jobs (as stated)", "jobs"), ("Pay", None), ("Date", "date"),
-        ]
-    )  # fmt: skip
-    rows = "\n".join(
-        row_html(e, statuses.get(e.key, ""), f"../companies/{profiles[e.key]}.html" if e.key in profiles else "")
-        for e in entries
-    )
-    title = f"{PAGE_TITLE} in the {edition.edition_month} report"
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>
-<style>{STYLE}</style>
-</head>
-<body>
-<main>
-<p><a href="{html.escape(back_link)}#charts">Back to the charts</a> ·
-<a href="{html.escape(back_link)}">{html.escape(edition.edition_month)} report</a> ·
-<a href="../companies/">All company profiles</a></p>
-<h1>{html.escape(title)}</h1>
-<p>Every opening and closing in NYS DOL's report updated {html.escape(edition.edition_date)}.
-Search, filter, and sort to find the employers that matter to you. Figures are as the report states them;
-many entries give none.</p>
-<form id="filters" role="search" aria-label="Filter entries">
-<label>Search<input type="search" name="q" placeholder="Name, town, words in the entry"></label>
+    return f"""<label>Search<input type="search" name="q" placeholder="Name, town, words in the entry"></label>
 <label>Type<select name="kind">{_options(["Opening", "Closing"])}</select></label>
 <label>Industry<select name="category">{_options(cats)}</select></label>
 <label>County<select name="county">{_options(counties)}</select></label>
@@ -329,12 +349,43 @@ many entries give none.</p>
 <label>Reason given<select name="theme">{_options(themes)}</select></label>
 {status_filter}
 <label class="check"><input type="checkbox" name="pay"> Pay stated</label>
-<button type="reset">Clear filters</button>
+<button type="reset">Clear filters</button>"""
+
+
+def _page_html(page: Page, entries: list[Entry], columns: list[tuple[str, str | None]], rows: str) -> str:
+    """A complete, self-contained table page.
+
+    Args:
+        page: The parts that differ between tables.
+        entries: The entries in the rows, for the filters' choices.
+        columns: Column headings and sort keys.
+        rows: The rows' HTML.
+
+    Returns:
+        A complete HTML document.
+    """
+    e = html.escape
+    headers = "".join(_sort_header(label, key) for label, key in columns)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(page.title)}</title>
+<style>{STYLE}</style>
+</head>
+<body>
+<main>
+<p>{page.nav}</p>
+<h1>{e(page.title)}</h1>
+{page.intro}
+<form id="filters" role="search" aria-label="Filter {e(page.noun)}">
+{_filters(entries, page.status_filter)}
 </form>
-<p id="count" role="status" aria-live="polite">{len(entries)} entries</p>
+<p id="count" role="status" aria-live="polite" data-noun="{e(page.noun)}">{len(entries)} {e(page.noun)}</p>
 <div class="wrap" role="region" aria-labelledby="caption" tabindex="0">
 <table>
-<caption id="caption">Entries in the {html.escape(edition.edition_month)} edition.
+<caption id="caption">{e(page.caption)}
 Use the column buttons to sort.</caption>
 <thead><tr>{headers}</tr></thead>
 <tbody>
@@ -347,6 +398,122 @@ Use the column buttons to sort.</caption>
 </body>
 </html>
 """
+
+
+def table_page(
+    edition: Edition, back_link: str, comparison: Comparison | None = None, profiles: dict[str, str] | None = None
+) -> str:
+    """Build an edition's table page.
+
+    Args:
+        edition: The edition.
+        back_link: Relative link to the edition's report page.
+        comparison: The edition compared with the previous one, for the status filter.
+        profiles: Entry key to company profile slug, for links on employer names.
+
+    Returns:
+        A complete HTML document.
+    """
+    e = html.escape
+    profiles = profiles or {}
+    statuses = entry_statuses(edition, comparison)
+    entries = [x for x in edition.entries if x.section is not Section.LABOR_DISPUTES]
+    status_filter = (
+        f'<label>Since last edition<select name="status">{_options(["New", "Updated", "Listed"])}</select></label>'
+        if statuses
+        else ""
+    )
+    rows = "\n".join(
+        row_html(x, statuses.get(x.key, ""), f"../companies/{profiles[x.key]}.html" if x.key in profiles else "")
+        for x in entries
+    )
+    page = Page(
+        title=f"{PAGE_TITLE} in the {edition.edition_month} report",
+        nav=f"""<a href="{e(back_link)}#charts">Back to the charts</a> ·
+<a href="{e(back_link)}">{e(edition.edition_month)} report</a> ·
+<a href="../companies/">All company profiles</a>""",
+        intro=f"""<p>Every opening and closing in NYS DOL's report updated {e(edition.edition_date)}.
+Search, filter, and sort to find the employers that matter to you. Figures are as the report states them;
+many entries give none. {INDUSTRY_NOTE}</p>""",
+        status_filter=status_filter,
+        caption=f"Entries in the {edition.edition_month} edition.",
+        noun="entries",
+    )
+    return _page_html(page, entries, COLUMNS, rows)
+
+
+def companies_page(tracks: list[Track], latest_edition: str) -> str:
+    """Build the table of every business the reports have listed, one row per business.
+
+    Each row shows the business's latest entry, with when it was first and
+    last listed. Labor disputes are left out, as on an edition's table.
+
+    Args:
+        tracks: Company tracks.
+        latest_edition: Id of the newest edition.
+
+    Returns:
+        A complete HTML document.
+    """
+    e = html.escape
+    shown = sorted(
+        (t for t in tracks if t.latest.section is not Section.LABOR_DISPUTES),
+        key=lambda t: display_name(t.latest.company).lower(),
+    )
+    rows = "\n".join(
+        row_html(
+            t.latest,
+            STILL_LISTED if t.last_seen == latest_edition else OFF_THE_LIST,
+            f"{t.slug}.html",
+            Listing(t.first_seen, t.last_seen),
+        )
+        for t in shown
+    )
+    latest = long_date(latest_edition[:10])
+    page = Page(
+        title=COMPANIES_TITLE,
+        nav='<a href="../">Back to the home page</a>',
+        intro=f"""<p>Every business the reports have listed, {len(shown)} in all, as of the latest report
+({e(latest)}). Each row shows the business's most recent entry. Select a name to see what the reports say
+about it and how that changed from one report to the next. Figures are as the report states them;
+many entries give none. {INDUSTRY_NOTE}</p>""",
+        status_filter=f'<label>Latest report<select name="status">{_options([STILL_LISTED, OFF_THE_LIST])}'
+        "</select></label>",
+        caption=f"Every business listed in any report, with its latest entry, as of {latest}.",
+        noun="businesses",
+    )
+    return _page_html(page, [t.latest for t in shown], COLUMNS + LISTING_COLUMNS, rows)
+
+
+def _with_footer(page: str, footer: str) -> str:
+    """Add the site footer to a table page.
+
+    Args:
+        page: The page's HTML.
+        footer: HTML for the end of the page, or "".
+
+    Returns:
+        The page with the footer.
+    """
+    return page.replace("</main>", f"{footer}\n</main>", 1) if footer else page
+
+
+def write_companies_table(docs: Path, tracks: list[Track], latest_edition: str, footer: str = "") -> Path:
+    """Write the companies table as the company profiles' index page.
+
+    Args:
+        docs: The `docs/` folder.
+        tracks: Company tracks.
+        latest_edition: Id of the newest edition.
+        footer: HTML added at the end of the page, such as the site footer.
+
+    Returns:
+        The page's path.
+    """
+    path = docs / "companies" / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(_with_footer(companies_page(tracks, latest_edition), footer), encoding="utf-8")
+    return path
 
 
 def table_link(edition_id: str) -> str:
@@ -384,7 +551,5 @@ def write_table(
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{edition.edition_id}.html"
     page = table_page(edition, f"../editions/{edition.edition_id}.html", comparison, profiles)
-    if footer:
-        page = page.replace("</main>", f"{footer}\n</main>", 1)
-    path.write_text(page, encoding="utf-8")
+    path.write_text(_with_footer(page, footer), encoding="utf-8")
     return path

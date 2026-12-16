@@ -95,7 +95,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/history.py` | `docs/data/entries.csv` across all editions |
 | `cew/site.py` | GitHub Pages home page and RSS feed |
 | `cew/charts.py` | Accessible charts with drill-down links: PNG and interactive HTML |
-| `cew/table.py` | Searchable, sortable table of every entry |
+| `cew/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
 | `cew/knowledge.py` | Company histories, profile pages, graph, and `llms.txt` |
 | `cew/newsletter/config.py` | Reads and checks `newsletter.toml` |
 | `cew/newsletter/select.py` | Picks and formats each audience's entries |
