@@ -131,6 +131,9 @@ def test_companies_table_has_every_business_with_when_it_was_listed():
         assert f'name="{name}"' in page
     assert 'data-key="first">First listed' in page and 'data-key="last">Last listed' in page
     assert 'data-noun="businesses"' in page
+    assert ">Pay</th>" not in page and 'name="pay"' not in page
+    assert 'data-key="date"' not in page and 'data-key="jobs"' not in page
+    assert "form.pay && form.pay.checked" in page  # the script copes without the Pay stated filter
     assert "Industry is our best guess from the report's wording" in page
     assert not {"—", "’", "…"} & set(page)
 

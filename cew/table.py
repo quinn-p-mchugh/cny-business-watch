@@ -97,7 +97,7 @@ def row_html(entry: Entry, status: str = "", profile: str = "", listing: Listing
             companies table, "Still listed" or "Off the list"; or "".
         profile: Link to the employer's profile page, or "".
         listing: When the business was first and last listed; adds those
-            two columns. None on an edition's table.
+            two columns in place of Jobs, Pay, and Date. None on an edition's table.
 
     Returns:
         The row's HTML.
@@ -141,6 +141,7 @@ def row_html(entry: Entry, status: str = "", profile: str = "", listing: Listing
         f"<td>{e(date_text)}</td>",
     ]
     if listing:
+        del cells[6:9]  # jobs, pay, and date are one report's news, not a directory's
         cells += [f"<td>{e(long_date(listing.first[:10]))}</td>", f"<td>{e(long_date(listing.last[:10]))}</td>"]
     return f"<tr {attr_text}>" + "".join(cells) + "</tr>"
 
@@ -209,7 +210,7 @@ SCRIPT = """
     for (const row of rows) {
       const ok = (!q || row.textContent.toLowerCase().includes(q))
         && filters.every(f => !form[f].value || row.dataset[f] === form[f].value)
-        && (!form.pay.checked || row.dataset.pay === "yes");
+        && (!form.pay || !form.pay.checked || row.dataset.pay === "yes");
       row.hidden = !ok;
       if (ok) shown++;
     }
@@ -217,7 +218,7 @@ SCRIPT = """
     const params = new URLSearchParams();
     if (form.q.value.trim()) params.set("q", form.q.value.trim());
     for (const f of filters) if (form[f].value) params.set(f, form[f].value);
-    if (form.pay.checked) params.set("pay", "yes");
+    if (form.pay && form.pay.checked) params.set("pay", "yes");
     if (sort) params.set("sort", sort);
     const query = params.toString();
     history.replaceState(null, "", query ? "?" + query : location.pathname);
@@ -244,7 +245,7 @@ SCRIPT = """
     const v = given.get(f);
     if (v && Array.from(form[f].options).some(o => o.value === v)) form[f].value = v;
   }
-  form.pay.checked = given.get("pay") === "yes";
+  if (form.pay) form.pay.checked = given.get("pay") === "yes";
   const wanted = /^(company|kind|stage|category|jobs|date|first|last)-(asc|desc)$/.exec(given.get("sort") || "");
   if (wanted) sortBy(wanted[1], wanted[2] === "asc");
   form.addEventListener("input", apply);
@@ -300,8 +301,12 @@ COLUMNS: list[tuple[str, str | None]] = [
 ]  # fmt: skip
 """Every table's columns: heading and sort key (None when the column cannot be sorted)."""
 
-LISTING_COLUMNS: list[tuple[str, str | None]] = [("First listed", "first"), ("Last listed", "last")]
-"""Columns the companies table adds."""
+COMPANY_COLUMNS: list[tuple[str, str | None]] = [
+    *(c for c in COLUMNS if c[0] not in ("Jobs (as stated)", "Pay", "Date")),
+    ("First listed", "first"),
+    ("Last listed", "last"),
+]
+"""The companies table's columns: an edition's, without Jobs, Pay, and Date, which are one report's news."""
 
 
 @dataclass(frozen=True)
@@ -325,12 +330,13 @@ class Page:
     noun: str
 
 
-def _filters(entries: list[Entry], status_filter: str) -> str:
+def _filters(entries: list[Entry], status_filter: str, pay: bool) -> str:
     """The filter form's fields, with choices drawn from the entries shown.
 
     Args:
         entries: The table's entries.
         status_filter: HTML for an extra filter, or "".
+        pay: Whether to offer the "Pay stated" filter.
 
     Returns:
         HTML for the form's contents.
@@ -340,6 +346,7 @@ def _filters(entries: list[Entry], status_filter: str) -> str:
     cats = sorted({e.category for e in entries if e.category})
     counties = sorted({e.county or "Not stated" for e in entries})
     stages = sorted({stage_label(e.stage) for e in entries if e.stage})
+    pay_filter = '<label class="check"><input type="checkbox" name="pay"> Pay stated</label>\n' if pay else ""
     return f"""<label>Search<input type="search" name="q" placeholder="Name, town, words in the entry"></label>
 <label>Type<select name="kind">{_options(["Opening", "Closing"])}</select></label>
 <label>Industry<select name="category">{_options(cats)}</select></label>
@@ -348,8 +355,7 @@ def _filters(entries: list[Entry], status_filter: str) -> str:
 <label>Stage<select name="stage">{_options(stages)}</select></label>
 <label>Reason given<select name="theme">{_options(themes)}</select></label>
 {status_filter}
-<label class="check"><input type="checkbox" name="pay"> Pay stated</label>
-<button type="reset">Clear filters</button>"""
+{pay_filter}<button type="reset">Clear filters</button>"""
 
 
 def _page_html(page: Page, entries: list[Entry], columns: list[tuple[str, str | None]], rows: str) -> str:
@@ -380,7 +386,7 @@ def _page_html(page: Page, entries: list[Entry], columns: list[tuple[str, str | 
 <h1>{e(page.title)}</h1>
 {page.intro}
 <form id="filters" role="search" aria-label="Filter {e(page.noun)}">
-{_filters(entries, page.status_filter)}
+{_filters(entries, page.status_filter, any(label == "Pay" for label, _ in columns))}
 </form>
 <p id="count" role="status" aria-live="polite" data-noun="{e(page.noun)}">{len(entries)} {e(page.noun)}</p>
 <div class="wrap" role="region" aria-labelledby="caption" tabindex="0">
@@ -475,14 +481,13 @@ def companies_page(tracks: list[Track], latest_edition: str) -> str:
         nav='<a href="../">Back to the home page</a>',
         intro=f"""<p>Every business the reports have listed, {len(shown)} in all, as of the latest report
 ({e(latest)}). Each row shows the business's most recent entry. Select a name to see what the reports say
-about it and how that changed from one report to the next. Figures are as the report states them;
-many entries give none. {INDUSTRY_NOTE}</p>""",
+about it and how that changed from one report to the next. {INDUSTRY_NOTE}</p>""",
         status_filter=f'<label>Latest report<select name="status">{_options([STILL_LISTED, OFF_THE_LIST])}'
         "</select></label>",
         caption=f"Every business listed in any report, with its latest entry, as of {latest}.",
         noun="businesses",
     )
-    return _page_html(page, [t.latest for t in shown], COLUMNS + LISTING_COLUMNS, rows)
+    return _page_html(page, [t.latest for t in shown], COMPANY_COLUMNS, rows)
 
 
 def _with_footer(page: str, footer: str) -> str:

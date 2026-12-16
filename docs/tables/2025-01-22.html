@@ -196,7 +196,7 @@ Use the column buttons to sort.</caption>
     for (const row of rows) {
       const ok = (!q || row.textContent.toLowerCase().includes(q))
         && filters.every(f => !form[f].value || row.dataset[f] === form[f].value)
-        && (!form.pay.checked || row.dataset.pay === "yes");
+        && (!form.pay || !form.pay.checked || row.dataset.pay === "yes");
       row.hidden = !ok;
       if (ok) shown++;
     }
@@ -204,7 +204,7 @@ Use the column buttons to sort.</caption>
     const params = new URLSearchParams();
     if (form.q.value.trim()) params.set("q", form.q.value.trim());
     for (const f of filters) if (form[f].value) params.set(f, form[f].value);
-    if (form.pay.checked) params.set("pay", "yes");
+    if (form.pay && form.pay.checked) params.set("pay", "yes");
     if (sort) params.set("sort", sort);
     const query = params.toString();
     history.replaceState(null, "", query ? "?" + query : location.pathname);
@@ -231,7 +231,7 @@ Use the column buttons to sort.</caption>
     const v = given.get(f);
     if (v && Array.from(form[f].options).some(o => o.value === v)) form[f].value = v;
   }
-  form.pay.checked = given.get("pay") === "yes";
+  if (form.pay) form.pay.checked = given.get("pay") === "yes";
   const wanted = /^(company|kind|stage|category|jobs|date|first|last)-(asc|desc)$/.exec(given.get("sort") || "");
   if (wanted) sortBy(wanted[1], wanted[2] === "asc");
   form.addEventListener("input", apply);
