@@ -31,6 +31,10 @@ def test_bad_settings_are_rejected(tmp_path):
     (tmp_path / "newsletter.toml").write_text(text)
     with pytest.raises(ConfigError, match="nonsense"):
         load_settings(tmp_path / "newsletter.toml")
+    text = (ROOT / "newsletter.toml").read_text().replace('kind = "Closing", sort', 'kind = "Closing", colour', 1)
+    (tmp_path / "newsletter.toml").write_text(text)
+    with pytest.raises(ConfigError, match="colour"):
+        load_settings(tmp_path / "newsletter.toml")
 
 
 MODELS = [
@@ -595,11 +599,12 @@ def test_cut_updates_are_not_counted_when_also_changed_lists_them():
     assert _limited(items, caps, no_changes)[1] == 3
 
 
-def test_report_order_contents_and_browse_links(nov2026, monkeypatch):
+def test_report_order_contents_and_table_views(nov2026, monkeypatch):
     from dataclasses import replace
 
     from cew.newsletter.config import full_report_settings
-    from cew.newsletter.render import browse_links, render_report, report_order, with_contents
+    from cew.newsletter.digest import table_views_line
+    from cew.newsletter.render import render_report, report_order, with_contents
 
     full = full_report_settings(SETTINGS)
     order = report_order(full)
@@ -608,13 +613,19 @@ def test_report_order_contents_and_browse_links(nov2026, monkeypatch):
     lines = ["intro", "## One", "## Two, too", "## Three"]
     assert with_contents(lines)[1] == "**On this page:** [One](#one) | [Two, too](#two-too) | [Three](#three)"
     inp = newsletter_input(nov2026)
-    assert browse_links(inp, SETTINGS) == []
-    assert "../tables/2026-11-23.html?kind=Opening&pay=yes" in browse_links(inp, full)[0]
+    hiring, building = (next(a for a in full.audiences if a.id == i) for i in ("hiring", "building"))
+    assert table_views_line(hiring.table_views, inp, SETTINGS) == []  # the newsletter has no table links
+    assert "](../tables/2026-11-23.html?kind=Opening&pay=yes)" in table_views_line(hiring.table_views, inp, full)[0]
+    # Several stages are joined with "|" (encoded), which the table reads as "any of these".
+    assert "stage=Proposed%7CPlanned)" in table_views_line(building.table_views, inp, full)[0]
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     report = render_report(inp, SETTINGS)
     for entry in nov2026.entries:  # every entry, exactly once
         assert report.count(f'<span id="{entry_anchor(entry)}"></span>') == 1
     assert "## Everything else in this report" in report
+    assert "Browse the table" not in report
+    projects = report[report.index("## Projects and construction") :]
+    assert projects.split("\n")[4].startswith("**Search and sort these in a table:** [Approved or under construction]")
 
 
 def test_gap_warning_names_the_dates():

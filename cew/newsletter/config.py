@@ -27,6 +27,49 @@ class ConfigError(ValueError):
 
 WHEN_VALUES = frozenset({"", "upcoming", "past"})
 
+TABLE_PARAMS = frozenset({"q", "kind", "category", "county", "town", "stage", "theme", "status", "pay", "sort"})
+"""Filters and sort the searchable table reads from its link (`cew/table.py`)."""
+
+
+@dataclass(frozen=True)
+class TableView:
+    """A link to the searchable table, filtered and sorted for one section.
+
+    Attributes:
+        label: The link text; "{since}" becomes the previous report's date.
+        query: (parameter, value) pairs for the link, from `TABLE_PARAMS`.
+            Several values for one filter are joined with "|".
+    """
+
+    label: str
+    query: tuple[tuple[str, str], ...] = ()
+
+
+def _table_views(raw: list[dict], where: str) -> tuple[TableView, ...]:
+    """Build and check a list of table views.
+
+    Args:
+        raw: `table_views` from `newsletter.toml`: tables with a `label` and
+            filters, each a string or a list of strings.
+        where: Where the list is, for error messages.
+
+    Returns:
+        The views.
+
+    Raises:
+        ConfigError: If a view has no label or an unknown filter.
+    """
+    views = []
+    for view in raw:
+        filters = {k: v for k, v in view.items() if k != "label"}
+        label = view.get("label", "")
+        unknown = set(filters) - TABLE_PARAMS
+        if not label or unknown:
+            raise ConfigError(f"{where} table_views: each needs a label; unknown filters {sorted(unknown)}.")
+        query = tuple((k, "|".join(v) if isinstance(v, list) else str(v)) for k, v in filters.items())
+        views.append(TableView(label, query))
+    return tuple(views)
+
 
 @dataclass(frozen=True)
 class Group:
@@ -207,6 +250,8 @@ class Audience:
             empty uses the title.
         calendar_label: This section's row title on the calendar; empty
             uses the title.
+        table_views: Links under the heading to the searchable table,
+            filtered for this section; in the full report only.
     """
 
     id: str
@@ -231,6 +276,7 @@ class Audience:
     note: str = ""
     brief_label: str = ""
     calendar_label: str = ""
+    table_views: tuple[TableView, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -390,6 +436,10 @@ class Settings:
         changes: "What changed" settings.
         survey: Reader survey link.
         brief_items: Most bullets in "In 60 seconds".
+        brief_views: Links under "In 60 seconds" to the searchable table;
+            in the full report only, and only when there is a report to
+            compare with.
+        table_views_label: The words before each line of table links.
         marks: Emoji for each status.
         pitch: Who makes the newsletter, at its top and end and in the site footer.
         about: A short note under the title on what the newsletter is and
@@ -423,6 +473,8 @@ class Settings:
     changes: ChangeSettings
     survey: SurveySettings
     brief_items: int
+    brief_views: tuple[TableView, ...]
+    table_views_label: str
     marks: StatusMarks
     pitch: PitchSettings
     about: str
@@ -508,7 +560,8 @@ def _audience(raw: dict) -> Audience:
     """
     raw = dict(raw)
     groups = tuple(Group(**_tuples(g)) for g in raw.pop("group", []))
-    audience = Audience(**{**_tuples(raw), "groups": groups})
+    views = _table_views(raw.pop("table_views", []), f"Audience {raw.get('id')!r}:")
+    audience = Audience(**{**_tuples(raw), "groups": groups, "table_views": views})
     for g in groups:
         if g.when not in WHEN_VALUES:
             raise ConfigError(f'Audience {audience.id!r}: group when must be "upcoming", "past", or empty.')
@@ -580,6 +633,8 @@ def load_settings(path: Path) -> Settings:
         changes=ChangeSettings(**raw.get("changes", {})),
         survey=SurveySettings(**raw.get("survey", {})),
         brief_items=raw.get("brief", {}).get("max_items", 5),
+        brief_views=_table_views(raw.get("brief", {}).get("table_views", []), "[brief]"),
+        table_views_label=layout.get("table_views_label", "Search and sort these in a table:"),
         marks=_marks(raw.get("status_marks", {})),
         pitch=PitchSettings(**raw.get("pitch", {})),
         about=raw.get("about", {}).get("text", ""),

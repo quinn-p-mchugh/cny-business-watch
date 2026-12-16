@@ -18,6 +18,7 @@ from collections import Counter
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
+from urllib.parse import urlencode
 
 from cew.changes import DONE_STAGES, change_text, deltas, is_pending, largest_phrase, word_diff
 from cew.charts import is_recent
@@ -51,7 +52,7 @@ from cew.prose import (
 )
 
 if TYPE_CHECKING:
-    from cew.newsletter.config import Audience, Group, Settings
+    from cew.newsletter.config import Audience, Group, Settings, TableView
     from cew.newsletter.render import NewsletterInput
 
 SENTENCE_CHARS = 220
@@ -729,6 +730,25 @@ def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) 
     return text
 
 
+def table_views_line(views: tuple[TableView, ...], inp: NewsletterInput, settings: Settings) -> list[str]:
+    """Links under a section heading to the searchable table, filtered for that section.
+
+    Args:
+        views: The section's table views.
+        inp: Newsletter input.
+        settings: Newsletter settings; only the full report has these links.
+
+    Returns:
+        Markdown lines, or none.
+    """
+    if not settings.full or not views:
+        return []
+    table = f"../tables/{inp.edition.edition_id}.html"
+    since = long_date(inp.previous.edition_date) if inp.previous else ""
+    links = [f"[{fill(v.label, since=since)}]({table}?{urlencode(v.query)})" for v in views]
+    return [f"**{settings.table_views_label}** " + " | ".join(links), ""]
+
+
 def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[str]:
     """The "In 60 seconds" part: what changed, then the top item of each section, grouped by status.
 
@@ -767,7 +787,8 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     picks = picks[: max(0, settings.brief_items - len(counts))]
     if not picks and not counts:
         return []
-    lines = ["## In 60 seconds", "", *counts]
+    views = table_views_line(settings.brief_views, inp, settings) if compare else []
+    lines = ["## In 60 seconds", "", *views, *counts]
     if not compare:
         return [*lines, *[b for _, b in picks], ""]
     return [*lines, *_by_status(picks, settings.marks), ""]

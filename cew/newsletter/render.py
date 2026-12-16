@@ -27,6 +27,7 @@ from cew.newsletter.digest import (
     rest_section,
     status_lines,
     survey_line,
+    table_views_line,
 )
 from cew.newsletter.plain import section_lead
 from cew.newsletter.sections import events_section, promises_section
@@ -163,6 +164,7 @@ def audience_section(
         lines += [lead, ""]
     if audience.note:
         lines += [fill(audience.note, days=audience.past_days), ""]
+    lines += table_views_line(audience.table_views, inp, settings)
     lines += _paragraph(inp, audience, settings, writer, [i for b in found for i in b.items])
     for block in found:
         lines += _block_lines(block, inp, audience, settings, updates)
@@ -280,7 +282,6 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         title,
         "",
         *report_nav(inp, settings),
-        *browse_links(inp, settings),
         f"*{settings.tagline} From the state's report updated {long_date(inp.edition.edition_date)}.*",
         "",
         *survey_line(settings.survey.top, settings.survey.url),
@@ -335,29 +336,6 @@ def report_nav(inp: NewsletterInput, settings: Settings) -> list[str]:
     if inp.next_edition:
         links.append(f"[Next report: {long_date(inp.next_edition.edition_date)}]({inp.next_edition.edition_id}.html)")
     return [" | ".join(links), ""]
-
-
-def browse_links(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """Shortcuts into the searchable table, filtered, for the full report; none in the newsletter.
-
-    Args:
-        inp: Newsletter input.
-        settings: Newsletter settings; only the full report has links.
-
-    Returns:
-        Markdown lines.
-    """
-    if not settings.full:
-        return []
-    table = f"../tables/{inp.edition.edition_id}.html"
-    views = [
-        ("Hiring, with pay stated", "kind=Opening&pay=yes"),
-        ("Most new jobs", "kind=Opening&sort=jobs-desc"),
-        ("Layoffs and closings, newest first", "kind=Closing&sort=date-desc"),
-    ]
-    if not inp.comparison.baseline:
-        views += [("New since the last report", "status=New"), ("Updated since the last report", "status=Updated")]
-    return ["**Browse the table:** " + " | ".join(f"[{label}]({table}?{query})" for label, query in views), ""]
 
 
 def heading_id(heading: str) -> str:
