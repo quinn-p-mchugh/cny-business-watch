@@ -19,7 +19,7 @@ from cew.events import stage_label
 from cew.knowledge import Track
 from cew.models import Edition, Entry, Section
 from cew.newsletter.select import context_sentence, named_roles
-from cew.prose import display_name, long_date, readable_text
+from cew.prose import display_name, long_date, readable_text, where
 
 PAGE_TITLE = "Every business"
 
@@ -136,7 +136,7 @@ def row_html(entry: Entry, status: str = "", profile: str = "", listing: Listing
         + "</td>",
         f"<td>{e(stage_label(entry.stage))}</td>",
         f"<td>{e(entry.category)}</td>",
-        f"<td>{e(', '.join(p for p in (entry.town, entry.county) if p))}</td>",
+        f"<td>{e(where(entry))}</td>",
         f'<td class="num">{e(jobs_text)}</td>',
         f"<td>{e(pay)}</td>",
         f"<td>{e(date_text)}</td>",
