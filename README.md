@@ -16,7 +16,7 @@ A GitHub Actions workflow runs twice each weekday afternoon:
 6. **Publish** a GitHub Pages site in `docs/`: a report per edition, charts, a searchable table, company profiles, a cumulative `entries.csv`, and an RSS feed, plus a knowledge graph in `data/`.
 7. **Draft the newsletter** for the newest edition in `newsletter/`, and open an issue containing it, so it arrives by email ready to paste into Substack. Older editions added later (a backfill) are archived and published on the site but get no draft.
 
-The facts and lists come only from DOL's own wording. A free AI model writes just the short summary paragraphs in the newsletter, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without those paragraphs.
+The facts and lists come only from DOL's own wording. AI-written summary paragraphs are off by default. When turned on, a free AI model writes just those short paragraphs, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without them.
 
 ## How it works
 
@@ -27,11 +27,11 @@ Two diagrams, from the outside in. [ARCHITECTURE.md](ARCHITECTURE.md) continues 
 ```mermaid
 flowchart LR
     accTitle: Level 1, system context
-    accDescr: NYS DOL publishes the report PDF. CNY Employer Watch, running on GitHub, archives and analyzes it, asks OpenRouter's free AI models for short paragraphs, and publishes a website and a newsletter draft. The maintainer gets the draft by email and posts it to Substack, which sends it to readers. Readers also use the website. Contributors change code and settings through GitHub.
+    accDescr: NYS DOL publishes the report PDF. CNY Employer Watch, running on GitHub, archives and analyzes it, can ask OpenRouter's free AI models for short paragraphs (off by default), and publishes a website and a newsletter draft. The maintainer gets the draft by email and posts it to Substack, which sends it to readers. Readers also use the website. Contributors change code and settings through GitHub.
 
     dol["NYS Department of Labor<br/><i>publishes the report PDF<br/>on its website</i>"]:::external
     system["<b>CNY Employer Watch</b><br/><i>archives every edition, finds what<br/>changed, publishes a site, and drafts<br/>the newsletter; runs on GitHub</i>"]:::system
-    ai["OpenRouter<br/><i>free AI models write<br/>short paragraphs only</i>"]:::external
+    ai["OpenRouter<br/><i>optional, off by default:<br/>free AI models write<br/>short paragraphs only</i>"]:::external
     you(["Maintainer<br/><i>reviews and sends<br/>each issue</i>"]):::person
     substack["Substack<br/><i>emails the newsletter</i>"]:::external
     readers(["Readers<br/><i>job seekers, recruiters, real estate,<br/>contractors, businesses, career centers</i>"]):::person
@@ -51,7 +51,7 @@ flowchart LR
     classDef person fill:#0e3d7e,stroke:#0b2a57,color:#ffffff
 ```
 
-In words: the system downloads DOL's PDF, works out what changed, and publishes two things. One is a **website** anyone can browse. The other is a **newsletter draft** it emails to you as a GitHub issue; you paste it into Substack, which sends it to subscribers. Free AI models only write short summary paragraphs, and any paragraph using a number or name not in the report is thrown out.
+In words: the system downloads DOL's PDF, works out what changed, and publishes two things. One is a **website** anyone can browse. The other is a **newsletter draft** it emails to you as a GitHub issue; you paste it into Substack, which sends it to subscribers. Free AI models can write short summary paragraphs (off by default), and any paragraph using a number or name not in the report is thrown out.
 
 ### Level 2: the moving parts
 
@@ -129,7 +129,7 @@ A scannable guide built around what changed since the last report, in this order
 
 **Gaps in the archive.** When the previous archived report is more than 45 days older (`gap_days`), the counts say reports in between are missing, since the changes then add up several reports.
 
-AI paragraphs are off by default (`words = 0` in each section). `[layout] order` in `newsletter.toml` lists the parts and their order.
+AI paragraphs are off (`[llm] enabled = false`, and `words = 0` in each section). `[layout] order` in `newsletter.toml` lists the parts and their order.
 
 ## Who the newsletter is for
 
@@ -145,7 +145,7 @@ One newsletter, with a section for each group of readers. Each section's filters
 
 1. **Settings > Actions > General > Workflow permissions:** choose **Read and write permissions**.
 2. **Settings > Pages:** under "Build and deployment", set Source to **GitHub Actions**. Then **Actions > Publish site > Run workflow** once. The site appears at `https://<owner>.github.io/<repo>/` within a few minutes. (Not "Deploy from a branch": GitHub does not rebuild that kind of site when a workflow commits, so it would miss new editions. `.github/workflows/pages.yml` publishes after every watch run instead.)
-3. **AI summaries (optional, free):**
+3. **AI summaries (optional, free; off by default, turn on with `[llm] enabled = true` and `words` above 0):**
    1. Make an account at [openrouter.ai](https://openrouter.ai) and create an API key. No payment is needed for free models.
    2. In this repo, go to **Settings > Secrets and variables > Actions > New repository secret**. Name it `OPENROUTER_API_KEY` and paste the key.
 4. **Actions > Watch DOL report > Run workflow** to test the download from GitHub.
@@ -176,38 +176,29 @@ Each report also lists **Unclassified numbers**: figures the parser could not la
 
 ## Charts
 
-Every chart is made for every edition and shown on the site. The draft includes the ones named in `[charts] include` (by default just `lead`); the draft issue lists the rest under "More charts you can add", each with its image, alt text, and its numbers in words, ready to paste in.
+Every chart is made for every edition and shown on the site. The draft includes the ones named in `[charts] include` (by default just `calendar`); the draft issue lists the rest under "More charts you can add", each with its image, alt text, and its numbers in words, ready to paste in.
 
 | Name | Shows | Mainly for |
 |---|---|---|
-| `sectors` | Openings, closings, and stated jobs added and lost, by industry | Everyone |
-| `changes` | New, updated, and dropped entries by industry (second edition on) | Everyone |
-| `upcoming` | Openings and closings due in the next months, by employer | Job seekers, recruiters |
-| `layoffs` | Layoffs and closings, newest first, with workers affected and WARN notices | Recruiters, career centers |
-| `towns` | Openings and closings in the busiest towns | Real estate, business-to-business sellers |
-| `projects` | Projects not yet open, by promised date, with passed dates marked | Contractors, real estate |
-| `reasons` | Reasons given for layoffs and closings, by theme | Career centers, workforce boards |
+| `calendar` | Every dated entry on one timeline: job fairs, hiring, layoffs, and projects | Everyone |
 | `employers` | Employers adding and cutting the most jobs | Job seekers, recruiters |
-| `pipeline` | Projects by stage, proposed to opened | Real estate, contractors |
-| `counties` | Openings and closings by county | Site |
-| `trend` | Openings and closings per edition (third edition on) | Everyone |
 
-`lead` means `sectors` on a first edition and `changes` after that.
+Ten other charts were removed in December 2026 to keep the product small. Ideas for new charts are tracked as GitHub issues labeled `idea`.
 
-**Honest scales.** The report rarely names job types and often gives no jobs figure, so jobs charts say "as stated" and the scorecard notes that totals undercount. Projects above `megaproject_jobs` (Micron's 9,000) are left out of jobs bars and named in the subtitle, and entries whose latest year is older than `recent_years` (old news DOL still carries) do not count toward jobs.
+**Honest scales.** The report rarely names job types and often gives no jobs figure, so jobs charts say "as stated". Projects above `megaproject_jobs` (Micron's 9,000) are left out of jobs bars and named in the subtitle, and entries whose latest year is older than `recent_years` (old news DOL still carries) do not count toward jobs.
 
 **Accessibility.** Charts are made with [Altair](https://altair-viz.github.io/) (Vega-Lite) and saved in `docs/charts/<edition>/` as a PNG, an interactive page, and JSON:
 
-- Openings and closings sit in separate panels or rows with text labels, so color is never the only cue.
+- Adding and cutting jobs sit in separate panels with text labels, so color is never the only cue.
 - Every bar and point is labeled. The blue and orange pair was checked for colorblind readers, and both have at least 3:1 contrast against white ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)).
 - Large text on a solid white background, readable on a phone and in dark-mode email.
 - Each mark has its own screen-reader label, and every chart's numbers are written out as text. On the site they sit under each chart, collapsed behind "Show the numbers in this chart".
 
 Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `docs/charts/<edition>/` into the post, and set its alt text to the line given.
 
-**Drill-down.** On the site, every bar and point is a link. A bar such as "Openings" in Manufacturing opens the employer table filtered to those entries; an employer's bar or point opens its company profile. Under each chart, "Show the employers behind each bar or point" lists the same links as plain text, for keyboard and screen-reader users (chart marks themselves cannot take keyboard focus). The chart library is saved once in `docs/charts/vendor/` and served from the site, so charts load no code from outside servers.
+**Drill-down.** On the site, every bar and point is a link to the employer's company profile, or to the table searched for its name when it has none. Under each chart, "Show the employers behind each bar or point" lists the same links as plain text, for keyboard and screen-reader users (chart marks themselves cannot take keyboard focus). The chart library is saved once in `docs/charts/vendor/` and served from the site, so charts load no code from outside servers.
 
-**Timelines** mark a date that moved since the previous report with a gray dashed circle at the old date and an arrow to the new one, and say "(moved, was summer 2026)". They show a dashed line for today. On the site that is the reader's own date, and "date passed" markers follow it; in a newsletter image it is the date the image was made, written on the line.
+**The calendar** marks a date that moved since the previous report with a gray dashed outline at the old date and an arrow to the new one, and says "moved, was summer 2026". It shows a dashed line for today. On the site that is the reader's own date; in a newsletter image it is the report's date.
 
 **Searchable table.** Each edition gets `docs/tables/<edition>.html`: every entry, searchable and filterable by type, industry, county, town, stage, reason given, "since last edition", and "pay stated", and sortable by employer, type, stage, industry, jobs, or date. Filters and sort order are kept in the link (for example `?category=Manufacturing&kind=Opening&sort=jobs-desc`), so a filtered view can be shared or bookmarked. A filter in the link can name several values joined by `|` (`?stage=Proposed|Planned`), which matches any of them. Employer names link to their profiles. It works with a keyboard and screen reader and needs no outside scripts. The newsletter footer links to it. Both tables say that the industry is our best guess from the report's wording, since DOL gives none.
 

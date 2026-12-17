@@ -44,7 +44,7 @@ flowchart TB
 
     subgraph letter["6 · Newsletter"]
         direction LR
-        select["newsletter/select.py, digest.py,<br/>sections.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked"] --> render["render.py<br/>the draft"]
+        select["newsletter/select.py, digest.py,<br/>sections.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked<br/>(off by default)"] --> render["render.py<br/>the draft"]
     end
 
     settings[("Plain-text settings<br/>config/*.toml · newsletter.toml · prompts/")]
@@ -67,7 +67,7 @@ In words:
 3. **Check.** `checks.py` holds back an edition that parsed badly, so it never reaches a report or the newsletter.
 4. **Analyze.** `compare.py` matches entries to the previous edition by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each company's history.
 5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, company profiles, knowledge graph, and `llms.txt`.
-6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries. `writer.py` asks free models through `openrouter.py` for short paragraphs and rejects any that use a number or name not in the data. `render.py` assembles the draft.
+6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft.
 
 Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `newsletter.toml`, and `prompts/`.
 
@@ -94,7 +94,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cew/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
 | `cew/history.py` | `docs/data/entries.csv` across all editions |
 | `cew/site.py` | GitHub Pages home page and RSS feed |
-| `cew/charts.py` | Accessible charts with drill-down links: PNG and interactive HTML |
+| `cew/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
 | `cew/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
 | `cew/knowledge.py` | Company histories, profile pages, graph, and `llms.txt` |
 | `cew/newsletter/config.py` | Reads and checks `newsletter.toml` |
@@ -216,7 +216,7 @@ What happens when DOL posts a new edition:
 ```mermaid
 sequenceDiagram
     accTitle: A scheduled run that finds a new edition
-    accDescr: The Watch workflow downloads the PDF from DOL, archives it, runs the tests, rebuilds every edition, writes the newsletter draft with paragraphs from OpenRouter, commits everything, and opens an issue with the draft. The Publish site workflow then builds and deploys the site. The maintainer gets the issue by email, pastes the draft into Substack, and publishes it.
+    accDescr: The Watch workflow downloads the PDF from DOL, archives it, runs the tests, rebuilds every edition, writes the newsletter draft (with paragraphs from OpenRouter only when AI paragraphs are on), commits everything, and opens an issue with the draft. The Publish site workflow then builds and deploys the site. The maintainer gets the issue by email, pastes the draft into Substack, and publishes it.
 
     autonumber
     participant Cron as GitHub schedule
@@ -235,8 +235,10 @@ sequenceDiagram
     Watch->>Watch: archive it if its file and text are new
     Watch->>Watch: pytest (stop if the parser is broken)
     Watch->>Watch: pipeline.py build: parse every edition, check, compare, publish
-    Watch->>OR: pipeline.py newsletter: list free models, ask for paragraphs
-    OR-->>Watch: paragraphs (any with unknown numbers or names are rejected)
+    opt AI paragraphs on ([llm] enabled, off by default)
+        Watch->>OR: pipeline.py newsletter: list free models, ask for paragraphs
+        OR-->>Watch: paragraphs (any with unknown numbers or names are rejected)
+    end
     Watch->>Repo: commit archive/, data/, docs/, newsletter/
     Watch->>You: issue "Newsletter draft: date" (by email)
     Repo->>Pages: after the watch run finishes

@@ -47,5 +47,5 @@ def test_a_fresh_run_reproduces_the_committed_output(built, folder):
 def test_newsletter_drafts_the_latest_edition_and_says_why_ai_is_off(built):
     root, draft = built
     assert draft == root / "newsletter" / "2026-11-23.md"
-    assert "No OPENROUTER_API_KEY secret is set" in (root / "newsletter-notes.md").read_text()
+    assert "AI paragraphs are turned off in newsletter.toml." in (root / "newsletter-notes.md").read_text()
     assert not (root / "problems.md").exists()

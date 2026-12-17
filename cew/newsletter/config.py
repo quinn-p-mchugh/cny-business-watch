@@ -352,16 +352,13 @@ class EventSettings:
 CALENDAR_CHART = "calendar"
 """The newsletter's calendar of dated items (see `cew.newsletter.timeline`)."""
 
-LEAD_CHART = "lead"
-"""Chart name meaning "sectors" on a first edition and "changes" after that."""
-
 
 @dataclass(frozen=True)
 class ChartSettings:
     """Which charts the draft includes, and how jobs figures are filtered.
 
     Attributes:
-        include: Chart names, in order (see `cew.charts.CHARTS`, plus "lead").
+        include: Chart names, in order (see `cew.charts.CHARTS`, plus "calendar").
             Every other chart is offered in the draft issue to paste in.
         megaproject_jobs: Jobs figures above this are left out of jobs bars
             and named in the subtitle.
@@ -374,7 +371,7 @@ class ChartSettings:
             website, readers can drag or zoom to any date.
     """
 
-    include: tuple[str, ...] = (LEAD_CHART,)
+    include: tuple[str, ...] = (CALENDAR_CHART,)
     megaproject_jobs: int = 5000
     recent_years: int = 1
     calendar_groups: dict[str, tuple[str, ...]] = field(default_factory=dict)
@@ -399,9 +396,9 @@ def _charts(raw: dict) -> ChartSettings:
     raw = {**raw, "calendar_groups": {k: tuple(v) for k, v in raw.get("calendar_groups", {}).items()}}
     fields: dict[str, Any] = {k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()}
     settings = ChartSettings(**fields)
-    unknown = set(settings.include) - set(CHARTS) - {LEAD_CHART, CALENDAR_CHART}
+    unknown = set(settings.include) - set(CHARTS) - {CALENDAR_CHART}
     if unknown:
-        choices = [LEAD_CHART, CALENDAR_CHART, *CHARTS]
+        choices = [CALENDAR_CHART, *CHARTS]
         raise ConfigError(f"[charts] include: unknown charts {sorted(unknown)}; choose from {choices}.")
     return settings
 

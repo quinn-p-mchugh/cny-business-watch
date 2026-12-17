@@ -12,7 +12,7 @@ from cew.compare import Comparison
 from cew.knowledge import Track
 from cew.models import Edition
 from cew.newsletter import openrouter
-from cew.newsletter.config import LEAD_CHART, Audience, Settings, full_report_settings
+from cew.newsletter.config import Audience, Settings, full_report_settings
 from cew.newsletter.digest import (
     Block,
     Updates,
@@ -390,7 +390,7 @@ def render_report(inp: NewsletterInput, settings: Settings) -> str:
 
 
 def chosen_charts(inp: NewsletterInput, settings: Settings) -> list[ChartInfo]:
-    """The charts `[charts] include` names, in that order, with "lead" resolved.
+    """The charts `[charts] include` names, in that order.
 
     Args:
         inp: Newsletter input.
@@ -400,12 +400,7 @@ def chosen_charts(inp: NewsletterInput, settings: Settings) -> list[ChartInfo]:
         Charts that exist for this edition; names without data are skipped.
     """
     by_name = {c.name: c for c in inp.charts}
-    names = []
-    lead = "changes" if "changes" in by_name else "sectors"
-    for wanted in settings.charts.include:
-        name = lead if wanted == LEAD_CHART else wanted
-        if name in by_name and name not in names:
-            names.append(name)
+    names = dict.fromkeys(n for n in settings.charts.include if n in by_name)
     return [by_name[n] for n in names]
 
 

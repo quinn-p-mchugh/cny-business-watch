@@ -112,8 +112,17 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     assert "MICRON TECHNOLOGY" not in body and "updated 2026-11-23" not in body  # no shouting names or ISO dates
     assert not {"—", "’", "…"} & set(text) and " · " not in text.split("---")[0]
     assert "AI model" not in text
-    assert any("OPENROUTER_API_KEY" in n for n in notes)
+    assert any("AI paragraphs are turned off" in n for n in notes)
     assert any("[survey] url" in n for n in notes)
+
+
+def test_draft_with_ai_on_but_no_key_says_why(nov2026, monkeypatch):
+    from dataclasses import replace
+
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    settings = replace(SETTINGS, llm=replace(SETTINGS.llm, enabled=True))
+    _, notes = render_newsletter(newsletter_input(nov2026), settings)
+    assert any("No OPENROUTER_API_KEY secret is set" in n for n in notes)
 
 
 def test_draft_lists_each_company_once(nov2026, monkeypatch):
@@ -234,12 +243,29 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     inp = replace(inp, charts=charts)
     text, _ = render_newsletter(inp, SETTINGS)
     assert "## What happens when: job fairs, hiring, layoffs, and projects" in text
-    assert "docs/charts/2026-11-23/calendar.png" in text and "layoffs.png" not in text
+    assert "docs/charts/2026-11-23/calendar.png" in text and "employers.png" not in text
     assert "The same items are listed in the sections below.](" in text  # short alt text
     assert text.index("## In 60 seconds") < text.index("## What happens when") < text.index("## Hiring now")
     gallery = chart_gallery(inp, SETTINGS)
-    assert "Name: `layoffs`" in gallery and "`calendar`" not in gallery
+    assert "Name: `employers`" in gallery and "`calendar`" not in gallery
     assert gallery.count("Alt text: ") == len(charts) - 1
+
+
+def test_calendar_image_pins_today_to_the_edition_date(nov2026):
+    """The PNG draws "today" on the report's date, so rebuilding later does not change it."""
+    import json
+
+    import vl_convert as vlc
+
+    from cew.charts import fixed_today
+    from cew.newsletter.digest import find_updates
+    from cew.newsletter.timeline import calendar
+
+    inp = newsletter_input(nov2026)
+    _, _, image = calendar(inp, SETTINGS, find_updates(inp, True))
+    pinned = json.dumps(fixed_today(image.to_dict(), "2026-11-23"))
+    assert "now()" not in pinned and "datetime(2026, 10, 23)" in pinned
+    assert vlc.vegalite_to_svg(json.loads(pinned)).startswith("<svg")
 
 
 def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):

@@ -104,7 +104,7 @@ dropped_note = "Businesses the report no longer lists. That usually means the st
 
 [llm]
 # Set to false to send drafts without AI-written paragraphs.
-enabled = true
+enabled = false
 # Name of the GitHub Actions secret that holds your OpenRouter key.
 api_key_env = "OPENROUTER_API_KEY"
 # Models to try first, in this order, when OpenRouter lists them as free.
@@ -161,18 +161,7 @@ order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutt
 #
 #   calendar   one timeline of every dated entry: job fairs, hiring, layoffs
 #              and projects
-#   lead       sectors on a first report, changes after that
-#   sectors    openings, closings, and jobs added and lost, by industry
-#   changes    new, updated, and dropped businesses by industry
-#   upcoming   openings and closings due in the next few months
-#   layoffs    layoffs and closings, newest first, with workers affected
-#   towns      openings and closings in the busiest towns
-#   projects   projects not yet open, by promised date
-#   reasons    why businesses say they are closing
 #   employers  businesses adding and cutting the most jobs
-#   pipeline   projects by stage, from proposed to open
-#   counties   openings and closings by county
-#   trend      openings and closings over recent reports
 include = ["calendar"]
 # The calendar holds every dated entry. It opens on this window: days
 # before and after the report. On the website readers can drag or zoom to

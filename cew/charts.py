@@ -35,10 +35,9 @@ from __future__ import annotations
 import html
 import json
 import re
-from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import urlencode
@@ -46,12 +45,10 @@ from urllib.parse import urlencode
 import altair as alt
 import vl_convert as vlc
 
-from cew.changes import date_moved, previous_promise
 from cew.compare import Comparison
 from cew.dates import latest_year
-from cew.events import pipeline_stages, stage_label
 from cew.models import Edition, Entry, Section
-from cew.prose import display_name, long_date, short_months
+from cew.prose import display_name, short_months
 
 OPENINGS_COLOR = "#257de0"
 """Blue, categorical slot 1. 3.9:1 on white."""
@@ -94,8 +91,6 @@ NAME_LIMIT = 320
 never cuts the town off (and the label still matches its link)."""
 MAX_ROWS = 12
 """Most rows in one chart; the rest fold into "Everything else" or are left out."""
-
-OTHER = "Everything else"
 
 
 @dataclass
@@ -274,18 +269,6 @@ def plural(n: int, word: str) -> str:
     return f"{n} {word}es" if word.endswith("s") else f"{n} {word}s"
 
 
-def _kind(section: Section) -> str:
-    """Panel name for a section.
-
-    Args:
-        section: A report section.
-
-    Returns:
-        "Openings" or "Closings".
-    """
-    return "Openings" if section is Section.EXPANSIONS else "Closings"
-
-
 NAME_CHARS = 30
 """Row labels longer than this are cut with an ellipsis."""
 
@@ -408,119 +391,6 @@ def filter_jobs(ctx: ChartContext, entries: list[Entry]) -> JobsFilter:
     return JobsFilter(counted, big, old)
 
 
-@dataclass(frozen=True)
-class Panel:
-    """One column of bars in a multi-panel chart.
-
-    Attributes:
-        title: Panel heading, such as "Openings".
-        color: Bar color.
-        noun: Singular noun for screen-reader labels, such as "opening".
-    """
-
-    title: str
-    color: str
-    noun: str
-
-
-def _panels_chart(rows: list[dict], panels: list[Panel], title: str, subtitle: str) -> alt.HConcatChart:
-    """Side-by-side bar panels that share one row order.
-
-    Each panel has its own scale, since panels can measure different
-    things (counts in one, jobs in another); there is never more than one
-    scale per panel.
-
-    Args:
-        rows: {"label", "panel", "value", "text"} dicts. "text" is the bar
-            label (defaults to the value).
-        panels: Panels, left to right.
-        title: Takeaway title.
-        subtitle: What is counted, and anything left out.
-
-    Returns:
-        The chart.
-    """
-    order = list(dict.fromkeys(r["label"] for r in rows))
-    for r in rows:
-        noun = next(p.noun for p in panels if p.title == r["panel"])
-        r.setdefault("text", f"{r['value']:,}")
-        r["description"] = f"{r['label']}: {plural(r['value'], noun) if noun else r['text']}"
-    panel_width = (WIDTH - LABEL_WIDTH) // len(panels)
-    charts = []
-    for i, panel in enumerate(panels):
-        base = alt.Chart(alt.Data(values=rows), title=alt.TitleParams(panel.title, fontSize=15, anchor="start"))
-        base = base.transform_filter(alt.datum.panel == panel.title)
-        y = alt.Y("label:N", sort=order, title=None, axis=alt.Axis() if i == 0 else None)
-        x = alt.X("value:Q", title=None, axis=None, scale=alt.Scale(domainMin=0))
-        bars = base.mark_bar(height=18, cornerRadiusEnd=4, color=panel.color, cursor="pointer").encode(
-            y=y, x=x, description=alt.Description("description:N"), href=alt.Href("href:N"),
-            tooltip=[alt.Tooltip("label:N", title="Row"), alt.Tooltip("text:N", title=panel.title)],
-        )  # fmt: skip
-        labels = base.mark_text(align="left", dx=6, fontSize=14, color=INK, aria=False).encode(y=y, x=x, text="text:N")
-        charts.append((bars + labels).properties(width=panel_width, height=ROW_HEIGHT * len(order)))
-    return (
-        alt.hconcat(*charts)
-        .properties(title=alt.TitleParams(title, subtitle=[s for s in short_months(subtitle).split("\n") if s]))
-        .configure(**_theme())
-    )
-
-
-def _single_bars(rows: list[dict], title: str, subtitle: str, color: str = OPENINGS_COLOR) -> alt.LayerChart:
-    """One column of labeled horizontal bars.
-
-    Args:
-        rows: {"label", "value", "text", "description"} dicts, in display order.
-        title: Takeaway title.
-        subtitle: What is counted.
-        color: Bar color.
-
-    Returns:
-        The chart.
-    """
-    order = [r["label"] for r in rows]
-    base = alt.Chart(alt.Data(values=rows))
-    y = alt.Y("label:N", sort=order, title=None)
-    x = alt.X("value:Q", title=None, axis=None, scale=alt.Scale(domainMin=0))
-    bars = base.mark_bar(height=18, cornerRadiusEnd=4, color=color, cursor="pointer").encode(
-        y=y, x=x, description=alt.Description("description:N"), href=alt.Href("href:N"),
-        tooltip=[alt.Tooltip("label:N"), alt.Tooltip("text:N")],
-    )  # fmt: skip
-    labels = base.mark_text(align="left", dx=6, fontSize=14, color=INK, aria=False).encode(y=y, x=x, text="text:N")
-    return (
-        (bars + labels)
-        .properties(
-            width=WIDTH - LABEL_WIDTH,
-            height=ROW_HEIGHT * len(rows),
-            title=alt.TitleParams(title, subtitle=[s for s in short_months(subtitle).split("\n") if s]),
-        )
-        .configure(**_theme())
-    )
-
-
-def _openings_or_closings(n: int) -> str:
-    """Count openings and closings in words: "1 opening or closing", "3 openings and closings".
-
-    Args:
-        n: The count.
-
-    Returns:
-        The phrase.
-    """
-    return f"{n} opening or closing" if n == 1 else f"{n} openings and closings"
-
-
-def _layoffs_or_closings(n: int) -> str:
-    """Count layoffs in words: "1 layoff or closing", "21 layoffs and closings".
-
-    Args:
-        n: The count.
-
-    Returns:
-        The phrase.
-    """
-    return f"{n} layoff or closing" if n == 1 else f"{n} layoffs and closings"
-
-
 def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str, form: str) -> ChartInfo:
     """Build a chart's words: alt text from its form, subtitle, and lines.
 
@@ -542,239 +412,6 @@ def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str,
 
 
 # ----------------------------------------------------------------- charts
-
-
-def _sector_tally(entries: list[Entry], counted: list[Entry]) -> tuple[dict[str, dict[str, int]], list[str]]:
-    """Openings, closings, and jobs added and lost, by industry, with the smallest rolled into "Everything else".
-
-    Args:
-        entries: Openings and closings.
-        counted: Entries whose jobs figures count (see `filter_jobs`).
-
-    Returns:
-        (counts by industry and panel, industries to show in order).
-    """
-    counted_ids = set(map(id, counted))
-    by_cat: dict[str, dict[str, int]] = {}
-    for e in entries:
-        row = by_cat.setdefault(e.category or "Other", {"Openings": 0, "Closings": 0, "Jobs added": 0, "Jobs lost": 0})
-        row[_kind(e.section)] += 1
-        if id(e) in counted_ids:
-            row["Jobs added"] += jobs_added(e)
-            row["Jobs lost"] += jobs_lost(e) if e.section is Section.LAYOFFS else 0
-    ranked = sorted(by_cat, key=lambda c: (c == "Other", -(by_cat[c]["Openings"] + by_cat[c]["Closings"])))
-    if len(ranked) >= MAX_ROWS:
-        by_cat[OTHER] = {k: sum(by_cat[c][k] for c in ranked[MAX_ROWS - 1 :]) for k in by_cat[ranked[0]]}
-        return by_cat, [*ranked[: MAX_ROWS - 1], OTHER]
-    return by_cat, ranked
-
-
-def sectors_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Sector scorecard: openings, closings, and stated jobs added and lost, by industry.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words.
-    """
-    entries = _business(ctx.edition.entries)
-    jobs = filter_jobs(ctx, entries)
-    by_cat, shown = _sector_tally(entries, jobs.counted)
-    panels = [
-        Panel("Openings", OPENINGS_COLOR, "opening"),
-        Panel("Closings", CLOSINGS_COLOR, "closing"),
-        Panel("Jobs added", OPENINGS_COLOR, "new job"),
-        Panel("Jobs lost", CLOSINGS_COLOR, "lost job"),
-    ]
-    links = {
-        "Openings": {"kind": "Opening"},
-        "Closings": {"kind": "Closing"},
-        "Jobs added": {"kind": "Opening", "sort": "jobs-desc"},
-        "Jobs lost": {"kind": "Closing", "sort": "jobs-asc"},
-    }
-    rows: list[dict[str, Any]] = [
-        {"label": c, "panel": p.title, "value": by_cat[c][p.title],
-         "href": ctx.table_url(category="" if c == OTHER else c, **links[p.title])}
-        for c in shown for p in panels
-    ]  # fmt: skip
-    lead = max(shown, key=lambda c: by_cat[c]["Jobs added"] - by_cat[c]["Jobs lost"])
-    title = f"{lead} is adding the most jobs"
-    note = jobs.note(ctx.megaproject_jobs)
-    subtitle = "Businesses and the jobs the report gives, by industry\n" + (note + "." if note else "")
-    lines = [
-        f"{c}: {plural(by_cat[c]['Openings'], 'opening')}, {plural(by_cat[c]['Closings'], 'closing')}, "
-        f"{by_cat[c]['Jobs added']:,} jobs added, and {by_cat[c]['Jobs lost']:,} lost."
-        for c in shown
-    ]
-    if note:
-        lines.append(note + ".")
-    lines.append("Many entries give no jobs figure, so jobs totals undercount.")
-    info = _info("sectors", title, subtitle, lines, "Everyone", "Table of bar charts")
-    return _panels_chart(rows, panels, title, subtitle), info
-
-
-def changes_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """What changed since the last edition: new, updated, and dropped entries by industry.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words, or None for a first (baseline) edition.
-    """
-    c = ctx.comparison
-    if c.baseline or len(ctx.editions) < 2:
-        return None
-    current, previous = ctx.edition.by_key(), ctx.editions[-2].by_key()
-    tally: dict[str, Counter] = {}
-    for key, panel, source in [
-        *((k, "New", current) for k in c.added),
-        *((k, "Updated", current) for k in c.updated),
-        *((k, "Dropped", previous) for k in c.removed),
-    ]:
-        tally.setdefault(source[key].category or "Other", Counter())[panel] += 1
-    if not tally:
-        return None
-    order = sorted(tally, key=lambda k: -sum(tally[k].values()))[:MAX_ROWS]
-    panels = [
-        Panel("New", OPENINGS_COLOR, "new entry"),
-        Panel("Updated", OPENINGS_COLOR, "updated entry"),
-        Panel("Dropped", CLOSINGS_COLOR, "dropped entry"),
-    ]
-
-    def link(category: str, panel: str) -> str:
-        """The table, filtered to one bar's entries.
-
-        Args:
-            category: The bar's industry.
-            panel: "New", "Updated", or "Dropped".
-
-        Returns:
-            A relative URL; dropped entries link to the previous report's table.
-        """
-        if panel == "Dropped":
-            return ctx.table_url(ctx.editions[-2].edition_id, category=category)
-        return ctx.table_url(category=category, status=panel)
-
-    rows = [{"label": k, "panel": p.title, "value": tally[k][p.title], "href": link(k, p.title)}
-            for k in order for p in panels]  # fmt: skip
-    title = f"{len(c.added)} new, {len(c.updated)} updated, {len(c.removed)} dropped since the last report"
-    subtitle = f"Changes by industry since the report of {long_date(ctx.editions[-2].edition_date)}"
-    lines = [
-        f"{k}: {tally[k]['New']} new, {tally[k]['Updated']} updated, {tally[k]['Dropped']} dropped." for k in order
-    ]
-    info = _info("changes", title, subtitle, lines, "Everyone", "Table of bar charts")
-    return _panels_chart(rows, panels, title, subtitle), info
-
-
-def _timeline(
-    entries: list[Entry], name: str, title: str, subtitle: str, ctx: ChartContext, audience: str
-) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Named events placed on a date axis, one row each, labeled in words.
-
-    Openings are blue circles, closings orange squares; dates already
-    past are drawn hollow. Every point also has a text label, so neither
-    color nor shape carries meaning alone.
-
-    Args:
-        entries: Entries with an `expected_date`, any order.
-        name: Chart name.
-        title: Takeaway title.
-        subtitle: What is shown.
-        ctx: Chart context, for the edition date and profile links.
-        audience: Who the chart is for.
-
-    Returns:
-        The chart and its words, or None if there are no entries.
-    """
-    if not entries:
-        return None
-    today = ctx.today
-    now = today.isoformat()
-    upcoming = sorted((e for e in entries if e.expected_date >= now), key=lambda e: e.expected_date)
-    passed = sorted((e for e in entries if e.expected_date < now), key=lambda e: e.expected_date, reverse=True)
-    entries = sorted((upcoming + passed)[:MAX_ROWS], key=lambda e: e.expected_date)
-    rows = [_timeline_row(e, ctx) for e in entries]
-    order = [r["label"] for r in rows]
-    # "Date passed" and the hollow marker are worked out when the chart is
-    # drawn, against the same "today" as the today line, so they always agree.
-    base = alt.Chart(alt.Data(values=rows)).transform_calculate(
-        passed="toDate(datum.date) < now()",
-        shown=f"datum.when + (datum.passed ? '{DATE_PASSED}' : '')",
-        description="datum.company + ': ' + datum.shown",
-    )
-    y = alt.Y("label:N", sort=order, title=None)
-    x = alt.X(
-        "date:T", title=None, axis=alt.Axis(format="%b %Y", labelAngle=0, tickCount=4, grid=True, gridColor="#e7e7e7")
-    )
-    kinds = [k for k in ("Openings", "Closings") if any(r["kind"] == k for r in rows)]
-    colors = {"Openings": OPENINGS_COLOR, "Closings": CLOSINGS_COLOR}
-    kind_scale = alt.Scale(domain=kinds, range=[colors[k] for k in kinds])
-    points = base.mark_point(size=160, strokeWidth=2.5, opacity=1, cursor="pointer").encode(
-        href=alt.Href("href:N"),
-        y=y, x=x,
-        color=alt.Color("kind:N", scale=kind_scale, legend=alt.Legend(title=None, orient="top", labelFontSize=14)),
-        shape=alt.Shape("kind:N", scale=alt.Scale(domain=kinds, range=["circle" if k == "Openings" else "square"
-                                                                       for k in kinds]),
-                        legend=None),
-        fill=alt.condition("!datum.passed", alt.Color("kind:N", scale=kind_scale, legend=None),
-                           alt.value(SURFACE)),
-        description=alt.Description("description:N"),
-        tooltip=[alt.Tooltip("label:N", title="Employer"), alt.Tooltip("shown:N", title="When")],
-    )  # fmt: skip
-    labels = base.mark_text(align="left", dx=12, fontSize=13, color=INK, aria=False).encode(y=y, x=x, text="shown:N")
-    moves = _timeline_moves(base.encode(y=y, href=alt.Href("href:N")))
-    key = [_moved_key(long_date(ctx.editions[-2].edition_date), "circle")] if any(r.get("ghost") for r in rows) else []
-    chart = (
-        alt.layer(today_line(), *moves, points, labels)
-        .properties(width=WIDTH - LABEL_WIDTH - 60, height=ROW_HEIGHT * len(rows),
-                    title=alt.TitleParams(title, subtitle=[short_months(subtitle), *key]))
-        .configure(**_theme())
-    )  # fmt: skip
-    lines = [f"{r['label']}: {r['text']}." for r in rows]
-    return chart, _info(name, title, subtitle, lines, audience, "Timeline")
-
-
-def _timeline_row(e: Entry, ctx: ChartContext) -> dict[str, Any]:
-    """One timeline point, with its date in the previous report if that date moved.
-
-    Args:
-        e: An entry with an `expected_date`.
-        ctx: Chart context, for the edition date, the previous report, and profile links.
-
-    Returns:
-        The row; a moved date adds "ghost" and "was_date".
-    """
-    past = e.expected_date < ctx.today.isoformat()
-    stage = stage_label(e.stage) or ("Opening" if e.section is Section.EXPANSIONS else "Closing")
-    old = _previous_entry(ctx, e)
-    was_date, was = previous_promise(old, e) if old is not None and date_moved(old, e) else ("", "")
-    moved = f" (moved, was {was})" if was else ""
-    row: dict[str, Any] = {
-        "label": _name(e), "date": e.expected_date, "kind": _kind(e.section),
-        "text": f"{stage}, {e.expected_when}{moved}" + (DATE_PASSED if past else ""),
-        "when": short_months(f"{stage}, {e.expected_when}{moved}"), "company": display_name(e.company),
-        "href": ctx.profile_url(e),
-    }  # fmt: skip
-    if moved:
-        row.update(ghost=True, was_date=was_date)
-    return row
-
-
-def _previous_entry(ctx: ChartContext, entry: Entry) -> Entry | None:
-    """The same business in the report before the charted one.
-
-    Args:
-        ctx: Chart context.
-        entry: An entry in the charted edition.
-
-    Returns:
-        The previous report's entry, or None if it is new or there is no previous report.
-    """
-    if ctx.comparison.baseline or len(ctx.editions) < 2:
-        return None
-    return ctx.editions[-2].by_key().get(ctx.comparison.matches.get(entry.key, ""))
 
 
 def _moved_key(before: str, shape: str) -> str:
@@ -815,197 +452,8 @@ def _move_arrow(moved: alt.Chart, was: str, now: str, clip: dict[str, Any]) -> l
     return [line, head]
 
 
-def _timeline_moves(base: alt.Chart) -> list[alt.Chart]:
-    """A timeline's moved dates: a gray dashed circle at the old date and an arrow to the new one.
-
-    Args:
-        base: The timeline's rows, with their row position and link encoded.
-
-    Returns:
-        The layers, to draw under the points.
-    """
-    moved = base.transform_filter("datum.ghost")
-    was = moved.mark_point(size=160, strokeWidth=1.5, strokeDash=[3, 2], opacity=1, aria=False, cursor="pointer")
-    was = was.encode(x=alt.X("was_date:T", title=None), color=alt.value(MOVED_COLOR))
-    return [was, *_move_arrow(moved, "was_date", "date", {})]
-
-
-DATE_PASSED = " (date passed)"
 TODAY_COLOR = "#767676"
 """Mid gray: 4.5:1 on white for the label, light enough that the line does not hide text it crosses."""
-
-
-def today_line(label: bool = True) -> alt.LayerChart | alt.FacetChart:
-    """A dashed vertical line at today's date, labeled with the date.
-
-    "Today" is when the chart is drawn: the reader's date on the site, the
-    build date in a newsletter image. The label spells the date out so an
-    image read later is not misleading.
-
-    Args:
-        label: Write the date next to the line; stacked panels label only one.
-
-    Returns:
-        The line and its label, to layer under a timeline.
-    """
-    base = alt.Chart(alt.Data(values=[{}])).transform_calculate(
-        today="now()", label="'Today, ' + timeFormat(now(), '%b %-d, %Y')"
-    )
-    rule = base.mark_rule(color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5).encode(
-        x="today:T", description=alt.Description("label:N")
-    )
-    if not label:
-        return alt.layer(rule)
-    text = base.mark_text(align="left", baseline="bottom", dx=4, dy=-4, fontSize=13, color=TODAY_COLOR,
-                          fontWeight=600, aria=False).encode(x="today:T", y=alt.value(0), text="label:N")  # fmt: skip
-    return rule + text
-
-
-def upcoming_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Openings and closings due in the next few months, by employer.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words, or None if nothing is due.
-    """
-    start, end = ctx.today.isoformat(), (ctx.today + timedelta(days=ctx.upcoming_days)).isoformat()
-    due = [e for e in _business(ctx.edition.entries) if e.expected_date and start <= e.expected_date <= end]
-    months = ctx.upcoming_days // 30
-    title = f"{_openings_or_closings(len(due))} due in the next {months} months"
-    subtitle = "Dates as the report gives them; seasons and years are placed at their end"
-    return _timeline(due, "upcoming", title, subtitle, ctx, "Job seekers, recruiters")
-
-
-def projects_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Development projects not yet open, placed by their promised date.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words, or None if no project gives a date.
-    """
-    not_open = {s.id for s in pipeline_stages()} - {"opened", "completed"}
-    projects = [e for e in ctx.edition.in_section(Section.EXPANSIONS) if e.stage in not_open and e.expected_date]
-    passed = sum(1 for e in projects if e.expected_date < ctx.today.isoformat())
-    title = f"{plural(len(projects), 'project')} with a promised date"
-    if passed:
-        title += f"; {passed} already passed"
-    subtitle = "Projects not yet open: upcoming dates first, then the most recently passed (hollow)"
-    return _timeline(projects, "projects", title, subtitle, ctx, "Contractors, real estate")
-
-
-def layoffs_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Layoffs and closings in date order, with workers affected.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words, or None if there are none.
-    """
-    layoffs = ctx.edition.in_section(Section.LAYOFFS)
-    if not layoffs:
-        return None
-
-    def when(e: Entry) -> tuple[str, str]:
-        """A layoff's date: when it happened, else when it is due.
-
-        Args:
-            e: A layoff entry.
-
-        Returns:
-            (ISO date, date as printed); ("", "") when it gives none.
-        """
-        return (e.event_date, e.event_when) if e.event_date else (e.expected_date, e.expected_when)
-
-    dated = sorted((e for e in layoffs if when(e)[0]), key=lambda e: when(e)[0], reverse=True)
-    undated = sorted((e for e in layoffs if not when(e)[0]), key=lambda e: -jobs_lost(e))
-    layoffs = (dated + undated)[:MAX_ROWS]
-    rows: list[dict[str, Any]] = []
-    for e in layoffs:
-        n = jobs_lost(e)
-        parts = [when(e)[1] or "date not stated", plural(n, "worker") if n else "number not stated"]
-        if e.warn_notice:
-            parts.append("WARN")
-        rows.append({
-            "label": _name(e), "href": ctx.profile_url(e),
-            "value": n, "text": short_months(" · ".join(parts)),
-            "description": f"{display_name(e.company)}, {when(e)[1] or 'date not stated'}: "
-                           f"{plural(n, 'worker') if n else 'number of workers not stated'}"
-                           f"{', WARN notice filed' if e.warn_notice else ''}",
-        })  # fmt: skip
-    total = sum(r["value"] for r in rows)
-    everything = len(ctx.edition.in_section(Section.LAYOFFS))
-    scope = _layoffs_or_closings(len(rows))
-    if len(rows) < everything:
-        scope = f"the {len(rows)} most recent of {everything} layoffs and closings"
-    title = f"{total:,} workers affected in {scope}"
-    subtitle = "Newest first, then those with no date; WARN marks the state's advance notice of a layoff"
-    lines = [f"{r['description']}." for r in rows]
-    info = _info("layoffs", title, subtitle, lines, "Recruiters, career centers", "Bar chart")
-    return _single_bars(rows, title, subtitle, CLOSINGS_COLOR), info
-
-
-def towns_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Openings and closings by town, for the busiest towns.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words.
-    """
-    entries = [e for e in _business(ctx.edition.entries) if e.town]
-    totals = Counter(e.town for e in entries)
-    shown = [t for t, _ in totals.most_common(MAX_ROWS)]
-    counts = Counter((e.town, _kind(e.section)) for e in entries if e.town in shown)
-    panels = [Panel("Openings", OPENINGS_COLOR, "opening"), Panel("Closings", CLOSINGS_COLOR, "closing")]
-    rows = [{"label": t, "panel": p.title, "value": counts[(t, p.title)],
-             "href": ctx.table_url(town=t, kind=p.title.removesuffix("s"))} for t in shown for p in panels]  # fmt: skip
-    title = f"{shown[0]} had the most openings and closings" if shown else "Openings and closings by town"
-    skipped = len(_business(ctx.edition.entries)) - len(entries)
-    subtitle = f"Businesses listed in the {len(shown)} busiest towns" + (
-        f"\n{plural(skipped, 'business')} name no town" if skipped else ""
-    )
-    lines = [
-        f"{t}: {plural(counts[(t, 'Openings')], 'opening')}, {plural(counts[(t, 'Closings')], 'closing')}."
-        for t in shown
-    ]
-    info = _info("towns", title, subtitle, lines, "Real estate, businesses that sell to businesses", "Bar charts")
-    return _panels_chart(rows, panels, title, subtitle), info
-
-
-def reasons_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Reasons given for layoffs and closings, grouped by theme.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words, or None if no reason is given.
-    """
-    layoffs = ctx.edition.in_section(Section.LAYOFFS)
-    themes = Counter(e.reason_theme or ("Other reason" if e.reason else "") for e in layoffs)
-    unstated = themes.pop("", 0)
-    if not themes:
-        return None
-    ordered = [t for t, _ in themes.most_common() if t != "Other reason"] + (
-        ["Other reason"] if "Other reason" in themes else []
-    )
-    examples = {t: [display_name(e.company) for e in layoffs if (e.reason_theme or "Other reason") == t and e.reason]
-                for t in ordered}  # fmt: skip
-    rows = [{"label": t, "value": themes[t], "text": str(themes[t]), "href": ctx.table_url(theme=t),
-             "description": f"{t}: {_layoffs_or_closings(themes[t])} ({', '.join(examples[t])})"}
-            for t in ordered]  # fmt: skip
-    title = f"{ordered[0]} was the reason given most often"
-    subtitle = f"Reasons given for layoffs and closings\n{unstated} of {len(layoffs)} gave no reason"
-    lines = [f"{t}: {themes[t]} ({', '.join(examples[t])})." for t in ordered]
-    lines.append(f"{unstated} of {len(layoffs)} layoffs and closings gave no reason.")
-    info = _info("reasons", title, subtitle, lines, "Career centers, workforce boards", "Bar chart")
-    return _single_bars(rows, title, subtitle, CLOSINGS_COLOR), info
 
 
 def _employer_bars(
@@ -1074,94 +522,6 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
         lines.append(note + ".")
     info = _info("employers", title, subtitle, lines, "Job seekers, recruiters", "Bar charts")
     return chart, info
-
-
-def counties_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Openings and closings by county.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words.
-    """
-    entries = _business(ctx.edition.entries)
-    totals = Counter(e.county or "County not stated" for e in entries)
-    shown = sorted(totals, key=lambda c: (c == "County not stated", -totals[c], c))
-    counts = Counter((e.county or "County not stated", _kind(e.section)) for e in entries)
-    panels = [Panel("Openings", OPENINGS_COLOR, "opening"), Panel("Closings", CLOSINGS_COLOR, "closing")]
-    rows: list[dict[str, Any]] = [
-        {"label": c, "panel": p.title, "value": counts[(c, p.title)],
-         "href": ctx.table_url(county="Not stated" if c == "County not stated" else c, kind=p.title.removesuffix("s"))}
-        for c in shown for p in panels
-    ]  # fmt: skip
-    title = f"{shown[0]} County had the most activity"
-    subtitle = "Businesses listed in each county"
-    lines = [
-        f"{c}: {plural(counts[(c, 'Openings')], 'opening')}, {plural(counts[(c, 'Closings')], 'closing')}."
-        for c in shown
-    ]
-    info = _info("counties", title, subtitle, lines, "Site only", "Bar charts")
-    return _panels_chart(rows, panels, title, subtitle), info
-
-
-def pipeline_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Development projects by stage, from proposed to opened.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words, or None if no entry has a pipeline stage.
-    """
-    counts = Counter(e.stage for e in ctx.edition.in_section(Section.EXPANSIONS))
-    rows: list[dict[str, Any]] = [
-        {
-            "label": s.label,
-            "value": n,
-            "text": str(n),
-            "description": f"{s.label}: {plural(n, 'project')}",
-            "href": ctx.table_url(stage=s.label, kind="Opening"),
-        }
-        for s in pipeline_stages()
-        for n in [counts.get(s.id, 0)]
-    ]
-    if not any(r["value"] for r in rows):
-        return None
-    ahead = sum(r["value"] for r in rows[:5])
-    title = f"{ahead} projects are on the way, not yet open"
-    subtitle = "Openings and expansions by stage, from first proposal to open"
-    lines = [f"{r['label']}: {r['value']}." for r in rows]
-    info = _info("pipeline", title, subtitle, lines, "Real estate, contractors", "Bar chart")
-    return _single_bars(rows, title, subtitle), info
-
-
-def trend_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """Openings and closings per edition, once there are three editions.
-
-    Args:
-        ctx: Chart context.
-
-    Returns:
-        The chart and its words, or None with fewer than three editions.
-    """
-    if len(ctx.editions) < 3:
-        return None
-    recent = ctx.editions[-MAX_ROWS:]
-    counts = Counter((ed.edition_id, _kind(e.section)) for ed in recent for e in _business(ed.entries))
-    panels = [Panel("Openings", OPENINGS_COLOR, "opening"), Panel("Closings", CLOSINGS_COLOR, "closing")]
-    rows = [{"label": ed.edition_id, "panel": p.title, "value": counts[(ed.edition_id, p.title)],
-             "href": f"../../editions/{ed.edition_id}.html"}
-            for ed in recent for p in panels]  # fmt: skip
-    title = "Openings and closings over recent reports"
-    subtitle = "Businesses listed in each report, oldest first"
-    lines = [
-        f"{ed.edition_id}: {plural(counts[(ed.edition_id, 'Openings')], 'opening')}, "
-        f"{plural(counts[(ed.edition_id, 'Closings')], 'closing')}."
-        for ed in recent
-    ]
-    info = _info("trend", title, subtitle, lines, "Everyone", "Bar charts")
-    return _panels_chart(rows, panels, title, subtitle), info
 
 
 LANE_COLORS = ("#6f42c1", OPENINGS_COLOR, CLOSINGS_COLOR, "#2e7d32", SECONDARY_INK, "#8a6d00", "#0b7285", "#b5179e")
@@ -1393,17 +753,7 @@ def _calendar_axis() -> alt.Axis:
 
 
 CHARTS: dict[str, Callable[[ChartContext], tuple[alt.TopLevelMixin, ChartInfo] | None]] = {
-    "sectors": sectors_chart,
-    "changes": changes_chart,
-    "upcoming": upcoming_chart,
-    "layoffs": layoffs_chart,
-    "towns": towns_chart,
-    "projects": projects_chart,
-    "reasons": reasons_chart,
     "employers": employers_chart,
-    "pipeline": pipeline_chart,
-    "counties": counties_chart,
-    "trend": trend_chart,
 }
 """Every chart by name, in gallery order. Names are what `newsletter.toml` uses."""
 

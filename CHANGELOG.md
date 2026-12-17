@@ -93,11 +93,13 @@
 - Only the newest edition gets a newsletter draft. Older editions added later are archived and published on the site without one.
 - While a "Pipeline needs a look" issue is open, new problems are added to it as comments instead of opening another issue.
 - Company profiles that share a name show the town in their title ("Starbucks, Camillus").
+- AI paragraphs are turned off in `newsletter.toml` (`[llm] enabled = false`), so the workflow no longer contacts OpenRouter. No section asked for one (`words = 0`), so the newsletter is unchanged. The code stays; set `enabled = true` and a section's `words` to turn them back on.
 
 ### Removed
 
 - The first newsletter design's parts: "The short version", the intro, "At a glance", top stories, themes, "How to read this", the all-sections `audiences` part, and the compact "list" line style. The current layout used none of them. Their settings (`[intro]`, `[stories]`, `[themes]`, `[how_to_read]`, `max_figures`, an audience's `style`, each stage's `headline` in `config/events.toml`) and prompts (`intro.md`, `story.md`, `themes.md`) are gone too, about 150 statements in all. Output is unchanged.
 - The June, August, and October 2024 editions from `archive/`. They were photocopier scans with no text, so they could not be parsed.
+- Ten charts: `sectors`, `changes`, `upcoming`, `layoffs`, `towns`, `projects`, `reasons`, `pipeline`, `counties`, and `trend`, and the `lead` chart setting. They repeated what the newsletter's sections, the calendar, and the table's filters already show, or, like `trend`, measured the length of DOL's list rather than anything a reader could act on. The calendar and `employers` remain. Every chart can be restored from commit `359c6f0`. Ideas for new charts are GitHub issues labeled `idea`.
 
 ### Changed
 
