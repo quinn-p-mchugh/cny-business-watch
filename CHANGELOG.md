@@ -2,40 +2,6 @@
 
 ## 0.6.0 (unreleased)
 
-### Fixed
-
-- Company pages put DOL's words in a quote block, as the newsletter and the full report do: the latest entry, its exact wording under "What changed", and each report in the history. They were plain paragraphs, so DOL's words looked like ours.
-- A quote in the newsletter that is not DOL's whole paragraph ends with a link to the business's page, such as "...and add... [Read DOL's full entry on Anheuser-Busch](...)". Quotes are cut near 220 characters (160 in "In 60 seconds") and show only the first sentence, and nothing said where the rest was. The full report quotes every paragraph whole, so its lines have no link; its "In 60 seconds" bullets do.
-- "Coming up" no longer calls a future date on a business that already opened "opened": Gradiant Corp. opened its office, and spring 2027 is when it reaches 75 employees, so the line now ends "due", as the calendar does. Both use one function, `future_mark` in `cew/newsletter/sections.py`.
-- Names that came out wrong in normal capitalization are corrected in `config/names.toml`: GameStop, McGraw Box Brewing, O'Reilly Auto Parts, sweetFrog, WellNow Urgent Care, Home2 Suites by Hilton, and OHB.
-- The newsletter's "Happened, or old news" line names at most `[changes] max_dropped` businesses (10) and links to the full report for the rest. November 2026 listed 41 names in one paragraph. The full report still lists every one.
-- The closings orange in charts is `#e5652a`, 3.37:1 against white, so it meets the 3:1 that WCAG 1.4.11 asks of chart marks. It was `#f47230`, 2.88:1.
-- "How this works" says the newsletter is independent, not affiliated with or endorsed by the Department of Labor.
-- The newsletter's closing links use the serial comma ("read the full report, or see the state's original PDF").
-- A promised date is the next one still ahead of the report, not the first the paragraph gives. Hidden Level's "begin in March 2025 and be completed by November 2026" is now due November 2026, not overdue since March 2025. Micron is no longer "Was due January 16, 2026"; its next date is 2030. When every date has passed, the last one shows: New York Bus Sales was due September 2025 (the move), not August 2024.
-- A date counts as moved only when the old paragraph did not already promise it, so a milestone passing is not an update. The old date shown comes from the same sentence: Micron's initial production "moved from ~~in 2027~~ to **in 2030**", not from 2025.
-- Dollar figures and pay keep the words the report ties to them, read from the sentence's grammar (spaCy's parse) rather than word lists: "$15,000 contract" (White Pine Science & Technology Park), "$820,000 in tax breaks" (New York Bus Sales), "$13 million investment" (Anheuser-Busch), "an additional $10 an hour for working on Sundays" (Trader Joe's). Before, "$15,000" read as a project's cost and the Sunday premium as base pay. This replaces two special-case word lists.
-- The website calendar leaves out entries dated before its window, as the newsletter image does. They opened as names with no mark beside them (15 rows in November 2026). Later dates still scroll into view.
-- Job counts reach the noun they count when the sentence's grammar ties every word between to it: The Castle's "13 full-time and 29 part-time workers" (was "13"), Skaneateles Lodge's "34 full-time or full-time equivalent jobs" (was "34"). A figure already inside an earlier phrase is not listed twice, but still counts in totals.
-- The calendar draws a date that names only a year ("in 2025", "by mid-2025") as a bar over the whole year, not a dot on December 31 that read as an exact day. A deadline already passed ("by 2025") covers the period it names instead of collapsing to one day.
-- Moved dates on the calendar and timelines name the same old milestone as the newsletter's "Expected date moved" line (Micron: "moved, was in 2027", not the earlier "in 2025"), and draw the outline there.
-- The website calendar's key says "Drag or scroll to see later dates", since dates before its window are left out. It said "Drag sideways or scroll to see other dates".
-- Pay given as a premium ("an additional $10 an hour" for Sundays) is added to the base pay, not offered as an alternative to it.
-- Building projects show their largest dollar figure, the project's cost, not the first one the report mentions (often a tax break).
-- Figures that start a sentence are written in lower case mid-list ("and another 10 new jobs").
-- Towns are found when DOL names the place without a county after it ("in Clay", "in the town of Manlius") or names only a site ("the Camillus Commons plaza"), from new `[known_places]` and `[landmarks]` lists in `config/places.toml`. A town fills in a missing county.
-- "Coming up" includes promises such as "spring 2027" when the season starts within six months, and says how many more items are in the full report when the lists are cut short.
-- The watch workflow fails, instead of reporting success, when it cannot push its commit after three tries. Its commit message separates edition ids with spaces.
-- Chart alt text keeps month names capitalized ("since the report of January 22, 2025").
-- `ruff` refuses to run at a version other than the one CI uses, so local checks match CI.
-- The same business in a different town (a chain's second location, a project that moved) is a new entry and a dropped one, not an update. November 2026 now shows 6 updates instead of 7: Chick-fil-A in DeWitt and Chick-fil-A in Fairmount are two restaurants.
-- A promised date counts as passed only 14 days after it (`[promises] grace_days`), so a date the report has not caught up with yet is not called a broken promise. Inside that window a line says "Due November 18, 2026."
-- The newsletter names businesses that left because they happened, or are old news, in one line; the full report keeps a line and quote for each.
-- Charts write dates with short months ("Oct 1, 2026", "Oct 2026") to save room. Text, alt text, and quotes keep full month names.
-- `AGENTS.md`: instructions for AI coding agents (commands, checks, code and writing rules, with sources). `CLAUDE.md` imports it for Claude Code.
-- The website calendar leaves out dates older than `[charts] recent_years` before the report's year, as the sections do.
-- Scanned PDFs with no text layer are now refused as unsupported scans, instead of failing with "No 'Latest update on' date on page 1". See CONTRIBUTING.md, "Scanned PDFs".
-
 ### Added
 
 - Grounded or flagged: every figure and date the newsletter shows must appear word for word in the report's paragraph. A test checks this on every archived edition (`ungrounded` in `cew/checks.py`). When a paragraph gives several promised dates or dollar figures, the draft issue's notes say which one was shown ("Check Fairfield Inn & Suites: dollar figure shown is '$24.1 million project', the largest of 2."), so a person confirms it instead of the parser guessing silently. November 2026 has 11 such notes.
@@ -94,6 +60,10 @@
 - While a "Pipeline needs a look" issue is open, new problems are added to it as comments instead of opening another issue.
 - Company profiles that share a name show the town in their title ("Starbucks, Camillus").
 - AI paragraphs are turned off in `newsletter.toml` (`[llm] enabled = false`), so the workflow no longer contacts OpenRouter. No section asked for one (`words = 0`), so the newsletter is unchanged. The code stays; set `enabled = true` and a section's `words` to turn them back on.
+- The newsletter is now a plain-language guide: a short version at the top; short stories under plain headlines; the bigger picture; three reader-focused sections (who's hiring, who's cutting jobs or closing, what's being built or proposed), each item written as sentences; what's coming up; and a short "how to read this". About 1,800 words instead of 3,100.
+- Company names appear in normal capitalization ("Trader Joe's", "SRC, Inc."), with corrections and known acronyms in `config/names.toml`. Dates are written out ("November 23, 2026").
+- Story headlines come from editable phrases per stage in `config/events.toml`.
+- AI prompts ask for guidance, not lists, in plain words.
 
 ### Removed
 
@@ -101,12 +71,39 @@
 - The June, August, and October 2024 editions from `archive/`. They were photocopier scans with no text, so they could not be parsed.
 - Ten charts: `sectors`, `changes`, `upcoming`, `layoffs`, `towns`, `projects`, `reasons`, `pipeline`, `counties`, and `trend`, and the `lead` chart setting. They repeated what the newsletter's sections, the calendar, and the table's filters already show, or, like `trend`, measured the length of DOL's list rather than anything a reader could act on. The calendar and `employers` remain. Every chart can be restored from commit `359c6f0`. Ideas for new charts are GitHub issues labeled `idea`.
 
-### Changed
+### Fixed
 
-- The newsletter is now a plain-language guide: a short version at the top; short stories under plain headlines; the bigger picture; three reader-focused sections (who's hiring, who's cutting jobs or closing, what's being built or proposed), each item written as sentences; what's coming up; and a short "how to read this". About 1,800 words instead of 3,100.
-- Company names appear in normal capitalization ("Trader Joe's", "SRC, Inc."), with corrections and known acronyms in `config/names.toml`. Dates are written out ("November 23, 2026").
-- Story headlines come from editable phrases per stage in `config/events.toml`.
-- AI prompts ask for guidance, not lists, in plain words.
+- Company pages put DOL's words in a quote block, as the newsletter and the full report do: the latest entry, its exact wording under "What changed", and each report in the history. They were plain paragraphs, so DOL's words looked like ours.
+- A quote in the newsletter that is not DOL's whole paragraph ends with a link to the business's page, such as "...and add... [Read DOL's full entry on Anheuser-Busch](...)". Quotes are cut near 220 characters (160 in "In 60 seconds") and show only the first sentence, and nothing said where the rest was. The full report quotes every paragraph whole, so its lines have no link; its "In 60 seconds" bullets do.
+- "Coming up" no longer calls a future date on a business that already opened "opened": Gradiant Corp. opened its office, and spring 2027 is when it reaches 75 employees, so the line now ends "due", as the calendar does. Both use one function, `future_mark` in `cew/newsletter/sections.py`.
+- Names that came out wrong in normal capitalization are corrected in `config/names.toml`: GameStop, McGraw Box Brewing, O'Reilly Auto Parts, sweetFrog, WellNow Urgent Care, Home2 Suites by Hilton, and OHB.
+- The newsletter's "Happened, or old news" line names at most `[changes] max_dropped` businesses (10) and links to the full report for the rest. November 2026 listed 41 names in one paragraph. The full report still lists every one.
+- The closings orange in charts is `#e5652a`, 3.37:1 against white, so it meets the 3:1 that WCAG 1.4.11 asks of chart marks. It was `#f47230`, 2.88:1.
+- "How this works" says the newsletter is independent, not affiliated with or endorsed by the Department of Labor.
+- The newsletter's closing links use the serial comma ("read the full report, or see the state's original PDF").
+- A promised date is the next one still ahead of the report, not the first the paragraph gives. Hidden Level's "begin in March 2025 and be completed by November 2026" is now due November 2026, not overdue since March 2025. Micron is no longer "Was due January 16, 2026"; its next date is 2030. When every date has passed, the last one shows: New York Bus Sales was due September 2025 (the move), not August 2024.
+- A date counts as moved only when the old paragraph did not already promise it, so a milestone passing is not an update. The old date shown comes from the same sentence: Micron's initial production "moved from ~~in 2027~~ to **in 2030**", not from 2025.
+- Dollar figures and pay keep the words the report ties to them, read from the sentence's grammar (spaCy's parse) rather than word lists: "$15,000 contract" (White Pine Science & Technology Park), "$820,000 in tax breaks" (New York Bus Sales), "$13 million investment" (Anheuser-Busch), "an additional $10 an hour for working on Sundays" (Trader Joe's). Before, "$15,000" read as a project's cost and the Sunday premium as base pay. This replaces two special-case word lists.
+- The website calendar leaves out entries dated before its window, as the newsletter image does. They opened as names with no mark beside them (15 rows in November 2026). Later dates still scroll into view.
+- Job counts reach the noun they count when the sentence's grammar ties every word between to it: The Castle's "13 full-time and 29 part-time workers" (was "13"), Skaneateles Lodge's "34 full-time or full-time equivalent jobs" (was "34"). A figure already inside an earlier phrase is not listed twice, but still counts in totals.
+- The calendar draws a date that names only a year ("in 2025", "by mid-2025") as a bar over the whole year, not a dot on December 31 that read as an exact day. A deadline already passed ("by 2025") covers the period it names instead of collapsing to one day.
+- Moved dates on the calendar and timelines name the same old milestone as the newsletter's "Expected date moved" line (Micron: "moved, was in 2027", not the earlier "in 2025"), and draw the outline there.
+- The website calendar's key says "Drag or scroll to see later dates", since dates before its window are left out. It said "Drag sideways or scroll to see other dates".
+- Pay given as a premium ("an additional $10 an hour" for Sundays) is added to the base pay, not offered as an alternative to it.
+- Building projects show their largest dollar figure, the project's cost, not the first one the report mentions (often a tax break).
+- Figures that start a sentence are written in lower case mid-list ("and another 10 new jobs").
+- Towns are found when DOL names the place without a county after it ("in Clay", "in the town of Manlius") or names only a site ("the Camillus Commons plaza"), from new `[known_places]` and `[landmarks]` lists in `config/places.toml`. A town fills in a missing county.
+- "Coming up" includes promises such as "spring 2027" when the season starts within six months, and says how many more items are in the full report when the lists are cut short.
+- The watch workflow fails, instead of reporting success, when it cannot push its commit after three tries. Its commit message separates edition ids with spaces.
+- Chart alt text keeps month names capitalized ("since the report of January 22, 2025").
+- `ruff` refuses to run at a version other than the one CI uses, so local checks match CI.
+- The same business in a different town (a chain's second location, a project that moved) is a new entry and a dropped one, not an update. November 2026 now shows 6 updates instead of 7: Chick-fil-A in DeWitt and Chick-fil-A in Fairmount are two restaurants.
+- A promised date counts as passed only 14 days after it (`[promises] grace_days`), so a date the report has not caught up with yet is not called a broken promise. Inside that window a line says "Due November 18, 2026."
+- The newsletter names businesses that left because they happened, or are old news, in one line; the full report keeps a line and quote for each.
+- Charts write dates with short months ("Oct 1, 2026", "Oct 2026") to save room. Text, alt text, and quotes keep full month names.
+- `AGENTS.md`: instructions for AI coding agents (commands, checks, code and writing rules, with sources). `CLAUDE.md` imports it for Claude Code.
+- The website calendar leaves out dates older than `[charts] recent_years` before the report's year, as the sections do.
+- Scanned PDFs with no text layer are now refused as unsupported scans, instead of failing with "No 'Latest update on' date on page 1". See CONTRIBUTING.md, "Scanned PDFs".
 
 ## 0.5.0 (2026-12-04)
 
