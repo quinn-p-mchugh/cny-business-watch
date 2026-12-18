@@ -1,6 +1,6 @@
 # Architecture
 
-How CNY Employer Watch works under the hood, from the outside in. The [README](README.md#how-it-works) covers the first two levels: the system in its world (level 1) and its moving parts (level 2). This page goes further:
+How CNY Business Watch works under the hood, from the outside in. The [README](README.md#how-it-works) covers the first two levels: the system in its world (level 1) and its moving parts (level 2). This page goes further:
 
 - **Level 3, components:** the Python modules inside the pipeline and what each does.
 - **Level 4, code:** the data types every stage passes along.

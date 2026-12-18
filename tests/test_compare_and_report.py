@@ -70,7 +70,7 @@ def test_report_is_the_newsletter_with_every_entry(monkeypatch):
     newsletter, _ = render_newsletter(inp, SETTINGS)
     counts = "Since the state's report of November 23, 2026, 1 business is **🆕 New**, 1 is **🔄 Updated**"
     assert counts in report and counts in newsletter  # one count, from one function
-    assert report.startswith("# The Test 2026 report, updated December 17, 2026\n\n[Previous report:")
+    assert report.startswith("# Report of December 17, 2026\n\n[Previous report:")
     for key in ("A", "C", "D"):
         assert report.count(f'<span id="entry-{key.lower()}"></span>') == 1  # every entry, once
     assert "A will open in **March** 2027." in report  # whole paragraph, changed words marked

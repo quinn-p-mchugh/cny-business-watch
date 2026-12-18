@@ -40,6 +40,7 @@ from cew.newsletter.select import (
 )
 from cew.newsletter.writer import fill
 from cew.prose import (
+    WARN_NOTE,
     display_name,
     entry_anchor,
     linked,
@@ -251,13 +252,13 @@ def full_entry_link(item: Item, quote: str) -> str:
         quote: The quote as shown.
 
     Returns:
-        " [Read DOL's full entry on Carvana](...)", or "" when the quote is
+        " [Read the full entry on Carvana](...)", or "" when the quote is
         the whole paragraph or there is no page.
     """
     whole = readable_text(item.entry.text, item.entry)
     if not item.url or " ".join(quote.split()) == " ".join(whole.split()):
         return ""
-    return f" [Read DOL's full entry on {display_name(item.entry.company)}]({item.url})"
+    return f" [Read the full entry on {display_name(item.entry.company)}]({item.url})"
 
 
 def next_step(entry: Entry) -> str:
@@ -1032,6 +1033,7 @@ def about_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         updated=f"**{m.tag('updated')}**",
         dropped=f"**{m.tag('dropped')}**",
         site_url=inp.site.url,
+        warn=WARN_NOTE[:1].upper() + WARN_NOTE[1:] + ".",
     )
     return [text, ""]
 

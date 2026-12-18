@@ -21,10 +21,10 @@ First listed on December 19, 2024. It is not in the latest report; it was last l
 - **Stage:** Opening soon
 - **Expected:** January 30, 2024
 
-Listed only in [the December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-baghdad-restaurant).
+Listed only in [teport of December 19, 2024](../editions/2024-12-19.html#entry-baghdad-restaurant).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the December 2024 report](../tables/2024-12-19.html)
-- [All company profiles](./)
+- [Every business in the report of December 19, 2024](../tables/2024-12-19.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/baghdad-restaurant.md)

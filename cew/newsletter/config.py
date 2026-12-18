@@ -424,6 +424,7 @@ class Settings:
         repeat_companies: Whether a company may be listed under several audiences.
         footer: Closing text; "{site_url}" is filled in.
         subscribe_line: Optional line after the footer.
+        subscribe_url: Where readers sign up by email; the website links to it. "" for none.
         tone: Tone description for the model.
         banned_phrases: Phrases that make a paragraph be rejected.
         allowed_names: Capitalized words a paragraph may use even when the
@@ -437,8 +438,8 @@ class Settings:
         marks: Emoji for each status.
         pitch: Who makes the newsletter, at its top and end and in the site footer.
         about: A short note under the title on what the newsletter is and
-            how to read the statuses; "{new}", "{updated}", "{dropped}" and
-            "{site_url}" are filled in.
+            how to read the statuses; "{new}", "{updated}", "{dropped}",
+            "{warn}" (what a WARN notice is), and "{site_url}" are filled in.
         order: Section order, from `SECTION_NAMES`, plus "audience:<id>" to
             place one section.
         charts: Chart settings.
@@ -459,6 +460,7 @@ class Settings:
     repeat_companies: bool
     footer: str
     subscribe_line: str
+    subscribe_url: str
     tone: str
     banned_phrases: tuple[str, ...]
     allowed_names: tuple[str, ...]
@@ -618,6 +620,7 @@ def load_settings(path: Path) -> Settings:
         repeat_companies=news.get("repeat_companies", False),
         footer=news.get("footer", ""),
         subscribe_line=news.get("subscribe_line", ""),
+        subscribe_url=news.get("subscribe_url", ""),
         tone=style.get("tone", "plain"),
         banned_phrases=tuple(style.get("banned_phrases", ["—"])),
         allowed_names=tuple(style.get("allowed_names", [])),

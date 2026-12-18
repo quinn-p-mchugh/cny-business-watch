@@ -49,7 +49,7 @@ def test_write_knowledge(tmp_path):
 
 def test_slugify_and_llms_txt():
     assert slugify("LOCKHEED MARTIN’S") == "lockheed-martin-s"
-    assert llms_txt(SiteInfo("o/r"), three_editions()).startswith("# CNY Employer Watch\n\n> ")
+    assert llms_txt(SiteInfo("o/r"), three_editions()).startswith("# CNY Business Watch\n\n> ")
 
 
 def test_real_edition_profiles(nov2026):
@@ -65,7 +65,7 @@ def test_profiles_are_published_on_the_site(tmp_path):
     tracks = write_knowledge(tmp_path, SiteInfo("owner/repo"), three_editions())
     page = (tmp_path / "docs" / "companies" / "acme.md").read_text()
     assert page.startswith('---\ntitle: "Acme Inc"\n---')
-    assert "### [The Test 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-acme)" in page
+    assert "### [Report of November 23, 2026](../editions/2026-11-23.html#entry-acme)" in page
     assert "https://github.com/owner/repo/blob/main/docs/companies/acme.md" in page
     index = (tmp_path / "docs" / "companies" / "index.md").read_text()
     assert "- [Acme Inc](acme.html) (last listed December 17, 2026)" in index

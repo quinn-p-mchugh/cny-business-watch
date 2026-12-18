@@ -37,17 +37,17 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-aquarium)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-aquarium)
 
 Listed under openings and expansions.
 
 > Onondaga County Executive Ryan McMahon has proposed building an $85 million Aquarium at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Preparation work on the land has started. Work on the foundation began in May 2024 and the aquarium is slated to open in summer 2026. The 80,000-square-foot aquarium would create hundreds of construction jobs and permanent jobs.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-aquarium)
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-aquarium)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-aquarium)
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-aquarium)
 
 What changed (removed words struck through, added words in bold):
 
@@ -55,6 +55,6 @@ What changed (removed words struck through, added words in bold):
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
+- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/aquarium.md)

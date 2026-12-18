@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Company profiles</title>
+<title>Business profiles</title>
 <style>
 /* Always light, to match the report pages and charts it is opened from. */
 :root { color-scheme: light; --surface: #ffffff; --plane: #f9f9f9; --ink: #191919; --ink-2: #555555;
@@ -42,11 +42,11 @@ td.what { min-width: 22rem; }
 <body>
 <main>
 <p><a href="../">Back to the home page</a></p>
-<h1>Company profiles</h1>
+<h1>Business profiles</h1>
 <p>Every business the reports have listed, 182 in all, as of the latest report
 (November 23, 2026). Each row shows where the business stood in the last report that listed it.
 Select a name to see what the reports say about it and how that changed from one report to the next.
-Industry is our best guess from the report's wording; DOL does not give one.</p>
+Industry is our best guess from the report's wording; the Department of Labor does not give one.</p>
 <form id="filters" role="search" aria-label="Filter businesses">
 <label>Search<input type="search" name="q" placeholder="Name, town, words in the entry"></label>
 <label>Type<select name="kind"><option value="">All</option><option value="Opening">Opening</option><option value="Closing">Closing</option></select></label>
@@ -63,7 +63,7 @@ Industry is our best guess from the report's wording; DOL does not give one.</p>
 <table>
 <caption id="caption">Every business listed in any report, with its latest entry, as of November 23, 2026.
 Use the column buttons to sort.</caption>
-<thead><tr><th scope="col"><button type="button" data-key="company">Employer</button></th><th scope="col"><button type="button" data-key="kind">Type</button></th><th scope="col"><button type="button" data-key="stage">Stage</button></th><th scope="col"><button type="button" data-key="category">Industry</button></th><th scope="col">Place</th><th scope="col"><button type="button" data-key="first">First listed</button></th><th scope="col"><button type="button" data-key="last">Last listed</button></th></tr></thead>
+<thead><tr><th scope="col"><button type="button" data-key="company">Business</button></th><th scope="col"><button type="button" data-key="kind">Type</button></th><th scope="col"><button type="button" data-key="stage">Stage</button></th><th scope="col"><button type="button" data-key="category">Industry</button></th><th scope="col">Place</th><th scope="col"><button type="button" data-key="first">First listed</button></th><th scope="col"><button type="button" data-key="last">Last listed</button></th></tr></thead>
 <tbody>
 <tr data-kind="Opening" data-category="Food and drink" data-county="Oswego" data-stage="Opened" data-pay="no" data-date="2026-09-14" data-jobs="0" data-company="7 Brew" data-town="Oswego" data-theme="" data-status="Still listed" data-first="2026-11-23" data-last="2026-11-23" data-text="7 Brew drive-thru coffee shop officially opened on September 14, 2026, at 240 Route 104 East in Oswego (Oswego County). The coffee shop employs 50 workers. In addition to coffee, the shop also offers energy drinks, flavored sparking waters, smoothies, lemonades and teas."><th scope="row"><a href="7-brew.html">7 Brew</a></th><td>Opening</td><td>Opened</td><td>Food and drink</td><td>Oswego</td><td>November 23, 2026</td><td>November 23, 2026</td></tr>
 <tr data-kind="Opening" data-category="Logistics and transportation" data-county="Onondaga" data-stage="Proposed" data-pay="no" data-date="" data-jobs="0" data-company="Amazon" data-town="Clay" data-theme="" data-status="Still listed" data-first="2026-11-23" data-last="2026-11-23" data-text="Amazon is proposing to build another warehouse in Onondaga County at 7526 and 7546 Morgan Road in Clay. It would be about 234,000 square feet. The company would use the new building to ship household goods items using independently contracted delivery vans instead of Amazon trucks. The town of Clay planning board is currently reviewing the application."><th scope="row"><a href="amazon.html">Amazon</a></th><td>Opening</td><td>Proposed</td><td>Logistics and transportation</td><td>Clay</td><td>November 23, 2026</td><td>November 23, 2026</td></tr>
@@ -250,7 +250,7 @@ Use the column buttons to sort.</caption>
 </tbody>
 </table>
 </div>
-<footer class="site-pitch" style="border-top:1px solid #d0d7de;margin-top:3em;padding-top:1em;font-size:0.9em;color:#57606a"><p>CNY Employer Watch is built and maintained for free by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. <a href="https://quinnmakesmaps.com">Learn more</a> or <a href="https://cal.com/quinnm">book a free 15-minute chat</a>.</p></footer>
+<footer class="site-pitch" style="border-top:1px solid #d0d7de;margin-top:3em;padding-top:1em;font-size:0.9em;color:#57606a"><p>CNY Business Watch is built and maintained for free by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. <a href="https://quinnmakesmaps.com">Learn more</a> or <a href="https://cal.com/quinnm">book a free 15-minute chat</a>.</p></footer>
 </main>
 <script>
 (() => {

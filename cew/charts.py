@@ -885,7 +885,7 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str
     numbers = "".join(f"<li>{e(line)}</li>" for line in info.lines)
     links = "".join(f'<li><a href="{e(url)}" target="_top">{e(text)}</a></li>' for text, url in drill_links(spec))
     link_list = (
-        f"<details><summary>Show the employers behind each bar or point</summary><ul>{links}</ul></details>"
+        f"<details><summary>Show the businesses behind each bar or point</summary><ul>{links}</ul></details>"
         if links
         else ""
     )
@@ -917,7 +917,7 @@ img {{ max-width: 100%; height: auto; }}
 </head>
 <body>
 <div id="chart" role="figure" aria-label="{e(info.title)}"></div>
-<p class="hint">Select a bar or point to see those employers.
+<p class="hint">Select a bar or point to see those businesses.
 <a href="{e(table_url)}" target="_top">Open the full table</a>.</p>
 {link_list}
 <div class="sr-only"><p>{e(info.title)}. In numbers:</p><ul>{numbers}</ul></div>

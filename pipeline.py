@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CNY Employer Watch command line.
+"""CNY Business Watch command line.
 
 Usage:
     python pipeline.py fetch   # download DOL's current PDF; archive it if new
@@ -357,7 +357,8 @@ def build_edition(
     ed = editions[index]
     inp = edition_input(paths, site, settings, editions, index, slugs)
     footer = footer_html(settings.pitch.site)
-    write_table(paths.root / "docs", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer)
+    since = inp.previous.edition_date if inp.previous else ""
+    write_table(paths.root / "docs", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer, since)
     c = inp.comparison
     counts = (None, None, None) if c.baseline else (len(c.added), len(c.removed), len(c.updated))
     maintainers = paths.root / "docs" / "maintainers"
@@ -387,6 +388,7 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         return
     write_history_csv(build_history(editions), paths.root / "docs" / "data" / "entries.csv")
     settings = load_settings(paths.root / "newsletter.toml")
+    site = replace(site, subscribe_url=settings.subscribe_url)
     tracks = write_knowledge(paths.root, site, editions)
     write_companies_table(paths.root / "docs", tracks, editions[-1].edition_id, footer_html(settings.pitch.site))
     slugs = profile_slugs(tracks)
@@ -445,7 +447,7 @@ def main(argv: list[str] | None = None) -> int:
     Returns:
         A process exit code.
     """
-    parser = argparse.ArgumentParser(description="CNY Employer Watch pipeline.")
+    parser = argparse.ArgumentParser(description="CNY Business Watch pipeline.")
     parser.add_argument("command", choices=["fetch", "inbox", "build", "newsletter"])
     parser.add_argument("--edition", help="Edition id for `newsletter` (default: the latest).")
     args = parser.parse_args(argv)

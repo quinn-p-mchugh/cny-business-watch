@@ -38,17 +38,17 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-new-york-bus-sales)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-new-york-bus-sales)
 
 Listed under openings and expansions.
 
 > New York Bus Sales will move from Chittenango (Madison County) to a building at 801 Hiawatha Boulevard East in Syracuse (Onondaga County). The company sells and services electric school buses. The new location will provide the company with a larger supply of electricity. The firm is also receiving $820,000 in tax breaks. Renovation and construction on the building in Syracuse will begin by August 2024. The company plans on moving into the Syracuse building by September 2025. The move will retain 80 employees and create 22 new jobs.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-new-york-bus-sales)
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-new-york-bus-sales)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-new-york-bus-sales)
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-new-york-bus-sales)
 
 What changed (removed words struck through, added words in bold):
 
@@ -56,6 +56,6 @@ What changed (removed words struck through, added words in bold):
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
+- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/new-york-bus-sales.md)

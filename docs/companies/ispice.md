@@ -34,17 +34,17 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-ispice)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-ispice)
 
 Listed under openings and expansions.
 
 > At least 350 new jobs will be coming to the City of Cortland (Cortland County) over the next five years as Ispice, a leading company in processing, supplying, and importing spices, will move into the former Voyant manufacturing facility.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-ispice)
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-ispice)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-ispice)
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-ispice)
 
 What changed (removed words struck through, added words in bold):
 
@@ -52,6 +52,6 @@ What changed (removed words struck through, added words in bold):
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
+- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/ispice.md)

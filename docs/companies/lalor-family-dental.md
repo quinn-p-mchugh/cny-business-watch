@@ -22,18 +22,18 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-lalor-family-dental)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-lalor-family-dental)
 
 Listed under openings and expansions.
 
 > Lalor Family Dental will open a dentist office at 3112 Erie Blvd. E. in DeWitt (Onondaga County).
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-lalor-family-dental)
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-lalor-family-dental)
 
 No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the January 2025 report](../tables/2025-01-22.html)
-- [All company profiles](./)
+- [Every business in the report of January 22, 2025](../tables/2025-01-22.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/lalor-family-dental.md)

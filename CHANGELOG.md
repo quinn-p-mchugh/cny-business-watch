@@ -30,6 +30,10 @@
 
 ### Changed
 
+- The project is now called **CNY Business Watch**, everywhere readers see its name. The repository, website address, and Python package keep `cny-employer-watch`, so existing links keep working.
+- One name for each thing across the site, newsletter, and feed. A report is named by its date: "Report of November 23, 2026", not "The November 2026 report, updated November 23, 2026", "edition", "issue", or "list". A business is a "business": the tables' "Employer" column is "Business", and "Company profiles" is "Business profiles". The New York State Department of Labor is named in full on the tables instead of "NYS DOL", and "Read DOL's full entry" is "Read the full entry". The table's "Since last edition" filter names the report it compares with ("Since the report of January 22, 2025").
+- "How this works" and company pages say what a WARN notice is, from the Department of Labor's own page: the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees (`WARN_NOTE` in `cew/prose.py`).
+- The homepage links to the newsletter's email signup. The address is `subscribe_url` in `newsletter.toml` (`https://cnybusinesswatch.substack.com`); leave it empty to hide the link.
 - The company profiles page (`docs/companies/`) is a searchable, filterable, sortable table instead of a list of names. It has one row per business with its latest entry, the same filters as an edition's table (industry, county, town, and more), a "Latest report" filter (still listed or off the list), and First listed and Last listed columns. What is happening, jobs, pay, and date are left out as news from one report; profiles and report tables keep them, and search still finds words from the entry. The 78 businesses no longer listed could only be found one report at a time before. It reuses the edition table's code (`companies_page` in `cew/table.py`).
 - The Place column on the company list and the report tables shows the town alone ("Syracuse", not "Syracuse, Onondaga"), as the newsletter does. An entry that names only a county shows "Onondaga County". The County filter still works. Both use `where` in `cew/prose.py`.
 - Both tables say the industry is our best guess from the report's wording, since DOL does not give one.
@@ -73,6 +77,8 @@
 
 ### Fixed
 
+- The report page's "Previous report" and "All reports" links no longer show as a two-cell table on the website; they are separated by "·", not "|".
+- The table pages gave the report date as "2026-11-23"; they now write it out ("November 23, 2026").
 - Company pages put DOL's words in a quote block, as the newsletter and the full report do: the latest entry, its exact wording under "What changed", and each report in the history. They were plain paragraphs, so DOL's words looked like ours.
 - A quote in the newsletter that is not DOL's whole paragraph ends with a link to the business's page, such as "...and add... [Read DOL's full entry on Anheuser-Busch](...)". Quotes are cut near 220 characters (160 in "In 60 seconds") and show only the first sentence, and nothing said where the rest was. The full report quotes every paragraph whole, so its lines have no link; its "In 60 seconds" bullets do.
 - "Coming up" no longer calls a future date on a business that already opened "opened": Gradiant Corp. opened its office, and spring 2027 is when it reaches 75 employees, so the line now ends "due", as the calendar does. Both use one function, `future_mark` in `cew/newsletter/sections.py`.

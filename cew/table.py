@@ -19,14 +19,14 @@ from cew.events import stage_label
 from cew.knowledge import Track
 from cew.models import Edition, Entry, Section
 from cew.newsletter.select import context_sentence, named_roles
-from cew.prose import display_name, long_date, readable_text, where
+from cew.prose import display_name, long_date, readable_text, report_name, where
 
 PAGE_TITLE = "Every business"
 
-COMPANIES_TITLE = "Company profiles"
+COMPANIES_TITLE = "Business profiles"
 """Title of the table of every business across all reports (`docs/companies/index.html`)."""
 
-INDUSTRY_NOTE = "Industry is our best guess from the report's wording; DOL does not give one."
+INDUSTRY_NOTE = "Industry is our best guess from the report's wording; the Department of Labor does not give one."
 """Said on every table, since the Industry column and filter are ours, not DOL's."""
 
 STILL_LISTED, OFF_THE_LIST = "Still listed", "Off the list"
@@ -308,7 +308,7 @@ def entry_statuses(edition: Edition, comparison: Comparison | None) -> dict[str,
 
 
 COLUMNS: list[tuple[str, str | None]] = [
-    ("Employer", "company"), ("Type", "kind"), ("What is happening", None), ("Stage", "stage"),
+    ("Business", "company"), ("Type", "kind"), ("What is happening", None), ("Stage", "stage"),
     ("Industry", "category"), ("Place", None), ("Jobs (as stated)", "jobs"), ("Pay", None), ("Date", "date"),
 ]  # fmt: skip
 """Every table's columns: heading and sort key (None when the column cannot be sorted)."""
@@ -419,7 +419,11 @@ Use the column buttons to sort.</caption>
 
 
 def table_page(
-    edition: Edition, back_link: str, comparison: Comparison | None = None, profiles: dict[str, str] | None = None
+    edition: Edition,
+    back_link: str,
+    comparison: Comparison | None = None,
+    profiles: dict[str, str] | None = None,
+    since: str = "",
 ) -> str:
     """Build an edition's table page.
 
@@ -428,6 +432,7 @@ def table_page(
         back_link: Relative link to the edition's report page.
         comparison: The edition compared with the previous one, for the status filter.
         profiles: Entry key to company profile slug, for links on employer names.
+        since: The previous report's date (ISO), to name it on the status filter.
 
     Returns:
         A complete HTML document.
@@ -437,7 +442,8 @@ def table_page(
     statuses = entry_statuses(edition, comparison)
     entries = [x for x in edition.entries if x.section is not Section.LABOR_DISPUTES]
     status_filter = (
-        f'<label>Since last edition<select name="status">{_options(["New", "Updated", "Listed"])}</select></label>'
+        f"<label>Since the {e(f'report of {long_date(since)}' if since else 'previous report')}"
+        f'<select name="status">{_options(["New", "Updated", "Listed"])}</select></label>'
         if statuses
         else ""
     )
@@ -446,15 +452,16 @@ def table_page(
         for x in entries
     )
     page = Page(
-        title=f"{PAGE_TITLE} in the {edition.edition_month} report",
+        title=f"{PAGE_TITLE} in the report of {long_date(edition.edition_date)}",
         nav=f"""<a href="{e(back_link)}#charts">Back to the charts</a> ·
-<a href="{e(back_link)}">{e(edition.edition_month)} report</a> ·
-<a href="../companies/">All company profiles</a>""",
-        intro=f"""<p>Every opening and closing in NYS DOL's report updated {e(edition.edition_date)}.
+<a href="{e(back_link)}">{e(report_name(edition))}</a> ·
+<a href="../companies/">All business profiles</a>""",
+        intro=f"""<p>Every opening and closing in the New York State Department of Labor's report of
+{e(long_date(edition.edition_date))}.
 Search, filter, and sort to find the employers that matter to you. Figures are as the report states them;
 many entries give none. {INDUSTRY_NOTE}</p>""",
         status_filter=status_filter,
-        caption=f"Entries in the {edition.edition_month} edition.",
+        caption=f"Entries in the report of {long_date(edition.edition_date)}.",
         noun="entries",
     )
     return _page_html(page, entries, COLUMNS, rows)
@@ -543,7 +550,7 @@ def table_link(edition_id: str) -> str:
     Returns:
         A paragraph with the link.
     """
-    return f"**[Search, filter, and sort every employer in this edition](../tables/{edition_id}.html)**\n\n"
+    return f"**[Search, filter, and sort every business in this report](../tables/{edition_id}.html)**\n\n"
 
 
 def write_table(
@@ -552,6 +559,7 @@ def write_table(
     comparison: Comparison | None = None,
     profiles: dict[str, str] | None = None,
     footer: str = "",
+    since: str = "",
 ) -> Path:
     """Write an edition's table page.
 
@@ -561,6 +569,7 @@ def write_table(
         comparison: Its comparison with the previous edition, for the status filter.
         profiles: Entry key to company profile slug.
         footer: HTML added at the end of the page, such as the site footer.
+        since: The previous report's date (ISO), to name it on the status filter.
 
     Returns:
         The page's path.
@@ -568,6 +577,6 @@ def write_table(
     folder = docs / "tables"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{edition.edition_id}.html"
-    page = table_page(edition, f"../editions/{edition.edition_id}.html", comparison, profiles)
+    page = table_page(edition, f"../editions/{edition.edition_id}.html", comparison, profiles, since)
     path.write_text(_with_footer(page, footer), encoding="utf-8")
     return path

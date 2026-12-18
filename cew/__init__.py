@@ -1,4 +1,4 @@
-"""CNY Employer Watch.
+"""CNY Business Watch.
 
 Archive and compare NYS DOL's Central NY "Expansions, Contractions, and Labor
 Disputes" report.

@@ -58,10 +58,14 @@ def test_site_index_and_feed():
     site = SiteInfo("owner/repo")
     eds = [make_edition("2026-11-23", []), make_edition("2026-12-17", [])]
     index = index_markdown(site, eds)
-    assert index.index("updated December 17, 2026]") < index.index("updated November 23, 2026]")
+    assert index.index("[Report of December 17, 2026]") < index.index("[Report of November 23, 2026]")
+    assert "by email" not in index  # no signup link without a Substack address
+    signup = index_markdown(SiteInfo("owner/repo", subscribe_url="https://x.substack.com"), eds)
+    assert "[Get each new report by email](https://x.substack.com)" in signup
     feed = feed_xml(site, eds, {"2026-12-17": "summary & more"}, datetime(2026, 12, 17, tzinfo=UTC))
     assert "https://owner.github.io/repo/editions/2026-12-17.html" in feed
     assert "summary &amp; more" in feed
+    assert "<title>Report of December 17, 2026</title>" in feed
 
 
 def test_same_text_with_different_bytes_is_not_a_new_edition(tmp_path):

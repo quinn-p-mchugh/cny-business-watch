@@ -37,17 +37,17 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-lockheed-martin)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-lockheed-martin)
 
 Listed under openings and expansions.
 
 > It was reported on March 27, 2024, that the U.S. Air Force has awarded Lockheed Martin's plant in Salina (Onondaga County) an initial contract of $276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3). The new defense contract is not expected to lead to any immediate new hiring, but the company is still seeking to fill about 100 jobs this year. The local plant currently employs about 2,600 employees and contractors.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-lockheed-martin)
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-lockheed-martin)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-lockheed-martin)
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-lockheed-martin)
 
 What changed (removed words struck through, added words in bold):
 
@@ -55,6 +55,6 @@ What changed (removed words struck through, added words in bold):
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
+- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/lockheed-martin.md)

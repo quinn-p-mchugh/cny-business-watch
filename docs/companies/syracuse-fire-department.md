@@ -26,18 +26,18 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-syracuse-fire-department)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-syracuse-fire-department)
 
 Listed under openings and expansions.
 
 > On September 5, 2024, it was announced that the Federal Emergency Management Agency has awarded the Syracuse Fire Department (Onondaga County) a nearly $7.6 million grant to hire up to 20 new firefighters.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-syracuse-fire-department)
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-syracuse-fire-department)
 
 No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the January 2025 report](../tables/2025-01-22.html)
-- [All company profiles](./)
+- [Every business in the report of January 22, 2025](../tables/2025-01-22.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/syracuse-fire-department.md)

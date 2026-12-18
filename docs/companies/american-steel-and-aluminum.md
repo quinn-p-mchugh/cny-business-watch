@@ -25,10 +25,10 @@ First listed on November 23, 2026. It is in the latest report.
 - **Current jobs:** 51 local people
 - **New jobs:** an additional 25 to 50 people
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-american-steel-and-aluminum).
+Listed only in [teport of November 23, 2026](../editions/2026-11-23.html#entry-american-steel-and-aluminum).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
+- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/american-steel-and-aluminum.md)

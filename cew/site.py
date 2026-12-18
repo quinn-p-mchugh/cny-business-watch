@@ -9,9 +9,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from cew.models import Edition
-from cew.prose import long_date
+from cew.prose import long_date, report_name
 
-SITE_TITLE = "CNY Employer Watch"
+SITE_TITLE = "CNY Business Watch"
 SITE_DESCRIPTION = (
     "A plain guide to who is opening, growing, closing, and cutting jobs in Central New York, "
     "from every New York State Department of Labor report on the region's employers."
@@ -27,9 +27,12 @@ class SiteInfo:
 
     Attributes:
         repo: GitHub "owner/name".
+        subscribe_url: Where readers sign up for the newsletter by email
+            (`subscribe_url` in `newsletter.toml`), or "".
     """
 
     repo: str
+    subscribe_url: str = ""
 
     @property
     def url(self) -> str:
@@ -92,7 +95,7 @@ def write_edition_pages(
     folder = docs / "editions"
     folder.mkdir(parents=True, exist_ok=True)
     for ed in editions:
-        front_matter = f'---\ntitle: "The {ed.edition_month} report (updated {long_date(ed.edition_date)})"\n---\n\n'
+        front_matter = f'---\ntitle: "{report_name(ed)}"\n---\n\n'
         (folder / f"{ed.edition_id}.md").write_text(
             front_matter + reports[ed.edition_id] + "\n\n" + extras.get(ed.edition_id, "") + "\n[All reports](../)\n",
             encoding="utf-8",
@@ -122,7 +125,7 @@ def index_markdown(site: SiteInfo, editions: list[Edition]) -> str:
         "and its website only keeps the latest version. "
         "This site keeps every report, shows what changed between them, and puts it all in plain words.",
         "",
-        f"**Start here:** [the {latest.edition_month} report, updated {long_date(latest.edition_date)}]"
+        f"**Start here:** [the report of {long_date(latest.edition_date)}]"
         f"(editions/{latest.edition_id}.html), or "
         f"[search every business in it](tables/{latest.edition_id}.html).",
         "",
@@ -131,14 +134,15 @@ def index_markdown(site: SiteInfo, editions: list[Edition]) -> str:
     ]
     for ed in reversed(editions):
         lines.append(
-            f"- [The {ed.edition_month} report, updated {long_date(ed.edition_date)}](editions/{ed.edition_id}.html) "
+            f"- [{report_name(ed)}](editions/{ed.edition_id}.html) "
             f"([the state's original]({site.pdf_url(ed.edition_id)}))"
         )
     lines += [
         "",
         "## More ways to explore",
         "",
-        "- [Company profiles](companies/): each business's history across reports.",
+        *([f"- [Get each new report by email]({site.subscribe_url}), free on Substack."] if site.subscribe_url else []),
+        "- [Business profiles](companies/): each business's history across reports.",
         "- [Download the data](data/entries.csv) as a spreadsheet (CSV): one row per business, "
         "with the first and last report it appeared in.",
         "- [Follow by RSS](feed.xml) to hear about each new report.",
@@ -170,7 +174,7 @@ def feed_xml(site: SiteInfo, editions: list[Edition], summaries: dict[str, str],
     items = []
     for ed in reversed(editions[-FEED_ITEM_LIMIT:]):
         link = f"{site.url}/editions/{ed.edition_id}.html"
-        title = html.escape(f"The {ed.edition_month} report, updated {long_date(ed.edition_date)}")
+        title = html.escape(report_name(ed))
         summary = html.escape(summaries.get(ed.edition_id, ""))
         items.append(
             f"<item><title>{title}</title><link>{link}</link><guid>{link}</guid>"

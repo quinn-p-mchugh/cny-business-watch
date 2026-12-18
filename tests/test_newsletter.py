@@ -370,7 +370,7 @@ def test_shortened_quote_links_to_the_full_entry():
 
     first = "Acme has announced a $13 million investment in its Salina plant " + "to make more widgets " * 10 + "."
     entry = Entry("ACME", "ACME", Section.EXPANSIONS, first + " It will train workers.", town="Salina")
-    link = " [Read DOL's full entry on Acme](acme.html)"
+    link = " [Read the full entry on Acme](acme.html)"
     item = Item(entry, "new", url="acme.html")
     assert line(item, (), "2026-11-23").endswith("..." + link)  # cut: the link follows the "..."
     brief = brief_bullet("Project", item, (), StatusMarks())

@@ -30,7 +30,7 @@ from cew.changes import change_text, word_diff
 from cew.compare import compare_editions, same_text
 from cew.events import stage_label
 from cew.models import Edition, Entry, Section
-from cew.prose import bold_name, display_name, entry_anchor, linked, long_date, readable_text
+from cew.prose import WARN_NOTE, bold_name, display_name, entry_anchor, linked, long_date, readable_text, report_name
 from cew.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
 
 GRAPH_FORMAT = "node-link"
@@ -185,7 +185,7 @@ def _fact_lines(entry: Entry) -> list[str]:
 
 
 def edition_heading(edition: Edition) -> str:
-    """A report's name in words, such as "The November 2026 report (November 23, 2026)".
+    """A report's name in words, such as "Report of November 23, 2026".
 
     Args:
         edition: An edition.
@@ -193,7 +193,7 @@ def edition_heading(edition: Edition) -> str:
     Returns:
         The heading text.
     """
-    return f"The {edition.edition_month} report ({long_date(edition.edition_date)})"
+    return report_name(edition)
 
 
 def _entry_link(link: Link, appearance: Appearance) -> str:
@@ -383,7 +383,7 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
         ("Union", e.union),
         ("Workers affected", f"{e.workers_affected:,}" if e.workers_affected else ""),
         ("Expected", e.expected_when),
-        ("WARN notice filed", "yes" if e.warn_notice else ""),
+        ("WARN notice filed", f"yes ({WARN_NOTE})" if e.warn_notice else ""),
     ]
     lines = [f"# {title or display_name(e.company)}", "", _status(track, latest_edition), ""]
     lines += latest_entry(track, latest_edition, link)
@@ -555,8 +555,8 @@ def site_profile(track: Track, latest_edition: str, repo: str, title: str = "") 
     title = title.replace('"', "'")
     last = next(a.edition for a in reversed(track.appearances))
     links = [
-        f"[Every business in the {last.edition_month} report](../tables/{last.edition_id}.html)",
-        "[All company profiles](./)",
+        f"[Every business in the report of {long_date(last.edition_date)}](../tables/{last.edition_id}.html)",
+        "[All business profiles](./)",
         f"[This page as plain text](https://github.com/{repo}/blob/main/docs/companies/{track.slug}.md)",
     ]
     return f'---\ntitle: "{title}"\n---\n\n{body}\n' + "\n".join(f"- {x}" for x in links) + "\n"

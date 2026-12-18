@@ -118,7 +118,7 @@ def test_chart_page_is_self_contained_keyboard_friendly_and_opens_links_in_the_p
     page = nov_charts["employers"].files["html"].read_text()
     assert '<script src="../vendor/vega-' in page and "cdn.jsdelivr" not in page
     assert 'loader: {target: "_top"}' in page
-    assert "<details><summary>Show the employers behind each bar or point</summary>" in page
+    assert "<details><summary>Show the businesses behind each bar or point</summary>" in page
     assert '<a href="../../tables/2026-11-23.html?q=TTM+TECHNOLOGIES" target="_top">' in page
     assert "<noscript><img" in page
 

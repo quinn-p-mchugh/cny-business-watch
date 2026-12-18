@@ -16,7 +16,7 @@ from functools import cache
 from pathlib import Path
 
 from cew.extract import NAMES_CONFIG
-from cew.models import Entry
+from cew.models import Edition, Entry
 
 SMALL_WORDS = frozenset({"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"})
 """Words kept lower case inside a name ("Laboratory Alliance of Central New York")."""
@@ -156,6 +156,28 @@ def long_date(iso: str) -> str:
     """
     d = date.fromisoformat(iso)
     return f"{calendar.month_name[d.month]} {d.day}, {d.year}"
+
+
+WARN_URL = "https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn"
+"""The Department of Labor's page on what a WARN notice is and who must file one."""
+
+WARN_NOTE = (
+    f"a [WARN notice]({WARN_URL}) is the 90 days' notice New York requires before a closing, "
+    "large layoff, or move at a business with 50 or more full-time employees"
+)
+"""What a WARN notice is, from the Department of Labor's page; said once on each page that mentions one."""
+
+
+def report_name(edition: Edition) -> str:
+    """A report's name, by its date, as readers see it everywhere.
+
+    Args:
+        edition: An edition.
+
+    Returns:
+        Such as "Report of November 23, 2026".
+    """
+    return f"Report of {long_date(edition.edition_date)}"
 
 
 def join_words(items: list[str], last: str = "and") -> str:

@@ -26,18 +26,18 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-currier-plastics-inc)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-currier-plastics-inc)
 
 Listed under openings and expansions.
 
 > Plastics products maker Currier Plastics Inc. has purchased another building in Cayuga County on Crane Brook Drive in Aurelius. The company will add 50 jobs at the location over the next two to three years. Construction work on the site should be completed in the first quarter of 2023. Currier currently employs 260 workers.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-currier-plastics-inc)
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-currier-plastics-inc)
 
 No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the January 2025 report](../tables/2025-01-22.html)
-- [All company profiles](./)
+- [Every business in the report of January 22, 2025](../tables/2025-01-22.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/currier-plastics-inc.md)

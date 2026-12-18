@@ -33,7 +33,7 @@ from cew.newsletter.plain import section_lead
 from cew.newsletter.sections import events_section, promises_section
 from cew.newsletter.select import model_data
 from cew.newsletter.writer import Writer, fill
-from cew.prose import long_date
+from cew.prose import long_date, report_name
 from cew.site import SiteInfo
 
 PASTE_NOTE = (
@@ -272,11 +272,7 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         The Markdown draft and notes on what the AI step did.
     """
     writer = make_writer(settings, inp.site)
-    title = (
-        f"# The {inp.edition.edition_month} report, updated {long_date(inp.edition.edition_date)}"
-        if settings.full
-        else f"# {settings.name}: {inp.edition.edition_month}"
-    )
+    title = f"# {report_name(inp.edition)}" if settings.full else f"# {settings.name}: {inp.edition.edition_month}"
     lines = [
         *([] if settings.full else [PASTE_NOTE, ""]),
         title,
@@ -335,7 +331,7 @@ def report_nav(inp: NewsletterInput, settings: Settings) -> list[str]:
     links.append("[All reports](../)")
     if inp.next_edition:
         links.append(f"[Next report: {long_date(inp.next_edition.edition_date)}]({inp.next_edition.edition_id}.html)")
-    return [" | ".join(links), ""]
+    return [" · ".join(links), ""]  # not "|", which the website reads as a table
 
 
 def heading_id(heading: str) -> str:
@@ -423,7 +419,7 @@ def chart_block(chart: ChartInfo, site: SiteInfo, alt: str = "") -> list[str]:
         "",
         f"![{alt or chart.alt}]({site.raw_url(rel)})",
         "",
-        f"*[Open the interactive chart]({page}) to see the employers behind each bar.*",
+        f"*[Open the interactive chart]({page}) to see the businesses behind each bar.*",
         "",
     ]
 

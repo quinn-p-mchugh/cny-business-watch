@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents working on CNY Employer Watch. People should start with the [README](README.md). This file covers what an agent needs and links to the human docs rather than repeating them, as the [AGENTS.md format](https://agents.md/) suggests. Its layout follows GitHub's [lessons from over 2,500 AGENTS.md files](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/): commands first, then structure, style, and boundaries.
+Instructions for AI coding agents working on CNY Business Watch. People should start with the [README](README.md). This file covers what an agent needs and links to the human docs rather than repeating them, as the [AGENTS.md format](https://agents.md/) suggests. Its layout follows GitHub's [lessons from over 2,500 AGENTS.md files](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/): commands first, then structure, style, and boundaries.
 
 Each rule either links its source or is marked **house rule**: a decision the maintainer made for this project.
 
@@ -100,7 +100,7 @@ This covers the newsletter, the report, company pages, and chart text.
   - DOL's sentence is always quoted under the line.
 - **Never use color or an emoji alone to carry meaning** ([WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html)).
 - **Use the serial (Oxford) comma:** "jobs, workers, and pay" ([APA Style](https://apastyle.apa.org/style-grammar-guidelines/punctuation/serial-comma)).
-- **No em dashes, curly apostrophes, or ellipsis characters. House rule.** Write `'`, not `’`, and `...`, not `…`. Tests fail if one appears in the report, the newsletter, or a chart page.
+- **No em dashes, curly apostrophes, or ellipsis characters. House rule.** Write `'`, not `’`, and `...`, not `…`. Tests fail if one appears in the report, the newsletter, or a chart page. This covers the text we write; the website theme turning straight quotes curly when it displays them is fine.
 - **Dates:**
   - Write dates in full in text: "October 1, 2026".
   - Charts use short months, "Oct 1, 2026", through `short_months` in `cew/prose.py`. The GOV.UK style guide allows truncated months "when space is an issue" ([GOV.UK A to Z](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)). Alt text keeps full months.

@@ -49,17 +49,17 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-micron-technology-inc)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-micron-technology-inc)
 
 Listed under openings and expansions.
 
 > Micron Technology Inc. will open a large computer memory chip manufacturing campus at the White Pine Commerce Park in Clay (Onondaga County) that will create 9,000 direct jobs and an additional 40,000 spin-off jobs. The company will invest $100 billion over 20 years. Site preparation work began in 2023 and major construction will start in 2025 on the first fabrication facility. Initial production will start in 2027. The second fabrication facility could be completed in 2029. The last (fourth) fabrication facility would be completed in 2041. In April 2024, MICRON started advertising for more than 20 local high-paying positions, including environmental engineer, electrical engineer, construction manager, wastewater engineer, and health and safety manager.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-micron-technology-inc)
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-micron-technology-inc)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-micron-technology-inc)
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-micron-technology-inc)
 
 What changed (removed words struck through, added words in bold):
 
@@ -67,6 +67,6 @@ What changed (removed words struck through, added words in bold):
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
+- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/micron-technology-inc.md)
