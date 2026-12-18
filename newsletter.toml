@@ -12,7 +12,7 @@
 
 [newsletter]
 name = "CNY Business Watch"
-tagline = "A plain guide to who is opening, growing, closing, and cutting jobs in Central New York."
+tagline = "Who's hiring, expanding, laying off, or closing in Central New York, and what changed since the state's last report."
 # Counties to cover. Leave the list empty for all five.
 counties = []
 # The most businesses per subsection, by status. New and updated ones get a
@@ -63,13 +63,15 @@ site = "CNY Business Watch is built and maintained for free by Quinn McHugh, a S
 # the website address.
 text = """\
 **How this works.** The New York State Department of Labor keeps a running list of Central New York \
-employers that are opening, growing, closing, or laying people off, and updates it every so often. \
-We show you what changed since the state's previous report, so you don't have to compare them \
-yourself. {new} means the business wasn't in the previous report. {updated} means a fact changed, such as a \
-date, a job count, or a project's stage; the old value is crossed out. {dropped} means the state stopped \
-listing it, which usually means it's old news, not that plans fell through. Everything else was in the \
-previous report too and hasn't changed. {warn} This is an independent newsletter, not affiliated with or endorsed by the \
-Department of Labor."""
+employers that are opening, growing, closing, or laying people off. We compare each report with the one \
+before it, so you don't have to.
+
+- {new}: not in the previous report.
+- {updated}: a fact changed, such as a date, a job count, or a project's stage. The old value is crossed out.
+- {dropped}: the state stopped listing it. That usually means it's old news, not that plans fell through.
+- Everything else was in the previous report too and hasn't changed.
+
+{warn} CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor."""
 
 [status_marks]
 # Emoji shown before the words "New", "Updated", "Off the list", and "Still
@@ -275,6 +277,8 @@ title = "Hiring now"
 brief_label = "Hiring"
 calendar_label = "Hiring and openings"
 useful_for = "job seekers, recruiters, and career centers"
+# The home page's line for this section, under "What you can do here".
+home_line = "**Find a job.** See who's hiring, how many people, and the pay when the report gives it."
 enabled = true
 words = 0
 focus = "which employers are adding jobs, in what kinds of work, how many, the pay when it's given, and when hiring starts"
@@ -309,6 +313,7 @@ title = "Layoffs"
 brief_label = "Layoff"
 calendar_label = "Layoffs and closings"
 useful_for = "people affected, recruiters looking for experienced workers, and career centers"
+home_line = "**Get ahead of a layoff.** See which employers are cutting jobs or closing, when, and where to get help."
 note = "Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/rapid-response-help-workers-facing-layoffs) helps with unemployment, retraining, and finding work, and [Central New York's career centers](https://dol.ny.gov/nys-career-centers-central-new-york-p13cny-english), including CNY Works in Syracuse, are free. Larger layoffs show up first on the state's [WARN dashboard](https://dol.ny.gov/warn-dashboard)."
 enabled = true
 words = 0
@@ -335,6 +340,7 @@ title = "Projects and construction"
 brief_label = "Project"
 calendar_label = "Projects"
 useful_for = "contractors, real estate professionals, and businesses looking for new customers"
+home_line = "**Find customers or contracts.** See projects that are proposed, approved, or being built."
 enabled = true
 words = 0
 focus = "which projects are proposed, approved, under construction, or about to open, where, how big, and when"

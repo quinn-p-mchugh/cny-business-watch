@@ -541,18 +541,6 @@ def write_companies_table(docs: Path, tracks: list[Track], latest_edition: str, 
     return path
 
 
-def table_link(edition_id: str) -> str:
-    """Markdown linking an edition's site page to its table.
-
-    Args:
-        edition_id: The edition.
-
-    Returns:
-        A paragraph with the link.
-    """
-    return f"**[Search, filter, and sort every business in this report](../tables/{edition_id}.html)**\n\n"
-
-
 def write_table(
     docs: Path,
     edition: Edition,

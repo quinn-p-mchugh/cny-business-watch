@@ -13,8 +13,8 @@ from cbw.prose import long_date, report_name
 
 SITE_TITLE = "CNY Business Watch"
 SITE_DESCRIPTION = (
-    "A plain guide to who is opening, growing, closing, and cutting jobs in Central New York, "
-    "from every New York State Department of Labor report on the region's employers."
+    "See who's hiring, expanding, laying off, or closing in Central New York, "
+    "and what changed since the state's last report."
 )
 DOL_PAGE = "https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes"
 JEKYLL_THEME = "jekyll-theme-primer"
@@ -102,57 +102,156 @@ def write_edition_pages(
         )
 
 
-def index_markdown(site: SiteInfo, editions: list[Edition]) -> str:
-    """Build the home page.
+@dataclass(frozen=True)
+class Home:
+    """What the home page says about the latest report.
+
+    Attributes:
+        new: Businesses new in the latest report (`Comparison.added`).
+        updated: Businesses with a changed fact (`Comparison.updated`).
+        dropped: Businesses no longer listed (`Comparison.removed`).
+        since: Date (ISO) of the report it was compared with; "" for the first report.
+        marks: The three statuses as readers see them, such as "🆕 New".
+        gap: A note that reports between the two are missing, or "".
+        actions: What readers can do here, one per report section:
+            (line, section title, the section's anchor on the report page).
+    """
+
+    new: int
+    updated: int
+    dropped: int
+    since: str
+    marks: tuple[str, str, str]
+    gap: str = ""
+    actions: tuple[tuple[str, str, str], ...] = ()
+
+
+HOME_FOR = (
+    "For job seekers, people facing a layoff, recruiters, contractors, and anyone keeping an eye on " "local employers."
+)
+"""Who the site is for, said right under the tagline."""
+
+HOME_VALUE = (
+    "**What you get here that the state's website doesn't give you:**",
+    "",
+    "- **What changed, at a glance.** Each report is compared with the one before: which businesses are new, "
+    "which facts changed, and which dropped off.",
+    "- **Every report, saved.** The state's website shows only the newest one.",
+    "- **Each business's whole history.** Every time the reports mentioned it, and what changed each time.",
+    "- **Search and filter.** Find businesses by town, county, industry, stage, jobs, or pay.",
+)
+"""What this site adds to the state's report, as Markdown lines."""
+
+HOME_SOURCE = (
+    "The New York State Department of Labor publishes a short report on employers in Cayuga, Cortland, "
+    "Madison, Onondaga, and Oswego counties: who is opening, expanding, closing, or laying people off. "
+    "Its website shows only the newest version and doesn't say what changed."
+)
+"""Where the reports come from, said under "Where this comes from"."""
+
+
+def _whats_new(home: Home, latest: Edition) -> list[str]:
+    """The home page's summary of the latest report, with what each status means.
+
+    Args:
+        home: What to say about the latest report.
+        latest: The latest edition.
+
+    Returns:
+        Markdown lines.
+    """
+    page = f"editions/{latest.edition_id}.html"
+    lines = [f"## What's new in the report of {long_date(latest.edition_date)}", ""]
+    if home.since:
+        new, updated, dropped = home.marks
+        lines += [
+            f"Since the report of {long_date(home.since)}, "
+            f"**{home.new}** businesses are **{new}**, **{home.updated}** are **{updated}**, "
+            f"and **{home.dropped}** are **{dropped}**." + (f" {home.gap}" if home.gap else ""),
+            "",
+            f"**{new}** means the business wasn't in the previous report. **{updated}** means a fact changed, "
+            f"such as a date, a job count, or a project's stage. **{dropped}** means the state stopped listing it, "
+            "which usually means it's old news.",
+            "",
+        ]
+    return [*lines, f"**[Read what changed]({page})**", ""]
+
+
+def _actions(home: Home, latest: Edition) -> list[str]:
+    """The home page's list of what readers can do here.
+
+    Args:
+        home: What to say about the latest report, with each section's line.
+        latest: The latest edition.
+
+    Returns:
+        Markdown lines.
+    """
+    page = f"editions/{latest.edition_id}.html"
+    lines = ["## Start with what you need", ""]
+    lines += [f"- {line} [{title}]({page}#{anchor})" for line, title, anchor in home.actions]
+    lines += [
+        "- **Look up a business.** See everything the reports have said about it. [Business profiles](companies/)",
+        "- **Search the latest report.** Filter every business by town, industry, stage, jobs, or pay. "
+        f"[Search the report of {long_date(latest.edition_date)}](tables/{latest.edition_id}.html)",
+        "- **Use the data.** Every business in every report, as a spreadsheet. "
+        "[Download the data (CSV)](data/entries.csv)",
+        "",
+    ]
+    return lines
+
+
+def _follow(site: SiteInfo) -> list[str]:
+    """How to hear about each new report.
+
+    Args:
+        site: Site locations.
+
+    Returns:
+        Markdown lines.
+    """
+    lines = ["## Get each new report", ""]
+    if site.subscribe_url:
+        lines.append(f"- **By email:** [subscribe on Substack]({site.subscribe_url}). It's free.")
+    lines += ["- **In a feed reader app:** [RSS feed](feed.xml).", ""]
+    return lines
+
+
+def index_markdown(site: SiteInfo, editions: list[Edition], home: Home | None = None) -> str:
+    """Build the home page: what this is, what's new, what you can do here, and where it comes from.
 
     Args:
         site: Site locations.
         editions: All editions, oldest first.
+        home: What to say about the latest report; None leaves out "What's new"
+            and the report's sections.
 
     Returns:
         Markdown for `index.md`.
     """
     latest = editions[-1]
-    lines = [
-        f"# {SITE_TITLE}",
-        "",
-        SITE_DESCRIPTION,
-        "",
-        "The New York State Department of Labor keeps a short report on employers in Cayuga, "
-        "Cortland, Madison, Onondaga, and Oswego counties: who is opening, expanding, closing, or "
-        "laying people off. It updates the report twice a month, on its "
-        "[labor data press release days](https://dol.ny.gov/labor-data-press-release-schedule), "
-        "and its website only keeps the latest version. "
-        "This site keeps every report, shows what changed between them, and puts it all in plain words.",
-        "",
-        f"**Start here:** [the report of {long_date(latest.edition_date)}]"
-        f"(editions/{latest.edition_id}.html), or "
-        f"[search every business in it](tables/{latest.edition_id}.html).",
-        "",
-        "## Every report",
-        "",
+    home = home or Home(0, 0, 0, "", ("", "", ""))
+    signup = [f"**[Get each new report by email]({site.subscribe_url})**. It's free.", ""] if site.subscribe_url else []
+    lines = [f"# {SITE_TITLE}", "", f"**{SITE_DESCRIPTION}**", "", HOME_FOR, "", *HOME_VALUE, "", *signup]
+    lines += _whats_new(home, latest) + _actions(home, latest) + _follow(site)
+    lines += ["## Every report", ""]
+    lines += [
+        f"- [{report_name(ed)}](editions/{ed.edition_id}.html) "
+        f"([the state's original PDF]({site.pdf_url(ed.edition_id)}))"
+        for ed in reversed(editions)
     ]
-    for ed in reversed(editions):
-        lines.append(
-            f"- [{report_name(ed)}](editions/{ed.edition_id}.html) "
-            f"([the state's original]({site.pdf_url(ed.edition_id)}))"
-        )
     lines += [
         "",
-        "## More ways to explore",
+        "## Where this comes from",
         "",
-        *([f"- [Get each new report by email]({site.subscribe_url}), free on Substack."] if site.subscribe_url else []),
-        "- [Business profiles](companies/): each business's history across reports.",
-        "- [Download the data](data/entries.csv) as a spreadsheet (CSV): one row per business, "
-        "with the first and last report it appeared in.",
-        "- [Follow by RSS](feed.xml) to hear about each new report.",
-        f"- [How this works, and the code behind it](https://github.com/{site.repo}).",
+        HOME_SOURCE,
         "",
-        "## About",
+        f"Everything here comes from the [Department of Labor's report]({DOL_PAGE}). Figures are picked out of its "
+        "text automatically, so mistakes are possible. Check the original before relying on a single figure.",
         "",
-        f"Everything here comes from the state's report, which is on the [Department of Labor's website]({DOL_PAGE}). "
-        "Figures are the ones the report gives, picked out of its text automatically, so mistakes are "
-        "possible. Check the original before relying on a single figure.",
+        "This site is independent. It is not affiliated with or endorsed by the Department of Labor.",
+        "",
+        f"[How it's built: the code on GitHub](https://github.com/{site.repo})",
         "",
     ]
     return "\n".join(lines)
@@ -272,6 +371,18 @@ def write_layout(docs: Path, pitch: str) -> None:
     (docs / "_includes" / "pitch.html").write_text(footer_html(pitch) + "\n", encoding="utf-8")
 
 
+def write_home(docs: Path, site: SiteInfo, editions: list[Edition], home: Home | None = None) -> None:
+    """Write the home page, `docs/index.md`.
+
+    Args:
+        docs: The `docs/` folder.
+        site: Site locations.
+        editions: All editions, oldest first.
+        home: What to say about the latest report.
+    """
+    (docs / "index.md").write_text(index_markdown(site, editions, home), encoding="utf-8")
+
+
 def write_site(
     root: Path,
     site: SiteInfo,
@@ -280,7 +391,7 @@ def write_site(
     summaries: dict[str, str],
     extras: dict[str, str] | None = None,
 ) -> None:
-    """Write every site file under `root/docs`.
+    """Write every site file under `root/docs` except the home page (`write_home`).
 
     Args:
         root: Repository root.
@@ -294,6 +405,5 @@ def write_site(
     (docs / "data").mkdir(parents=True, exist_ok=True)
     write_config(docs)
     write_edition_pages(docs, editions, reports, extras)
-    (docs / "index.md").write_text(index_markdown(site, editions), encoding="utf-8")
     latest = datetime.fromisoformat(editions[-1].edition_date).replace(tzinfo=UTC)
     (docs / "feed.xml").write_text(feed_xml(site, editions, summaries, latest), encoding="utf-8")

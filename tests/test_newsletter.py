@@ -98,8 +98,8 @@ def newsletter_input(nov2026):
 def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    assert "From the state's report updated November 23, 2026." in text
-    assert "**How this works.**" in text and "**🔄 Updated** means a fact changed" in text
+    assert "This covers the state's report of November 23, 2026." in text
+    assert "**How this works.**" in text and "- **🔄 Updated**: a fact changed" in text
     assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc. (Clay)**: 9,000 direct jobs" in text
     project = "- **Project:** **Anheuser-Busch (Baldwinsville)**: $13 million investment."
     assert project + "\n\n  > Anheuser-Busch has" in text
@@ -662,7 +662,7 @@ def test_gap_warning_names_the_dates():
     old = make_edition("2025-01-22", [make_entry("A", "A opened.")])
     new = make_edition("2026-11-23", [make_entry("A", "A opened.")])
     inp = NewsletterInput(new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf")
-    assert "between January 22, 2025 and November 23, 2026 are not in our archive" in counts_sentence(
+    assert "missing the reports between January 22, 2025 and November 23, 2026" in counts_sentence(
         inp, Updates(), SETTINGS
     )
 

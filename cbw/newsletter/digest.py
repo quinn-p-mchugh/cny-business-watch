@@ -675,20 +675,37 @@ def brief_bullet(
     return _with_quote(f"- **{label}:** {_head(item, marks, show_status)}", parts, sentence)
 
 
-def report_gap(inp: NewsletterInput, gap_days: int) -> int:
+def report_gap(previous: Edition | None, current: Edition, gap_days: int) -> int:
     """Days between the previous report in the archive and this one, when more than `gap_days`, else 0.
 
     Args:
-        inp: Newsletter input.
+        previous: The report before it in the archive, or None.
+        current: The report.
         gap_days: Gaps longer than this are reported.
 
     Returns:
         Days, or 0.
     """
-    if inp.previous is None:
+    if previous is None:
         return 0
-    days = (date.fromisoformat(inp.edition.edition_date) - date.fromisoformat(inp.previous.edition_date)).days
+    days = (date.fromisoformat(current.edition_date) - date.fromisoformat(previous.edition_date)).days
     return days if days > gap_days else 0
+
+
+def missing_reports_note(since: str, until: str) -> str:
+    """Say that reports between two archived ones are missing, so changes may have built up.
+
+    Args:
+        since: The earlier report's date, in words.
+        until: The later report's date, in words.
+
+    Returns:
+        One sentence.
+    """
+    return (
+        f"We're missing the reports between {since} and {until}, "
+        "so these changes may have built up over several reports."
+    )
 
 
 def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) -> str:
@@ -723,11 +740,8 @@ def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) 
         f"Since the state's report of {since}, {count(len(c.added), 'new', noun=True)}, "
         f"{count(len(updates.text), 'updated')}, and {count(len(c.removed), 'dropped')}."
     )
-    if report_gap(inp, settings.changes.gap_days):
-        text += (
-            f" Any reports published between {since} and {long_date(inp.edition.edition_date)} are not in our "
-            "archive, so these numbers may add up several reports' worth of changes."
-        )
+    if report_gap(inp.previous, inp.edition, settings.changes.gap_days):
+        text += " " + missing_reports_note(since, long_date(inp.edition.edition_date))
     return text
 
 

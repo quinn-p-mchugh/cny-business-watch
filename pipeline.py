@@ -38,21 +38,23 @@ from cbw.history import build_history, write_history_csv
 from cbw.knowledge import profile_slugs, track_companies, write_knowledge
 from cbw.models import Edition
 from cbw.newsletter.config import Settings, load_settings
-from cbw.newsletter.digest import find_updates
+from cbw.newsletter.digest import find_updates, missing_reports_note, report_gap
 from cbw.newsletter.render import (
     NewsletterInput,
     chart_gallery,
     chosen_charts,
+    heading_id,
     render_newsletter,
     render_report,
     write_newsletter,
 )
 from cbw.newsletter.timeline import calendar
 from cbw.parse import NotTheReportError, parse_pdf
+from cbw.prose import long_date
 from cbw.report import maintainer_notes
-from cbw.site import SiteInfo, footer_html, write_layout, write_site
+from cbw.site import Home, SiteInfo, footer_html, write_home, write_layout, write_site
 from cbw.stats import one_line_summary
-from cbw.table import table_link, write_companies_table, write_table
+from cbw.table import write_companies_table, write_table
 
 DEFAULT_REPO = "quinn-p-mchugh/cnybusinesswatch"
 """Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
@@ -368,9 +370,39 @@ def build_edition(
         chart.name for chart in chosen_charts(inp, settings)
     }  # in the report already, where the newsletter has them
     more_charts = [chart for chart in inp.charts if chart.name not in shown]
-    notes = f"\n[Notes for maintainers](../maintainers/{ed.edition_id}.html)\n"
-    extra = table_link(ed.edition_id) + site_markdown(more_charts, ed.edition_id) + notes
+    notes = f"\n*For maintainers: [parser checks for this report](../maintainers/{ed.edition_id}.html).*\n"
+    extra = site_markdown(more_charts, ed.edition_id) + notes  # the footer already links the table
     return render_report(inp, settings), one_line_summary(ed, *counts), extra
+
+
+def home_info(settings: Settings, editions: list[Edition]) -> Home:
+    """What the home page says about the latest report.
+
+    Counts come from `compare_editions`, as everywhere else, so the home
+    page and the report never disagree.
+
+    Args:
+        settings: Newsletter settings, for status names and each section's home page line.
+        editions: Publishable editions, oldest first.
+
+    Returns:
+        The home page's summary.
+    """
+    previous = editions[-2] if len(editions) > 1 else None
+    c = compare_editions(previous, editions[-1])
+    m = settings.marks
+    gap = ""
+    if previous is not None and report_gap(previous, editions[-1], settings.changes.gap_days):
+        gap = missing_reports_note(long_date(previous.edition_date), long_date(editions[-1].edition_date))
+    return Home(
+        gap=gap,
+        new=len(c.added),
+        updated=len(c.updated),
+        dropped=len(c.removed),
+        since="" if c.baseline or previous is None else previous.edition_date,
+        marks=(m.tag("new"), m.tag("updated"), m.tag("dropped")),
+        actions=tuple((a.home_line, a.title, heading_id(a.title)) for a in settings.audiences if a.home_line),
+    )
 
 
 def cmd_build(paths: Paths, site: SiteInfo) -> None:
@@ -398,6 +430,7 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
             paths, site, settings, editions, i, slugs
         )
     write_site(paths.root, site, editions, reports, summaries, extras)
+    write_home(paths.root / "docs", site, editions, home_info(settings, editions))
     write_layout(paths.root / "docs", settings.pitch.site)
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
 

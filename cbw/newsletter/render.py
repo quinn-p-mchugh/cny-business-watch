@@ -278,7 +278,7 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         title,
         "",
         *report_nav(inp, settings),
-        f"*{settings.tagline} From the state's report updated {long_date(inp.edition.edition_date)}.*",
+        f"*{settings.tagline} This covers the state's report of {long_date(inp.edition.edition_date)}.*",
         "",
         *survey_line(settings.survey.top, settings.survey.url),
         *([settings.pitch.top.strip(), ""] if settings.pitch.top.strip() else []),

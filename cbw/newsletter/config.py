@@ -252,6 +252,9 @@ class Audience:
             uses the title.
         table_views: Links under the heading to the searchable table,
             filtered for this section; in the full report only.
+        home_line: What this section lets readers do, on the website's home
+            page under "What you can do here", followed by a link to the
+            section; empty leaves the section off that list.
     """
 
     id: str
@@ -277,6 +280,7 @@ class Audience:
     brief_label: str = ""
     calendar_label: str = ""
     table_views: tuple[TableView, ...] = ()
+    home_line: str = ""
 
 
 @dataclass(frozen=True)
