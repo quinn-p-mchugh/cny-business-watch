@@ -6,6 +6,11 @@ title: "Byrne Dairy"
 
 Listed in 2 reports since January 22, 2025. It is in the latest report.
 
+## At a glance
+
+- **Now:** Planned.
+- **2025:** Planned: $120 million expansion, 224 new jobs, reported January 2025.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-byrne-dairy), the latest.*

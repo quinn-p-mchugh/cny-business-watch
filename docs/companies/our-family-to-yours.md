@@ -6,6 +6,11 @@ title: "Our Family to Yours"
 
 First listed on December 19, 2024. It is not in the latest report; it was last listed on December 19, 2024.
 
+## At a glance
+
+- **Now:** No longer on the state's list. Last listed in the report of December 19, 2024.
+- **2024:** Closed on January 27, 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of December 19, 2024](../editions/2024-12-19.html#entry-our-family-to-yours). Later reports no longer list it.*

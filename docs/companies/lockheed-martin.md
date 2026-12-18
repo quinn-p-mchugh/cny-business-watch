@@ -6,6 +6,12 @@ title: "Lockheed Martin"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## At a glance
+
+- **Now:** Funding or contract.
+- **2026:** Funding or contract: up to $1.36 billion, at least 70 jobs, reported November 2026.
+- **2024:** Funding or contract: $276 million, about 100 jobs, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-lockheed-martin), the latest.*

@@ -6,6 +6,12 @@ title: "Micron Technology Inc."
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## At a glance
+
+- **Now:** Opening soon, expected in 2030.
+- **2026:** Opening soon: $100 billion over 20 years, 9,000 direct jobs, expected in 2030, reported November 2026.
+- **2024:** Opening soon: $100 billion over 20 years, 9,000 direct jobs, expected in 2025, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-micron-technology-inc), the latest.*
@@ -33,7 +39,7 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 ## Figures in the latest entry
 
 - **New jobs:** 9,000 direct jobs
-- **New jobs:** an additional 40,000 spin-off jobs
+- **Jobs:** an additional 40,000 spin-off jobs
 - **Money:** $100 billion over 20 years
 - **New jobs:** more than 20 local high-paying positions
 - **Money:** $1 billion job

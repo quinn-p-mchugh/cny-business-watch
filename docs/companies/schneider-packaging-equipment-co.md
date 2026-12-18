@@ -6,6 +6,11 @@ title: "Schneider Packaging Equipment Co."
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Funding or contract.
+- **2026:** Funding or contract: $500,000 grant, 20 jobs, reported November 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-schneider-packaging-equipment-co), the latest.*

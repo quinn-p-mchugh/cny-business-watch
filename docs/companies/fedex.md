@@ -6,6 +6,11 @@ title: "FedEx"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Layoffs.
+- **2026:** Layoffs: 22 workers affected, on August 3, 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-fedex), the latest.*

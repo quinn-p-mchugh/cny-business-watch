@@ -6,6 +6,11 @@ title: "New York Correct Care Solutions Medical Services, P.C."
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
+## At a glance
+
+- **Now:** No longer on the state's list. Last listed in the report of January 22, 2025.
+- **2024:** Layoffs: 52 workers affected, on August 30, 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-new-york-correct-care-solutions-medical-services-p-c). Later reports no longer list it.*

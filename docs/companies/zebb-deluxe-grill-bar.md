@@ -6,6 +6,11 @@ title: "Zebb's Deluxe Grill & Bar"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
+## At a glance
+
+- **Now:** No longer on the state's list. Last listed in the report of January 22, 2025.
+- **2024:** Closed: 30 workers affected, on October 13, 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-zebb-deluxe-grill-bar). Later reports no longer list it.*

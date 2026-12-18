@@ -6,6 +6,11 @@ title: "Laboratory Alliance of Central New York, LLC"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Layoffs.
+- **2026:** Layoffs: 45 workers affected, on March 16, 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-laboratory-alliance-of-central-new-york-llc), the latest.*

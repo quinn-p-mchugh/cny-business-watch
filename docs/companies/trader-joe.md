@@ -6,6 +6,11 @@ title: "Trader Joe's"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Opening soon, expected by the end of 2026.
+- **2026:** Opening soon: pay of $18 to $21 an hour, plus an additional $10 an hour for working on Sundays, expected by the end of 2026, reported November 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-trader-joe), the latest.*

@@ -6,6 +6,11 @@ title: "Marquardt Switches"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## At a glance
+
+- **Now:** Layoffs.
+- **2024:** Layoffs: 180 workers affected, by mid-2025, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-marquardt-switches), the latest.*

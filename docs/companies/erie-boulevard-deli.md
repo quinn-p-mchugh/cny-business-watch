@@ -6,6 +6,11 @@ title: "Erie Boulevard Deli"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Proposed.
+- **2026:** Proposed, expected summer 2026, reported November 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-erie-boulevard-deli), the latest.*

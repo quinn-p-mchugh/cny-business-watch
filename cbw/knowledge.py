@@ -26,11 +26,21 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from cbw.changes import change_text, word_diff
+from cbw.changes import DAY_IN_DATE, DONE_STAGES, change_text, deltas, largest_phrase, word_diff
 from cbw.compare import compare_editions, same_text
 from cbw.events import stage_label
 from cbw.models import Edition, Entry, Section
-from cbw.prose import WARN_NOTE, bold_name, display_name, entry_anchor, linked, long_date, readable_text, report_name
+from cbw.prose import (
+    WARN_NOTE,
+    bold_name,
+    display_name,
+    entry_anchor,
+    linked,
+    long_date,
+    pay_phrase,
+    readable_text,
+    report_name,
+)
 from cbw.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
 
 GRAPH_FORMAT = "node-link"
@@ -317,6 +327,107 @@ def _status(track: Track, latest_edition: str) -> str:
     return f"{listed} It is not in the latest report; it was last listed on {long_date(track.last_seen[:10])}."
 
 
+def _figures(entry: Entry) -> str:
+    """The figures a reader weighs a business by: money, jobs, workers affected, and pay.
+
+    Args:
+        entry: An entry.
+
+    Returns:
+        The phrases joined by commas, or "".
+    """
+    workers = f"{entry.workers_affected:,} workers affected" if entry.workers_affected else ""
+    parts = [largest_phrase(entry, "money"), largest_phrase(entry, "jobs_new"), workers, pay_phrase(entry)]
+    return ", ".join(p for p in parts if p)
+
+
+def _when(appearance: Appearance) -> tuple[str, str]:
+    """The year a change belongs under, and the words saying when.
+
+    A change the report dates, such as an opening on June 22, 2026, goes
+    under that year. Anything else goes under the year it was reported,
+    with the date the report expects, if it gives one.
+
+    Args:
+        appearance: One report's entry for a business.
+
+    Returns:
+        The year and the phrase, such as ("2024", "expected in 2025, reported December 2024").
+    """
+    e = appearance.entry
+    if e.event_when and e.stage in DONE_STAGES:
+        return e.event_date[:4], f"{'on' if DAY_IN_DATE.search(e.event_when) else 'in'} {e.event_when}"
+    reported = appearance.edition.edition_date
+    phrase = f"reported {long_date(reported).split()[0]} {reported[:4]}"
+    if e.expected_when:
+        # A layoff dated "by mid-2025" is past or under way, not expected.
+        phrase = f"{'' if e.stage in DONE_STAGES else 'expected '}{e.expected_when}, {phrase}"
+    return reported[:4], phrase
+
+
+def _glance_line(appearance: Appearance) -> tuple[str, str]:
+    """One change in a business's story, such as "Opened: $130 million expansion, 400 new jobs, on June 22, 2026".
+
+    Args:
+        appearance: The report entry where the change shows.
+
+    Returns:
+        The year it belongs under, and the line.
+    """
+    e = appearance.entry
+    year, when = _when(appearance)
+    stage = stage_label(e.stage) or "Listed"
+    figures = _figures(e)
+    joiner = " " if when.startswith(("on ", "in ")) else ", "
+    return year, f"{stage}: {figures}, {when}." if figures else f"{stage}{joiner}{when}."
+
+
+def _now(track: Track, latest_edition: str) -> str:
+    """Where a business stands: its stage, and its next date while that date is still ahead.
+
+    Args:
+        track: The business's entries.
+        latest_edition: Id of the newest edition.
+
+    Returns:
+        A phrase, such as "Opening soon, expected in 2030".
+    """
+    last = track.appearances[-1]
+    if track.last_seen != latest_edition:
+        name = report_name(last.edition)
+        return f"No longer on the state's list. Last listed in the {name[0].lower()}{name[1:]}"
+    e = last.entry
+    now = stage_label(e.stage) or "Listed"
+    if e.expected_when and e.stage not in DONE_STAGES and e.expected_date >= last.edition.edition_date:
+        now += f", expected {e.expected_when}"
+    return now
+
+
+def glance(track: Track, latest_edition: str) -> list[str]:
+    """A business's story year by year: what it is doing now, then each real change, newest year first.
+
+    A report counts as a change only when a fact changed (`deltas` in
+    `cbw/changes.py`), so wording-only edits are left out, as in the newsletter.
+
+    Args:
+        track: The business's entries.
+        latest_edition: Id of the newest edition.
+
+    Returns:
+        Markdown lines, ending with a blank line.
+    """
+    events: list[tuple[str, str]] = []
+    for i, appearance in enumerate(track.appearances):
+        if i == 0 or deltas(track.appearances[i - 1].entry, appearance.entry):
+            event = _glance_line(appearance)
+            if event not in events:
+                events.append(event)
+    lines = ["## At a glance", "", f"- **Now:** {_now(track, latest_edition)}."]
+    for year in sorted({y for y, _ in events}, reverse=True):
+        lines += [f"- **{year}:** {line}" for y, line in reversed(events) if y == year]
+    return [*lines, ""]
+
+
 def profile_titles(tracks: list[Track]) -> dict[str, str]:
     """Name each profile, adding the place when several share a name.
 
@@ -386,6 +497,7 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
         ("WARN notice filed", f"yes ({WARN_NOTE})" if e.warn_notice else ""),
     ]
     lines = [f"# {title or display_name(e.company)}", "", _status(track, latest_edition), ""]
+    lines += glance(track, latest_edition)
     lines += latest_entry(track, latest_edition, link)
     lines += latest_change(track, latest_edition, link)
     lines += ["## Key facts", "", *[f"- **{name}:** {value}" for name, value in details if value], ""]

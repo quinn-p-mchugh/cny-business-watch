@@ -6,6 +6,11 @@ title: "United Auto Supply"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Completed.
+- **2026:** Completed: $20 million expansion, 100 new jobs, reported November 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-united-auto-supply), the latest.*

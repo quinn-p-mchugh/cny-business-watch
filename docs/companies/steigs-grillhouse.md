@@ -6,6 +6,11 @@ title: "Steigs Grillhouse"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Opened.
+- **2026:** Opened on August 12, 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-steigs-grillhouse), the latest.*

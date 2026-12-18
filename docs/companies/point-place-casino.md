@@ -6,6 +6,12 @@ title: "Point Place Casino"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## At a glance
+
+- **Now:** Completed.
+- **2026:** Completed: $50 million expansion, reported November 2026.
+- **2024:** Expanding: $50 million expansion, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-point-place-casino), the latest.*

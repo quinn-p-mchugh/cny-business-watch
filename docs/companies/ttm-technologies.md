@@ -6,6 +6,12 @@ title: "TTM Technologies"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## At a glance
+
+- **Now:** Opened.
+- **2026:** Opened: $130 million expansion, 400 new jobs, pay of $53,000 to $112,000 a year, on June 22, 2026.
+- **2024:** Planned: $130 million expansion, 400 new jobs, pay of $53,000 to $112,000 a year, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-ttm-technologies), the latest.*

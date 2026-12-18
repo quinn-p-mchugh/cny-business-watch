@@ -6,6 +6,11 @@ title: "Oswego Beer Project"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## At a glance
+
+- **Now:** Opening soon.
+- **2024:** Opening soon: $500,000 in state grants and tax credits, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-oswego-beer-project), the latest.*

@@ -6,6 +6,11 @@ title: "Cayuga Home for Children"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Layoffs.
+- **2026:** Layoffs: 14 workers affected, on June 30, 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-cayuga-home-for-children), the latest.*

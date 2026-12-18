@@ -6,6 +6,11 @@ title: "Trammell Crow Co."
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## At a glance
+
+- **Now:** Approved.
+- **2024:** Approved: $350 million project, 1,500 workers, pay of over $20.50 an hour, expected winter 2021, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-trammell-crow-co), the latest.*

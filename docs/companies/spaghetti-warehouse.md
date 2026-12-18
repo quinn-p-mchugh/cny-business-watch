@@ -6,6 +6,11 @@ title: "Spaghetti Warehouse"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Closed.
+- **2025:** Closed on December 31, 2025.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-spaghetti-warehouse), the latest.*

@@ -6,6 +6,11 @@ title: "Rescue Mission"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Planned, expected December 2026.
+- **2026:** Planned: $11 million Mission Exchange Building, 10 to 14 new jobs, expected December 2026, reported November 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-rescue-mission), the latest.*

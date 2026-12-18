@@ -6,6 +6,11 @@ title: "Fulton Thermal Corp."
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Layoffs.
+- **2025:** Layoffs: 32 workers affected, on May 8, 2025.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-fulton-thermal-corp), the latest.*

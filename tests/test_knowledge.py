@@ -151,3 +151,62 @@ def test_site_serves_the_companies_table_not_the_plain_list(tmp_path):
     assert "<footer>f</footer>\n</main>" in path.read_text()
     write_config(tmp_path)
     assert "exclude:\n  - companies/index.md\n" in (tmp_path / "_config.yml").read_text()
+
+
+def test_at_a_glance_tells_each_business_story_by_year():
+    # Checked against the PDFs of December 19, 2024 and November 23, 2026.
+    from conftest import ROOT
+
+    from cbw.knowledge import glance
+    from cbw.parse import parse_pdf
+
+    editions = [parse_pdf(ROOT / "archive" / f"{d}.pdf") for d in ("2024-12-19", "2025-01-22", "2026-11-23")]
+    tracks = {t.latest.key: t for t in track_companies(editions)}
+    latest = editions[-1].edition_id
+
+    def lines(key):
+        return glance(tracks[key], latest)
+
+    assert lines("TTM TECHNOLOGIES") == [
+        "## At a glance",
+        "",
+        "- **Now:** Opened.",
+        "- **2026:** Opened: $130 million expansion, 400 new jobs, pay of $53,000 to $112,000 a year,"
+        " on June 22, 2026.",
+        "- **2024:** Planned: $130 million expansion, 400 new jobs, pay of $53,000 to $112,000 a year,"
+        " reported December 2024.",
+        "",
+    ]
+    # A layoff's date is not "expected"; the January 2025 report repeats it, so it shows once.
+    assert lines("MARQUARDT SWITCHES")[2:4] == [
+        "- **Now:** Layoffs.",
+        "- **2024:** Layoffs: 180 workers affected, by mid-2025, reported December 2024.",
+    ]
+    # The next date shows in "Now" while it is still ahead.
+    assert lines("MICRON TECHNOLOGY INC")[2] == "- **Now:** Opening soon, expected in 2030."
+    assert lines("BARNES & NOBLE")[2].startswith("- **Now:** No longer on the state's list.")
+
+
+def test_at_a_glance_leaves_out_wording_only_edits():
+    from cbw.knowledge import glance
+
+    text = "ACME opened a store in Cicero (Onondaga County) on June 1, 2026."
+    editions = [
+        make_edition(
+            "2026-06-10", [make_entry("ACME", text, stage="opened", event_when="June 1, 2026", event_date="2026-06-01")]
+        ),
+        make_edition(
+            "2026-07-10",
+            [
+                make_entry(
+                    "ACME",
+                    text.replace("a store", "its store"),
+                    stage="opened",
+                    event_when="June 1, 2026",
+                    event_date="2026-06-01",
+                )
+            ],
+        ),
+    ]
+    (track,) = track_companies(editions)
+    assert glance(track, "2026-07-10")[2:] == ["- **Now:** Opened.", "- **2026:** Opened on June 1, 2026.", ""]

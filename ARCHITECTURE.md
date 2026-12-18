@@ -96,7 +96,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/site.py` | GitHub Pages home page (`write_home`) and RSS feed |
 | `cbw/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
 | `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
-| `cbw/knowledge.py` | Company histories, profile pages, graph, and `llms.txt` |
+| `cbw/knowledge.py` | Company histories, profile pages (with "At a glance"), graph, and `llms.txt` |
 | `cbw/newsletter/config.py` | Reads and checks `newsletter.toml` |
 | `cbw/newsletter/select.py` | Picks and formats each audience's entries |
 | `cbw/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "What changed", and the full report's links to the filtered table |

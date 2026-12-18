@@ -63,6 +63,7 @@ class Rules:
         verbs: Jobs kind to governing verb lemmas.
         people_verbs: Verbs whose object is always people.
         new_modifiers: Adjectives on a jobs noun that make it new jobs.
+        indirect_modifiers: Words on a jobs noun that make it jobs at other businesses.
         quantities: Kind to unit phrases that follow a number.
         wage_after: Phrases after a dollar amount that make it a pay rate.
         wage_before: Words before a dollar amount that make it a pay rate.
@@ -74,6 +75,7 @@ class Rules:
     verbs: dict[str, frozenset[str]]
     people_verbs: frozenset[str]
     new_modifiers: frozenset[str]
+    indirect_modifiers: frozenset[str]
     quantities: dict[str, tuple[str, ...]]
     wage_after: tuple[str, ...]
     wage_before: frozenset[str]
@@ -97,6 +99,7 @@ def load_rules(path: Path = CONFIG_PATH) -> Rules:
         verbs={k: frozenset(v) for k, v in raw["verbs"].items()},
         people_verbs=frozenset(raw["people_verbs"]["words"]),
         new_modifiers=frozenset(raw["modifiers"]["jobs_new"]),
+        indirect_modifiers=frozenset(raw["modifiers"]["jobs_indirect"]),
         quantities={k: tuple(v) for k, v in raw["quantities"].items()},
         wage_after=tuple(raw["wages"]["after"]),
         wage_before=frozenset(raw["wages"]["before"]),
@@ -400,7 +403,9 @@ def jobs_kind(noun: Token | None, verb: Token | None, qualifier: str, section: S
     Returns:
         One of `JOB_KINDS`.
     """
-    modifiers = {c.lemma_.lower() for c in noun.children if c.dep_ in ("amod", "compound")} if noun else set()
+    modifiers = {c.lemma_.lower() for c in noun.children if c.dep_ in ("amod", "compound", "nmod")} if noun else set()
+    if modifiers & rules.indirect_modifiers and "direct" not in modifiers:
+        return "jobs"
     if modifiers & rules.new_modifiers or qualifier in ("an additional", "another"):
         return "jobs_new"
     lemma = verb.lemma_.lower() if verb is not None else ""

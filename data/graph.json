@@ -3079,21 +3079,21 @@
    "target": "edition:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
-   "jobs_new_max": 40000.0
+   "jobs_new_max": 9000.0
   },
   {
    "source": "company:micron-technology-inc",
    "target": "edition:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
-   "jobs_new_max": 40000.0
+   "jobs_new_max": 9000.0
   },
   {
    "source": "company:micron-technology-inc",
    "target": "edition:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
-   "jobs_new_max": 40000.0
+   "jobs_new_max": 9000.0
   },
   {
    "source": "company:moochi",

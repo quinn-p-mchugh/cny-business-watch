@@ -6,6 +6,11 @@ title: "Carvana"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Opening soon.
+- **2026:** Opening soon: 200 full-time jobs, pay of $17 to $35 an hour, reported November 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-carvana), the latest.*

@@ -6,6 +6,11 @@ title: "Golden Sun Bus Service"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Hiring.
+- **2026:** Hiring: at least six new bus drivers, expected July 2026, reported November 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-golden-sun-bus-service), the latest.*

@@ -6,6 +6,11 @@ title: "Nexgen Power Systems"
 
 First listed on December 19, 2024. It is not in the latest report; it was last listed on December 19, 2024.
 
+## At a glance
+
+- **Now:** No longer on the state's list. Last listed in the report of December 19, 2024.
+- **2023:** Closed in December 2023.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of December 19, 2024](../editions/2024-12-19.html#entry-nexgen-power-systems). Later reports no longer list it.*

@@ -26,7 +26,7 @@ from cbw.compare import same_text
 from cbw.dates import OVERDUE_GRACE_DAYS, is_overdue, split_sentences
 from cbw.events import stage_label
 from cbw.models import Edition, Entry
-from cbw.newsletter.config import StatusMarks
+from cbw.newsletter.config import StatusMarks, full_report_settings
 from cbw.newsletter.sections import find_events, more_line
 from cbw.newsletter.select import (
     STATUS_ORDER,
@@ -641,6 +641,30 @@ def blocks(
             kept, hidden = _limited(_ordered(placed[n], group, audience, as_of), caps, settings)
             out.append(Block(fill(group.title, days=audience.past_days), kept, hidden))
     return out
+
+
+def group_size(inp: NewsletterInput, settings: Settings, title: str) -> int:
+    """How many businesses the full report lists under one subsection, such as "Jobs announced, hiring later".
+
+    It sorts entries with `blocks`, as the report does, so the two always agree.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings; the full report's limits are used.
+        title: The subsection's heading.
+
+    Returns:
+        The count, or 0 when no section has that heading.
+    """
+    full = full_report_settings(settings)
+    updates = find_updates(inp, full.changes.redline)
+    as_of = inp.edition.edition_date
+    return sum(
+        len(b.items) + b.hidden
+        for a in full.audiences
+        for b in blocks(candidates(inp, a, full, updates), a, full, as_of, updates)
+        if b.title == title
+    )
 
 
 BRIEF_SENTENCE_CHARS = 160

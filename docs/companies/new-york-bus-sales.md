@@ -6,6 +6,11 @@ title: "New York Bus Sales"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## At a glance
+
+- **Now:** Opening soon.
+- **2024:** Opening soon: $820,000 in tax breaks, 22 new jobs, expected September 2025, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-new-york-bus-sales), the latest.*

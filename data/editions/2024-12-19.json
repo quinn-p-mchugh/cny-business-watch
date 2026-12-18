@@ -2338,7 +2338,7 @@
      "sentence": "MICRON TECHNOLOGY INC. will open a large computer memory chip manufacturing campus at the White Pine Commerce Park in Clay (Onondaga County) that will create 9,000 direct jobs and an additional 40,000 spin-off jobs."
     },
     {
-     "kind": "jobs_new",
+     "kind": "jobs",
      "value": 40000.0,
      "value_max": null,
      "qualifier": "an additional",

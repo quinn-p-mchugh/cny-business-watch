@@ -38,7 +38,7 @@ from cbw.history import build_history, write_history_csv
 from cbw.knowledge import profile_slugs, track_companies, write_knowledge
 from cbw.models import Edition
 from cbw.newsletter.config import Settings, load_settings
-from cbw.newsletter.digest import find_updates, missing_reports_note, report_gap
+from cbw.newsletter.digest import find_updates, group_size, missing_reports_note, report_gap
 from cbw.newsletter.render import (
     NewsletterInput,
     chart_gallery,
@@ -375,25 +375,28 @@ def build_edition(
     return render_report(inp, settings), one_line_summary(ed, *counts), extra
 
 
-def home_info(settings: Settings, editions: list[Edition]) -> Home:
-    """What the home page says about the latest report.
+def home_info(settings: Settings, site: SiteInfo, editions: list[Edition]) -> Home:
+    """What the home page says about the businesses and the latest report.
 
-    Counts come from `compare_editions`, as everywhere else, so the home
-    page and the report never disagree.
+    Counts come from `compare_editions`, `track_companies`, and `group_size`,
+    as everywhere else, so the home page and the report never disagree.
 
     Args:
-        settings: Newsletter settings, for status names and each section's home page line.
+        settings: Newsletter settings, for status names and section headings.
+        site: Site locations.
         editions: Publishable editions, oldest first.
 
     Returns:
         The home page's summary.
     """
     previous = editions[-2] if len(editions) > 1 else None
-    c = compare_editions(previous, editions[-1])
+    inp = newsletter_input(site, editions, len(editions) - 1, [], {})
+    c = inp.comparison
     m = settings.marks
     gap = ""
     if previous is not None and report_gap(previous, editions[-1], settings.changes.gap_days):
         gap = missing_reports_note(long_date(previous.edition_date), long_date(editions[-1].edition_date))
+    titles = [a.title for a in settings.audiences] + [g.title for a in settings.audiences for g in a.groups]
     return Home(
         gap=gap,
         new=len(c.added),
@@ -401,7 +404,10 @@ def home_info(settings: Settings, editions: list[Edition]) -> Home:
         dropped=len(c.removed),
         since="" if c.baseline or previous is None else previous.edition_date,
         marks=(m.tag("new"), m.tag("updated"), m.tag("dropped")),
-        actions=tuple((a.home_line, a.title, heading_id(a.title)) for a in settings.audiences if a.home_line),
+        tracked=len(track_companies(editions)),
+        listed=len(inp.tracks),
+        hiring_later=group_size(inp, settings, "Jobs announced, hiring later"),
+        anchors=tuple((t, heading_id(t)) for t in titles),
     )
 
 
@@ -430,7 +436,7 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
             paths, site, settings, editions, i, slugs
         )
     write_site(paths.root, site, editions, reports, summaries, extras)
-    write_home(paths.root / "docs", site, editions, home_info(settings, editions))
+    write_home(paths.root / "docs", site, editions, home_info(settings, site, editions))
     write_layout(paths.root / "docs", settings.pitch.site)
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
 

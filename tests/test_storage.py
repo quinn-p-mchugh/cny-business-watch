@@ -59,9 +59,9 @@ def test_site_index_and_feed():
     eds = [make_edition("2026-11-23", []), make_edition("2026-12-17", [])]
     index = index_markdown(site, eds)
     assert index.index("[Report of December 17, 2026]") < index.index("[Report of November 23, 2026]")
-    assert "by email" not in index  # no signup link without a Substack address
+    assert "By email" not in index  # no signup link without a Substack address
     signup = index_markdown(SiteInfo("owner/repo", subscribe_url="https://x.substack.com"), eds)
-    assert "[Get each new report by email](https://x.substack.com)" in signup
+    assert "**By email:** [subscribe on Substack](https://x.substack.com)" in signup
     feed = feed_xml(site, eds, {"2026-12-17": "summary & more"}, datetime(2026, 12, 17, tzinfo=UTC))
     assert "https://owner.github.io/repo/editions/2026-12-17.html" in feed
     assert "summary &amp; more" in feed
@@ -110,3 +110,33 @@ def test_scanned_pdf_is_named_as_such(tmp_path):
         parse_pdf(path)
     with pytest.raises(ScannedPdfError, match="not supported"):
         archive_pdf(path.read_bytes(), "scan", tmp_path / "archive")
+
+
+def test_home_page_leads_with_what_it_is_then_how_people_use_it():
+    from cbw.site import HOME_HEADLINE, Home
+
+    eds = [make_edition("2026-11-23", [])]
+    home = Home(
+        0,
+        0,
+        0,
+        "",
+        ("", "", ""),
+        tracked=182,
+        listed=104,
+        hiring_later=25,
+        anchors=(("Jobs announced, hiring later", "jobs-announced-hiring-later"),),
+    )
+    index = index_markdown(SiteInfo("owner/repo"), eds, home)
+    assert index.index(HOME_HEADLINE) < index.index("## How people use it") < index.index("**Why I built this.**")
+    assert "So far it tracks **182** businesses, **104** of them in the latest report." in index
+    assert "The latest report lists **25** businesses planning to hire later." in index
+    assert "[Jobs announced, hiring later](editions/2026-11-23.html#jobs-announced-hiring-later)" in index
+    for task in (
+        "Looking for work",
+        "Researching a business",
+        "Tracking layoffs and closings",
+        "Following the local economy",
+        "Using the data",
+    ):
+        assert f"**{task}.**" in index

@@ -6,6 +6,11 @@ title: "onsemi"
 
 Listed in 2 reports since January 22, 2025. It is in the latest report.
 
+## At a glance
+
+- **Now:** Bought or sold.
+- **2025:** Bought or sold: $20 million, 80 to 100 workers, reported January 2025.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-onsemi), the latest.*

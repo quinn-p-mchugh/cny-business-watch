@@ -6,6 +6,11 @@ title: "Maurer Funeral Home"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Closed.
+- **2026:** Closed: 8 workers affected, on August 24, 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-maurer-funeral-home), the latest.*

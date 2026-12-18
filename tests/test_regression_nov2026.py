@@ -78,6 +78,12 @@ def test_jobs_facts(nov2026):
     by_key = nov2026.by_key()
     assert [(f.kind, f.value) for f in by_key["BYRNE DAIRY"].facts_of("jobs_new")] == [("jobs_new", 224)]
     assert by_key["MARQUARDT SWITCHES"].facts_of("jobs_retained")[0].value == 60
+    # Checked against the PDF: "9,000 direct jobs and an additional 40,000 spin-off jobs".
+    from cbw.changes import largest_phrase
+
+    micron = by_key["MICRON TECHNOLOGY INC"]
+    assert largest_phrase(micron, "jobs_new") == "9,000 direct jobs"
+    assert [f.value for f in micron.facts_of("jobs")] == [40_000]
     unclassified = [f for e in nov2026.entries for f in e.facts_of("other")]
     assert len(unclassified) <= 3
 

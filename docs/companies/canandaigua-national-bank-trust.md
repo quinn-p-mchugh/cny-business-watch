@@ -6,6 +6,11 @@ title: "Canandaigua National Bank & Trust"
 
 First listed on November 23, 2026. It is in the latest report.
 
+## At a glance
+
+- **Now:** Proposed.
+- **2026:** Proposed, reported November 2026.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-canandaigua-national-bank-trust), the latest.*

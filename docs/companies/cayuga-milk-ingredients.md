@@ -6,6 +6,12 @@ title: "Cayuga Milk Ingredients"
 
 Listed in 3 reports since December 19, 2024. It is in the latest report.
 
+## At a glance
+
+- **Now:** Completed.
+- **2026:** Completed: $150 million expansion project, 74 new jobs, pay of $70,000 a year, reported November 2026.
+- **2024:** Planned: $150 million expansion project, more than 400 construction jobs, pay of $70,000 a year, expected spring 2023, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-cayuga-milk-ingredients), the latest.*
