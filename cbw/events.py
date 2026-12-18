@@ -14,8 +14,8 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-from cew.dates import split_sentences
-from cew.models import Section
+from cbw.dates import split_sentences
+from cbw.models import Section
 
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "config" / "events.toml"
 

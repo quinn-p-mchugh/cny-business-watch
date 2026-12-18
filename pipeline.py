@@ -29,17 +29,17 @@ import sys
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from cew.archive import archive_pdf, archived_pdfs
-from cew.charts import VENDOR_DIR, ChartContext, site_markdown, write_charts
-from cew.checks import edition_problems, review_notes
-from cew.compare import compare_editions
-from cew.fetch import download_current
-from cew.history import build_history, write_history_csv
-from cew.knowledge import profile_slugs, track_companies, write_knowledge
-from cew.models import Edition
-from cew.newsletter.config import Settings, load_settings
-from cew.newsletter.digest import find_updates
-from cew.newsletter.render import (
+from cbw.archive import archive_pdf, archived_pdfs
+from cbw.charts import VENDOR_DIR, ChartContext, site_markdown, write_charts
+from cbw.checks import edition_problems, review_notes
+from cbw.compare import compare_editions
+from cbw.fetch import download_current
+from cbw.history import build_history, write_history_csv
+from cbw.knowledge import profile_slugs, track_companies, write_knowledge
+from cbw.models import Edition
+from cbw.newsletter.config import Settings, load_settings
+from cbw.newsletter.digest import find_updates
+from cbw.newsletter.render import (
     NewsletterInput,
     chart_gallery,
     chosen_charts,
@@ -47,14 +47,14 @@ from cew.newsletter.render import (
     render_report,
     write_newsletter,
 )
-from cew.newsletter.timeline import calendar
-from cew.parse import NotTheReportError, parse_pdf
-from cew.report import maintainer_notes
-from cew.site import SiteInfo, footer_html, write_layout, write_site
-from cew.stats import one_line_summary
-from cew.table import table_link, write_companies_table, write_table
+from cbw.newsletter.timeline import calendar
+from cbw.parse import NotTheReportError, parse_pdf
+from cbw.report import maintainer_notes
+from cbw.site import SiteInfo, footer_html, write_layout, write_site
+from cbw.stats import one_line_summary
+from cbw.table import table_link, write_companies_table, write_table
 
-DEFAULT_REPO = "quinn-p-mchugh/cny-employer-watch"
+DEFAULT_REPO = "quinn-p-mchugh/cnybusinesswatch"
 """Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
 
 

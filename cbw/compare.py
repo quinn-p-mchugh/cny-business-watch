@@ -15,8 +15,8 @@ import difflib
 import re
 from dataclasses import dataclass, field
 
-from cew.changes import deltas
-from cew.models import Edition, Entry
+from cbw.changes import deltas
+from cbw.models import Edition, Entry
 
 RENAME_MIN_SIMILARITY = 0.6
 """Texts at least this similar (0 to 1) count as the same entry under a new name."""
@@ -35,7 +35,7 @@ class Comparison:
         changed: Current keys whose text changed, for any reason.
         updated: Current keys where a fact changed (stage, promised date,
             jobs, workers affected, pay, dollar figure, WARN notice or
-            section; see `cew.changes.deltas`). Every count of "updated"
+            section; see `cbw.changes.deltas`). Every count of "updated"
             businesses, in the newsletter, report, charts, table, and feed,
             comes from this list.
         reworded: Current keys whose text changed but no fact did.
@@ -142,7 +142,7 @@ def other_site(new: Entry, old: Entry) -> bool:
         True when both name a town and the towns differ.
 
     Examples:
-        >>> from cew.models import Entry, Section
+        >>> from cbw.models import Entry, Section
         >>> a = Entry("A", "A", Section.EXPANSIONS, "", town="DeWitt")
         >>> other_site(a, Entry("A", "A", Section.EXPANSIONS, "", town="Fairmount")), other_site(a, a)
         (True, False)

@@ -7,7 +7,7 @@ import pytest
 from conftest import ROOT
 
 import pipeline
-from cew.site import SiteInfo
+from cbw.site import SiteInfo
 
 TEXT_SUFFIXES = {".md", ".html", ".json", ".csv", ".xml", ".yml", ".txt", ".js"}
 """Files compared byte for byte. Images are left out: fonts can render differently between machines."""

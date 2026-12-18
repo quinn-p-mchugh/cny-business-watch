@@ -1,11 +1,11 @@
-"""Tests for classifying numbers (cew/facts.py) and industry categories."""
+"""Tests for classifying numbers (cbw/facts.py) and industry categories."""
 
 import pytest
 
-from cew.categories import categorize
-from cew.dates import promised_date
-from cew.facts import extract_facts
-from cew.models import Section
+from cbw.categories import categorize
+from cbw.dates import promised_date
+from cbw.facts import extract_facts
+from cbw.models import Section
 
 EXP, LAY = Section.EXPANSIONS, Section.LAYOFFS
 

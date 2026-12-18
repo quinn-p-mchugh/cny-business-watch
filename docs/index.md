@@ -8,9 +8,9 @@ The New York State Department of Labor keeps a short report on employers in Cayu
 
 ## Every report
 
-- [Report of November 23, 2026](editions/2026-11-23.html) ([the state's original](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2026-11-23.pdf))
-- [Report of January 22, 2025](editions/2025-01-22.html) ([the state's original](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2025-01-22.pdf))
-- [Report of December 19, 2024](editions/2024-12-19.html) ([the state's original](https://github.com/quinn-p-mchugh/cny-employer-watch/raw/main/archive/2024-12-19.pdf))
+- [Report of November 23, 2026](editions/2026-11-23.html) ([the state's original](https://github.com/quinn-p-mchugh/cnybusinesswatch/raw/main/archive/2026-11-23.pdf))
+- [Report of January 22, 2025](editions/2025-01-22.html) ([the state's original](https://github.com/quinn-p-mchugh/cnybusinesswatch/raw/main/archive/2025-01-22.pdf))
+- [Report of December 19, 2024](editions/2024-12-19.html) ([the state's original](https://github.com/quinn-p-mchugh/cnybusinesswatch/raw/main/archive/2024-12-19.pdf))
 
 ## More ways to explore
 
@@ -18,7 +18,7 @@ The New York State Department of Labor keeps a short report on employers in Cayu
 - [Business profiles](companies/): each business's history across reports.
 - [Download the data](data/entries.csv) as a spreadsheet (CSV): one row per business, with the first and last report it appeared in.
 - [Follow by RSS](feed.xml) to hear about each new report.
-- [How this works, and the code behind it](https://github.com/quinn-p-mchugh/cny-employer-watch).
+- [How this works, and the code behind it](https://github.com/quinn-p-mchugh/cnybusinesswatch).
 
 ## About
 

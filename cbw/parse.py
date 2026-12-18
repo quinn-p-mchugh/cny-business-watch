@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pdfplumber
 
-from cew.entries import enrich, split_entries
-from cew.layout import Word, read_paragraphs
-from cew.models import Edition
+from cbw.entries import enrich, split_entries
+from cbw.layout import Word, read_paragraphs
+from cbw.models import Edition
 
 UPDATE_DATE_RE = re.compile(r"Latest update on:\s*(\d{1,2})/(\d{1,2})/(\d{4})")
 """The "Latest update on: MM/DD/YYYY" line on page 1."""

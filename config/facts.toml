@@ -1,6 +1,6 @@
 # How numbers in report entries are classified.
 #
-# Every number in an entry becomes a "fact". cew/facts.py finds the noun the
+# Every number in an entry becomes a "fact". cbw/facts.py finds the noun the
 # number counts (with spaCy's grammar parse) and the verb that governs it,
 # then looks both up here. Numbers that match nothing are listed under
 # "Unclassified numbers" in each report: when one of those should have been

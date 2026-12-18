@@ -7,10 +7,10 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from cew.dates import OVERDUE_GRACE_DAYS
+from cbw.dates import OVERDUE_GRACE_DAYS
 
 if TYPE_CHECKING:
-    from cew.models import Entry
+    from cbw.models import Entry
 
 ITEM_FIELDS = frozenset({
     "place", "category", "jobs_new", "jobs_lost", "jobs_existing", "jobs_retained", "wage", "money",
@@ -28,7 +28,7 @@ class ConfigError(ValueError):
 WHEN_VALUES = frozenset({"", "upcoming", "past"})
 
 TABLE_PARAMS = frozenset({"q", "kind", "category", "county", "town", "stage", "theme", "status", "pay", "sort"})
-"""Filters and sort the searchable table reads from its link (`cew/table.py`)."""
+"""Filters and sort the searchable table reads from its link (`cbw/table.py`)."""
 
 
 @dataclass(frozen=True)
@@ -350,7 +350,7 @@ class EventSettings:
 
 
 CALENDAR_CHART = "calendar"
-"""The newsletter's calendar of dated items (see `cew.newsletter.timeline`)."""
+"""The newsletter's calendar of dated items (see `cbw.newsletter.timeline`)."""
 
 
 @dataclass(frozen=True)
@@ -358,7 +358,7 @@ class ChartSettings:
     """Which charts the draft includes, and how jobs figures are filtered.
 
     Attributes:
-        include: Chart names, in order (see `cew.charts.CHARTS`, plus "calendar").
+        include: Chart names, in order (see `cbw.charts.CHARTS`, plus "calendar").
             Every other chart is offered in the draft issue to paste in.
         megaproject_jobs: Jobs figures above this are left out of jobs bars
             and named in the subtitle.
@@ -391,7 +391,7 @@ def _charts(raw: dict) -> ChartSettings:
     Raises:
         ConfigError: If a setting is invalid.
     """
-    from cew.charts import CHARTS  # charts import Altair, which is slow to load
+    from cbw.charts import CHARTS  # charts import Altair, which is slow to load
 
     raw = {**raw, "calendar_groups": {k: tuple(v) for k, v in raw.get("calendar_groups", {}).items()}}
     fields: dict[str, Any] = {k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()}

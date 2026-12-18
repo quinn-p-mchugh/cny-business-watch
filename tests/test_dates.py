@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from cew.dates import DATE_PATTERN, is_stale, period_end, split_sentences, stale_sentences
+from cbw.dates import DATE_PATTERN, is_stale, period_end, split_sentences, stale_sentences
 
 AS_OF = date(2026, 11, 23)
 

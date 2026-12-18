@@ -39,4 +39,4 @@ Source: the New York State Department of Labor's report on Central New York empl
 
 - [Every business in the report of January 22, 2025](../tables/2025-01-22.html)
 - [All business profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/home-2-suites-by-hilton.md)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cnybusinesswatch/blob/main/docs/companies/home-2-suites-by-hilton.md)

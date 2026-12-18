@@ -27,7 +27,7 @@ jobs:
       - name: Format
         run: ruff format --check .
       - name: Docstrings
-        run: pydoclint cew pipeline.py scripts
+        run: pydoclint cbw pipeline.py scripts
       - name: Types
         run: mypy
       - name: Test

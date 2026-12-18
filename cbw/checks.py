@@ -9,10 +9,10 @@ and the workflow opens an issue.
 
 from __future__ import annotations
 
-from cew.changes import largest_phrase
-from cew.dates import promises
-from cew.models import Edition, Entry, Section
-from cew.prose import display_name
+from cbw.changes import largest_phrase
+from cbw.dates import promises
+from cbw.models import Edition, Entry, Section
+from cbw.prose import display_name
 
 MIN_ENTRIES = 30
 """Real editions have had about 100 entries. Far fewer means the parser broke."""

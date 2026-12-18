@@ -3,7 +3,7 @@
 The report is a two-column Word document. Reading words by position (left
 column, then right column, page by page) gives clean text. Entries that
 spill over a column break continue at the top of the next column; joining
-them is the job of `cew.entries`, not this module.
+them is the job of `cbw.entries`, not this module.
 """
 
 from __future__ import annotations

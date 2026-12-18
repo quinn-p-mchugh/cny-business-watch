@@ -6,7 +6,7 @@ import csv
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from cew.models import Edition, Entry
+from cbw.models import Edition, Entry
 
 CSV_COLUMNS = [
     "key", "company", "section", "stage", "category", "town", "county", "addresses", "first_seen", "last_seen",

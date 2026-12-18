@@ -16,23 +16,23 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from cew.changes import date_moved, previous_promise
-from cew.charts import calendar_chart
-from cew.dates import DATE_PATTERN, earliest_date
-from cew.events import stage_label
-from cew.models import Entry
-from cew.newsletter.config import full_report_settings
-from cew.newsletter.digest import Updates, blocks, candidates
-from cew.newsletter.sections import find_events, future_mark
-from cew.newsletter.select import Item, entry_status, item_date
-from cew.prose import display_name, linked, long_date, where
+from cbw.changes import date_moved, previous_promise
+from cbw.charts import calendar_chart
+from cbw.dates import DATE_PATTERN, earliest_date
+from cbw.events import stage_label
+from cbw.models import Entry
+from cbw.newsletter.config import full_report_settings
+from cbw.newsletter.digest import Updates, blocks, candidates
+from cbw.newsletter.sections import find_events, future_mark
+from cbw.newsletter.select import Item, entry_status, item_date
+from cbw.prose import display_name, linked, long_date, where
 
 if TYPE_CHECKING:
     import altair as alt
 
-    from cew.charts import ChartInfo
-    from cew.newsletter.config import Settings
-    from cew.newsletter.render import NewsletterInput
+    from cbw.charts import ChartInfo
+    from cbw.newsletter.config import Settings
+    from cbw.newsletter.render import NewsletterInput
 
 NAME_CHARS = 26
 """Names longer than this are cut with an ellipsis in row labels; the town follows in parentheses."""

@@ -1,4 +1,4 @@
-"""Tests for the accessible charts (cew/charts.py) and the employer table (cew/table.py)."""
+"""Tests for the accessible charts (cbw/charts.py) and the employer table (cbw/table.py)."""
 
 import json
 
@@ -6,7 +6,7 @@ import pytest
 import vl_convert as vlc
 from conftest import make_edition, make_entry
 
-from cew.charts import (
+from cbw.charts import (
     CHARTS,
     CLOSINGS_COLOR,
     OPENINGS_COLOR,
@@ -17,9 +17,9 @@ from cew.charts import (
     site_markdown,
     write_charts,
 )
-from cew.compare import compare_editions
-from cew.models import Fact, Section
-from cew.table import table_page
+from cbw.compare import compare_editions
+from cbw.models import Fact, Section
+from cbw.table import table_page
 
 
 @pytest.fixture(scope="module")
@@ -104,7 +104,7 @@ def test_table_page(nov2026):
 
 
 def test_employer_marks_link_to_profiles(nov2026, tmp_path):
-    from cew.charts import drill_links
+    from cbw.charts import drill_links
 
     ctx = ChartContext([nov2026], compare_editions(None, nov2026), profiles={"NOVANTA CORPORATION": "novanta"})
     charts = {c.name: c for c in write_charts(tmp_path, ctx)}
@@ -130,7 +130,7 @@ def test_shared_library_is_written_once(nov_charts):
 
 
 def test_table_reads_filters_from_the_link(nov2026):
-    from cew.table import table_page
+    from cbw.table import table_page
 
     page = table_page(nov2026, "../editions/2026-11-23.html", profiles={"TTM TECHNOLOGIES": "ttm-technologies"})
     for name in ("town", "theme", "stage", "category", "county", "kind"):
@@ -143,7 +143,7 @@ def test_table_reads_filters_from_the_link(nov2026):
 
 
 def test_table_is_always_light_to_match_the_report(nov2026):
-    from cew.table import table_page
+    from cbw.table import table_page
 
     page = table_page(nov2026, "../editions/2026-11-23.html")
     assert "prefers-color-scheme: dark" not in page and "color-scheme: light" in page
@@ -160,8 +160,8 @@ def test_a_moved_date_was_the_same_milestone(nov2026):
     """A moved date names the old date the newsletter names: Micron's production start, not its earlier milestone."""
     from conftest import ROOT
 
-    from cew.changes import date_moved, previous_promise
-    from cew.models import Edition
+    from cbw.changes import date_moved, previous_promise
+    from cbw.models import Edition
 
     jan2025 = Edition.from_dict(
         json.loads((ROOT / "data" / "editions" / "2025-01-22.json").read_text(encoding="utf-8"))
@@ -173,7 +173,7 @@ def test_a_moved_date_was_the_same_milestone(nov2026):
 
 
 def test_calendar_names_are_bold_and_towns_plain():
-    from cew.charts import plain_towns
+    from cbw.charts import plain_towns
 
     svg = '<text font-weight="bold">Aquarium (Syracuse)</text><text font-weight="bold">Impel</text><text>Oct</text>'
     assert plain_towns(svg) == (

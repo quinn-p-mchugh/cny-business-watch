@@ -5,12 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from cew.compare import Comparison
-from cew.dates import DATE_PATTERN, period_end, split_sentences
-from cew.events import stage_label
-from cew.knowledge import Track
-from cew.models import Entry
-from cew.newsletter.config import Audience, Settings
+from cbw.compare import Comparison
+from cbw.dates import DATE_PATTERN, period_end, split_sentences
+from cbw.events import stage_label
+from cbw.knowledge import Track
+from cbw.models import Entry
+from cbw.newsletter.config import Audience, Settings
 
 STATUS_ORDER = {"new": 0, "updated": 1, "listed": 2}
 CONTEXT_CHARS = 240
@@ -167,7 +167,7 @@ def context_sentence(entry: Entry) -> str:
         The sentence, cut at a word boundary near `CONTEXT_CHARS`.
 
     Examples:
-        >>> from cew.models import Entry, Section
+        >>> from cbw.models import Entry, Section
         >>> context_sentence(Entry("A", "A", Section.LAYOFFS, "A closed. It had 5 workers."))
         'A closed.'
     """

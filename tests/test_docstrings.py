@@ -10,7 +10,7 @@ from pathlib import Path
 
 from conftest import ROOT
 
-SOURCES = [*sorted((ROOT / "cew").rglob("*.py")), ROOT / "pipeline.py", *sorted((ROOT / "scripts").glob("*.py"))]
+SOURCES = [*sorted((ROOT / "cbw").rglob("*.py")), ROOT / "pipeline.py", *sorted((ROOT / "scripts").glob("*.py"))]
 
 
 def undocumented(path: Path) -> list[str]:

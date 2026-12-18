@@ -2,8 +2,8 @@ from datetime import date
 
 from conftest import make_entry
 
-from cew.entries import continues_previous, enrich, section_heading, split_entries, unique_key
-from cew.models import Section
+from cbw.entries import continues_previous, enrich, section_heading, split_entries, unique_key
+from cbw.models import Section
 
 
 def test_section_heading():
@@ -62,8 +62,8 @@ def test_enrich_layoff_entry():
 
 
 def test_adding_a_correction_later_keeps_keys_and_profile_addresses(monkeypatch):
-    from cew import extract
-    from cew.knowledge import slugify
+    from cbw import extract
+    from cbw.knowledge import slugify
 
     paragraphs = ["EXPANSIONS, OPENINGS, RECALLS:", "ACME CO will open a plant in Clay (Onondaga County)."]
     before = split_entries(paragraphs).entries[0]

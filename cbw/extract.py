@@ -435,7 +435,7 @@ def find_town(text: str, county: str = "") -> str:
     for site, town in landmarks().items():
         if site in text and (not county or town_county(town) in (county, "")):
             return town
-    from cew.nlp import parse  # spaCy loads slowly; only load it when needed
+    from cbw.nlp import parse  # spaCy loads slowly; only load it when needed
 
     places = (clean_place(e.text) for e in parse(text).ents if e.label_ == "GPE")
     return next((p for p in places if p), "")

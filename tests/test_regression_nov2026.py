@@ -10,8 +10,8 @@ import json
 import pytest
 from conftest import ROOT
 
-from cew.models import Edition, Section
-from cew.stats import edition_stats
+from cbw.models import Edition, Section
+from cbw.stats import edition_stats
 
 
 def test_header(nov2026):
@@ -92,7 +92,7 @@ def test_promised_date_is_the_next_milestone(nov2026):
 
 
 def test_money_says_what_kind_it_is(nov2026):
-    from cew.changes import largest_phrase
+    from cbw.changes import largest_phrase
 
     by_key = nov2026.by_key()
     assert largest_phrase(by_key["WHITE PINE SCIENCE & TECHNOLOGY PARK"], "money") == "$15,000 contract"
@@ -115,21 +115,21 @@ def test_job_count_reaches_its_noun(nov2026):
 @pytest.mark.parametrize("path", sorted((ROOT / "data" / "editions").glob("*.json")), ids=lambda p: p.stem)
 def test_every_figure_and_date_is_in_the_reports_words(path):
     # Holds for every archived edition, so a new report's edge cases are caught without a rule per case.
-    from cew.checks import ungrounded
+    from cbw.checks import ungrounded
 
     edition = Edition.from_dict(json.loads(path.read_text(encoding="utf-8")))
     assert {e.key: ungrounded(e) for e in edition.entries if ungrounded(e)} == {}
 
 
 def test_review_notes_name_what_was_picked(nov2026):
-    from cew.checks import review_notes
+    from cbw.checks import review_notes
 
     notes = review_notes(nov2026, "**Fairfield Inn & Suites (Clay)**, **Trader Joe's (Camillus)**")
     assert notes == ["Check Fairfield Inn & Suites: dollar figure shown is '$24.1 million project', the largest of 2."]
 
 
 def test_unrecognized_numbers_are_bold_in_the_quote(nov2026):
-    from cew.report import section_unclassified
+    from cbw.report import section_unclassified
 
     text = "\n".join(section_unclassified(nov2026))
     assert "- **Onondaga Community College (Syracuse)**\n\n  > The college is recruiting" in text

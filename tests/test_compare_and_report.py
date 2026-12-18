@@ -3,16 +3,16 @@ from pathlib import Path
 
 from conftest import make_edition, make_entry
 
-from cew.changes import word_diff
-from cew.compare import compare_editions, same_text
-from cew.knowledge import track_companies
-from cew.models import Section
-from cew.newsletter.config import load_settings
-from cew.newsletter.render import NewsletterInput, render_newsletter, render_report
-from cew.site import SiteInfo
+from cbw.changes import word_diff
+from cbw.compare import compare_editions, same_text
+from cbw.knowledge import track_companies
+from cbw.models import Section
+from cbw.newsletter.config import load_settings
+from cbw.newsletter.render import NewsletterInput, render_newsletter, render_report
+from cbw.site import SiteInfo
 
 GOLDEN = Path(__file__).parent / "golden" / "2026-11-23.md"
-SITE = SiteInfo("quinn-p-mchugh/cny-employer-watch")
+SITE = SiteInfo("quinn-p-mchugh/cnybusinesswatch")
 SETTINGS = load_settings(Path(__file__).parent.parent / "newsletter.toml")
 
 

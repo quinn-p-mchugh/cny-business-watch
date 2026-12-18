@@ -34,9 +34,9 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from cew.archive import PDF_MAGIC, fingerprints, sha256, text_fingerprint
-from cew.fetch import USER_AGENT
-from cew.parse import NotTheReportError, ScannedPdfError, read_update_date
+from cbw.archive import PDF_MAGIC, fingerprints, sha256, text_fingerprint
+from cbw.fetch import USER_AGENT
+from cbw.parse import NotTheReportError, ScannedPdfError, read_update_date
 
 DOL = "https://dol.ny.gov/system/files/documents/{year}/{month:02d}/expcont{suffix}.pdf"
 SUFFIXES = ["", *(f"_{n}" for n in range(10))]

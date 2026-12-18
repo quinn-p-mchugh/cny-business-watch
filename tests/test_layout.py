@@ -1,4 +1,4 @@
-from cew.layout import Line, drop_title_block, group_lines, group_paragraphs, is_page_number, join_lines, split_columns
+from cbw.layout import Line, drop_title_block, group_lines, group_paragraphs, is_page_number, join_lines, split_columns
 
 
 def word(text, x0, top):

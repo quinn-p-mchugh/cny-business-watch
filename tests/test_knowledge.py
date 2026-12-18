@@ -4,9 +4,9 @@ import json
 
 from conftest import make_edition, make_entry
 
-from cew.knowledge import graph, llms_txt, slugify, track_companies, write_knowledge
-from cew.models import Section
-from cew.site import SiteInfo
+from cbw.knowledge import graph, llms_txt, slugify, track_companies, write_knowledge
+from cbw.models import Section
+from cbw.site import SiteInfo
 
 
 def three_editions():
@@ -59,7 +59,7 @@ def test_real_edition_profiles(nov2026):
 
 
 def test_profiles_are_published_on_the_site(tmp_path):
-    from cew.knowledge import profile_slugs
+    from cbw.knowledge import profile_slugs
 
     (tmp_path / "docs").mkdir()
     tracks = write_knowledge(tmp_path, SiteInfo("owner/repo"), three_editions())
@@ -73,7 +73,7 @@ def test_profiles_are_published_on_the_site(tmp_path):
 
 
 def test_shared_names_get_their_town():
-    from cew.knowledge import profile_titles
+    from cbw.knowledge import profile_titles
 
     editions = [
         make_edition(
@@ -90,7 +90,7 @@ def test_shared_names_get_their_town():
 
 
 def test_profile_shows_latest_entry_then_what_changed():
-    from cew.knowledge import company_profile
+    from cbw.knowledge import company_profile
 
     editions = three_editions()[:2]
     editions[0].entries[0].expected_when = "March 2027"
@@ -117,7 +117,7 @@ def test_profile_shows_latest_entry_then_what_changed():
 
 
 def test_companies_table_has_every_business_with_when_it_was_listed():
-    from cew.table import companies_page
+    from cbw.table import companies_page
 
     editions = three_editions()
     page = companies_page(track_companies(editions), editions[-1].edition_id)
@@ -142,8 +142,8 @@ def test_companies_table_has_every_business_with_when_it_was_listed():
 
 
 def test_site_serves_the_companies_table_not_the_plain_list(tmp_path):
-    from cew.site import write_config
-    from cew.table import write_companies_table
+    from cbw.site import write_config
+    from cbw.table import write_companies_table
 
     editions = three_editions()
     path = write_companies_table(tmp_path, track_companies(editions), editions[-1].edition_id, "<footer>f</footer>")

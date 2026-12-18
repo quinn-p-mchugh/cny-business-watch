@@ -26,12 +26,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from cew.changes import change_text, word_diff
-from cew.compare import compare_editions, same_text
-from cew.events import stage_label
-from cew.models import Edition, Entry, Section
-from cew.prose import WARN_NOTE, bold_name, display_name, entry_anchor, linked, long_date, readable_text, report_name
-from cew.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
+from cbw.changes import change_text, word_diff
+from cbw.compare import compare_editions, same_text
+from cbw.events import stage_label
+from cbw.models import Edition, Entry, Section
+from cbw.prose import WARN_NOTE, bold_name, display_name, entry_anchor, linked, long_date, readable_text, report_name
+from cbw.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
 
 GRAPH_FORMAT = "node-link"
 """The graph layout: {"nodes": [...], "edges": [...]}, one object per node and edge."""

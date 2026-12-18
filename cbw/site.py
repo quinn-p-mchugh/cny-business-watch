@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from cew.models import Edition
-from cew.prose import long_date, report_name
+from cbw.models import Edition
+from cbw.prose import long_date, report_name
 
 SITE_TITLE = "CNY Business Watch"
 SITE_DESCRIPTION = (

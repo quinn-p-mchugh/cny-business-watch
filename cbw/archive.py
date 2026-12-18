@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pdfplumber
 
-from cew.parse import NotTheReportError, read_update_date
+from cbw.parse import NotTheReportError, read_update_date
 
 PDF_MAGIC = b"%PDF-"
 MIN_PDF_BYTES = 20_000

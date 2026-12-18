@@ -6,7 +6,7 @@ New here? Read [How it works](README.md#how-it-works) in the README, then [ARCHI
 
 DOL writes the report in Word and edits it by hand. Most breakages come from a layout change. The pipeline then holds the edition back and opens a "Pipeline needs a look" issue, so nothing wrong is published.
 
-Smaller problems show up as "Check ..." lines in the newsletter draft's notes: a figure picked from several, or one not found in the report's words. Fix the cause in the parse (`cew/facts.py`, `cew/dates.py`) so it holds for every report, not with a rule for one business; `tests/test_regression_nov2026.py` checks every archived edition.
+Smaller problems show up as "Check ..." lines in the newsletter draft's notes: a figure picked from several, or one not found in the report's words. Fix the cause in the parse (`cbw/facts.py`, `cbw/dates.py`) so it holds for every report, not with a rule for one business; `tests/test_regression_nov2026.py` checks every archived edition.
 
 1. **Reproduce it.** Copy the PDF from `archive/` and run:
 
@@ -20,14 +20,14 @@ Smaller problems show up as "Check ..." lines in the newsletter draft's notes: a
 
    ```python
    import pdfplumber
-   from cew.layout import read_paragraphs
-   from cew.entries import split_entries
+   from cbw.layout import read_paragraphs
+   from cbw.entries import split_entries
    paragraphs = read_paragraphs(pdfplumber.open("archive/2027-01-20.pdf"))
    result = split_entries(paragraphs)
    ```
 
-   - If `paragraphs` are jumbled (words from two columns mixed, page numbers in text), the layout changed. See the constants at the top of `cew/layout.py`. `COLUMN_SPLIT_X` is where the left column ends; `PARAGRAPH_GAP` is the line spacing that starts a new paragraph. Print a page's words with `pdf.pages[0].extract_words()` to see the new positions.
-   - If paragraphs look right but entries do not, check `SECTION_HEADINGS` and `BOILERPLATE_PREFIXES` in `cew/entries.py`. DOL may have reworded a heading.
+   - If `paragraphs` are jumbled (words from two columns mixed, page numbers in text), the layout changed. See the constants at the top of `cbw/layout.py`. `COLUMN_SPLIT_X` is where the left column ends; `PARAGRAPH_GAP` is the line spacing that starts a new paragraph. Print a page's words with `pdf.pages[0].extract_words()` to see the new positions.
+   - If paragraphs look right but entries do not, check `SECTION_HEADINGS` and `BOILERPLATE_PREFIXES` in `cbw/entries.py`. DOL may have reworded a heading.
    - If entries look right but a field is wrong, the fix is usually in a `config/` file (below), not code.
 
 3. **Pin the fix with a test.** Add a regression test for the new edition next to `tests/test_regression_nov2026.py`, with counts you checked by hand against the PDF.
@@ -40,7 +40,7 @@ Smaller problems show up as "Check ..." lines in the newsletter draft's notes: a
 
    Then read the diff of `tests/golden/` before committing.
 
-The sanity limits live in `cew/checks.py`. Change them only if DOL's report really has shrunk.
+The sanity limits live in `cbw/checks.py`. Change them only if DOL's report really has shrunk.
 
 ## Scanned PDFs
 
@@ -54,18 +54,18 @@ Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not
 | An entry has the wrong industry | `config/categories.toml` | Add or move a keyword |
 | A building or office shows up as a town | `config/places.toml` | Add the word to `not_place_words` |
 | An entry has no town, though the text names one | `config/places.toml` | Add the place to its county in `[known_places]`, or a named site to `[landmarks]` |
-| An acronym is read as a company name | `cew/extract.py` | Add it to `NOT_COMPANY_NAMES` |
+| An acronym is read as a company name | `cbw/extract.py` | Add it to `NOT_COMPANY_NAMES` |
 
 Words in `config/facts.toml` are dictionary forms: `worker`, not `workers`; `hire`, not `hired`. To see the forms spaCy uses for a sentence:
 
 ```bash
-python -c "from cew.nlp import parse; print([(t.text, t.lemma_, t.dep_, t.head.text) for t in parse('It hired 12 welders.')])"
+python -c "from cbw.nlp import parse; print([(t.text, t.lemma_, t.dep_, t.head.text) for t in parse('It hired 12 welders.')])"
 ```
 
 ## Before a pull request
 
 ```bash
-ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
+ruff check . && ruff format --check . && pydoclint cbw pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
 ```
 
 CI runs the same checks, and runs the tests under [coverage.py](https://coverage.readthedocs.io/) to list the lines and branches no test runs. To see that list locally:

@@ -13,13 +13,13 @@ import html
 from dataclasses import dataclass
 from pathlib import Path
 
-from cew.charts import jobs_added, jobs_lost
-from cew.compare import Comparison
-from cew.events import stage_label
-from cew.knowledge import Track
-from cew.models import Edition, Entry, Section
-from cew.newsletter.select import context_sentence, named_roles
-from cew.prose import display_name, long_date, readable_text, report_name, where
+from cbw.charts import jobs_added, jobs_lost
+from cbw.compare import Comparison
+from cbw.events import stage_label
+from cbw.knowledge import Track
+from cbw.models import Edition, Entry, Section
+from cbw.newsletter.select import context_sentence, named_roles
+from cbw.prose import display_name, long_date, readable_text, report_name, where
 
 PAGE_TITLE = "Every business"
 

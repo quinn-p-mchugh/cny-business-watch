@@ -7,13 +7,13 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from cew.charts import ChartInfo, chart_embed
-from cew.compare import Comparison
-from cew.knowledge import Track
-from cew.models import Edition
-from cew.newsletter import openrouter
-from cew.newsletter.config import Audience, Settings, full_report_settings
-from cew.newsletter.digest import (
+from cbw.charts import ChartInfo, chart_embed
+from cbw.compare import Comparison
+from cbw.knowledge import Track
+from cbw.models import Edition
+from cbw.newsletter import openrouter
+from cbw.newsletter.config import Audience, Settings, full_report_settings
+from cbw.newsletter.digest import (
     Block,
     Updates,
     about_section,
@@ -29,12 +29,12 @@ from cew.newsletter.digest import (
     survey_line,
     table_views_line,
 )
-from cew.newsletter.plain import section_lead
-from cew.newsletter.sections import events_section, promises_section
-from cew.newsletter.select import model_data
-from cew.newsletter.writer import Writer, fill
-from cew.prose import long_date, report_name
-from cew.site import SiteInfo
+from cbw.newsletter.plain import section_lead
+from cbw.newsletter.sections import events_section, promises_section
+from cbw.newsletter.select import model_data
+from cbw.newsletter.writer import Writer, fill
+from cbw.prose import long_date, report_name
+from cbw.site import SiteInfo
 
 PASTE_NOTE = (
     "<!-- Paste-ready draft. To use it: open this file on GitHub (or the issue that links it), "

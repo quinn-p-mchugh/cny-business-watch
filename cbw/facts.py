@@ -21,9 +21,9 @@ from pathlib import Path
 
 from spacy.tokens import Doc, Token
 
-from cew.extract import NUMBER_WORDS, SCALES, words_to_number
-from cew.models import Fact, Section
-from cew.nlp import parse
+from cbw.extract import NUMBER_WORDS, SCALES, words_to_number
+from cbw.models import Fact, Section
+from cbw.nlp import parse
 
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "config" / "facts.toml"
 

@@ -79,7 +79,7 @@ jobs:
           # Optional. Without it, drafts are written without AI paragraphs.
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
-          newest=$(python -c "from pathlib import Path; from cew.archive import archived_pdfs; print(archived_pdfs(Path('archive'))[-1].stem)")
+          newest=$(python -c "from pathlib import Path; from cbw.archive import archived_pdfs; print(archived_pdfs(Path('archive'))[-1].stem)")
           for id in ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }}; do
             [ "$id" = "$newest" ] || continue
             python pipeline.py newsletter --edition "$id"

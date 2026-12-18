@@ -14,10 +14,10 @@ import difflib
 import re
 from dataclasses import dataclass
 
-from cew.dates import promises, split_sentences
-from cew.events import stage_label
-from cew.models import Entry, Section
-from cew.prose import pay_phrase
+from cbw.dates import promises, split_sentences
+from cbw.events import stage_label
+from cbw.models import Entry, Section
+from cbw.prose import pay_phrase
 
 DONE_STAGES = {"opened": "open", "closed": "closed", "completed": "complete", "laid_off": "laid off"}
 """Stages that mean a promise was kept, with the word for the state they reach."""
@@ -82,7 +82,7 @@ def deltas(old: Entry, new: Entry) -> list[Delta]:
         What changed, most telling first. Empty when only wording changed.
 
     Examples:
-        >>> from cew.models import Entry, Section
+        >>> from cbw.models import Entry, Section
         >>> a = Entry("A", "A", Section.EXPANSIONS, "", stage="opening_soon", expected_when="May 2026")
         >>> b = Entry("A", "A", Section.EXPANSIONS, "", stage="opening_soon", expected_when="June 2026")
         >>> deltas(a, b)
@@ -115,7 +115,7 @@ def promise_changed(old: Entry, new: Entry) -> bool:
         True when the new date is one the old paragraph did not give.
 
     Examples:
-        >>> from cew.models import Entry, Section
+        >>> from cbw.models import Entry, Section
         >>> text = "Construction should begin in March 2025 and be completed by November 2026."
         >>> old = Entry("A", "A", Section.EXPANSIONS, text, expected_when="March 2025")
         >>> new = Entry("A", "A", Section.EXPANSIONS, text, expected_when="November 2026")
@@ -143,7 +143,7 @@ def previous_promise(old: Entry, new: Entry) -> tuple[str, str]:
         when no sentence matches.
 
     Examples:
-        >>> from cew.models import Entry, Section
+        >>> from cbw.models import Entry, Section
         >>> old = Entry("A", "A", Section.EXPANSIONS, "It will build in 2025. Production will start in 2027.")
         >>> new = Entry("A", "A", Section.EXPANSIONS, "It will build on May 1, 2026. Production will start in 2030.",
         ...             expected_when="in 2030")
@@ -261,7 +261,7 @@ def delta_text(delta: Delta, old: Entry, redline: bool = True, new: Entry | None
         A phrase starting with a capital letter, without a final period.
 
     Examples:
-        >>> from cew.models import Entry, Section
+        >>> from cbw.models import Entry, Section
         >>> old = Entry("A", "A", Section.EXPANSIONS, "", expected_when="May 2026")
         >>> delta_text(Delta("date", "May 2026", "June 2026"), old)
         'Expected date moved from ~~May 2026~~ to **June 2026**'

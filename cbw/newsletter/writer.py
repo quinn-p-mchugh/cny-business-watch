@@ -12,9 +12,9 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from cew.dates import split_sentences
-from cew.newsletter.config import Settings
-from cew.newsletter.openrouter import BudgetExhaustedError, Client, ModelError
+from cbw.dates import split_sentences
+from cbw.newsletter.config import Settings
+from cbw.newsletter.openrouter import BudgetExhaustedError, Client, ModelError
 
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _MARKDOWN = re.compile(r"(^|\n)\s*(#|[-*] |\d+\. )|\*\*|__|\[[^\]]*\]\(")

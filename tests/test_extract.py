@@ -1,6 +1,6 @@
 import pytest
 
-from cew import extract
+from cbw import extract
 
 
 @pytest.mark.parametrize(
@@ -116,13 +116,13 @@ def test_corrections_change_only_listed_names():
     ],
 )
 def test_brand_names_keep_their_own_capitalization(printed, shown):
-    from cew.prose import display_name
+    from cbw.prose import display_name
 
     assert display_name(extract.tidy_name(printed)) == shown
 
 
 def test_ohb_stays_an_acronym():
-    from cew.prose import display_name
+    from cbw.prose import display_name
 
     assert display_name("OHB") == "OHB"
 

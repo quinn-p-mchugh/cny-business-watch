@@ -6,17 +6,17 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from cew.changes import DONE_STAGES
-from cew.dates import DATE_PATTERN, earliest_date, is_overdue, period_end, split_sentences
-from cew.events import stage_label
-from cew.models import Entry
-from cew.newsletter.select import entry_status
-from cew.newsletter.writer import fill
-from cew.prose import bold_name, display_name, long_date, name_and_place, readable_text
+from cbw.changes import DONE_STAGES
+from cbw.dates import DATE_PATTERN, earliest_date, is_overdue, period_end, split_sentences
+from cbw.events import stage_label
+from cbw.models import Entry
+from cbw.newsletter.select import entry_status
+from cbw.newsletter.writer import fill
+from cbw.prose import bold_name, display_name, long_date, name_and_place, readable_text
 
 if TYPE_CHECKING:
-    from cew.newsletter.config import Settings
-    from cew.newsletter.render import NewsletterInput
+    from cbw.newsletter.config import Settings
+    from cbw.newsletter.render import NewsletterInput
 
 
 def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:

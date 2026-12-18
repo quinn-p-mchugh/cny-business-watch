@@ -8,7 +8,7 @@ dollars), the report's own first sentence, and a date or next step.
 Lines sit under "🆕 New", "🔄 Updated", and "Still listed" labels, or show
 the status after the town ("**Carvana (Cicero)**, 🆕 New") where there is
 no label. An item counts as updated only when a fact changed (see
-`cew.changes`), not when the report merely reworded its paragraph.
+`cbw.changes`), not when the report merely reworded its paragraph.
 """
 
 from __future__ import annotations
@@ -20,15 +20,15 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING
 from urllib.parse import urlencode
 
-from cew.changes import DONE_STAGES, change_text, deltas, is_pending, largest_phrase, word_diff
-from cew.charts import is_recent
-from cew.compare import same_text
-from cew.dates import OVERDUE_GRACE_DAYS, is_overdue, split_sentences
-from cew.events import stage_label
-from cew.models import Edition, Entry
-from cew.newsletter.config import StatusMarks
-from cew.newsletter.sections import find_events, more_line
-from cew.newsletter.select import (
+from cbw.changes import DONE_STAGES, change_text, deltas, is_pending, largest_phrase, word_diff
+from cbw.charts import is_recent
+from cbw.compare import same_text
+from cbw.dates import OVERDUE_GRACE_DAYS, is_overdue, split_sentences
+from cbw.events import stage_label
+from cbw.models import Edition, Entry
+from cbw.newsletter.config import StatusMarks
+from cbw.newsletter.sections import find_events, more_line
+from cbw.newsletter.select import (
     STATUS_ORDER,
     Item,
     entry_status,
@@ -38,8 +38,8 @@ from cew.newsletter.select import (
     named_roles,
     rank_value,
 )
-from cew.newsletter.writer import fill
-from cew.prose import (
+from cbw.newsletter.writer import fill
+from cbw.prose import (
     WARN_NOTE,
     display_name,
     entry_anchor,
@@ -53,8 +53,8 @@ from cew.prose import (
 )
 
 if TYPE_CHECKING:
-    from cew.newsletter.config import Audience, Group, Settings, TableView
-    from cew.newsletter.render import NewsletterInput
+    from cbw.newsletter.config import Audience, Group, Settings, TableView
+    from cbw.newsletter.render import NewsletterInput
 
 SENTENCE_CHARS = 220
 """The report's sentence on a line is cut at a word near this length."""

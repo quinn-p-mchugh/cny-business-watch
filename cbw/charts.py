@@ -45,10 +45,10 @@ from urllib.parse import urlencode
 import altair as alt
 import vl_convert as vlc
 
-from cew.compare import Comparison
-from cew.dates import latest_year
-from cew.models import Edition, Entry, Section
-from cew.prose import display_name, short_months
+from cbw.compare import Comparison
+from cbw.dates import latest_year
+from cbw.models import Edition, Entry, Section
+from cbw.prose import display_name, short_months
 
 OPENINGS_COLOR = "#257de0"
 """Blue, categorical slot 1. 3.9:1 on white."""
@@ -574,7 +574,7 @@ def calendar_chart(
             words), "status" ("" or words such as "new"), "href" (a link,
             or ""), and "description" (a sentence); a moved date adds
             "ghost", "was_start", "was_end", "was_exact", and "was_report"
-            (see `cew.newsletter.timeline.with_move`). Rows are drawn in
+            (see `cbw.newsletter.timeline.with_move`). Rows are drawn in
             the order given.
         start: First day shown when the chart opens, ISO.
         end: Last day shown when the chart opens, ISO.

@@ -1,7 +1,7 @@
 """Notes for maintainers on one report: numbers the parser could not label, and parser warnings.
 
 Readers get the newsletter's layout as the full report (see
-`cew.newsletter.render.render_report`); these notes are published on a
+`cbw.newsletter.render.render_report`); these notes are published on a
 separate page, linked from the bottom of the report.
 """
 
@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import re
 
-from cew.models import Edition
-from cew.prose import long_date, name_and_place, readable_text
+from cbw.models import Edition
+from cbw.prose import long_date, name_and_place, readable_text
 
 LOW_CONFIDENCE_PREVIEW = 80
 

@@ -15,8 +15,8 @@ from datetime import date
 from functools import cache
 from pathlib import Path
 
-from cew.extract import NAMES_CONFIG
-from cew.models import Edition, Entry
+from cbw.extract import NAMES_CONFIG
+from cbw.models import Edition, Entry
 
 SMALL_WORDS = frozenset({"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"})
 """Words kept lower case inside a name ("Laboratory Alliance of Central New York")."""
@@ -256,7 +256,7 @@ def entry_anchor(entry: Entry) -> str:
         For example "entry-ttm-technologies".
 
     Examples:
-        >>> from cew.models import Entry, Section
+        >>> from cbw.models import Entry, Section
         >>> entry_anchor(Entry("TRADER JOE", "TRADER JOE'S", Section.EXPANSIONS, ""))
         'entry-trader-joe'
     """

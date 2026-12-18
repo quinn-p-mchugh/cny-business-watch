@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from cew.newsletter.config import Audience
+    from cbw.newsletter.config import Audience
 
 
 def section_lead(audience: Audience) -> str:

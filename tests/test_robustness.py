@@ -6,11 +6,11 @@ import pytest
 from conftest import ROOT, make_edition, make_entry
 
 import pipeline
-from cew import fetch
-from cew.checks import MIN_ENTRIES, edition_problems
-from cew.compare import compare_editions
-from cew.extract import find_company
-from cew.models import Section
+from cbw import fetch
+from cbw.checks import MIN_ENTRIES, edition_problems
+from cbw.compare import compare_editions
+from cbw.extract import find_company
+from cbw.models import Section
 
 
 def test_fetch_retries_server_errors_then_succeeds(monkeypatch):

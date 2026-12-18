@@ -6,12 +6,12 @@ from datetime import UTC, datetime
 import pytest
 from conftest import NOV_2026_PDF, make_edition, make_entry
 
-from cew.archive import archive_pdf, archived_pdfs, next_edition_id
-from cew.fetch import find_pdf_link
-from cew.history import build_history, write_history_csv
-from cew.models import Edition
-from cew.parse import NotTheReportError, ScannedPdfError, parse_pdf
-from cew.site import SiteInfo, feed_xml, index_markdown
+from cbw.archive import archive_pdf, archived_pdfs, next_edition_id
+from cbw.fetch import find_pdf_link
+from cbw.history import build_history, write_history_csv
+from cbw.models import Edition
+from cbw.parse import NotTheReportError, ScannedPdfError, parse_pdf
+from cbw.site import SiteInfo, feed_xml, index_markdown
 
 
 def test_archive_pdf_names_by_update_date_and_skips_duplicates(tmp_path):

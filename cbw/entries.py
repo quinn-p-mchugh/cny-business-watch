@@ -5,13 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import date
 
-from cew import extract
-from cew.categories import categorize
-from cew.dates import event_date, promised_date, stale_sentences
-from cew.events import find_reason, reason_theme, stage_of
-from cew.facts import extract_facts
-from cew.layout import join_lines
-from cew.models import Entry, Section
+from cbw import extract
+from cbw.categories import categorize
+from cbw.dates import event_date, promised_date, stale_sentences
+from cbw.events import find_reason, reason_theme, stage_of
+from cbw.facts import extract_facts
+from cbw.layout import join_lines
+from cbw.models import Entry, Section
 
 SECTION_HEADINGS = {
     "EXPANSIONS, OPENINGS, RECALLS": Section.EXPANSIONS,

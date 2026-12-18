@@ -5,15 +5,15 @@ from pathlib import Path
 import pytest
 from conftest import ROOT
 
-from cew.compare import compare_editions
-from cew.knowledge import track_companies
-from cew.newsletter import openrouter, render
-from cew.newsletter.config import ConfigError, load_settings
-from cew.newsletter.openrouter import Client, ModelError, choose_free_models
-from cew.newsletter.render import NewsletterInput, render_newsletter
-from cew.newsletter.writer import numbers_in, problems_with
-from cew.prose import entry_anchor
-from cew.site import SiteInfo
+from cbw.compare import compare_editions
+from cbw.knowledge import track_companies
+from cbw.newsletter import openrouter, render
+from cbw.newsletter.config import ConfigError, load_settings
+from cbw.newsletter.openrouter import Client, ModelError, choose_free_models
+from cbw.newsletter.render import NewsletterInput, render_newsletter
+from cbw.newsletter.writer import numbers_in, problems_with
+from cbw.prose import entry_anchor
+from cbw.site import SiteInfo
 
 SETTINGS = load_settings(ROOT / "newsletter.toml")
 BANNED = SETTINGS.banned_phrases
@@ -229,10 +229,10 @@ def test_empty_reply_says_why(monkeypatch):
 def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkeypatch):
     from dataclasses import replace
 
-    from cew.charts import ChartContext, write_charts
-    from cew.newsletter.digest import find_updates
-    from cew.newsletter.render import chart_gallery
-    from cew.newsletter.timeline import calendar
+    from cbw.charts import ChartContext, write_charts
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.render import chart_gallery
+    from cbw.newsletter.timeline import calendar
 
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     inp = newsletter_input(nov2026)
@@ -257,9 +257,9 @@ def test_calendar_image_pins_today_to_the_edition_date(nov2026):
 
     import vl_convert as vlc
 
-    from cew.charts import fixed_today
-    from cew.newsletter.digest import find_updates
-    from cew.newsletter.timeline import calendar
+    from cbw.charts import fixed_today
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import calendar
 
     inp = newsletter_input(nov2026)
     _, _, image = calendar(inp, SETTINGS, find_updates(inp, True))
@@ -269,8 +269,8 @@ def test_calendar_image_pins_today_to_the_edition_date(nov2026):
 
 
 def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
-    from cew.newsletter.digest import find_updates
-    from cew.newsletter.timeline import image_rows, later_notes, site_rows, window
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import image_rows, later_notes, site_rows, window
 
     inp = newsletter_input(nov2026)
     rows = site_rows(inp, SETTINGS, find_updates(inp, True))
@@ -323,7 +323,7 @@ def test_building_section_skips_contracts_and_sales(nov2026, monkeypatch):
 
 
 def test_readable_names_and_dates():
-    from cew.prose import display_name, long_date
+    from cbw.prose import display_name, long_date
 
     names = ("TRADER JOE’S", "SRC, INC.", "NEW YORK BUS SALES", "THE CASTLE", "JMA WIRELESS")
     expected = ["Trader Joe's", "SRC, Inc.", "New York Bus Sales", "The Castle", "JMA Wireless"]
@@ -348,9 +348,9 @@ def test_figures_read_right(nov2026, monkeypatch):
 
 
 def test_line_keeps_possessive_in_the_reports_sentence():
-    from cew.models import Entry, Section
-    from cew.newsletter.digest import line
-    from cew.newsletter.select import Item
+    from cbw.models import Entry, Section
+    from cbw.newsletter.digest import line
+    from cbw.newsletter.select import Item
 
     entry = Entry(
         "LOCKHEED MARTIN", "LOCKHEED MARTIN", Section.EXPANSIONS,
@@ -363,10 +363,10 @@ def test_line_keeps_possessive_in_the_reports_sentence():
 
 
 def test_shortened_quote_links_to_the_full_entry():
-    from cew.models import Entry, Section
-    from cew.newsletter.config import StatusMarks
-    from cew.newsletter.digest import BRIEF_SENTENCE_CHARS, LineStyle, brief_bullet, line
-    from cew.newsletter.select import Item
+    from cbw.models import Entry, Section
+    from cbw.newsletter.config import StatusMarks
+    from cbw.newsletter.digest import BRIEF_SENTENCE_CHARS, LineStyle, brief_bullet, line
+    from cbw.newsletter.select import Item
 
     first = "Acme has announced a $13 million investment in its Salina plant " + "to make more widgets " * 10 + "."
     entry = Entry("ACME", "ACME", Section.EXPANSIONS, first + " It will train workers.", town="Salina")
@@ -384,8 +384,8 @@ def test_shortened_quote_links_to_the_full_entry():
 def test_pay_premium_is_added_not_offered_instead():
     from conftest import make_entry
 
-    from cew.facts import extract_facts
-    from cew.prose import pay_phrase
+    from cbw.facts import extract_facts
+    from cbw.prose import pay_phrase
 
     text = "Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays."
     entry = make_entry("TJ", text)
@@ -396,8 +396,8 @@ def test_pay_premium_is_added_not_offered_instead():
 def test_pay_premium_without_a_condition_stays_as_printed():
     from conftest import make_entry
 
-    from cew.facts import extract_facts
-    from cew.prose import pay_phrase
+    from cbw.facts import extract_facts
+    from cbw.prose import pay_phrase
 
     text = "Workers earn $20 an hour, with an additional $2 an hour."
     entry = make_entry("SHOP", text)
@@ -421,7 +421,7 @@ def test_layoffs_split_into_upcoming_and_recent_past(nov2026, monkeypatch):
 def test_undated_event_sentence_joins_the_one_before():
     from conftest import make_entry
 
-    from cew.newsletter.sections import find_events
+    from cbw.newsletter.sections import find_events
 
     entry = make_entry("X", "X held a job fair on June 5, 2026. The job fair was held at the CNY Works Career Center.")
     (event,) = find_events([entry], ("job fair",))
@@ -431,9 +431,9 @@ def test_undated_event_sentence_joins_the_one_before():
 def test_what_changed_names_the_change_and_skips_wording_only():
     from conftest import make_entry
 
-    from cew.models import Edition
-    from cew.newsletter.config import full_report_settings
-    from cew.newsletter.digest import changes_section, find_updates
+    from cbw.models import Edition
+    from cbw.newsletter.config import full_report_settings
+    from cbw.newsletter.digest import changes_section, find_updates
 
     def edition(day, entries):
         return Edition(day, day, "x", 1, entries)
@@ -479,9 +479,9 @@ def test_old_news_names_are_cut_at_max_dropped():
 
     from conftest import make_entry
 
-    from cew.models import Edition
-    from cew.newsletter.config import full_report_settings
-    from cew.newsletter.digest import changes_section, find_updates
+    from cbw.models import Edition
+    from cbw.newsletter.config import full_report_settings
+    from cbw.newsletter.digest import changes_section, find_updates
 
     old = Edition("2024-12-19", "2024-12-19", "x", 1, [
         make_entry(name, f"{name} closed its store.", stage="closed") for name in ("ALPHA", "BETA", "GAMMA")
@@ -518,9 +518,9 @@ def test_old_news_names_are_cut_at_max_dropped():
 def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
     from conftest import make_entry
 
-    from cew.newsletter.config import StatusMarks
-    from cew.newsletter.digest import LineStyle, Updates, status_lines
-    from cew.newsletter.select import Item
+    from cbw.newsletter.config import StatusMarks
+    from cbw.newsletter.digest import LineStyle, Updates, status_lines
+    from cbw.newsletter.select import Item
 
     items = [
         Item(make_entry("C", "C is open.", town="Salina"), "listed"),
@@ -540,8 +540,8 @@ def test_limits_apply_per_status_and_finished_projects_stay_in_their_section():
 
     from conftest import make_entry
 
-    from cew.newsletter.digest import Updates, blocks
-    from cew.newsletter.select import Item
+    from cbw.newsletter.digest import Updates, blocks
+    from cbw.newsletter.select import Item
 
     audience = replace(SETTINGS.audiences[2], max_new=1, max_updated=1, max_listed=1)
     items = [
@@ -570,7 +570,7 @@ def test_pitch_at_top_and_end(nov2026, monkeypatch):
 
 
 def test_site_footer_on_every_page(tmp_path):
-    from cew.site import write_layout
+    from cbw.site import write_layout
 
     write_layout(tmp_path, "Made by Q & co. [Book a time](https://cal.com/quinnm).")
     assert "{% include pitch.html %}" in (tmp_path / "_layouts" / "default.html").read_text()
@@ -581,8 +581,8 @@ def test_site_footer_on_every_page(tmp_path):
 
 
 def test_brief_groups_its_bullets_by_status():
-    from cew.newsletter.config import StatusMarks
-    from cew.newsletter.digest import _by_status
+    from cbw.newsletter.config import StatusMarks
+    from cbw.newsletter.digest import _by_status
 
     picks = [("new", "- **Hiring:** A"), ("updated", "- **Biggest change:** B"), ("new", "- **Layoff:** C")]
     assert _by_status(picks, StatusMarks()) == [
@@ -599,7 +599,7 @@ def test_brief_groups_its_bullets_by_status():
 def test_successor_matches_whole_names_only():
     from conftest import make_edition, make_entry
 
-    from cew.newsletter.digest import _successor
+    from cbw.newsletter.digest import _successor
 
     new = make_edition("2026-12-17", [make_entry("CAFE", "CAFE serves drinkable yogurt."),
                                       make_entry("ONSEMI", "ONSEMI bought the former INKA plant.")])  # fmt: skip
@@ -615,8 +615,8 @@ def test_cut_updates_are_not_counted_when_also_changed_lists_them():
 
     from conftest import make_entry
 
-    from cew.newsletter.digest import _limited
-    from cew.newsletter.select import Item
+    from cbw.newsletter.digest import _limited
+    from cbw.newsletter.select import Item
 
     items = [Item(make_entry(f"U{n}", "x"), "updated") for n in range(3)] + [Item(make_entry("N", "x"), "new")]
     caps = {"new": 0, "updated": 1, "listed": 1}
@@ -628,9 +628,9 @@ def test_cut_updates_are_not_counted_when_also_changed_lists_them():
 def test_report_order_contents_and_table_views(nov2026, monkeypatch):
     from dataclasses import replace
 
-    from cew.newsletter.config import full_report_settings
-    from cew.newsletter.digest import table_views_line
-    from cew.newsletter.render import render_report, report_order, with_contents
+    from cbw.newsletter.config import full_report_settings
+    from cbw.newsletter.digest import table_views_line
+    from cbw.newsletter.render import render_report, report_order, with_contents
 
     full = full_report_settings(SETTINGS)
     order = report_order(full)
@@ -657,7 +657,7 @@ def test_report_order_contents_and_table_views(nov2026, monkeypatch):
 def test_gap_warning_names_the_dates():
     from conftest import make_edition, make_entry
 
-    from cew.newsletter.digest import Updates, counts_sentence
+    from cbw.newsletter.digest import Updates, counts_sentence
 
     old = make_edition("2025-01-22", [make_entry("A", "A opened.")])
     new = make_edition("2026-11-23", [make_entry("A", "A opened.")])
@@ -670,9 +670,9 @@ def test_gap_warning_names_the_dates():
 def test_calendar_page_links_names_and_fills_the_window(nov2026):
     from dataclasses import replace
 
-    from cew.charts import chart_page, label_links
-    from cew.newsletter.digest import find_updates
-    from cew.newsletter.timeline import calendar, date_marks
+    from cbw.charts import chart_page, label_links
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import calendar, date_marks
 
     inp = replace(newsletter_input(nov2026), profiles={"TRADER JOE": "trader-joe"})
     chart, info, image = calendar(inp, SETTINGS, find_updates(inp, True))
@@ -692,8 +692,8 @@ def test_calendar_page_links_names_and_fills_the_window(nov2026):
 
 def test_promised_date_counts_as_passed_only_after_the_grace_period():
     """A date a few days old is not yet called a broken promise; one past the grace period is."""
-    from cew.dates import is_overdue
-    from cew.newsletter.config import PromiseSettings
+    from cbw.dates import is_overdue
+    from cbw.newsletter.config import PromiseSettings
 
     assert not is_overdue("2026-11-18", "2026-11-23")
     assert not is_overdue("2026-11-09", "2026-11-23")
@@ -707,7 +707,7 @@ def test_event_lines_put_the_date_first_and_name_the_business():
     """Upcoming, already held, and undated events, including one whose text does not name the business."""
     from conftest import make_entry
 
-    from cew.newsletter.sections import Event, _event_line
+    from cbw.newsletter.sections import Event, _event_line
 
     e = make_entry("micron", "Micron will hold a job fair.", company="Micron")
     assert _event_line(Event(e, "march 3, 2027", "2027-03-03", "Micron will hold a job fair."), held=False) == (
@@ -724,7 +724,7 @@ def test_event_lines_put_the_date_first_and_name_the_business():
 def test_a_passed_milestone_is_not_a_changed_date():
     from conftest import make_entry
 
-    from cew.changes import deltas
+    from cbw.changes import deltas
 
     text = "Construction should begin in March 2025 and be completed by November 2026."
     old = make_entry("HQ", text, expected_when="March 2025")  # the next date in January 2025
@@ -736,9 +736,9 @@ def test_a_passed_milestone_is_not_a_changed_date():
 
 def test_calendar_draws_a_year_as_the_whole_year(nov2026):
     """ "In 2025" and "by 2025" are bars over all of 2025, not dots on December 31, which would read as exact days."""
-    from cew.newsletter.config import full_report_settings
-    from cew.newsletter.digest import find_updates
-    from cew.newsletter.timeline import all_pairs, dated_rows
+    from cbw.newsletter.config import full_report_settings
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import all_pairs, dated_rows
 
     inp = newsletter_input(nov2026)
     pairs = all_pairs(inp, full_report_settings(SETTINGS), find_updates(inp, True), True)
@@ -763,8 +763,8 @@ def moved_aquarium(nov2026):
 
 def test_calendar_shows_where_a_moved_date_was(nov2026):
     """A moved date keeps its old span for a gray outline, says so in words, and loses the outline off the image."""
-    from cew.newsletter.digest import find_updates
-    from cew.newsletter.timeline import calendar, clipped, site_rows
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import calendar, clipped, site_rows
 
     inp = moved_aquarium(nov2026)
     rows = site_rows(inp, SETTINGS, find_updates(inp, True))

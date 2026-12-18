@@ -10,12 +10,12 @@ The levels follow the [C4 model](https://c4model.com/). Each diagram has a text 
 
 ## Level 3: components of the pipeline
 
-`pipeline.py` is a small command line with four commands (`fetch`, `inbox`, `build`, `newsletter`). Everything it runs lives in the `cew` package, one module per job, in this order:
+`pipeline.py` is a small command line with four commands (`fetch`, `inbox`, `build`, `newsletter`). Everything it runs lives in the `cbw` package, one module per job, in this order:
 
 ```mermaid
 flowchart TB
     accTitle: Level 3, components of the pipeline
-    accDescr: The modules of the cew package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into an Edition of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares editions and follows companies. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing and the newsletter.
+    accDescr: The modules of the cbw package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into an Edition of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares editions and follows companies. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing and the newsletter.
 
     subgraph ingest["1 · Ingest"]
         direction LR
@@ -75,42 +75,42 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 
 | Module | Job |
 |---|---|
-| `cew/fetch.py` | Download the PDF from DOL, with retries |
-| `cew/archive.py` | Validate it and store it as `archive/<update-date>.pdf`, unless the same file or text is already archived |
-| `cew/layout.py` | PDF word positions to paragraphs in reading order |
-| `cew/entries.py` | Paragraphs to entries, joining entries split across columns; fills in each entry |
-| `cew/extract.py` | Company (with `config/names.toml` corrections), county, town, addresses, union |
-| `cew/nlp.py` | Loads spaCy's English model once |
-| `cew/facts.py` | Every number in an entry, what it counts, and the words the parse ties to it |
-| `cew/categories.py` | Industry category |
-| `cew/events.py` | Stage and stated reason |
-| `cew/dates.py` | Promised dates (the next one ahead of the report), event dates, and overdue promises |
-| `cew/parse.py` | One PDF to an `Edition` |
-| `cew/checks.py` | Sanity checks that hold back a bad parse; figures not in the report's words, and figures picked from several, for the draft's notes |
-| `cew/compare.py` | Added, removed, changed, renamed, and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |
-| `cew/stats.py` | Counts for tables and the feed |
-| `cew/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |
-| `cew/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
-| `cew/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
-| `cew/history.py` | `docs/data/entries.csv` across all editions |
-| `cew/site.py` | GitHub Pages home page and RSS feed |
-| `cew/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
-| `cew/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
-| `cew/knowledge.py` | Company histories, profile pages, graph, and `llms.txt` |
-| `cew/newsletter/config.py` | Reads and checks `newsletter.toml` |
-| `cew/newsletter/select.py` | Picks and formats each audience's entries |
-| `cew/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "What changed", and the full report's links to the filtered table |
-| `cew/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items, with each moved date's old span (`with_move`, using `cew.changes.date_moved`) |
-| `cew/newsletter/sections.py` | Events and coming up, and what a future date marks (`future_mark`, shared with the calendar) |
-| `cew/newsletter/openrouter.py` | Lists free models and calls them |
-| `cew/newsletter/writer.py` | Asks for paragraphs and rejects ones that break the rules |
-| `cew/newsletter/plain.py` | The line under each section heading saying who it is for |
-| `cew/newsletter/render.py` | Assembles the draft and the chart gallery |
+| `cbw/fetch.py` | Download the PDF from DOL, with retries |
+| `cbw/archive.py` | Validate it and store it as `archive/<update-date>.pdf`, unless the same file or text is already archived |
+| `cbw/layout.py` | PDF word positions to paragraphs in reading order |
+| `cbw/entries.py` | Paragraphs to entries, joining entries split across columns; fills in each entry |
+| `cbw/extract.py` | Company (with `config/names.toml` corrections), county, town, addresses, union |
+| `cbw/nlp.py` | Loads spaCy's English model once |
+| `cbw/facts.py` | Every number in an entry, what it counts, and the words the parse ties to it |
+| `cbw/categories.py` | Industry category |
+| `cbw/events.py` | Stage and stated reason |
+| `cbw/dates.py` | Promised dates (the next one ahead of the report), event dates, and overdue promises |
+| `cbw/parse.py` | One PDF to an `Edition` |
+| `cbw/checks.py` | Sanity checks that hold back a bad parse; figures not in the report's words, and figures picked from several, for the draft's notes |
+| `cbw/compare.py` | Added, removed, changed, renamed, and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |
+| `cbw/stats.py` | Counts for tables and the feed |
+| `cbw/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |
+| `cbw/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
+| `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
+| `cbw/history.py` | `docs/data/entries.csv` across all editions |
+| `cbw/site.py` | GitHub Pages home page and RSS feed |
+| `cbw/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
+| `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
+| `cbw/knowledge.py` | Company histories, profile pages, graph, and `llms.txt` |
+| `cbw/newsletter/config.py` | Reads and checks `newsletter.toml` |
+| `cbw/newsletter/select.py` | Picks and formats each audience's entries |
+| `cbw/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "What changed", and the full report's links to the filtered table |
+| `cbw/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items, with each moved date's old span (`with_move`, using `cbw.changes.date_moved`) |
+| `cbw/newsletter/sections.py` | Events and coming up, and what a future date marks (`future_mark`, shared with the calendar) |
+| `cbw/newsletter/openrouter.py` | Lists free models and calls them |
+| `cbw/newsletter/writer.py` | Asks for paragraphs and rejects ones that break the rules |
+| `cbw/newsletter/plain.py` | The line under each section heading saying who it is for |
+| `cbw/newsletter/render.py` | Assembles the draft and the chart gallery |
 | `pipeline.py` | Command line that wires them together |
 
 ## Level 4: the data every stage passes along
 
-Stages hand each other typed objects, defined mostly in `cew/models.py`. Only `to_dict` and `from_dict` know the JSON layout in `data/editions/*.json`.
+Stages hand each other typed objects, defined mostly in `cbw/models.py`. Only `to_dict` and `from_dict` know the JSON layout in `data/editions/*.json`.
 
 ```mermaid
 classDiagram

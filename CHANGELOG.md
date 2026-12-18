@@ -30,7 +30,7 @@
 
 ### Changed
 
-- The project is now called **CNY Business Watch**, everywhere readers see its name. The repository, website address, and Python package keep `cny-employer-watch`, so existing links keep working.
+- The project is now called **CNY Business Watch**. The repository is `quinn-p-mchugh/cnybusinesswatch`, the website is https://quinn-p-mchugh.github.io/cnybusinesswatch/, the Python project is `cnybusinesswatch`, and the package folder is `cbw/` (was `cew/`). GitHub redirects old repository links, but not the old website address, so links to https://quinn-p-mchugh.github.io/cny-employer-watch/ stop working.
 - One name for each thing across the site, newsletter, and feed. A report is named by its date: "Report of November 23, 2026", not "The November 2026 report, updated November 23, 2026", "edition", "issue", or "list". A business is a "business": the tables' "Employer" column is "Business", and "Company profiles" is "Business profiles". The New York State Department of Labor is named in full on the tables instead of "NYS DOL", and "Read DOL's full entry" is "Read the full entry". The table's "Since last edition" filter names the report it compares with ("Since the report of January 22, 2025").
 - "How this works" and company pages say what a WARN notice is, from the Department of Labor's own page: the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees (`WARN_NOTE` in `cew/prose.py`).
 - The homepage links to the newsletter's email signup. The address is `subscribe_url` in `newsletter.toml` (`https://cnybusinesswatch.substack.com`); leave it empty to hide the link.

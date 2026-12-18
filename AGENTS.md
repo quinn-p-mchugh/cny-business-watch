@@ -21,7 +21,7 @@ python -m pytest -q tests/test_newsletter.py -k grace
 Then run every check CI runs before saying a change is done:
 
 ```bash
-ruff check . && ruff format --check . && pydoclint cew pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
+ruff check . && ruff format --check . && pydoclint cbw pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
 ```
 
 When a change to the report is intended, refresh the golden file, then read the diff of `tests/golden/`:
@@ -32,8 +32,8 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 ## Where things are
 
-- `cew/`: the pipeline, one module per job. [ARCHITECTURE.md](ARCHITECTURE.md) lists every module and the data passed between them.
-- `cew/newsletter/`: the newsletter and the full report, drawn by the same code.
+- `cbw/`: the pipeline, one module per job. [ARCHITECTURE.md](ARCHITECTURE.md) lists every module and the data passed between them.
+- `cbw/newsletter/`: the newsletter and the full report, drawn by the same code.
 - `config/*.toml`: words and places the parser uses. `newsletter.toml`: limits, labels, section order, and windows. [CONTRIBUTING.md](CONTRIBUTING.md) says which file fixes which symptom.
 - `archive/`: DOL's PDFs, one per edition. `inbox/`: new PDFs waiting to be processed.
 - `docs/` and `newsletter/`: written by the pipeline. Do not edit them by hand; change the code or config and rebuild.
@@ -82,7 +82,7 @@ The first version restated DOL's report as one long list. Readers already have t
   - Leave out old news. Entries whose latest year is older than `[charts] recent_years` stay out of totals and the calendar.
   - Call a date passed only after `[promises] grace_days`.
   - Treat the same name in a different town as a different business.
-- **One source for every number.** The newsletter, the full report, and the charts must never disagree. Each number comes from one function: "updated" from `Comparison.updated` in `cew/compare.py`, field changes from `cew/changes.py`. Kent Beck's design rules include "no duplicated logic" ([Martin Fowler](https://martinfowler.com/bliki/BeckDesignRules.html)). The full report is the newsletter with `full_report_settings` (`cew/newsletter/config.py`). Apart from navigation, it differs only in showing every entry, full quotes, and extra charts.
+- **One source for every number.** The newsletter, the full report, and the charts must never disagree. Each number comes from one function: "updated" from `Comparison.updated` in `cbw/compare.py`, field changes from `cbw/changes.py`. Kent Beck's design rules include "no duplicated logic" ([Martin Fowler](https://martinfowler.com/bliki/BeckDesignRules.html)). The full report is the newsletter with `full_report_settings` (`cbw/newsletter/config.py`). Apart from navigation, it differs only in showing every entry, full quotes, and extra charts.
 - **Settings, not code, for editorial choices.** Limits (per status: `max_new`, `max_updated`, `max_listed`), windows, labels, and section order live in `newsletter.toml`. **House rule.**
 
 ## Writing that gets published
@@ -103,12 +103,12 @@ This covers the newsletter, the report, company pages, and chart text.
 - **No em dashes, curly apostrophes, or ellipsis characters. House rule.** Write `'`, not `’`, and `...`, not `…`. Tests fail if one appears in the report, the newsletter, or a chart page. This covers the text we write; the website theme turning straight quotes curly when it displays them is fine.
 - **Dates:**
   - Write dates in full in text: "October 1, 2026".
-  - Charts use short months, "Oct 1, 2026", through `short_months` in `cew/prose.py`. The GOV.UK style guide allows truncated months "when space is an issue" ([GOV.UK A to Z](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)). Alt text keeps full months.
+  - Charts use short months, "Oct 1, 2026", through `short_months` in `cbw/prose.py`. The GOV.UK style guide allows truncated months "when space is an issue" ([GOV.UK A to Z](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)). Alt text keeps full months.
 - **Outreach copy stays factual and in the third person.** This is the line about the maintainer's work in `[pitch]`. **House rule.**
 
 ## Charts
 
-- **Two-part text alternative.** Give every chart a short alt text and a long text version of its data ([W3C, complex images](https://www.w3.org/WAI/tutorials/images/complex/)). `ChartInfo` in `cew/charts.py` carries both.
+- **Two-part text alternative.** Give every chart a short alt text and a long text version of its data ([W3C, complex images](https://www.w3.org/WAI/tutorials/images/complex/)). `ChartInfo` in `cbw/charts.py` carries both.
 - **3:1 contrast.** Marks needed to read a chart need 3:1 contrast against the background, unless text labels give the same information ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)). The closings orange, `#e5652a`, is 3.37:1 against white.
 - **Desaturate context.** Emphasize what readers care about and desaturate the rest ([Datawrapper](https://www.datawrapper.de/blog/emphasize-with-color-in-data-visualizations)). On the calendar, items ahead are full color and past items have a faded fill with a full-color outline.
 - **One window, two views.** The calendar opens on a window set in `newsletter.toml`: 90 days back and 365 ahead. Entries dated before it are left out of both. The website version scrolls forward beyond it; the newsletter image lists later items as text under it. **House rule.**
@@ -121,8 +121,8 @@ This covers the newsletter, the report, company pages, and chart text.
   - `pydoclint` checks that the sections match the signature;
   - `tests/test_docstrings.py` currently requires a docstring on every function and class.
 - **Prefer small, focused functions** ([Google Python Style Guide, 3.18](https://google.github.io/styleguide/pyguide.html#318-function-length)). Here `ruff` fails a function with more than 25 statements, 6 arguments, or a complexity above 8 (`pyproject.toml`). Split at a natural seam instead of raising the limit.
-- **No duplicated logic** ([Beck's design rules](https://martinfowler.com/bliki/BeckDesignRules.html)). Before writing a helper, search `cew/` for one that already does the job.
-- **Grounded or flagged. House rule.** Each extracted figure and date must appear in its paragraph (`ungrounded`, `cew/checks.py`, tested on every edition). Our labels around them aren't checked. `review_notes` flags a date or dollar figure picked from several. Fix wrong figures in the parsing code; use `config/*.toml` only for what parsing can't infer, like capitalization.
+- **No duplicated logic** ([Beck's design rules](https://martinfowler.com/bliki/BeckDesignRules.html)). Before writing a helper, search `cbw/` for one that already does the job.
+- **Grounded or flagged. House rule.** Each extracted figure and date must appear in its paragraph (`ungrounded`, `cbw/checks.py`, tested on every edition). Our labels around them aren't checked. `review_notes` flags a date or dollar figure picked from several. Fix wrong figures in the parsing code; use `config/*.toml` only for what parsing can't infer, like capitalization.
 - **Pin a fix with a test.** For a parser or data fix, add a regression test with counts checked by hand against the PDF (CONTRIBUTING.md, "When the parser breaks").
 
 ## Sources

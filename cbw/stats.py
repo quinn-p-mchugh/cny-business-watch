@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 
-from cew.models import Edition, Section
+from cbw.models import Edition, Section
 
 NO_COUNTY = "Not stated"
 """County label for entries that name none."""
