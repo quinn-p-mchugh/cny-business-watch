@@ -92,7 +92,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |
 | `cbw/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
 | `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
-| `cbw/history.py` | `docs/data/entries.csv` across all editions |
+| `cbw/history.py` | `docs/data/entries.csv` across all editions, one row per business from `track_companies` |
 | `cbw/site.py` | GitHub Pages home page (`write_home`) and RSS feed |
 | `cbw/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
 | `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |

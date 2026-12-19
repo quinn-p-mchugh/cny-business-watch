@@ -6,6 +6,7 @@ import csv
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from cbw.knowledge import track_companies
 from cbw.models import Edition, Entry
 
 CSV_COLUMNS = [
@@ -17,7 +18,7 @@ CSV_COLUMNS = [
 
 @dataclass
 class HistoryRow:
-    """One entry's history across editions.
+    """One business's history across editions.
 
     Attributes:
         key: Entry key.
@@ -77,19 +78,24 @@ def largest_new_jobs(entry: Entry) -> int | str:
 
 
 def build_history(editions: list[Edition]) -> list[HistoryRow]:
-    """Build one row per entry key seen in any edition.
+    """Build one row per business seen in any edition.
+
+    Businesses are grouped by `track_companies`, as on the website, so the
+    same name in a different town is a different row, and a renamed entry
+    stays one row.
 
     Args:
         editions: Editions in chronological order.
 
     Returns:
-        Rows sorted by section, then key.
+        Rows sorted by section, then key, then town.
     """
-    rows: dict[str, HistoryRow] = {}
-    for edition in editions:
-        for e in edition.entries:
-            row = rows.get(e.key)
-            rows[e.key] = HistoryRow(
+    latest = editions[-1].edition_id if editions else ""
+    rows = []
+    for track in track_companies(editions):
+        e = track.latest
+        rows.append(
+            HistoryRow(
                 key=e.key,
                 company=e.company.replace("’", "'"),
                 section=e.section.value,
@@ -98,10 +104,10 @@ def build_history(editions: list[Edition]) -> list[HistoryRow]:
                 town=e.town,
                 county=e.county,
                 addresses="; ".join(e.addresses),
-                first_seen=row.first_seen if row else edition.edition_id,
-                last_seen=edition.edition_id,
-                in_latest=False,
-                editions=(row.editions if row else 0) + 1,
+                first_seen=track.first_seen,
+                last_seen=track.last_seen,
+                in_latest=track.last_seen == latest,
+                editions=len(track.appearances),
                 workers_affected=e.workers_affected or "",
                 jobs_new=largest_new_jobs(e),
                 expected_date=e.expected_date,
@@ -109,10 +115,8 @@ def build_history(editions: list[Edition]) -> list[HistoryRow]:
                 warn_notice=e.warn_notice,
                 text=e.text,
             )
-    latest = editions[-1].edition_id if editions else ""
-    for row in rows.values():
-        row.in_latest = row.last_seen == latest
-    return sorted(rows.values(), key=lambda r: (r.section, r.key))
+        )
+    return sorted(rows, key=lambda r: (r.section, r.key, r.town))
 
 
 def write_history_csv(rows: list[HistoryRow], path: Path) -> None:

@@ -234,7 +234,7 @@ To make a section for a new audience, copy an `[[audience]]` block in `newslette
 ## Data for people and AI tools
 
 - `data/editions/<date>.json`: every entry with all extracted fields. See [docs/DATA.md](docs/DATA.md).
-- `docs/data/entries.csv`: one row per item ever listed, with its first and last edition. A company with two sites, such as two Starbucks, has two rows.
+- `docs/data/entries.csv`: one row per business ever listed, with its first and last edition. Rows are grouped the same way as the business profiles (`track_companies`), so the same name in a different town is a separate row, and the CSV, the profiles, and the home page count the same businesses.
 - `docs/companies/<company>.md`: one profile per company with its history across editions (a page on the site, plain Markdown on GitHub).
 - `data/graph.json`: companies, towns, counties, categories, unions, and editions as nodes and edges. NetworkX, Gephi, and Cytoscape can read this node-link layout.
 - `docs/llms.txt`: an index of these files for AI tools ([llms.txt convention](https://llmstxt.org)).

@@ -83,6 +83,7 @@
 
 ### Fixed
 
+- `entries.csv` has one row per business, grouped like the business profiles. It used to group by DOL's entry name, which merged same-name businesses in different towns (Chick-fil-A in DeWitt and Fairmount) and mixed up stores whose numbering changed between reports ("STARBUCKS #2" was North Syracuse in December 2024 and Camillus in January 2025). It now has 182 rows, matching the site.
 - Spin-off and indirect jobs are no longer counted as a business's own new jobs. Micron's "9,000 direct jobs and an additional 40,000 spin-off jobs" counted as 40,000 new jobs in the tables and data; it is now 9,000. "Direct and spin-off" together still count as new. The words are `jobs_indirect` in `config/facts.toml`.
 - The report page's "Previous report" and "All reports" links no longer show as a two-cell table on the website; they are separated by "·", not "|".
 - The table pages gave the report date as "2026-11-23"; they now write it out ("November 23, 2026").

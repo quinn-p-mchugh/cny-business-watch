@@ -50,6 +50,17 @@ def test_history_tracks_first_and_last_seen(tmp_path):
     assert [r["key"] for r in csv.DictReader(path.open())] == ["A", "B"]
 
 
+def test_history_keeps_same_name_in_another_town_apart():
+    # House rule: the same name in a different town is a different business.
+    first = make_edition("2026-11-23", [make_entry("CAFE", "CAFE opened in DeWitt.", town="DeWitt")])
+    second = make_edition("2026-12-17", [make_entry("CAFE", "CAFE opened in Fairmount.", town="Fairmount")])
+    rows = build_history([first, second])
+    assert [(r.key, r.town, r.editions, r.in_latest) for r in rows] == [
+        ("CAFE", "DeWitt", 1, False),
+        ("CAFE", "Fairmount", 1, True),
+    ]
+
+
 def test_edition_round_trips_through_json(nov2026):
     assert Edition.from_dict(nov2026.to_dict()) == nov2026
 
