@@ -89,6 +89,7 @@
 
 ### Fixed
 
+- CI no longer fails on CVE-2026-137940. It is in Pillow's `ImageMath`, which nothing here uses, and has no fixed release yet. The ignore and when to remove it are in CONTRIBUTING.md, "Known vulnerabilities".
 - ARCHITECTURE.md had drifted from the code: it left out `cbw/models.py`, the `updated` and `reworded` fields of a comparison, `newsletter.toml` feeding `build`, `table.py` using the newsletter's wording code, and `inbox/` in what a run commits. The Level 3 diagram now also names `changes.py`, `prose.py`, `timeline.py`, and `plain.py`.
 - Links on the site, in the feed, and in the newsletter point to https://quinn-p-mchugh.github.io/cny-business-watch/, where the site is. They pointed to `cnybusinesswatch`, which does not exist, so every absolute link returned 404. The same mismatch made the scheduled watch fail, because GitHub Actions builds with the repository's real name.
 - The scheduled watch no longer fails on every new edition. It ran the end-to-end test, which compares a fresh run with the committed output, before building that output, so the December 14, 2026 edition was fetched but never archived. That test now runs after the build and the draft. It also no longer expects the newest draft to be November 23, 2026, and it allows earlier editions' drafts to stay in `newsletter/`.

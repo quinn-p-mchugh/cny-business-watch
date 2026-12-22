@@ -35,4 +35,6 @@ jobs:
       - name: Coverage
         run: coverage report
       - name: Known vulnerabilities
-        run: pip-audit -r requirements.txt --require-hashes --disable-pip
+        # CVE-2026-137940 is in Pillow's ImageMath, which neither cbw nor pdfplumber uses, and has no fixed
+        # release yet (13.1.0). Remove the ignore when upgrading Pillow (CONTRIBUTING.md, "Known vulnerabilities").
+        run: pip-audit -r requirements.txt --require-hashes --disable-pip --ignore-vuln CVE-2026-137940
