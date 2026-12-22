@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """What is due soon, and promised dates that have passed, in sentences.
+    """What is expected soon, and promised dates that have passed, in sentences.
 
     Args:
         inp: Newsletter input.
@@ -52,7 +52,7 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         return []
     lines = ["## Coming up", ""]
     if upcoming:
-        lines += [f"Due in the next {p.upcoming_days // 30} months:", ""]
+        lines += [f"Expected in the next {p.upcoming_days // 30} months:", ""]
         lines += [
             f"- {e.expected_when[:1].upper() + e.expected_when[1:]}: {name_and_place(e, inp.profile_url(e.key))}, "
             f"{(future_mark(e.stage) or 'expected').lower()}."
@@ -66,7 +66,7 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
             "",
         ]
         lines += [
-            f"- {name_and_place(e, inp.profile_url(e.key))}: was due {e.expected_when}{_listed_for(inp, e)}."
+            f"- {name_and_place(e, inp.profile_url(e.key))}: was expected {e.expected_when}{_listed_for(inp, e)}."
             for e in overdue[: p.max_overdue]
         ]
         lines += more_line(len(overdue) - p.max_overdue, inp.report_url)
@@ -83,7 +83,7 @@ def future_mark(stage: str) -> str:
 
     A future date on an entry whose stage says it already happened
     ("opened", but "spring 2027") is a promise about something else, such
-    as reaching a staff count or a second location, so it reads "Due"
+    as reaching a staff count or a second location, so it reads "Expected"
     rather than "Opened". A future date on a closing or layoff still says
     which ("Layoffs", "Closing").
 
@@ -95,12 +95,12 @@ def future_mark(stage: str) -> str:
 
     Examples:
         >>> future_mark("opened")
-        'Due'
+        'Expected'
         >>> future_mark("planned")
         'Planned'
     """
     if stage in DONE_STAGES:
-        return UPCOMING_WORDS.get(stage, "Due")
+        return UPCOMING_WORDS.get(stage, "Expected")
     return stage_label(stage)
 
 

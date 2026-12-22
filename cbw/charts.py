@@ -238,13 +238,13 @@ def _theme() -> dict:
         "font": FONT,
         "padding": 12,
         "view": {"stroke": None},
-        "title": {"fontSize": 18, "fontWeight": 600, "color": INK, "anchor": "start", "offset": 12,
+        "title": {"fontSize": 20, "fontWeight": 600, "color": INK, "anchor": "start", "offset": 12,
                   "subtitleFontSize": 14, "subtitleColor": SECONDARY_INK, "subtitleLineHeight": leading(14),
                   "subtitlePadding": leading(14) - 14},
         "axis": {"labelFontSize": 14, "labelLineHeight": leading(14), "titleFontSize": 14, "labelColor": INK,
                  "titleColor": SECONDARY_INK,
                  "domainColor": BASELINE, "tickColor": BASELINE, "grid": False, "labelLimit": LABEL_WIDTH},
-        "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": INK, "titleFontSize": 0},
+        "header": {"labelFontSize": 18, "labelFontWeight": 700, "labelColor": INK, "titleFontSize": 0},
         "text": {"fontSize": 14, "color": INK},
         "concat": {"spacing": 16},
     }  # fmt: skip
@@ -595,8 +595,8 @@ def calendar_chart(
         layers = layers.add_params(alt.selection_interval(bind="scales", encodings=["x"], name="move"))
     before = next((r["was_report"] for r in rows if r.get("ghost")), "")
     key = [_calendar_key(interactive), *([_moved_key(before, "outline")] if before else [])]
-    header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=15,
-                        labelFontWeight=600, labelPadding=6)  # fmt: skip
+    header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=18,
+                        labelFontWeight=700, labelPadding=6)  # fmt: skip
     chart = (
         layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data),
                      spacing=SECTION_GAP)
