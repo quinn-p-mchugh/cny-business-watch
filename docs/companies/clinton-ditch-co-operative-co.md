@@ -23,7 +23,7 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ## Timeline
 
-<iframe src="../charts/companies/clinton-ditch-co-operative-co.html" title="Clinton's Ditch Co-op: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/clinton-ditch-co-operative-co.html" title="Clinton&#39;s Ditch Co-op: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Planned, $41 million expansion, 15 new jobs.</li></ul></li></ul>

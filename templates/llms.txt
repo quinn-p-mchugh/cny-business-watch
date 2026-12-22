@@ -1,0 +1,24 @@
+{#
+  docs/llms.txt: an index of the data files for AI tools (https://llmstxt.org/).
+
+  Values filled in by cbw/knowledge.py:
+    site_title, site_description, repo
+    raw       the address of the repository's files on the main branch
+    latest    the latest edition's id
+#}
+# {{ site_title }}
+
+> {{ site_description }} Figures are pulled from DOL's wording by pattern matching; check the original PDF before relying on one.
+
+## Data
+
+- [Latest edition, parsed]({{ raw }}/data/editions/{{ latest }}.json): every entry with company, section, town, county, addresses, category, and classified figures (jobs, money, wages, area).
+- [Latest report]({{ raw }}/docs/editions/{{ latest }}.md): what changed since the previous edition.
+- [Company profiles]({{ raw }}/docs/companies/index.md): one Markdown file per company with its history across editions.
+- [Knowledge graph]({{ raw }}/data/graph.json): companies, towns, counties, categories, unions, and editions as nodes and edges.
+- [All entries]({{ raw }}/docs/data/entries.csv): one row per company ever listed.
+
+## Optional
+
+- [Field definitions]({{ raw }}/docs/DATA.md)
+- [Source code](https://github.com/{{ repo }})

@@ -34,6 +34,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 - `cbw/`: the pipeline, one module per job. [ARCHITECTURE.md](ARCHITECTURE.md) lists every module and the data passed between them.
 - `cbw/newsletter/`: the newsletter and the full report, drawn by the same code.
+- `templates/`: the website's wording and layout, as Jinja templates that `cbw/templates.py` fills in. Edit a page's words there, not in Python. [templates/README.md](templates/README.md) says which file is which page.
 - `config/*.toml`: words and places the parser uses. `newsletter.toml`: limits, labels, section order, and windows. [CONTRIBUTING.md](CONTRIBUTING.md) says which file fixes which symptom.
 - `archive/`: DOL's PDFs, one per edition. `inbox/`: new PDFs waiting to be processed.
 - `docs/` and `newsletter/`: written by the pipeline. Do not edit them by hand; change the code or config and rebuild.
@@ -104,7 +105,7 @@ This covers the newsletter, the report, company pages, and chart text.
 - **Dates:**
   - Write dates in full in text: "October 1, 2026".
   - Charts use short months, "Oct 1, 2026", through `short_months` in `cbw/prose.py`. The GOV.UK style guide allows truncated months "when space is an issue" ([GOV.UK A to Z](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)). Alt text keeps full months.
-- **Outreach copy stays factual and in the third person.** This is the line about the maintainer's work in `[pitch]`. The exceptions are the home page and the About page (`cbw/site.py`), which the maintainer signs and writes in the first person: the intro, "How it's made" (`HOME_HOW_MADE`), "Why I built this" (`HOME_ORIGIN`), and `about_markdown`. **House rule.**
+- **Outreach copy stays factual and in the third person.** This is the line about the maintainer's work in `[pitch]`. The exceptions are the home page and the About page (`templates/home.md` and `templates/about.md`), which the maintainer signs and writes in the first person: the intro, "How it's made", "Why I built this", and the whole About page. **House rule.**
 
 ## Charts
 

@@ -30,17 +30,17 @@ _ENV = Environment(
 """One environment for every template. A missing value is an error, not a blank."""
 
 
-def render(name: str, **context: Any) -> str:
+def render(template: str, **context: Any) -> str:
     """Fill in a template.
 
     Args:
-        name: The template's path under `templates/`, such as "home.md".
+        template: The template's path under `templates/`, such as "home.md".
         **context: The values the template uses.
 
     Returns:
         The filled-in text.
     """
-    return _ENV.get_template(name).render(**context)
+    return _ENV.get_template(template).render(**context)
 
 
 def raw(name: str) -> str:
