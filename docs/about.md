@@ -14,15 +14,15 @@ The site checks that page every weekday afternoon and evening. When a new report
 
 1. The site reads the text of the PDF.
 2. It splits the text into one entry per business, in the report's own sections.
-3. Fixed rules pick out job counts, pay, dollar amounts, and dates. A pinned language parser, spaCy's small English model, helps tell which word a number belongs to and which words are place names. It is not a chatbot and writes nothing. The same report always gives the same result.
-4. It compares each business with the report before. A business counts as updated only when a fact changes: its stage, a date, jobs, workers, pay, money, a WARN notice, or its section. Changes to wording alone aren't listed.
-5. It writes the report page, a page for every business, the charts, and the data file.
+3. Fixed rules pick out job counts, pay, dollar amounts, and dates. A grammar tool called spaCy helps tell what each number refers to, such as 400 jobs or $400 million, and which words are town names. It is locked to one version, so it can't change on its own. It is not a chatbot and writes nothing. The same report always gives the same result.
+4. It compares each business with the report before. A business counts as updated only when a fact changes: its stage, a date, jobs, workers, pay, money, a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) (the warning New York requires before large layoffs), or its section. Changes to wording alone aren't listed.
+5. It writes the report page, a page for every business, the charts, and the spreadsheet.
 
 ## How it's checked
 
 - **Every figure must be in the state's words.** Each job count, pay rate, dollar amount, and date must appear word for word in that business's entry. If even one doesn't, the whole report is held back from the site and I get an alert.
 - **A report that looks broken is held back.** That covers one with fewer than 30 entries, one where more than 10% of entries have no business name, and one missing its expansions or layoffs section.
-- **Automated tests run on every change.** There are more than 170. One rebuilds every saved report from scratch and checks the result matches what's published.
+- **Automatic checks run every time the code changes.** There are more than 170. One rebuilds every saved report from scratch and checks that the result matches what's on the site.
 - **I review each newsletter before it goes out.** The website updates on its own, so it relies on the checks above.
 
 What the checks can't catch: a correct number under the wrong label. The labels around the state's figures, such as New, Updated, a project's stage, and totals, are this site's. Check the original before you make a big decision.
@@ -33,10 +33,10 @@ This site was built with the help of AI but does not run on AI. I made it with C
 
 ## Found a mistake?
 
-Please [open an issue on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch/issues). It needs a free GitHub account. Tell me the business, the report's date, and what looks wrong.
+Please [report it on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch/issues). You'll need a free GitHub account. Tell me the business, the report's date, and what looks wrong.
 
 ## The code and the data
 
-Anyone can read and reuse [the code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch) or [download the data (CSV)](data/entries.csv).
+Anyone can read and reuse [the code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch) or [download the data as a spreadsheet (CSV)](data/entries.csv).
 
 [Back to the home page](./)

@@ -15,10 +15,10 @@ So I made it easier to keep up with. I save each report here, compare it with th
 ## Find what you need
 
 - **Looking for work:** [Hiring now](editions/2026-12-14.html#hiring-now) · [Jobs announced, hiring later](editions/2026-12-14.html#jobs-announced-hiring-later)
-- **Researching a business:** [Business profiles](companies/)
+- **Researching a business:** [A page for every business](companies/)
 - **Tracking layoffs and closings:** [Layoffs](editions/2026-12-14.html#layoffs)
 - **Following the local economy:** [Report of December 14, 2026](editions/2026-12-14.html)
-- **Using the data:** [Download the data (CSV)](data/entries.csv) · [The code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch)
+- **Using the data:** [Download it as a spreadsheet (CSV)](data/entries.csv) · [The code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch)
 
 ## Get each new report
 
@@ -31,9 +31,9 @@ So I made it easier to keep up with. I save each report here, compare it with th
 
 **The numbers are theirs, not mine.** Job counts, pay, dollar amounts, and dates are taken word for word from the report. Before a new report goes up, the site checks that each one appears in the state's entry for that business. It can still put a correct number under the wrong label, so check the original before you make a big decision.
 
-**This site was built with the help of AI but does not run on AI.** I made it with Claude, an AI model. But when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. Fixed rules and a pinned language parser pull each listing from the report, so the same report always gives the same result. I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.
+**This site was built with the help of AI but does not run on AI.** I made it with Claude, an AI model. But when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. Fixed rules, plus a grammar tool locked to one version, pull each listing from the report, so the same report always gives the same result. I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.
 
-**Why AI?** This site has a page for every business, a calendar, charts described in text for screen readers, and more than 170 automated tests. That's usually a job for a small team. I'm one person doing this in my spare time. AI let me build it to that standard in about two weeks, and it's why I can keep it free.
+**Why AI?** This site has a page for every business, a calendar, charts described in text for screen readers, and more than 170 automatic checks. That's usually a job for a small team. I'm one person doing this in my spare time. AI let me build it to that standard in about two weeks, and it's why I can keep it free.
 
 [How it works and how it's checked](about.html)
 

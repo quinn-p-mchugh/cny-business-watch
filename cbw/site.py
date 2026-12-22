@@ -10,7 +10,7 @@ from pathlib import Path
 
 from cbw.checks import MAX_LOW_CONFIDENCE_SHARE, MIN_ENTRIES
 from cbw.models import Edition
-from cbw.prose import long_date, report_name
+from cbw.prose import WARN_URL, long_date, report_name
 
 SITE_TITLE = "CNY Business Watch"
 SITE_DESCRIPTION = (
@@ -139,12 +139,13 @@ HOME_HOW_MADE = (
     "you make a big decision.",
     "",
     "**This site was built with the help of AI but does not run on AI.** I made it with Claude, an AI model. But "
-    "when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. Fixed rules and a "
-    "pinned language parser pull each listing from the report, so the same report always gives the same result. "
+    "when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. Fixed rules, plus a "
+    "grammar tool locked to one version, pull each listing from the report, so the same report always gives the "
+    "same result. "
     "I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.",
     "",
     "**Why AI?** This site has a page for every business, a calendar, charts described in text for screen "
-    "readers, and more than 170 automated tests. That's usually a job for a small team. I'm one person doing this "
+    "readers, and more than 170 automatic checks. That's usually a job for a small team. I'm one person doing this "
     "in my spare time. AI let me build it to that standard in about two weeks, and it's why I can keep it free.",
     "",
     "[How it works and how it's checked](about.html)",
@@ -248,10 +249,10 @@ def _find(home: Home, site: SiteInfo, latest: Edition) -> list[str]:
         "## Find what you need",
         "",
         f"- **Looking for work:** {jobs or f'[Report of {long_date(latest.edition_date)}]({page})'}",
-        "- **Researching a business:** [Business profiles](companies/)",
+        "- **Researching a business:** [A page for every business](companies/)",
         f"- **Tracking layoffs and closings:** {layoffs}",
         f"- **Following the local economy:** [Report of {long_date(latest.edition_date)}]({page})",
-        f"- **Using the data:** [Download the data (CSV)](data/entries.csv) · "
+        f"- **Using the data:** [Download it as a spreadsheet (CSV)](data/entries.csv) · "
         f"[The code on GitHub](https://github.com/{site.repo})",
         "",
     ]
@@ -329,13 +330,15 @@ def about_markdown(site: SiteInfo) -> str:
         "",
         "1. The site reads the text of the PDF.",
         "2. It splits the text into one entry per business, in the report's own sections.",
-        "3. Fixed rules pick out job counts, pay, dollar amounts, and dates. A pinned language parser, spaCy's small "
-        "English model, helps tell which word a number belongs to and which words are place names. It is not a "
-        "chatbot and writes nothing. The same report always gives the same result.",
+        "3. Fixed rules pick out job counts, pay, dollar amounts, and dates. A grammar tool called spaCy helps tell "
+        "what each number refers to, such as 400 jobs or $400 million, and which words are town names. It is "
+        "locked to one version, so it can't change on its own. It is not a chatbot and writes nothing. The same "
+        "report always gives the same result.",
         "4. It compares each business with the report before. A business counts as updated only when a fact "
-        "changes: its stage, a date, jobs, workers, pay, money, a WARN notice, or its section. Changes to wording "
-        "alone aren't listed.",
-        "5. It writes the report page, a page for every business, the charts, and the data file.",
+        "changes: its stage, a date, jobs, workers, pay, money, a "
+        f"[WARN notice]({WARN_URL}) (the warning New York requires before large layoffs), or its section. Changes "
+        "to wording alone aren't listed.",
+        "5. It writes the report page, a page for every business, the charts, and the spreadsheet.",
         "",
         "## How it's checked",
         "",
@@ -345,8 +348,8 @@ def about_markdown(site: SiteInfo) -> str:
         f"- **A report that looks broken is held back.** That covers one with fewer than {MIN_ENTRIES} entries, one "
         f"where more than {MAX_LOW_CONFIDENCE_SHARE:.0%} of entries have no business name, and one missing its "
         "expansions or layoffs section.",
-        "- **Automated tests run on every change.** There are more than 170. One rebuilds every saved report from "
-        "scratch and checks the result matches what's published.",
+        "- **Automatic checks run every time the code changes.** There are more than 170. One rebuilds every saved "
+        "report from scratch and checks that the result matches what's on the site.",
         "- **I review each newsletter before it goes out.** The website updates on its own, so it relies on the "
         "checks above.",
         "",
@@ -362,13 +365,13 @@ def about_markdown(site: SiteInfo) -> str:
         "",
         "## Found a mistake?",
         "",
-        f"Please [open an issue on GitHub]({issues}). It needs a free GitHub account. Tell me the business, the "
+        f"Please [report it on GitHub]({issues}). You'll need a free GitHub account. Tell me the business, the "
         "report's date, and what looks wrong.",
         "",
         "## The code and the data",
         "",
         f"Anyone can read and reuse [the code on GitHub](https://github.com/{site.repo}) or "
-        "[download the data (CSV)](data/entries.csv).",
+        "[download the data as a spreadsheet (CSV)](data/entries.csv).",
         "",
         "[Back to the home page](./)",
         "",

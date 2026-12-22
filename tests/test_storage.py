@@ -168,4 +168,4 @@ def test_about_page_says_how_reports_are_checked_and_where_to_report_mistakes():
     assert f"fewer than {MIN_ENTRIES} entries" in about
     assert "more than 10% of entries" in about
     assert "## Found a mistake?" in about
-    assert "[open an issue on GitHub](https://github.com/owner/repo/issues)" in about
+    assert "[report it on GitHub](https://github.com/owner/repo/issues)" in about
