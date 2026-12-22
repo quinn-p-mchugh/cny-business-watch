@@ -1,6 +1,6 @@
 # How numbers in report entries are classified.
 #
-# Every number in an entry becomes a "fact". cew/facts.py finds the noun the
+# Every number in an entry becomes a "fact". cbw/facts.py finds the noun the
 # number counts (with spaCy's grammar parse) and the verb that governs it,
 # then looks both up here. Numbers that match nothing are listed under
 # "Unclassified numbers" in each report: when one of those should have been
@@ -48,7 +48,11 @@ words = ["hire", "recruit", "lay", "furlough", "employ", "staff", "displace", "t
 
 [modifiers]
 # An adjective on the counted noun that settles the kind: "40 new jobs".
-jobs_new = ["new", "additional", "more", "construction", "spin-off", "open"]
+jobs_new = ["new", "additional", "more", "construction", "open"]
+# Jobs at other businesses because of this one: "an additional 40,000 spin-off jobs".
+# Counted as plain jobs, not this business's new jobs, unless "direct" is there too.
+# spaCy splits "spin-off" into "spin", "-", "off", so "spin" is listed.
+jobs_indirect = ["spin", "spin-off", "spinoff", "indirect", "induced"]
 
 [quantities]
 # Units of measure, matched on the words right after the number.

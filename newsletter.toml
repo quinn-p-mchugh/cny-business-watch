@@ -11,8 +11,8 @@
 # fails, the newsletter still reads well without those paragraphs.
 
 [newsletter]
-name = "CNY Employer Watch"
-tagline = "A plain guide to who is opening, growing, closing, and cutting jobs in Central New York."
+name = "CNY Business Watch"
+tagline = "Who's hiring, expanding, laying off, or closing in Central New York, and what changed since the state's last report."
 # Counties to cover. Leave the list empty for all five.
 counties = []
 # The most businesses per subsection, by status. New and updated ones get a
@@ -27,9 +27,12 @@ repeat_companies = false
 # Closing line of every issue. {site_url} becomes the website address.
 footer = """\
 Every item comes from the New York State Department of Labor's report on Central New York \
-employers. Past issues, every chart, and a searchable list of every business are at {site_url}."""
+employers. Past reports, every chart, and a searchable list of every business are at {site_url}."""
 # Optional: added at the very end, for example your Substack subscribe link.
 subscribe_line = ""
+# Where readers sign up for the newsletter by email. The website links to it.
+# Leave empty to show no signup link.
+subscribe_url = "https://cnybusinesswatch.substack.com"
 
 [survey]
 # A reader survey (for example a Google Form), linked under the title and
@@ -43,28 +46,32 @@ bottom = "What would make this more useful to you? [Tell us in one question]({ur
 # Who makes this, and how to work with them. top goes under the newsletter's
 # title, bottom at its end, site in the footer of every website page.
 # Markdown links work in all three. Leave one empty ("") to leave it out.
-top = "*CNY Employer Watch is free, built, and maintained by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm).*"
+top = "*CNY Business Watch is free, built, and maintained by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more about Quinn's work](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm).*"
 bottom = """\
-**About this newsletter.** CNY Employer Watch is built and maintained for free by Quinn McHugh, an \
+**About this newsletter.** CNY Business Watch is built and maintained for free by Quinn McHugh, an \
 engineer in Syracuse. Quinn works hands-on with manufacturers and small businesses to find the \
 bottlenecks slowing them down, connect systems that don't talk to each other, automate routine work, \
 and build dashboards that show capacity and throughput as it happens, without hiring a VP of \
 Operations. If your team is hiring, growing, or stretched thin, or you recruit for one that is, \
-[learn more](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm)."""
-site = "CNY Employer Watch is built and maintained for free by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm)."
+[learn more about Quinn's work](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm)."""
+site = "CNY Business Watch is built and maintained for free by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more about Quinn's work](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm)."
 
 [about]
 # A short note under the title for new and returning readers: what this
 # is, and what each status means. {new}, {updated}, and {dropped} become the
-# status names with their marks; {site_url} the website address.
+# status names with their marks; {warn} says what a WARN notice is; {site_url}
+# the website address.
 text = """\
 **How this works.** The New York State Department of Labor keeps a running list of Central New York \
-employers that are opening, growing, closing, or laying people off, and updates it every so often. \
-Each issue tells you what changed since the state's last update, so you don't have to compare the lists \
-yourself. {new} means the business wasn't on the last list. {updated} means a fact changed, such as a \
-date, a job count, or a project's stage; the old value is crossed out. {dropped} means the state stopped \
-listing it, which usually means it's old news, not that plans fell through. Everything else was on the \
-last list too and hasn't changed."""
+employers that are opening, growing, closing, or laying people off. We compare each report with the one \
+before it, so you don't have to.
+
+- {new}: not in the previous report.
+- {updated}: a fact changed, such as a date, a job count, or a project's stage. The old value is crossed out.
+- {dropped}: the state stopped listing it. That usually means it's old news, not that plans fell through.
+- Everything else was in the previous report too and hasn't changed.
+
+{warn} CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor."""
 
 [status_marks]
 # Emoji shown before the words "New", "Updated", "Off the list", and "Still
@@ -103,7 +110,7 @@ dropped_note = "Businesses the report no longer lists. That usually means the st
 
 [llm]
 # Set to false to send drafts without AI-written paragraphs.
-enabled = true
+enabled = false
 # Name of the GitHub Actions secret that holds your OpenRouter key.
 api_key_env = "OPENROUTER_API_KEY"
 # Models to try first, in this order, when OpenRouter lists them as free.
@@ -149,6 +156,8 @@ allowed_names = [
 #   changes    also changed: other updates, and businesses that left the report
 #   promises   coming up: dates in the next few months
 #   charts     the chart(s) chosen below
+# The words before each line of links to the searchable table (table_views).
+table_views_label = "Search and sort these in a table:"
 order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutting", "audience:building", "changes", "promises"]
 
 [charts]
@@ -158,18 +167,7 @@ order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutt
 #
 #   calendar   one timeline of every dated entry: job fairs, hiring, layoffs
 #              and projects
-#   lead       sectors on a first report, changes after that
-#   sectors    openings, closings, and jobs added and lost, by industry
-#   changes    new, updated, and dropped businesses by industry
-#   upcoming   openings and closings due in the next few months
-#   layoffs    layoffs and closings, newest first, with workers affected
-#   towns      openings and closings in the busiest towns
-#   projects   projects not yet open, by promised date
-#   reasons    why businesses say they are closing
 #   employers  businesses adding and cutting the most jobs
-#   pipeline   projects by stage, from proposed to open
-#   counties   openings and closings by county
-#   trend      openings and closings over recent reports
 include = ["calendar"]
 # The calendar holds every dated entry. It opens on this window: days
 # before and after the report. On the website readers can drag or zoom to
@@ -265,6 +263,13 @@ grace_days = 14
 #   max_new, max_updated, max_listed  the same, for this subsection only
 #   max_age_days  above 0 to leave out items dated more than this many days
 #               before the report
+#
+# table_views lists links under a section's heading to the searchable table,
+# in the full report on the website only. Each has a label and the table's
+# filters: kind, category, county, town, stage, theme, status, pay ("yes"),
+# q (search words), and sort (such as "jobs-desc" or "date-asc"). Values
+# are the words the table shows. A list, such as stage = ["Proposed",
+# "Planned"], matches any of them.
 
 [[audience]]
 id = "hiring"
@@ -272,6 +277,7 @@ title = "Hiring now"
 brief_label = "Hiring"
 calendar_label = "Hiring and openings"
 useful_for = "job seekers, recruiters, and career centers"
+# The home page's line for this section, under "What you can do here".
 enabled = true
 words = 0
 focus = "which employers are adding jobs, in what kinds of work, how many, the pay when it's given, and when hiring starts"
@@ -279,6 +285,10 @@ sections = ["expansions"]
 fields = ["wage", "jobs_new", "role", "expected"]
 rank_by = "new_jobs"
 recent_only = true
+table_views = [
+    { label = "Hiring, with pay stated", kind = "Opening", pay = "yes" },
+    { label = "Most new jobs", kind = "Opening", sort = "jobs-desc" },
+]
 
 [[audience.group]]
 title = ""
@@ -309,6 +319,7 @@ focus = "which employers are closing or laying people off, how many workers are 
 sections = ["layoffs"]
 fields = ["jobs_lost", "warn", "reason", "expected"]
 rank_by = "workers_affected"
+table_views = [{ label = "Layoffs and closings, newest first", kind = "Closing", sort = "date-desc" }]
 # Layoffs dated more than this many days before the report are left out;
 # the "Past" heading says so.
 past_days = 90
@@ -336,6 +347,10 @@ fields = ["money", "jobs_new", "expected", "next_step"]
 rank_by = "money"
 recent_only = true
 max_new = 6
+table_views = [
+    { label = "Approved or under construction", kind = "Opening", stage = ["Approved", "Under construction", "Opening soon", "Expanding"] },
+    { label = "Proposed or planned", kind = "Opening", stage = ["Proposed", "Planned"] },
+]
 
 [[audience.group]]
 title = "Approved or under construction"

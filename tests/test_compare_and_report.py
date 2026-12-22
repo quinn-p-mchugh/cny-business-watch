@@ -3,16 +3,16 @@ from pathlib import Path
 
 from conftest import make_edition, make_entry
 
-from cew.changes import word_diff
-from cew.compare import compare_editions, same_text
-from cew.knowledge import track_companies
-from cew.models import Section
-from cew.newsletter.config import load_settings
-from cew.newsletter.render import NewsletterInput, render_newsletter, render_report
-from cew.site import SiteInfo
+from cbw.changes import word_diff
+from cbw.compare import compare_editions, same_text
+from cbw.knowledge import track_companies
+from cbw.models import Section
+from cbw.newsletter.config import load_settings
+from cbw.newsletter.render import NewsletterInput, render_newsletter, render_report
+from cbw.site import SiteInfo
 
 GOLDEN = Path(__file__).parent / "golden" / "2026-11-23.md"
-SITE = SiteInfo("quinn-p-mchugh/cny-employer-watch")
+SITE = SiteInfo("quinn-p-mchugh/cny-business-watch")
 SETTINGS = load_settings(Path(__file__).parent.parent / "newsletter.toml")
 
 
@@ -52,7 +52,9 @@ def test_compare_classifies_changes():
 def test_word_diff():
     assert word_diff("opens in 2026", "opens in 2027") == "opens in ~~2026~~ **2027**"
     long = " ".join(["word"] * 30)
-    assert "…" in word_diff(long + " a", long + " b") and "…" not in word_diff(long + " a", long + " b", shorten=False)
+    assert "..." in word_diff(long + " a", long + " b") and "..." not in word_diff(
+        long + " a", long + " b", shorten=False
+    )
 
 
 def report_input(new, old=None):
@@ -68,12 +70,12 @@ def test_report_is_the_newsletter_with_every_entry(monkeypatch):
     newsletter, _ = render_newsletter(inp, SETTINGS)
     counts = "Since the state's report of November 23, 2026, 1 business is **🆕 New**, 1 is **🔄 Updated**"
     assert counts in report and counts in newsletter  # one count, from one function
-    assert report.startswith("# The Test 2026 report, updated December 17, 2026\n\n[Previous report:")
+    assert report.startswith("# Report of December 17, 2026\n\n[Previous report:")
     for key in ("A", "C", "D"):
         assert report.count(f'<span id="entry-{key.lower()}"></span>') == 1  # every entry, once
     assert "A will open in **March** 2027." in report  # whole paragraph, changed words marked
     assert "And " not in report.split("\n---\n")[0]  # no limits
-    assert "—" not in report  # published as-is, so no em dashes
+    assert not {"—", "’", "…"} & set(report)  # published as-is: no em dashes, curly apostrophes, or ellipsis characters
 
 
 def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
@@ -86,7 +88,7 @@ def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
     if os.environ.get("UPDATE_GOLDEN"):
         GOLDEN.write_text(report, encoding="utf-8")
     assert report == GOLDEN.read_text(encoding="utf-8")
-    assert "—" not in report
+    assert not {"—", "’", "…"} & set(report)
 
 
 def test_entries_in_different_towns_are_different_sites():

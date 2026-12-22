@@ -1,16 +1,16 @@
-# CNY Employer Watch
+# CNY Business Watch
 
-> A plain guide to who is opening, growing, closing, and cutting jobs in Central New York, from every New York State Department of Labor report on the region's employers. Figures are pulled from DOL's wording by pattern matching; check the original PDF before relying on one.
+> See which Central New York businesses are hiring, expanding, cutting jobs, or closing, and what changed since the state's last report. Figures are pulled from DOL's wording by pattern matching; check the original PDF before relying on one.
 
 ## Data
 
-- [Latest edition, parsed](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/data/editions/2026-11-23.json): every entry with company, section, town, county, addresses, category, and classified figures (jobs, money, wages, area).
-- [Latest report](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/docs/editions/2026-11-23.md): what changed since the previous edition.
-- [Company profiles](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/docs/companies/index.md): one Markdown file per company with its history across editions.
-- [Knowledge graph](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/data/graph.json): companies, towns, counties, categories, unions, and editions as nodes and edges.
-- [All entries](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/docs/data/entries.csv): one row per company ever listed.
+- [Latest edition, parsed](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/data/editions/2026-12-14.json): every entry with company, section, town, county, addresses, category, and classified figures (jobs, money, wages, area).
+- [Latest report](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/docs/editions/2026-12-14.md): what changed since the previous edition.
+- [Company profiles](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/docs/companies/index.md): one Markdown file per company with its history across editions.
+- [Knowledge graph](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/data/graph.json): companies, towns, counties, categories, unions, and editions as nodes and edges.
+- [All entries](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/docs/data/entries.csv): one row per company ever listed.
 
 ## Optional
 
-- [Field definitions](https://raw.githubusercontent.com/quinn-p-mchugh/cny-employer-watch/main/docs/DATA.md)
-- [Source code](https://github.com/quinn-p-mchugh/cny-employer-watch)
+- [Field definitions](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/docs/DATA.md)
+- [Source code](https://github.com/quinn-p-mchugh/cny-business-watch)

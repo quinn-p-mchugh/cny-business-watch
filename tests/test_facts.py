@@ -1,11 +1,11 @@
-"""Tests for classifying numbers (cew/facts.py) and industry categories."""
+"""Tests for classifying numbers (cbw/facts.py) and industry categories."""
 
 import pytest
 
-from cew.categories import categorize
-from cew.dates import promised_date
-from cew.facts import extract_facts
-from cew.models import Section
+from cbw.categories import categorize
+from cbw.dates import promised_date
+from cbw.facts import extract_facts
+from cbw.models import Section
 
 EXP, LAY = Section.EXPANSIONS, Section.LAYOFFS
 
@@ -33,6 +33,15 @@ def kinds(text, section=EXP, company=""):
             EXP,
             [("jobs_new", 70, None), ("jobs_existing", 450, None)],
         ),
+        # Spin-off jobs are at other businesses, so they are not this one's new jobs.
+        (
+            "It will create 9,000 direct jobs and an additional 40,000 spin-off jobs.",
+            EXP,
+            [("jobs_new", 9_000, None), ("jobs", 40_000, None)],
+        ),
+        ("The plant will support 500 indirect jobs.", EXP, [("jobs", 500, None)]),
+        # Counted with the business's own jobs: still new.
+        ("It could create the equivalent of 400 full-time direct and spin-off jobs.", EXP, [("jobs_new", 400, None)]),
     ],
 )
 def test_jobs_figures(text, section, expected):

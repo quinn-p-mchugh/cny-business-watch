@@ -1,6 +1,6 @@
 import pytest
 
-from cew import extract
+from cbw import extract
 
 
 @pytest.mark.parametrize(
@@ -102,6 +102,29 @@ def test_corrections_change_only_listed_names():
     assert extract.tidy_name("LOCKHEED MARTIN'S") == "Lockheed Martin"
     assert extract.tidy_name("TRADER JOE’S") == "TRADER JOE’S"
     assert extract.tidy_name("MARTIN'S DELI") == "MARTIN'S DELI"
+
+
+@pytest.mark.parametrize(
+    ("printed", "shown"),
+    [
+        ("GAMESTOP", "GameStop"),
+        ("MCGRAW BOX BREWING", "McGraw Box Brewing"),
+        ("O’REILLY AUTO PARTS", "O'Reilly Auto Parts"),
+        ("SWEETFROG", "sweetFrog"),
+        ("WELLNOW URGENT CARE", "WellNow Urgent Care"),
+        ("HOME 2 SUITES BY HILTON", "Home2 Suites by Hilton"),
+    ],
+)
+def test_brand_names_keep_their_own_capitalization(printed, shown):
+    from cbw.prose import display_name
+
+    assert display_name(extract.tidy_name(printed)) == shown
+
+
+def test_ohb_stays_an_acronym():
+    from cbw.prose import display_name
+
+    assert display_name("OHB") == "OHB"
 
 
 @pytest.mark.parametrize(

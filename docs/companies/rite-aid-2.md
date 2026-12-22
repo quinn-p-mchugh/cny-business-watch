@@ -6,11 +6,16 @@ title: "Rite Aid, Auburn"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
+## At a glance
+
+- **Now:** No longer on the state's list. Last listed in the report of January 22, 2025.
+- **2024:** Closing, expected in 2024, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-rite-aid-2). Later reports no longer list it.*
 
-**Rite Aid** drugstore at 153 Grant Avenue in Auburn (Cayuga County) will close in 2024.
+> **Rite Aid** drugstore at 153 Grant Avenue in Auburn (Cayuga County) will close in 2024.
 
 ## Key facts
 
@@ -23,16 +28,18 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-rite-aid-2)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-rite-aid-2)
 
-Listed under layoffs and closings. Rite Aid drugstore at 153 Grant Avenue in Auburn (Cayuga County) will close in 2024.
+Listed under layoffs and closings.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-rite-aid-2)
+> Rite Aid drugstore at 153 Grant Avenue in Auburn (Cayuga County) will close in 2024.
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-rite-aid-2)
 
 No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the January 2025 report](../tables/2025-01-22.html)
-- [All company profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/rite-aid-2.md)
+- [Every business in the report of January 22, 2025](../tables/2025-01-22.html)
+- [All business profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/rite-aid-2.md)

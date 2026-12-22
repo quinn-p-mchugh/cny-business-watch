@@ -6,11 +6,16 @@ title: "Museum of Intrigue"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
+## At a glance
+
+- **Now:** No longer on the state's list. Last listed in the report of January 22, 2025.
+- **2024:** Closing, expected April 20, 2024, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-museum-of-intrigue). Later reports no longer list it.*
 
-The **Museum of Intrigue**, an interactive mystery-solving escape room-like attraction, at Destiny USA mall in Syracuse (Onondaga County) will close on April 20, 2024.
+> The **Museum of Intrigue**, an interactive mystery-solving escape room-like attraction, at Destiny USA mall in Syracuse (Onondaga County) will close on April 20, 2024.
 
 ## Key facts
 
@@ -22,16 +27,18 @@ The **Museum of Intrigue**, an interactive mystery-solving escape room-like attr
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-museum-of-intrigue)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-museum-of-intrigue)
 
-Listed under layoffs and closings. The Museum of Intrigue, an interactive mystery-solving escape room-like attraction, at Destiny USA mall in Syracuse (Onondaga County) will close on April 20, 2024.
+Listed under layoffs and closings.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-museum-of-intrigue)
+> The Museum of Intrigue, an interactive mystery-solving escape room-like attraction, at Destiny USA mall in Syracuse (Onondaga County) will close on April 20, 2024.
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-museum-of-intrigue)
 
 No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the January 2025 report](../tables/2025-01-22.html)
-- [All company profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/museum-of-intrigue.md)
+- [Every business in the report of January 22, 2025](../tables/2025-01-22.html)
+- [All business profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/museum-of-intrigue.md)

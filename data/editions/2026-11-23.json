@@ -158,7 +158,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$13 million",
+     "phrase": "$13 million investment",
      "sentence": "ANHEUSER-BUSCH has announced a $13 million investment in its Baldwinsville (Onondaga County) brewery to expand production of its Michelob ULTRA beer and add its fast-growing Cutwater brand of canned cocktails."
     },
     {
@@ -180,7 +180,7 @@
     "more than 450 people"
    ],
    "money_mentions": [
-    "$13 million"
+    "$13 million investment"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -303,7 +303,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$120 million",
+     "phrase": "$120 million expansion",
      "sentence": "BYRNE DAIRY is planning a $120 million expansion at its plant in Cortlandville (Cortland County)."
     },
     {
@@ -335,7 +335,7 @@
     "224 new jobs"
    ],
    "money_mentions": [
-    "$120 million"
+    "$120 million expansion"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -520,7 +520,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$150 million",
+     "phrase": "$150 million expansion project",
      "sentence": "CAYUGA MILK INGREDIENTS milk plant in Aurelius (Cayuga County) completed a $150 million expansion project that will create 74 new jobs paying an average of $70,000 a year."
     },
     {
@@ -563,7 +563,7 @@
     "91 people"
    ],
    "money_mentions": [
-    "$150 million"
+    "$150 million expansion project"
    ],
    "wage_mentions": [
     "$70,000 a year"
@@ -649,7 +649,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$41 million",
+     "phrase": "$41 million expansion",
      "sentence": "CLINTON'S DITCH CO-OPERATIVE CO. on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs."
     },
     {
@@ -682,7 +682,7 @@
     "299 people"
    ],
    "money_mentions": [
-    "$41 million"
+    "$41 million expansion"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -956,7 +956,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$2.5 million",
+     "phrase": "$2.5 million in tax breaks",
      "sentence": "The company has applied to the Onondaga County Industrial Development Agency for $2.5 million in tax breaks for the $24.1 million project."
     },
     {
@@ -966,7 +966,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$24.1 million",
+     "phrase": "$24.1 million project",
      "sentence": "The company has applied to the Onondaga County Industrial Development Agency for $2.5 million in tax breaks for the $24.1 million project."
     }
    ],
@@ -976,8 +976,8 @@
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
-    "$2.5 million",
-    "$24.1 million"
+    "$2.5 million in tax breaks",
+    "$24.1 million project"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -1007,7 +1007,7 @@
      "qualifier": "more than",
      "unit": "USD",
      "verb": "",
-     "phrase": "more than $20 million",
+     "phrase": "more than $20 million in a new coating operation",
      "sentence": "FELIX SCHOELLER NORTH AMERICA invested more than $20 million in a new coating operation in Pulaski (Oswego County)."
     },
     {
@@ -1050,7 +1050,7 @@
     "145 existing positions"
    ],
    "money_mentions": [
-    "more than $20 million"
+    "more than $20 million in a new coating operation"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -1275,8 +1275,8 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "2025-03-31",
-   "expected_when": "March 2025",
+   "expected_date": "2026-11-30",
+   "expected_when": "November 2026",
    "event_date": "2025-03-31",
    "event_when": "March 2025",
    "facts": [
@@ -1287,7 +1287,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$45 million",
+     "phrase": "$45 million expansion",
      "sentence": "HIDDEN LEVEL INC. is planning a $45 million expansion with a new headquarters building in Syracuse's (Onondaga County) Inner Harbor area."
     },
     {
@@ -1317,7 +1317,7 @@
      "qualifier": "more than",
      "unit": "USD",
      "verb": "",
-     "phrase": "more than $2 million",
+     "phrase": "more than $2 million in tax breaks",
      "sentence": "The company is asking the Syracuse Industrial Development Agency for more than $2 million in tax breaks for the project."
     }
    ],
@@ -1329,8 +1329,8 @@
     "100 more jobs"
    ],
    "money_mentions": [
-    "$45 million",
-    "more than $2 million"
+    "$45 million expansion",
+    "more than $2 million in tax breaks"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -1479,7 +1479,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$2.25 billion",
+     "phrase": "$2.25 billion INTERSTATE 81 road construction project",
      "sentence": "The first two contracts have been awarded on the $2.25 billion INTERSTATE 81 road construction project in Onondaga County."
     },
     {
@@ -1529,7 +1529,7 @@
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
-    "$2.25 billion"
+    "$2.25 billion INTERSTATE 81 road construction project"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -1609,7 +1609,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$25 million",
+     "phrase": "$25 million investment",
      "sentence": "with a $25 million investment."
     },
     {
@@ -1629,7 +1629,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$24 million",
+     "phrase": "$24 million expansion",
      "sentence": "It was reported on December 7, 2022, that the company is planning a $24 million expansion at its facility to build a logistics center that will add 40 more jobs."
     },
     {
@@ -1649,7 +1649,7 @@
      "qualifier": "nearly",
      "unit": "USD",
      "verb": "",
-     "phrase": "nearly $44 million",
+     "phrase": "nearly $44 million federal grant",
      "sentence": "In December 2024, the company won a nearly $44 million federal grant from the CHIPS and Science Act."
     },
     {
@@ -1673,9 +1673,9 @@
     "30 new jobs"
    ],
    "money_mentions": [
-    "$25 million",
-    "$24 million",
-    "nearly $44 million"
+    "$25 million investment",
+    "$24 million expansion",
+    "nearly $44 million federal grant"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -1912,8 +1912,8 @@
     "6646 Old Collamer Road"
    ],
    "category": "Manufacturing",
-   "expected_date": "2026-01-16",
-   "expected_when": "January 16, 2026",
+   "expected_date": "2030-12-31",
+   "expected_when": "in 2030",
    "event_date": "2026-01-16",
    "event_when": "January 16, 2026",
    "facts": [
@@ -1928,7 +1928,7 @@
      "sentence": "MICRON TECHNOLOGY INC. will open a large computer memory chip manufacturing campus at the White Pine Commerce Park in Clay (Onondaga County) that will create 9,000 direct jobs and an additional 40,000 spin-off jobs."
     },
     {
-     "kind": "jobs_new",
+     "kind": "jobs",
      "value": 40000.0,
      "value_max": null,
      "qualifier": "an additional",
@@ -1944,7 +1944,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$100 billion",
+     "phrase": "$100 billion over 20 years",
      "sentence": "The company will invest $100 billion over 20 years."
     },
     {
@@ -1974,7 +1974,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$1 billion",
+     "phrase": "$1 billion job",
      "sentence": "In 2025, Micron hired Gilbane Co. to start the estimated $1 billion job of clearing and leveling the 1,400-acre site."
     },
     {
@@ -2084,8 +2084,8 @@
     "up to 4,200 construction workers"
    ],
    "money_mentions": [
-    "$100 billion",
-    "$1 billion"
+    "$100 billion over 20 years",
+    "$1 billion job"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -2164,8 +2164,8 @@
     "801 Hiawatha Boulevard East"
    ],
    "category": "Construction and development",
-   "expected_date": "2024-08-31",
-   "expected_when": "August 2024",
+   "expected_date": "2025-09-30",
+   "expected_when": "September 2025",
    "event_date": "2024-08-31",
    "event_when": "August 2024",
    "facts": [
@@ -2176,7 +2176,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$820,000",
+     "phrase": "$820,000 in tax breaks",
      "sentence": "The firm is also receiving $820,000 in tax breaks."
     },
     {
@@ -2209,7 +2209,7 @@
     "22 new jobs"
    ],
    "money_mentions": [
-    "$820,000"
+    "$820,000 in tax breaks"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -2405,7 +2405,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$500,000",
+     "phrase": "$500,000 in state grants and tax credits",
      "sentence": "Empire State Development has awarded the project $500,000 in state grants and tax credits."
     }
    ],
@@ -2415,7 +2415,7 @@
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
-    "$500,000"
+    "$500,000 in state grants and tax credits"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -2597,7 +2597,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$50 million",
+     "phrase": "$50 million expansion",
      "sentence": "The Oneida Indian Nation-owned POINT PLACE CASINO at 450 State Route 31 in Bridgeport (Madison County) has undergone a $50 million expansion."
     },
     {
@@ -2617,7 +2617,7 @@
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
-    "$50 million"
+    "$50 million expansion"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -2674,7 +2674,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$4 million",
+     "phrase": "$4 million federal grant",
      "sentence": "The PORT OF OSWEGO (Oswego County) will use a $4 million federal grant for improvements to rail infrastructure and to buy new cargo-handling equipment."
     },
     {
@@ -2694,7 +2694,7 @@
      "qualifier": "more than",
      "unit": "USD",
      "verb": "",
-     "phrase": "more than $11 million",
+     "phrase": "more than $11 million in federal funding",
      "sentence": "The port will also receive more than $11 million in federal funding to help it become a portal for Micron Technology's planned computer chipmaking plant in Clay (Onondaga County)."
     }
    ],
@@ -2706,8 +2706,8 @@
     "19 new jobs"
    ],
    "money_mentions": [
-    "$4 million",
-    "more than $11 million"
+    "$4 million federal grant",
+    "more than $11 million in federal funding"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -2816,7 +2816,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$11 million",
+     "phrase": "$11 million Mission Exchange Building",
      "sentence": "The RESCUE MISSION will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County)."
     },
     {
@@ -2838,7 +2838,7 @@
     "10 to 14 new jobs"
    ],
    "money_mentions": [
-    "$11 million"
+    "$11 million Mission Exchange Building"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -2897,7 +2897,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$51 million",
+     "phrase": "$51 million U.S. Navy radar contract",
      "sentence": "In October 2026, SAAB was awarded a $51 million U.S. Navy radar contract."
     },
     {
@@ -2919,7 +2919,7 @@
     "650 people"
    ],
    "money_mentions": [
-    "$51 million"
+    "$51 million U.S. Navy radar contract"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -2949,7 +2949,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$500,000",
+     "phrase": "$500,000 grant",
      "sentence": "CO. in Brewerton (Onondaga County) a $500,000 grant and $500,000 in Excelsior tax credits in return for the company relocating a production line from its sister plant in Quebec."
     },
     {
@@ -2959,7 +2959,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$500,000",
+     "phrase": "$500,000 in Excelsior tax credits",
      "sentence": "CO. in Brewerton (Onondaga County) a $500,000 grant and $500,000 in Excelsior tax credits in return for the company relocating a production line from its sister plant in Quebec."
     },
     {
@@ -3002,8 +3002,8 @@
     "145 people"
    ],
    "money_mentions": [
-    "$500,000",
-    "$500,000"
+    "$500,000 grant",
+    "$500,000 in Excelsior tax credits"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -3108,7 +3108,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$24 million",
+     "phrase": "$24 million contract",
      "sentence": "SRC, INC. has been awarded a $24 million contract from the Air Force Research Laboratory to develop next-generation, embedded artificial intelligence and machine-learning capabilities across ground, air and space domains."
     },
     {
@@ -3118,7 +3118,7 @@
      "qualifier": "up to",
      "unit": "USD",
      "verb": "",
-     "phrase": "up to $500 million",
+     "phrase": "up to $500 million contract",
      "sentence": "SRC has also landed an up to $500 million contract over the next three years from the Pentagon to defend against drone attacks."
     },
     {
@@ -3161,8 +3161,8 @@
     "28 open jobs"
    ],
    "money_mentions": [
-    "$24 million",
-    "up to $500 million"
+    "$24 million contract",
+    "up to $500 million contract"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -3338,8 +3338,8 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Hotels and tourism",
-   "expected_date": "2025-12-31",
-   "expected_when": "in 2025",
+   "expected_date": "2026-06-20",
+   "expected_when": "spring 2026",
    "event_date": "",
    "event_when": "",
    "facts": [
@@ -3350,7 +3350,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$83 million",
+     "phrase": "$83 million hotel",
      "sentence": "The $83 million hotel would have 227 rooms, a restaurant and a patio bar."
     },
     {
@@ -3370,7 +3370,7 @@
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
-    "$83 million"
+    "$83 million hotel"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -3432,7 +3432,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$8 million",
+     "phrase": "$8 million event venue",
      "sentence": "Developers Chino and Evelyn Ingram of Simply Ingram LLC plan to turn a vacant church on the corner of South Salina and West Colvin streets in Syracuse (Onondaga County) into an $8 million event venue called THE CASTLE featuring elegant event space, an upscale lounge, and a training center."
     },
     {
@@ -3442,7 +3442,7 @@
      "qualifier": "",
      "unit": "worker",
      "verb": "employ",
-     "phrase": "13",
+     "phrase": "13 full-time and 29 part-time workers",
      "sentence": "The facility will employ 13 full-time and 29 part-time workers."
     },
     {
@@ -3462,7 +3462,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$1.2 million",
+     "phrase": "$1.2 million state grant",
      "sentence": "The project is receiving a $1.2 million state grant from Empire State Development."
     },
     {
@@ -3472,7 +3472,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$1 million",
+     "phrase": "$1 million grant",
      "sentence": "The state has also awarded the developer a $1 million grant from its Restore New York Communities Initiative."
     }
    ],
@@ -3481,13 +3481,13 @@
    "reason_theme": "",
    "workers_affected": null,
    "job_mentions": [
-    "13",
+    "13 full-time and 29 part-time workers",
     "29 part-time workers"
    ],
    "money_mentions": [
-    "$8 million",
-    "$1.2 million",
-    "$1 million"
+    "$8 million event venue",
+    "$1.2 million state grant",
+    "$1 million grant"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -3595,7 +3595,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$350 million",
+     "phrase": "$350 million project",
      "sentence": "In November 2019, the Clay Town Board granted the $350 million project a needed zone change."
     },
     {
@@ -3700,7 +3700,7 @@
     "more than 1,300 people"
    ],
    "money_mentions": [
-    "$350 million"
+    "$350 million project"
    ],
    "wage_mentions": [
     "over $20.50 an hour"
@@ -3744,7 +3744,7 @@
      "qualifier": "an additional",
      "unit": "USD",
      "verb": "",
-     "phrase": "an additional $10 an hour",
+     "phrase": "an additional $10 an hour for working on Sundays",
      "sentence": "Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays."
     }
    ],
@@ -3756,7 +3756,7 @@
    "money_mentions": [],
    "wage_mentions": [
     "$18 to $21 an hour",
-    "an additional $10 an hour"
+    "an additional $10 an hour for working on Sundays"
    ],
    "warn_notice": false,
    "union": "",
@@ -3787,7 +3787,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$130 million",
+     "phrase": "$130 million expansion",
      "sentence": "TTM TECHNOLOGIES opened a $130 million expansion on June 22, 2026, of a new electronics plant next to its existing manufacturing plant at 6635 Kirkville Road in DeWitt (Onondaga County) that will add 400 new jobs."
     },
     {
@@ -3827,7 +3827,7 @@
      "qualifier": "up to",
      "unit": "USD",
      "verb": "",
-     "phrase": "up to $17 million",
+     "phrase": "up to $17 million in tax credits",
      "sentence": "New York State is providing the company with up to $17 million in tax credits from the Excelsior Jobs program."
     },
     {
@@ -3837,7 +3837,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$5 million",
+     "phrase": "$5 million grant",
      "sentence": "Empire State Development plans to award the company a $5 million grant from the Upstate Revitalization Initiative to reimburse them for some equipment costs."
     },
     {
@@ -3847,7 +3847,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$30 million",
+     "phrase": "$30 million grant",
      "sentence": "The company is also receiving a $30 million grant from the U.S. Department of Defense for the expansion."
     }
    ],
@@ -3860,10 +3860,10 @@
     "over 500 local workers"
    ],
    "money_mentions": [
-    "$130 million",
-    "up to $17 million",
-    "$5 million",
-    "$30 million"
+    "$130 million expansion",
+    "up to $17 million in tax credits",
+    "$5 million grant",
+    "$30 million grant"
    ],
    "wage_mentions": [
     "$53,000 to $112,000 a year"
@@ -3926,7 +3926,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$20 million",
+     "phrase": "$20 million expansion",
      "sentence": "UNITED AUTO SUPPLY completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd."
     },
     {
@@ -3946,7 +3946,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$1.5 million",
+     "phrase": "$1.5 million in tax exemptions",
      "sentence": "The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project."
     },
     {
@@ -3969,8 +3969,8 @@
     "600 people"
    ],
    "money_mentions": [
-    "$20 million",
-    "$1.5 million"
+    "$20 million expansion",
+    "$1.5 million in tax exemptions"
    ],
    "wage_mentions": [],
    "warn_notice": false,
@@ -4129,7 +4129,7 @@
      "qualifier": "",
      "unit": "USD",
      "verb": "",
-     "phrase": "$15,000",
+     "phrase": "$15,000 contract",
      "sentence": "OCIDA has awarded a $15,000 contract to the Barton and Loguidice engineering firm for planning, environmental and engineering services related to the industrial park."
     }
    ],
@@ -4139,7 +4139,7 @@
    "workers_affected": null,
    "job_mentions": [],
    "money_mentions": [
-    "$15,000"
+    "$15,000 contract"
    ],
    "wage_mentions": [],
    "warn_notice": false,

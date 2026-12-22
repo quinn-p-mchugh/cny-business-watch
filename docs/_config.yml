@@ -1,4 +1,6 @@
-title: CNY Employer Watch
+title: CNY Business Watch
 description: >-
-  A plain guide to who is opening, growing, closing, and cutting jobs in Central New York, from every New York State Department of Labor report on the region's employers.
+  See which Central New York businesses are hiring, expanding, cutting jobs, or closing, and what changed since the state's last report.
 theme: jekyll-theme-primer
+exclude:
+  - companies/index.md

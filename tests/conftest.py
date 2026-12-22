@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from cew.models import Edition, Entry, Section
-from cew.parse import parse_pdf
+from cbw.models import Edition, Entry, Section
+from cbw.parse import parse_pdf
 
 ROOT = Path(__file__).resolve().parents[1]
 NOV_2026_PDF = ROOT / "archive" / "2026-11-23.pdf"

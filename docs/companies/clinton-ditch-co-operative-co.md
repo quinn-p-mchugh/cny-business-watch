@@ -4,13 +4,18 @@ title: "Clinton's Ditch Co-op"
 
 # Clinton's Ditch Co-op
 
-Listed in 3 reports since December 19, 2024. It is in the latest report.
+Listed in 4 reports since December 19, 2024. It is in the latest report.
+
+## At a glance
+
+- **Now:** Planned.
+- **2024:** Planned: $41 million expansion, 15 new jobs, reported December 2024.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-clinton-ditch-co-operative-co), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-clinton-ditch-co-operative-co), the latest.*
 
-**Clinton's Ditch Co-op** on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
+> **Clinton's Ditch Co-op** on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
 
 ## Key facts
 
@@ -21,26 +26,32 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## Figures in the latest entry
 
-- **Money:** $41 million
+- **Money:** $41 million expansion
 - **New jobs:** 15 new jobs
 - **Current jobs:** 299 people
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-clinton-ditch-co-operative-co)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-clinton-ditch-co-operative-co)
 
-Listed under openings and expansions. Clinton's Ditch Co-op on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
+Listed under openings and expansions.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-clinton-ditch-co-operative-co)
+> Clinton's Ditch Co-op on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-clinton-ditch-co-operative-co)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-clinton-ditch-co-operative-co)
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-clinton-ditch-co-operative-co)
+
+No change from the report before.
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-clinton-ditch-co-operative-co)
 
 No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/clinton-ditch-co-operative-co.md)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
+- [All business profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/clinton-ditch-co-operative-co.md)

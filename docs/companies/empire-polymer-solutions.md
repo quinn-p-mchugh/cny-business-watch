@@ -4,13 +4,18 @@ title: "Empire Polymer Solutions"
 
 # Empire Polymer Solutions
 
-Listed in 3 reports since December 19, 2024. It is in the latest report.
+Listed in 4 reports since December 19, 2024. It is in the latest report.
+
+## At a glance
+
+- **Now:** Planned.
+- **2024:** Planned: 30 to 70 people, pay of $16.50 an hour, expected by 2025, reported December 2024.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-empire-polymer-solutions), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-empire-polymer-solutions), the latest.*
 
-**Empire Polymer Solutions** in Van Buren (Onondaga County) plans to increase its employment from 30 to 70 people by 2025. The company recycles used industrial and consumer plastic products. Entry-level wages for production workers at the facility start at $16.50 an hour.
+> **Empire Polymer Solutions** in Van Buren (Onondaga County) plans to increase its employment from 30 to 70 people by 2025. The company recycles used industrial and consumer plastic products. Entry-level wages for production workers at the facility start at $16.50 an hour.
 
 ## Key facts
 
@@ -27,20 +32,26 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-empire-polymer-solutions)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-empire-polymer-solutions)
 
-Listed under openings and expansions. Empire Polymer Solutions in Van Buren (Onondaga County) plans to increase its employment from 30 to 70 people by 2025. The company recycles used industrial and consumer plastic products. Entry-level wages for production workers at the facility start at $16.50 an hour.
+Listed under openings and expansions.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-empire-polymer-solutions)
+> Empire Polymer Solutions in Van Buren (Onondaga County) plans to increase its employment from 30 to 70 people by 2025. The company recycles used industrial and consumer plastic products. Entry-level wages for production workers at the facility start at $16.50 an hour.
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-empire-polymer-solutions)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-empire-polymer-solutions)
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-empire-polymer-solutions)
+
+No change from the report before.
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-empire-polymer-solutions)
 
 No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/empire-polymer-solutions.md)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
+- [All business profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/empire-polymer-solutions.md)

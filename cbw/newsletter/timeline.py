@@ -1,0 +1,478 @@
+"""The calendar: every dated item in a report, on one timeline.
+
+The rows come from the same functions as the newsletter's sections
+(`candidates`, `blocks`, `find_events`), so the calendar never dates a
+business differently from them.
+
+Both versions open on a window (`[charts] calendar_days_back` to
+`calendar_days_ahead`) and leave out entries dated before it. The
+website's is interactive: it can be dragged or zoomed to later dates. The
+newsletter's image shows the entries in the window and lists later ones
+as text.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from typing import TYPE_CHECKING
+
+from cbw.changes import date_moved, previous_promise
+from cbw.charts import calendar_chart
+from cbw.dates import DATE_PATTERN, earliest_date
+from cbw.events import stage_label
+from cbw.models import Entry
+from cbw.newsletter.config import full_report_settings
+from cbw.newsletter.digest import Updates, blocks, candidates
+from cbw.newsletter.sections import find_events, future_mark
+from cbw.newsletter.select import Item, entry_status, item_date
+from cbw.prose import display_name, linked, long_date, where
+
+if TYPE_CHECKING:
+    import altair as alt
+
+    from cbw.charts import ChartInfo
+    from cbw.newsletter.config import Settings
+    from cbw.newsletter.render import NewsletterInput
+
+NAME_CHARS = 26
+"""Names longer than this are cut with an ellipsis in row labels; the town follows in parentheses."""
+
+OTHER_LANE = "Other news with a date"
+"""Row title for dated entries that no section shows and no `[charts] calendar_groups` group takes."""
+
+TITLE = "What happens when: job fairs, hiring, layoffs, and projects"
+"""The calendar's title."""
+
+
+def item_span(item: Item, as_of: str) -> tuple[str, str, str]:
+    """When an item happens: the first and last day it could mean, and the date in words.
+
+    See `span_start` for where each kind of date begins.
+
+    Args:
+        item: An item.
+        as_of: The report's date, ISO.
+
+    Returns:
+        (start, end, when): ISO dates and the date as the report words it;
+        ("", "", "") when the item gives no date.
+    """
+    e = item.entry
+    end = item_date(e)
+    if not end:
+        return "", "", ""
+    if e.expected_date == end and e.expected_when:
+        when = e.expected_when
+    elif e.event_date == end and e.event_when:
+        when = e.event_when
+    else:
+        when = long_date(end)
+    return span_start(when, end, as_of), end, when[:1].upper() + when[1:]
+
+
+def span_start(when: str, end: str, as_of: str) -> str:
+    """The first day a date could mean, where its calendar bar begins.
+
+    A season, month, or year covers its whole span ("in 2025" is all of
+    2025, not a dot on December 31). A deadline still ahead ("by the end
+    of 2026") runs from the report's date to the deadline; one already
+    passed covers the period it names. An exact day is one day.
+
+    Args:
+        when: The date as the report words it, such as "spring 2027".
+        end: Its last day, ISO.
+        as_of: The report's date, ISO.
+
+    Returns:
+        The first day, ISO; `end` for an exact day.
+
+    Examples:
+        >>> span_start("in 2025", "2025-12-31", "2026-11-23")
+        '2025-01-01'
+        >>> span_start("by the end of 2026", "2026-12-31", "2026-11-23")
+        '2026-11-23'
+        >>> span_start("By 2025", "2025-12-31", "2026-11-23")
+        '2025-01-01'
+        >>> span_start("June 22, 2026", "2026-06-22", "2026-11-23")
+        '2026-06-22'
+    """
+    if when.lower().startswith("by ") and as_of < end:
+        return as_of
+    match = DATE_PATTERN.search(when)
+    return f"{end[:4]}-01-01" if match and match.group("year") else earliest_date(when, end)
+
+
+def window(inp: NewsletterInput, settings: Settings) -> tuple[str, str]:
+    """The window the calendar opens on, from `[charts] calendar_days_back` to `calendar_days_ahead`.
+
+    Args:
+        inp: Newsletter input, for the report's date.
+        settings: Newsletter settings.
+
+    Returns:
+        (first, last), ISO dates.
+    """
+    as_of = date.fromisoformat(inp.edition.edition_date)
+    back = timedelta(days=settings.charts.calendar_days_back)
+    ahead = timedelta(days=settings.charts.calendar_days_ahead)
+    return (as_of - back).isoformat(), (as_of + ahead).isoformat()
+
+
+def event_items(inp: NewsletterInput, settings: Settings) -> list[tuple[Item, tuple[str, str, str]]]:
+    """Dated job fairs, hearings, and other events, as the events section finds them.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings, for the event keywords.
+
+    Returns:
+        (item, (start, end, when)) for each event with a date.
+    """
+    if not settings.events.enabled:
+        return []
+    found = []
+    for event in find_events(inp.edition.entries, settings.events.keywords):
+        if event.iso:
+            item = Item(event.entry, entry_status(event.entry, inp.comparison), url=inp.profile_url(event.entry.key))
+            found.append((item, (event.iso, event.iso, event.when[:1].upper() + event.when[1:])))
+    return found
+
+
+def section_items(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[tuple[str, Item]]:
+    """Every item the sections show, with its section's calendar label, in section order.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings; their limits decide which items are shown.
+        updates: Field-level changes.
+
+    Returns:
+        (lane, item) pairs.
+    """
+    pairs = []
+    for audience in settings.audiences:
+        items = candidates(inp, audience, settings, updates)
+        found = blocks(items, audience, settings, inp.edition.edition_date, updates)
+        pairs += [(audience.calendar_label or audience.title, i) for b in found for i in b.items]
+    return pairs
+
+
+def other_lane(stage: str, groups: dict[str, tuple[str, ...]]) -> str:
+    """The row group for an entry no section shows, by its stage.
+
+    Args:
+        stage: The entry's stage id, or "".
+        groups: `[charts] calendar_groups`: group title to stage ids.
+
+    Returns:
+        The first group listing the stage, else `OTHER_LANE`.
+    """
+    return next((title for title, stages in groups.items() if stage in stages), OTHER_LANE)
+
+
+def other_items(inp: NewsletterInput, shown: set[str], groups: dict[str, tuple[str, ...]]) -> list[tuple[str, Item]]:
+    """Entries no section shows, grouped by stage, groups in `calendar_groups` order.
+
+    Args:
+        inp: Newsletter input.
+        shown: Keys already on the calendar.
+        groups: `[charts] calendar_groups`.
+
+    Returns:
+        (lane, item) pairs.
+    """
+    order = [*groups, OTHER_LANE]
+    pairs = [
+        (other_lane(e.stage, groups), Item(e, entry_status(e, inp.comparison), url=inp.profile_url(e.key)))
+        for e in inp.edition.entries
+        if e.key not in shown
+    ]
+    return sorted(pairs, key=lambda pair: order.index(pair[0]))
+
+
+def make_row(lane: str, item: Item, span: tuple[str, str, str], what: str) -> dict:
+    """One calendar row, as `calendar_chart` takes it.
+
+    Args:
+        lane: The row group's title.
+        item: The item.
+        span: (start, end, when), from `item_span` or an event.
+        what: What the date marks, such as "Opened" or "Proposed"; "" when
+            the group title already says (job fairs and events).
+
+    Returns:
+        The row. Its "when" reads like "Opened: September 14, 2026"; the
+        town goes in the row's label (see `label_rows`).
+    """
+    start, end, when = span
+    e = item.entry
+    status = item.status if item.status in ("new", "updated") else ""
+    name, place = display_name(e.company), where(e)
+    dated = f"{what}: {when}" if what else when
+    return {
+        "key": e.key, "lane": lane, "name": name, "place": place, "start": start, "end": end,
+        "exact": start == end, "what": what, "date": when, "dated": dated,
+        "when": dated, "status": status, "href": item.url,
+        "description": describe(name, place, dated, status),
+    }  # fmt: skip
+
+
+def describe(name: str, place: str, dated: str, status: str) -> str:
+    """A calendar item as one sentence, for the tooltip and the text version.
+
+    Args:
+        name: The business's name.
+        place: Its town, or "".
+        dated: What the date marks and the date, such as "Opened: October 2026".
+        status: "new", "updated", "moved, was summer 2026", or "".
+
+    Returns:
+        The sentence, such as "Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026.".
+    """
+    return f"{name}{f' ({place})' if place else ''}, {dated}" + (f", {status}." if status else ".")
+
+
+def with_move(row: dict, entry: Entry, old: Entry | None, before: str) -> dict:
+    """A row with its date's position in the previous report, when that date moved.
+
+    The row's status becomes "moved, was summer 2026", and it gains the
+    old span ("was_start", "was_end", "was_exact") for the gray outline,
+    and "was_report", the previous report's date in words, for the key.
+    Rows dated by something other than the promised date (a job fair)
+    are left as they are.
+
+    Args:
+        row: A row from `make_row`.
+        entry: Its entry in this report.
+        old: The same business in the previous report, or None.
+        before: The previous report's date, ISO.
+
+    Returns:
+        The row, changed or not.
+    """
+    if old is None or not date_moved(old, entry) or entry.expected_date != row["end"]:
+        return row
+    was_date, was = previous_promise(old, entry)
+    status = f"moved, was {was}"
+    start = span_start(was, was_date, before)
+    return {
+        **row, "status": status, "description": describe(row["name"], row["place"], row["dated"], status),
+        "ghost": True, "was_start": start, "was_end": was_date, "was_exact": start == was_date,
+        "was_report": long_date(before),
+    }  # fmt: skip
+
+
+def label_rows(rows: list[dict]) -> list[dict]:
+    """Give each row its label: the name, cut to fit, then the town in parentheses.
+
+    The town is what tells two businesses of the same name apart, so the
+    label is unique on the calendar.
+
+    Args:
+        rows: Rows from `make_row`.
+
+    Returns:
+        The same rows, each with a "label" such as "Aquarium (Syracuse)".
+    """
+    for r in rows:
+        name = r["name"] if len(r["name"]) <= NAME_CHARS else r["name"][: NAME_CHARS - 3].rstrip(" ,") + "..."
+        r["label"] = f"{name} ({r['place']})" if r["place"] else name
+    return rows
+
+
+def dated_rows(pairs: list[tuple[str, Item, tuple[str, str, str], str]]) -> list[dict]:
+    """Rows for the items that have a date, each business once, sorted by date within its group.
+
+    Args:
+        pairs: (lane, item, span, what) for every candidate item, lanes in display order.
+
+    Returns:
+        Labeled rows.
+    """
+    seen: set[str] = set()
+    rows = []
+    for lane, item, span, what in pairs:
+        if span[1] and item.entry.key not in seen:
+            seen.add(item.entry.key)
+            rows.append(make_row(lane, item, span, what))
+    lanes = list(dict.fromkeys(r["lane"] for r in rows))
+    rows.sort(key=lambda r: (lanes.index(r["lane"]), r["end"]))
+    return label_rows(rows)
+
+
+def all_pairs(inp: NewsletterInput, settings: Settings, updates: Updates, complete: bool) -> list[tuple]:
+    """Every candidate for the calendar: events, then each section's items, then (if complete) the rest.
+
+    Args:
+        inp: Newsletter input.
+        settings: Settings whose limits decide which section items count.
+        updates: Field-level changes.
+        complete: Add every other entry, grouped by `[charts] calendar_groups`.
+
+    Returns:
+        (lane, item, span, what) tuples; "what" is the item's stage in
+        words, or "" for events.
+    """
+    as_of = inp.edition.edition_date
+    pairs = [(settings.events.title, item, span, "") for item, span in event_items(inp, settings)]
+    sections = section_items(inp, settings, updates)
+    if complete:
+        shown = {item.entry.key for _, item, _, _ in pairs} | {item.entry.key for _, item in sections}
+        sections += other_items(inp, shown, settings.charts.calendar_groups)
+    pairs += [(lane, item, span, date_marks(item.entry, span, as_of)) for lane, item, span in
+              ((lane, item, item_span(item, as_of)) for lane, item in sections)]  # fmt: skip
+    return pairs
+
+
+def date_marks(entry: Entry, span: tuple[str, str, str], as_of: str) -> str:
+    """What an item's date marks, in a word or two, such as "Opened" or "Proposed".
+
+    A date still ahead on an entry whose stage says it already happened
+    ("opened", but "spring 2027") is a promise about something else, such
+    as a second location, so it reads "Due" rather than "Opened". A future
+    date on a closing or layoff still says which ("Layoffs", "Closing").
+
+    Args:
+        entry: The entry.
+        span: (start, end, when), from `item_span`.
+        as_of: The report's date, ISO.
+
+    Returns:
+        The words, or "" when the entry has no stage.
+    """
+    if span[1] > as_of:
+        return future_mark(entry.stage)
+    return stage_label(entry.stage)
+
+
+def overlaps(row: dict, first: str, last: str) -> bool:
+    """Whether a row's dates fall at least partly within a window.
+
+    Args:
+        row: A row.
+        first: The window's first day, ISO.
+        last: Its last day, ISO.
+
+    Returns:
+        True if they overlap.
+    """
+    return row["start"] <= last and row["end"] >= first
+
+
+def clipped(row: dict, first: str, last: str) -> dict:
+    """A copy of a row with its bar cut to a window, for the static image.
+
+    Args:
+        row: A row.
+        first: The window's first day, ISO.
+        last: Its last day, ISO.
+
+    Returns:
+        The clipped copy; "when" still gives the full date in words. A
+        moved date's gray outline is cut the same way, or dropped when it
+        falls outside the window.
+    """
+    cut = {**row, "start": max(row["start"], first), "end": min(row["end"], last)}
+    if row.get("ghost"):
+        if row["was_start"] <= last and row["was_end"] >= first:
+            cut.update(was_start=max(row["was_start"], first), was_end=min(row["was_end"], last))
+        else:
+            cut["ghost"] = False  # the old date is outside the image; the label still says it moved
+    return cut
+
+
+def image_rows(rows: list[dict], first: str, last: str) -> list[dict]:
+    """The newsletter image's rows: every row that falls in the window, its bar cut to the window.
+
+    Args:
+        rows: The website's rows (every dated entry).
+        first: The window's first day, ISO.
+        last: Its last day, ISO.
+
+    Returns:
+        The rows in the window, clipped.
+    """
+    return [clipped(r, first, last) for r in rows if overlaps(r, first, last)]
+
+
+def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[dict]:
+    """The website's rows: every entry dated within the window or later, placed as the full report places it.
+
+    Rows that end before the window starts (`[charts] calendar_days_back`)
+    are left out: the calendar opens on the window, so they would show as
+    names with no mark beside them. Later rows stay, so dragging the
+    calendar forward reveals them.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings; the full report's (no limits) are used.
+        updates: Field-level changes.
+
+    Returns:
+        Rows, not clipped.
+    """
+    first, _ = window(inp, settings)
+    rows = dated_rows(all_pairs(inp, full_report_settings(settings), updates, True))
+    if inp.previous is not None:
+        current, before = inp.edition.by_key(), inp.previous.edition_date
+        rows = [with_move(r, current[r["key"]], updates.previous.get(r["key"]), before) for r in rows]
+    return label_rows([r for r in rows if r["end"] >= first])
+
+
+def later_line(row: dict) -> str:
+    """One later item as a list line: "- **Spring 2028:** [Name](link) (Town), planned (other projects), new.".
+
+    Args:
+        row: A row from `make_row`.
+
+    Returns:
+        A Markdown list line.
+    """
+    place = f" ({row['place']})" if row["place"] else ""
+    what = f"{row['what'].lower()} ({row['lane'].lower()})" if row["what"] else row["lane"].lower()
+    status = f", {row['status']}" if row["status"] else ""
+    return f"- **{row['date']}:** {linked(row['name'], row['href'])}{place}, {what}{status}."
+
+
+def later_notes(rows: list[dict], last: str) -> list[str]:
+    """Items that start after the window, as text to print under the chart.
+
+    Args:
+        rows: The website's rows (every dated entry).
+        last: The window's last day, ISO.
+
+    Returns:
+        Markdown lines: a lead-in, then one line per item, soonest first;
+        none when nothing is later.
+    """
+    later = sorted((r for r in rows if r["start"] > last), key=lambda r: r["start"])
+    if not later:
+        return []
+    return [f"**Later than {long_date(last)}:**", "", *(later_line(r) for r in later), ""]
+
+
+def calendar(
+    inp: NewsletterInput, settings: Settings, updates: Updates
+) -> tuple[alt.TopLevelMixin, ChartInfo, alt.TopLevelMixin | None] | None:
+    """The calendar for an edition: the website's interactive chart, its words, and the newsletter's image.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+        updates: Field-level changes.
+
+    Returns:
+        (site chart, words, image chart), or None when nothing is dated.
+        The image chart is None when nothing falls in the window; the
+        image is then drawn from the site chart.
+    """
+    first, last = window(inp, settings)
+    everything = site_rows(inp, settings, updates)
+    if not everything:
+        return None
+    period = f"{long_date(first)} to {long_date(last)}"
+    site = calendar_chart(everything, first, last, TITLE, f"From {period}", True)
+    site[1].notes = later_notes(everything, last)
+    shown = image_rows(everything, first, last)
+    image = calendar_chart(shown, first, last, TITLE, f"From {period}", False) if shown else None
+    return site[0], site[1], image[0] if image else None

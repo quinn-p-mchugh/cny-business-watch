@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CNY Employer Watch command line.
+"""CNY Business Watch command line.
 
 Usage:
     python pipeline.py fetch   # download DOL's current PDF; archive it if new
@@ -29,32 +29,33 @@ import sys
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from cew.archive import archive_pdf, archived_pdfs
-from cew.charts import VENDOR_DIR, ChartContext, site_markdown, write_charts
-from cew.checks import edition_problems
-from cew.compare import compare_editions
-from cew.fetch import download_current
-from cew.history import build_history, write_history_csv
-from cew.knowledge import profile_slugs, track_companies, write_knowledge
-from cew.models import Edition
-from cew.newsletter.config import Settings, load_settings
-from cew.newsletter.digest import find_updates
-from cew.newsletter.render import (
+from cbw.archive import archive_pdf, archived_pdfs
+from cbw.charts import VENDOR_DIR, ChartContext, site_markdown, write_charts
+from cbw.checks import edition_problems, review_notes
+from cbw.compare import compare_editions
+from cbw.fetch import download_current
+from cbw.history import build_history, write_history_csv
+from cbw.knowledge import profile_slugs, track_companies, write_knowledge
+from cbw.models import Edition
+from cbw.newsletter.config import Settings, load_settings
+from cbw.newsletter.digest import find_updates
+from cbw.newsletter.render import (
     NewsletterInput,
     chart_gallery,
     chosen_charts,
+    heading_id,
     render_newsletter,
     render_report,
     write_newsletter,
 )
-from cew.newsletter.timeline import calendar
-from cew.parse import NotTheReportError, parse_pdf
-from cew.report import maintainer_notes
-from cew.site import SiteInfo, footer_html, write_layout, write_site
-from cew.stats import one_line_summary
-from cew.table import table_link, write_table
+from cbw.newsletter.timeline import calendar
+from cbw.parse import NotTheReportError, parse_pdf
+from cbw.report import maintainer_notes
+from cbw.site import Home, SiteInfo, footer_html, write_home, write_layout, write_site
+from cbw.stats import one_line_summary
+from cbw.table import write_companies_table, write_table
 
-DEFAULT_REPO = "quinn-p-mchugh/cny-employer-watch"
+DEFAULT_REPO = "quinn-p-mchugh/cny-business-watch"
 """Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
 
 
@@ -357,7 +358,8 @@ def build_edition(
     ed = editions[index]
     inp = edition_input(paths, site, settings, editions, index, slugs)
     footer = footer_html(settings.pitch.site)
-    write_table(paths.root / "docs", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer)
+    since = inp.previous.edition_date if inp.previous else ""
+    write_table(paths.root / "docs", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer, since)
     c = inp.comparison
     counts = (None, None, None) if c.baseline else (len(c.added), len(c.removed), len(c.updated))
     maintainers = paths.root / "docs" / "maintainers"
@@ -367,9 +369,32 @@ def build_edition(
         chart.name for chart in chosen_charts(inp, settings)
     }  # in the report already, where the newsletter has them
     more_charts = [chart for chart in inp.charts if chart.name not in shown]
-    notes = f"\n[Notes for maintainers](../maintainers/{ed.edition_id}.html)\n"
-    extra = table_link(ed.edition_id) + site_markdown(more_charts, ed.edition_id) + notes
+    notes = f"\n*For maintainers: [parser checks for this report](../maintainers/{ed.edition_id}.html).*\n"
+    extra = site_markdown(more_charts, ed.edition_id) + notes  # the footer already links the table
     return render_report(inp, settings), one_line_summary(ed, *counts), extra
+
+
+def home_info(settings: Settings, site: SiteInfo, editions: list[Edition]) -> Home:
+    """What the home page says about the businesses and the latest report.
+
+    Counts come from `track_companies` and the newsletter's input, as
+    everywhere else, so the home page and the report never disagree.
+
+    Args:
+        settings: Newsletter settings, for section headings.
+        site: Site locations.
+        editions: Publishable editions, oldest first.
+
+    Returns:
+        The home page's summary.
+    """
+    inp = newsletter_input(site, editions, len(editions) - 1, [], {})
+    titles = [a.title for a in settings.audiences] + [g.title for a in settings.audiences for g in a.groups]
+    return Home(
+        tracked=len(track_companies(editions)),
+        listed=len(inp.tracks),
+        anchors=tuple((t, heading_id(t)) for t in titles),
+    )
 
 
 def cmd_build(paths: Paths, site: SiteInfo) -> None:
@@ -387,13 +412,17 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         return
     write_history_csv(build_history(editions), paths.root / "docs" / "data" / "entries.csv")
     settings = load_settings(paths.root / "newsletter.toml")
-    slugs = profile_slugs(write_knowledge(paths.root, site, editions))
+    site = replace(site, subscribe_url=settings.subscribe_url)
+    tracks = write_knowledge(paths.root, site, editions)
+    write_companies_table(paths.root / "docs", tracks, editions[-1].edition_id, footer_html(settings.pitch.site))
+    slugs = profile_slugs(tracks)
     reports, summaries, extras = {}, {}, {}
     for i, ed in enumerate(editions):
         reports[ed.edition_id], summaries[ed.edition_id], extras[ed.edition_id] = build_edition(
             paths, site, settings, editions, i, slugs
         )
     write_site(paths.root, site, editions, reports, summaries, extras)
+    write_home(paths.root / "docs", site, editions, home_info(settings, site, editions))
     write_layout(paths.root / "docs", settings.pitch.site)
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
 
@@ -421,6 +450,7 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
     slugs = profile_slugs(track_companies(editions))
     inp = edition_input(paths, site, settings, editions, index, slugs)
     text, notes = render_newsletter(inp, settings)
+    notes += review_notes(inp.edition, text)
     out = paths.newsletter / f"{target}.md"
     write_newsletter(out, text)
     gallery = chart_gallery(inp, settings)
@@ -442,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
     Returns:
         A process exit code.
     """
-    parser = argparse.ArgumentParser(description="CNY Employer Watch pipeline.")
+    parser = argparse.ArgumentParser(description="CNY Business Watch pipeline.")
     parser.add_argument("command", choices=["fetch", "inbox", "build", "newsletter"])
     parser.add_argument("--edition", help="Edition id for `newsletter` (default: the latest).")
     args = parser.parse_args(argv)

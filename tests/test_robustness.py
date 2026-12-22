@@ -6,11 +6,11 @@ import pytest
 from conftest import ROOT, make_edition, make_entry
 
 import pipeline
-from cew import fetch
-from cew.checks import MIN_ENTRIES, edition_problems
-from cew.compare import compare_editions
-from cew.extract import find_company
-from cew.models import Section
+from cbw import fetch
+from cbw.checks import MIN_ENTRIES, edition_problems
+from cbw.compare import compare_editions
+from cbw.extract import find_company
+from cbw.models import Section
 
 
 def test_fetch_retries_server_errors_then_succeeds(monkeypatch):
@@ -60,6 +60,13 @@ def test_sanity_checks(nov2026):
     problems = edition_problems(tiny)
     assert any(f"at least {MIN_ENTRIES}" in p for p in problems)
     assert any("Layoffs" in p for p in problems)
+
+
+def test_a_figure_not_in_the_reports_words_holds_the_edition_back(nov2026):
+    """A garbled date must keep the whole edition off the site, not just get a review note."""
+    garbled = make_entry("ACME", "ACME will open in June 2027.", expected_when="June 5, 2027")
+    problems = edition_problems(make_edition("2026-12-01", [*nov2026.entries, garbled]))
+    assert problems == ["Acme: 'June 5, 2027' is not in the report's words."]
 
 
 @pytest.mark.parametrize(

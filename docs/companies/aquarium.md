@@ -4,20 +4,29 @@ title: "Aquarium"
 
 # Aquarium
 
-Listed in 3 reports since December 19, 2024. It is in the latest report.
+Listed in 4 reports since December 19, 2024. It is in the latest report.
+
+## At a glance
+
+- **Now:** Proposed, expected December 18, 2026.
+- **2026:** Proposed: $85 million, hundreds of construction jobs, expected December 18, 2026, reported December 2026.
+- **2026:** Proposed: $85 million, hundreds of construction jobs, expected fall 2026, reported November 2026.
+- **2024:** Proposed: $85 million, hundreds of construction jobs, expected summer 2026, reported December 2024.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-aquarium), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-aquarium), the latest.*
 
-Onondaga County Executive Ryan McMahon proposed building an $85 million **Aquarium** at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Work on the foundation began in May 2024 and the aquarium is slated to open in fall 2026. The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs. ZoOceanarium is the company that will run the aquarium for the county.
+> Onondaga County Executive Ryan McMahon proposed building an $85 million **Aquarium** at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Work on the foundation began in May 2024 and the aquarium is slated to open on December 18, 2026. The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs. ZoOceanarium is the company that will run the aquarium for the county.
 
 ## What changed
 
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-aquarium), where Aquarium had its previous entry.*
+*Compared with the [report of November 23, 2026](../editions/2026-11-23.html#entry-aquarium), where Aquarium had its previous entry.*
 
-- **In short:** Expected date moved from ~~summer 2026~~ to **fall 2026**.
-- **Exact wording** (crossed out: removed; bold: added): Onondaga County Executive Ryan McMahon ~~has~~ proposed building an $85 million Aquarium … was approved by the county legislature. ~~Preparation work on the land has started.~~ Work on the foundation began in May 2024 and the aquarium is slated to open in ~~summer~~ **fall** 2026. The 80,000-square-foot aquarium ~~would~~ **will** create hundreds of construction jobs and permanent jobs. **ZoOceanarium is the company that will run the aquarium for the county.**
+- **In short:** Expected date moved from ~~fall 2026~~ to **December 18, 2026**.
+- **Exact wording** (crossed out: removed; bold: added):
+
+  > Onondaga County Executive Ryan McMahon proposed ... the aquarium is slated to open ~~in fall~~ **on December 18,** 2026. The 80,000-square-foot aquarium will create ... run the aquarium for the county.
 
 ## Key facts
 
@@ -25,7 +34,7 @@ Onondaga County Executive Ryan McMahon proposed building an $85 million **Aquari
 - **Where:** Syracuse, Onondaga County
 - **Part of the report:** Openings and expansions
 - **Stage:** Proposed
-- **Expected:** fall 2026
+- **Expected:** December 18, 2026
 
 ## Figures in the latest entry
 
@@ -35,20 +44,30 @@ Onondaga County Executive Ryan McMahon proposed building an $85 million **Aquari
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-aquarium)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-aquarium)
 
-Listed under openings and expansions. Onondaga County Executive Ryan McMahon has proposed building an $85 million Aquarium at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Preparation work on the land has started. Work on the foundation began in May 2024 and the aquarium is slated to open in summer 2026. The 80,000-square-foot aquarium would create hundreds of construction jobs and permanent jobs.
+Listed under openings and expansions.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-aquarium)
+> Onondaga County Executive Ryan McMahon has proposed building an $85 million Aquarium at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Preparation work on the land has started. Work on the foundation began in May 2024 and the aquarium is slated to open in summer 2026. The 80,000-square-foot aquarium would create hundreds of construction jobs and permanent jobs.
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-aquarium)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-aquarium)
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-aquarium)
 
-What changed (removed words struck through, added words in bold): Onondaga County Executive Ryan McMahon ~~has~~ proposed building an $85 million Aquarium … was approved by the county legislature. ~~Preparation work on the land has started.~~ Work on the foundation began in May 2024 and the aquarium is slated to open in ~~summer~~ **fall** 2026. The 80,000-square-foot aquarium ~~would~~ **will** create hundreds of construction jobs and permanent jobs. **ZoOceanarium is the company that will run the aquarium for the county.**
+What changed (removed words struck through, added words in bold):
+
+> Onondaga County Executive Ryan McMahon ~~has~~ proposed building an $85 million Aquarium ... was approved by the county legislature. ~~Preparation work on the land has started.~~ Work on the foundation began in May 2024 and the aquarium is slated to open in ~~summer~~ **fall** 2026. The 80,000-square-foot aquarium ~~would~~ **will** create hundreds of construction jobs and permanent jobs. **ZoOceanarium is the company that will run the aquarium for the county.**
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-aquarium)
+
+What changed (removed words struck through, added words in bold):
+
+> Onondaga County Executive Ryan McMahon proposed ... the aquarium is slated to open ~~in fall~~ **on December 18,** 2026. The 80,000-square-foot aquarium will create ... run the aquarium for the county.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/aquarium.md)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
+- [All business profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/aquarium.md)

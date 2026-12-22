@@ -1,4 +1,4 @@
-# CNY Employer Watch
+# CNY Business Watch
 
 An open archive of NYS DOL's **Central New York Expansions, Contractions and Labor Disputes** report, a plain record of what changed between editions, and a ready-to-paste newsletter for each new edition. It covers who is opening, expanding, closing, and laying off in Cayuga, Cortland, Madison, Onondaga, and Oswego counties.
 
@@ -16,7 +16,7 @@ A GitHub Actions workflow runs twice each weekday afternoon:
 6. **Publish** a GitHub Pages site in `docs/`: a report per edition, charts, a searchable table, company profiles, a cumulative `entries.csv`, and an RSS feed, plus a knowledge graph in `data/`.
 7. **Draft the newsletter** for the newest edition in `newsletter/`, and open an issue containing it, so it arrives by email ready to paste into Substack. Older editions added later (a backfill) are archived and published on the site but get no draft.
 
-The facts and lists come only from DOL's own wording. A free AI model writes just the short summary paragraphs in the newsletter, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without those paragraphs.
+The facts and lists come only from DOL's own wording. AI-written summary paragraphs are off by default. When turned on, a free AI model writes just those short paragraphs, and the workflow throws out any paragraph that uses a number not in the report. Without an AI key, or if every model fails, the draft goes out without them.
 
 ## How it works
 
@@ -27,11 +27,11 @@ Two diagrams, from the outside in. [ARCHITECTURE.md](ARCHITECTURE.md) continues 
 ```mermaid
 flowchart LR
     accTitle: Level 1, system context
-    accDescr: NYS DOL publishes the report PDF. CNY Employer Watch, running on GitHub, archives and analyzes it, asks OpenRouter's free AI models for short paragraphs, and publishes a website and a newsletter draft. The maintainer gets the draft by email and posts it to Substack, which sends it to readers. Readers also use the website. Contributors change code and settings through GitHub.
+    accDescr: NYS DOL publishes the report PDF. CNY Business Watch, running on GitHub, archives and analyzes it, can ask OpenRouter's free AI models for short paragraphs (off by default), and publishes a website and a newsletter draft. The maintainer gets the draft by email and posts it to Substack, which sends it to readers. Readers also use the website. Contributors change code and settings through GitHub.
 
     dol["NYS Department of Labor<br/><i>publishes the report PDF<br/>on its website</i>"]:::external
-    system["<b>CNY Employer Watch</b><br/><i>archives every edition, finds what<br/>changed, publishes a site, and drafts<br/>the newsletter; runs on GitHub</i>"]:::system
-    ai["OpenRouter<br/><i>free AI models write<br/>short paragraphs only</i>"]:::external
+    system["<b>CNY Business Watch</b><br/><i>archives every edition, finds what<br/>changed, publishes a site, and drafts<br/>the newsletter; runs on GitHub</i>"]:::system
+    ai["OpenRouter<br/><i>optional, off by default:<br/>free AI models write<br/>short paragraphs only</i>"]:::external
     you(["Maintainer<br/><i>reviews and sends<br/>each issue</i>"]):::person
     substack["Substack<br/><i>emails the newsletter</i>"]:::external
     readers(["Readers<br/><i>job seekers, recruiters, real estate,<br/>contractors, businesses, career centers</i>"]):::person
@@ -51,7 +51,7 @@ flowchart LR
     classDef person fill:#0e3d7e,stroke:#0b2a57,color:#ffffff
 ```
 
-In words: the system downloads DOL's PDF, works out what changed, and publishes two things. One is a **website** anyone can browse. The other is a **newsletter draft** it emails to you as a GitHub issue; you paste it into Substack, which sends it to subscribers. Free AI models only write short summary paragraphs, and any paragraph using a number or name not in the report is thrown out.
+In words: the system downloads DOL's PDF, works out what changed, and publishes two things. One is a **website** anyone can browse. The other is a **newsletter draft** it emails to you as a GitHub issue; you paste it into Substack, which sends it to subscribers. Free AI models can write short summary paragraphs (off by default), and any paragraph using a number or name not in the report is thrown out.
 
 ### Level 2: the moving parts
 
@@ -67,7 +67,7 @@ flowchart TB
             publish["<b>Publish site</b><br/>pages.yml<br/><i>after each watch run</i>"]:::container
             ci["<b>CI</b><br/>ci.yml<br/><i>tests every pull request</i>"]:::container
         end
-        cli["<b>pipeline.py</b><br/>Python command line:<br/>fetch, inbox, build, newsletter<br/><i>package: cew/</i>"]:::container
+        cli["<b>pipeline.py</b><br/>Python command line:<br/>fetch, inbox, build, newsletter<br/><i>package: cbw/</i>"]:::container
         subgraph repo["Repository files"]
             direction LR
             archive[("archive/<br/>DOL's PDFs")]:::store
@@ -106,20 +106,20 @@ In words:
 
 ## What the newsletter contains
 
-A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business starts with its name and town in bold, "**Carvana (Cicero)**", then what changed, the figures a reader acts on (pay, jobs, workers affected, dollars), and a date or next step. DOL's own first sentence is quoted directly under it, inside the same bullet.
+A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `newsletter.toml` changes it. Each business starts with its name and town in bold, "**Carvana (Cicero)**", then what changed, the figures a reader acts on (pay, jobs, workers affected, dollars), and a date or next step. DOL's own first sentence is quoted directly under it, inside the same bullet; when that is not the whole paragraph, the quote ends with a link to the business's page, "Read DOL's full entry on Carvana".
 
-1. **How this works:** a short note for new and returning readers on where the list comes from and what New, Updated, and Off the list mean (`[about]`).
+1. **How this works:** a short note for new and returning readers on where the list comes from, a list of what New, Updated, and Off the list mean, and that the newsletter is independent of the Department of Labor (`[about]`).
 2. **In 60 seconds:** how many businesses are new, updated, and off the list since the last report, then the top hiring, layoff, and project item and the biggest change, grouped under "🆕 New" and "🔄 Updated" like the sections, each with its figures and a sentence on what it is.
-3. **What happens when:** a calendar of every dated entry, with a today line. Rows are grouped like the sections (job fairs, hiring, layoffs, projects); entries no section shows are grouped by stage (`[charts.calendar_groups]`: openings, earlier layoffs and closings, other projects, contracts and sales). Each row says what its date marks ("Opened: September 14, 2026", "Proposed: Fall 2026"). Vague dates (a season, a month, "by the end of 2026") are bars; exact days are dots. It opens on a window, 90 days back to a year ahead (`[charts] calendar_days_back` and `calendar_days_ahead`). Each group has its own date axis; items that have passed are filled in a faded tint of their color, as calendars dim past events, and items still ahead in full color. On the website it fills the window and is interactive: drag the dates sideways or scroll to zoom to any date, and each name, bar, dot, and date label links to its company page (hover for the full sentence). A future date on a business whose stage already happened ("opened", but "spring 2027") reads "Due". The newsletter's image shows every entry in the window, and items later than the window are listed as text under it.
+3. **What happens when:** a calendar of every dated entry, with a today line. Rows are grouped like the sections (job fairs, hiring, layoffs, projects); entries no section shows are grouped by stage (`[charts.calendar_groups]`: openings, earlier layoffs and closings, other projects, contracts and sales). Each row says what its date marks ("Opened: September 14, 2026", "Proposed: Fall 2026"). Each row is labeled with the business's name in bold and its town in parentheses. Vague dates (a season, a month, a year, "by the end of 2026") are bars over every day they could mean; exact days are dots. A date that moved since the previous report keeps a gray dashed outline where it was, with an arrow to where it is now, and its label says so ("moved, was summer 2026"); the newsletter's image leaves the outline off when the old date is outside its window. It opens on a window, 90 days back to a year ahead (`[charts] calendar_days_back` and `calendar_days_ahead`). Each group has its own date axis; items that have passed are filled in a faded tint of their color, as calendars dim past events, and items still ahead in full color. Entries dated before the window are left out, so no row opens empty. On the website it fills the window and is interactive: drag the dates forward or scroll to zoom to later dates, and each name, bar, dot, and date label links to its company page (hover for the full sentence). A future date on a business whose stage already happened ("opened", but "spring 2027") reads "Due". The newsletter's image shows every entry in the window, and items later than the window are listed as text under it.
 4. **Hiring now:** employers the report says are hiring, recruiting, or holding a job fair within the last 90 days, pay first. Then **Jobs announced, hiring later**, with construction-only jobs marked as temporary.
 5. **Job fairs and other events:** upcoming job fairs, public hearings, and similar events, date first, with a link to the state's Central New York career fair directory.
 6. **Layoffs:** "Upcoming" and "Past" (90 days), with workers affected, WARN notice, reason, and date, and where laid-off workers can get help.
 7. **Projects and construction:** "Approved or under construction" and "Proposed or planned", with the project's cost and its next step, such as a planning board review.
-8. **Also changed since the last report:** what the sections above don't show. That covers updates that fit no section or were cut by its limits, the businesses that left the report (split into "never confirmed", last listed as not yet done, and the rest), and a count of wording-only edits.
+8. **Also changed since the last report:** what the sections above don't show. That covers updates that fit no section or were cut by its limits, the businesses that left the report (split into "never confirmed", last listed as not yet done, and the rest, each kind cut at `max_dropped` with a link to the full report), and a count of wording-only edits.
 9. **Coming up:** at most five dates in the next six months.
 10. A footer with links to the searchable table, the full report, and DOL's PDF, and a reader survey link when `[survey] url` is set.
 
-**How an update is found.** The report often rewords a paragraph without changing any fact. An item counts as updated only when its stage, promised date, new jobs, workers affected, pay, largest dollar figure, WARN notice, or report section changed (`cew/changes.py`, stored as `Comparison.updated` and `reworded` in `cew/compare.py`). Every count of updated businesses, in the newsletter, the full report, the charts, the table, and the RSS feed, comes from that one list, so they never disagree. The line then names the change, for example "Expected date moved from ~~November 2024~~ to **January 9, 2025**". The words "from" and "to" stay, so the line still reads right if the strikethrough is lost when pasted or read aloud. `redline = false` in `[changes]` turns the strikethrough off. Wording-only edits are counted and left to the full report, which quotes every paragraph with the changed words marked.
+**How an update is found.** The report often rewords a paragraph without changing any fact. An item counts as updated only when its stage, promised date, new jobs, workers affected, pay, largest dollar figure, WARN notice, or report section changed (`cbw/changes.py`, stored as `Comparison.updated` and `reworded` in `cbw/compare.py`). Every count of updated businesses, in the newsletter, the full report, the charts, the table, and the RSS feed, comes from that one list, so they never disagree. The line then names the change, for example "Expected date moved from ~~November 2024~~ to **January 9, 2025**". **Promised dates.** A paragraph often gives several dates ("construction should begin in March 2025 and be completed by November 2026"). The date shown is the next one still ahead of the report; if all have passed, the last one. A date counts as moved only when the old paragraph did not already promise it, and the old date shown is the one from the same sentence in the old paragraph ("Initial production will start in 2027" to "in 2030"). **Dollar figures.** A figure keeps the words the sentence's grammar ties to it ("$15,000 contract", "$820,000 in tax breaks", "an additional $10 an hour for working on Sundays"), so a grant or contract is not read as a project's cost. **Grounded or flagged.** Every figure and date shown is the report's own words; a test checks this on every archived edition. When a paragraph gives several dates or dollar figures, the draft issue's notes list which one was shown, for you to confirm. The words "from" and "to" stay, so the line still reads right if the strikethrough is lost when pasted or read aloud. `redline = false` in `[changes]` turns the strikethrough off. Wording-only edits are counted and left to the full report, which quotes every paragraph with the changed words marked.
 
 **Changes first.** In each subsection, new and updated businesses get a full line each, grouped under "🆕 New" and "🔄 Updated". Businesses with no change share one "Still listed, no change" line of names and towns. Limits are set per status, not per section: `max_new` (10), `max_updated` (5), and `max_listed` (8) in `[newsletter]`, which a section or subsection can override. A business that just opened or finished stays in the section it was in last time, as an update ("Now open"), rather than dropping out because "opened" is not a stage the section lists. `style` in `[status_marks]` shows the statuses as bold labels (`"labels"`, the default) or as parent bullets with the businesses nested under them (`"bullets"`). A first report, with nothing to compare, lists every business in full.
 
@@ -129,7 +129,7 @@ A scannable guide built around what changed since the last report, in this order
 
 **Gaps in the archive.** When the previous archived report is more than 45 days older (`gap_days`), the counts say reports in between are missing, since the changes then add up several reports.
 
-AI paragraphs are off by default (`words = 0` in each section). `[layout] order` in `newsletter.toml` lists the parts and their order.
+AI paragraphs are off (`[llm] enabled = false`, and `words = 0` in each section). `[layout] order` in `newsletter.toml` lists the parts and their order.
 
 ## Who the newsletter is for
 
@@ -145,7 +145,7 @@ One newsletter, with a section for each group of readers. Each section's filters
 
 1. **Settings > Actions > General > Workflow permissions:** choose **Read and write permissions**.
 2. **Settings > Pages:** under "Build and deployment", set Source to **GitHub Actions**. Then **Actions > Publish site > Run workflow** once. The site appears at `https://<owner>.github.io/<repo>/` within a few minutes. (Not "Deploy from a branch": GitHub does not rebuild that kind of site when a workflow commits, so it would miss new editions. `.github/workflows/pages.yml` publishes after every watch run instead.)
-3. **AI summaries (optional, free):**
+3. **AI summaries (optional, free; off by default, turn on with `[llm] enabled = true` and `words` above 0):**
    1. Make an account at [openrouter.ai](https://openrouter.ai) and create an API key. No payment is needed for free models.
    2. In this repo, go to **Settings > Secrets and variables > Actions > New repository secret**. Name it `OPENROUTER_API_KEY` and paste the key.
 4. **Actions > Watch DOL report > Run workflow** to test the download from GitHub.
@@ -176,44 +176,39 @@ Each report also lists **Unclassified numbers**: figures the parser could not la
 
 ## Charts
 
-Every chart is made for every edition and shown on the site. The draft includes the ones named in `[charts] include` (by default just `lead`); the draft issue lists the rest under "More charts you can add", each with its image, alt text, and its numbers in words, ready to paste in.
+Every chart is made for every edition and shown on the site. The draft includes the ones named in `[charts] include` (by default just `calendar`); the draft issue lists the rest under "More charts you can add", each with its image, alt text, and its numbers in words, ready to paste in.
 
 | Name | Shows | Mainly for |
 |---|---|---|
-| `sectors` | Openings, closings, and stated jobs added and lost, by industry | Everyone |
-| `changes` | New, updated, and dropped entries by industry (second edition on) | Everyone |
-| `upcoming` | Openings and closings due in the next months, by employer | Job seekers, recruiters |
-| `layoffs` | Layoffs and closings, newest first, with workers affected and WARN notices | Recruiters, career centers |
-| `towns` | Openings and closings in the busiest towns | Real estate, business-to-business sellers |
-| `projects` | Projects not yet open, by promised date, with passed dates marked | Contractors, real estate |
-| `reasons` | Reasons given for layoffs and closings, by theme | Career centers, workforce boards |
+| `calendar` | Every dated entry on one timeline: job fairs, hiring, layoffs, and projects | Everyone |
 | `employers` | Employers adding and cutting the most jobs | Job seekers, recruiters |
-| `pipeline` | Projects by stage, proposed to opened | Real estate, contractors |
-| `counties` | Openings and closings by county | Site |
-| `trend` | Openings and closings per edition (third edition on) | Everyone |
 
-`lead` means `sectors` on a first edition and `changes` after that.
+Ten other charts were removed in December 2026 to keep the product small. Ideas for new charts are tracked as GitHub issues labeled `idea`.
 
-**Honest scales.** The report rarely names job types and often gives no jobs figure, so jobs charts say "as stated" and the scorecard notes that totals undercount. Projects above `megaproject_jobs` (Micron's 9,000) are left out of jobs bars and named in the subtitle, and entries whose latest year is older than `recent_years` (old news DOL still carries) do not count toward jobs.
+**Honest scales.** The report rarely names job types and often gives no jobs figure, so jobs charts say "as stated". Projects above `megaproject_jobs` (Micron's 9,000) are left out of jobs bars and named in the subtitle, and entries whose latest year is older than `recent_years` (old news DOL still carries) do not count toward jobs.
 
 **Accessibility.** Charts are made with [Altair](https://altair-viz.github.io/) (Vega-Lite) and saved in `docs/charts/<edition>/` as a PNG, an interactive page, and JSON:
 
-- Openings and closings sit in separate panels or rows with text labels, so color is never the only cue.
-- Every bar and point is labeled. The blue and orange pair was checked for colorblind readers.
+- Adding and cutting jobs sit in separate panels with text labels, so color is never the only cue.
+- Every bar and point is labeled. The blue and orange pair was checked for colorblind readers, and both have at least 3:1 contrast against white ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)).
 - Large text on a solid white background, readable on a phone and in dark-mode email.
-- Each mark has its own screen-reader label, and every chart's numbers are written out as text.
+- Each mark has its own screen-reader label, and every chart's numbers are written out as text. On the site they sit under each chart, collapsed behind "Show the numbers in this chart".
 
-Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `docs/charts/<edition>/` into the post, set its alt text to the line given, and paste its "In numbers" line as the caption.
+Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `docs/charts/<edition>/` into the post, and set its alt text to the line given.
 
-**Drill-down.** On the site, every bar and point is a link. A bar such as "Openings" in Manufacturing opens the employer table filtered to those entries; an employer's bar or point opens its company profile. Under each chart, "Show the employers behind each bar or point" lists the same links as plain text, for keyboard and screen-reader users (chart marks themselves cannot take keyboard focus). The chart library is saved once in `docs/charts/vendor/` and served from the site, so charts load no code from outside servers.
+**Drill-down.** On the site, every bar and point is a link to the employer's company profile, or to the table searched for its name when it has none. Under each chart, "Show the businesses behind each bar or point" lists the same links as plain text, for keyboard and screen-reader users (chart marks themselves cannot take keyboard focus). The chart library is saved once in `docs/charts/vendor/` and served from the site, so charts load no code from outside servers.
 
-**Timelines** show a dashed line for today. On the site that is the reader's own date, and "date passed" markers follow it; in a newsletter image it is the date the image was made, written on the line.
+**The calendar** marks a date that moved since the previous report with a gray dashed outline at the old date and an arrow to the new one, and says "moved, was summer 2026". It shows a dashed line for today. On the site that is the reader's own date; in a newsletter image it is the report's date.
 
-**Searchable table.** Each edition gets `docs/tables/<edition>.html`: every entry, searchable and filterable by type, industry, county, town, stage, reason given, "since last edition", and "pay stated", and sortable by employer, type, stage, industry, jobs, or date. Filters and sort order are kept in the link (for example `?category=Manufacturing&kind=Opening&sort=jobs-desc`), so a filtered view can be shared or bookmarked. Employer names link to their profiles. It works with a keyboard and screen reader and needs no outside scripts. The newsletter footer links to it.
+**Home page.** `docs/index.md` (`write_home` in `cbw/site.py`, filled by `home_info` in `pipeline.py`) is written in the maintainer's voice. It opens with what the site is (`HOME_HEADLINE`, `HOME_SUBHEAD`) and a short intro: what the Department of Labor's report is, what makes it hard to follow, and what this site does about it, with the number of businesses tracked and in the latest report, then a link to the latest report. "Find what you need" gives one line of links per task: looking for work, researching a business, tracking layoffs and closings, following the local economy, and using the data. Then how to get each new report (`subscribe_url`), "How it's made" (`HOME_HOW_MADE`: the source, the accuracy check, and how AI was and wasn't used), the maintainer's signed note (`HOME_ORIGIN`), "Acknowledgements" (`HOME_THANKS`: the state office that prepares the report), and every report.
 
-**Company profiles.** `docs/companies/<company>.html` shows each employer's details, figures, and history across editions; `docs/companies/` lists them all. When a business's entry changed in the last report that listed it, the page shows "Latest entry", DOL's full paragraph with an italic line saying which report it is from ("the latest", or that later reports no longer list it), then "What changed", compared with the report that listed it before: the facts that changed in plain words, then the paragraph word by word. Businesses no longer listed get the same, as their last update before they dropped off. The report date in each italic line, and each history heading, links to the business's own line in that report.
+**About page.** `docs/about.md` (`about_markdown` in `cbw/site.py`) explains where the information comes from, how a report becomes the site's pages, how it's checked, how AI was used, and how to report a mistake. The thresholds it quotes come from `cbw/checks.py`, so the page can't drift from the checks.
 
-**Report pages.** Each edition's page is the newsletter in full, built by the same code (`render_report` in `cew/newsletter/render.py` with `full_report_settings`), so the two cannot disagree. The differences: every entry is listed (no "And N more"; entries that fit no section go under "Everything else in this report"), each quote is the whole paragraph with words changed since the last report marked, unchanged businesses get full lines, and the page adds links to the previous and next reports, an "On this page" list, shortcuts into the filtered table, every chart, and a link to maintainers' notes (`docs/maintainers/<edition>.md`: numbers the parser could not label, and parser warnings). Each entry's line has an anchor (`#entry-<key>`) that company pages link to. AI paragraphs are never used in the full report.
+**Searchable table.** Each edition gets `docs/tables/<edition>.html`: every entry, searchable and filterable by type, industry, county, town, stage, reason given, "since the report of" the previous report's date, and "pay stated", and sortable by employer, type, stage, industry, jobs, or date. Filters and sort order are kept in the link (for example `?category=Manufacturing&kind=Opening&sort=jobs-desc`), so a filtered view can be shared or bookmarked. A filter in the link can name several values joined by `|` (`?stage=Proposed|Planned`), which matches any of them. Employer names link to their profiles. It works with a keyboard and screen reader and needs no outside scripts. The newsletter footer links to it. Both tables say that the industry is our best guess from the report's wording, since DOL gives none.
+
+**Business profiles.** `docs/companies/<company>.html` opens with "At a glance" (`glance` in `cbw/knowledge.py`): where the business stands now, with its next date while it is still ahead, then one line for each report where a fact changed, grouped by year, newest first. Each line gives the stage, the dollar figure, jobs, workers affected, and pay, and when: the date it happened when the report gives one, otherwise the date expected and the month it was reported. Changes come from `deltas` in `cbw/changes.py`, so wording-only edits are left out. Below that, each page shows the employer's details, figures, and history across editions; `docs/companies/` lists them all as a table built like the edition table, one row per business with its latest entry: the same filters (including industry, county, and town) plus "Latest report" (still listed or off the list), and two more sortable columns, First listed and Last listed. It leaves out what is happening, jobs, pay, and date, which are news from one report; each profile and report has them. Search still finds words from the entry. The plain list, `docs/companies/index.md`, stays on GitHub for `llms.txt` and is left out of the site. When a business's entry changed in the last report that listed it, the page shows "Latest entry", DOL's full paragraph in a quote block, as the newsletter quotes it, with an italic line saying which report it is from ("the latest", or that later reports no longer list it), then "What changed", compared with the report that listed it before: the facts that changed in plain words, then the paragraph word by word, also in a quote block. Each report in the history quotes the paragraph, or its changed words, the same way. Businesses no longer listed get the same, as their last update before they dropped off. The report date in each italic line, and each history heading, links to the business's own line in that report.
+
+**Report pages.** Each edition's page is the newsletter in full, built by the same code (`render_report` in `cbw/newsletter/render.py` with `full_report_settings`), so the two cannot disagree. The differences: every entry is listed (no "And N more"; entries that fit no section go under "Everything else in this report"), each quote is the whole paragraph with words changed since the last report marked, unchanged businesses get full lines, and the page adds links to the previous and next reports, an "On this page" list, links under each section heading to the table filtered for that section ("Search and sort these in a table:", set by `table_views` in `newsletter.toml`), every chart, and a link to maintainers' notes (`docs/maintainers/<edition>.md`: numbers the parser could not label, and parser warnings). Each entry's line has an anchor (`#entry-<key>`) that company pages link to. AI paragraphs are never used in the full report.
 
 ## Customizing
 
@@ -241,7 +236,7 @@ To make a section for a new audience, copy an `[[audience]]` block in `newslette
 ## Data for people and AI tools
 
 - `data/editions/<date>.json`: every entry with all extracted fields. See [docs/DATA.md](docs/DATA.md).
-- `docs/data/entries.csv`: one row per item ever listed, with its first and last edition. A company with two sites, such as two Starbucks, has two rows.
+- `docs/data/entries.csv`: one row per business ever listed, with its first and last edition. Rows are grouped the same way as the business profiles (`track_companies`), so the same name in a different town is a separate row, and the CSV, the profiles, and the home page count the same businesses.
 - `docs/companies/<company>.md`: one profile per company with its history across editions (a page on the site, plain Markdown on GitHub).
 - `data/graph.json`: companies, towns, counties, categories, unions, and editions as nodes and edges. NetworkX, Gephi, and Cytoscape can read this node-link layout.
 - `docs/llms.txt`: an index of these files for AI tools ([llms.txt convention](https://llmstxt.org)).
@@ -280,7 +275,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 ## Code layout
 
-Each module does one job, in pipeline order. [ARCHITECTURE.md](ARCHITECTURE.md) lists them all, with a component diagram and the data types they pass along. Shared types live in `cew/models.py`. Docstrings follow the Google style, and `ruff` enforces them.
+Each module does one job, in pipeline order. [ARCHITECTURE.md](ARCHITECTURE.md) lists them all, with a component diagram and the data types they pass along. Shared types live in `cbw/models.py`. Docstrings follow the Google style, and `ruff` enforces them.
 
 ## Limitations
 
@@ -292,5 +287,5 @@ Each module does one job, in pipeline order. [ARCHITECTURE.md](ARCHITECTURE.md) 
 ## Licenses
 
 - **Code:** GNU AGPL-3.0 (see `LICENSE`). If you run a modified version as a public service, you must share your changes.
-- **Reports, data, profiles, and newsletter drafts** in `data/`, `docs/`, and `newsletter/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "CNY Employer Watch" and NYS DOL.
+- **Reports, data, profiles, and newsletter drafts** in `data/`, `docs/`, and `newsletter/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "CNY Business Watch" and NYS DOL.
 - **The PDFs in `archive/`** are NYS Department of Labor's publications, kept here for reference. They are not covered by the licenses above.

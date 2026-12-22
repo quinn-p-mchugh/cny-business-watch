@@ -6,11 +6,16 @@ title: "Warby Parker"
 
 Listed in 2 reports since December 19, 2024. It is not in the latest report; it was last listed on January 22, 2025.
 
+## At a glance
+
+- **Now:** No longer on the state's list. Last listed in the report of January 22, 2025.
+- **2024:** Opening soon, reported December 2024.
+
 ## Latest entry
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-warby-parker). Later reports no longer list it.*
 
-**Warby Parker** will open a store in the Towne Center at Fayetteville (Onondaga County) in early 2025. The company manufactures and sells prescription eyewear and contact lenses.
+> **Warby Parker** will open a store in the Towne Center at Fayetteville (Onondaga County) in early 2025. The company manufactures and sells prescription eyewear and contact lenses.
 
 ## Key facts
 
@@ -21,16 +26,18 @@ Listed in 2 reports since December 19, 2024. It is not in the latest report; it 
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-warby-parker)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-warby-parker)
 
-Listed under openings and expansions. Warby Parker will open a store in the Towne Center at Fayetteville (Onondaga County) in early 2025. The company manufactures and sells prescription eyewear and contact lenses.
+Listed under openings and expansions.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-warby-parker)
+> Warby Parker will open a store in the Towne Center at Fayetteville (Onondaga County) in early 2025. The company manufactures and sells prescription eyewear and contact lenses.
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-warby-parker)
 
 No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the January 2025 report](../tables/2025-01-22.html)
-- [All company profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/warby-parker.md)
+- [Every business in the report of January 22, 2025](../tables/2025-01-22.html)
+- [All business profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/warby-parker.md)

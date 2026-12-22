@@ -4,13 +4,18 @@ title: "Spaghetti Warehouse"
 
 # Spaghetti Warehouse
 
-First listed on November 23, 2026. It is in the latest report.
+First listed on November 23, 2026. It is not in the latest report; it was last listed on November 23, 2026.
+
+## At a glance
+
+- **Now:** No longer on the state's list. Last listed in the report of November 23, 2026.
+- **2025:** Closed on December 31, 2025.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-spaghetti-warehouse), the latest.*
+*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-spaghetti-warehouse). Later reports no longer list it.*
 
-**Spaghetti Warehouse** restaurant at 689 N. Clinton Street in Syracuse (Onondaga County) closed on December 31, 2025, due to rising costs and economic challenges.
+> **Spaghetti Warehouse** restaurant at 689 N. Clinton Street in Syracuse (Onondaga County) closed on December 31, 2025, due to rising costs and economic challenges.
 
 ## Key facts
 
@@ -21,10 +26,10 @@ First listed on November 23, 2026. It is in the latest report.
 - **Stage:** Closed
 - **Reason given:** due to rising costs and economic challenges
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-spaghetti-warehouse).
+Listed only in [teport of November 23, 2026](../editions/2026-11-23.html#entry-spaghetti-warehouse).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/spaghetti-warehouse.md)
+- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [All business profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/spaghetti-warehouse.md)

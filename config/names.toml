@@ -19,8 +19,14 @@
 "ONSEMI" = "onsemi"
 "COUNTRYMAX" = "CountryMax"
 "CLINTON'S DITCH CO-OPERATIVE CO." = "Clinton's Ditch Co-op"
+"GAMESTOP" = "GameStop"
+"MCGRAW BOX BREWING" = "McGraw Box Brewing"
+"O'REILLY AUTO PARTS" = "O'Reilly Auto Parts"
+"SWEETFROG" = "sweetFrog"
+"WELLNOW URGENT CARE" = "WellNow Urgent Care"
+"HOME 2 SUITES BY HILTON" = "Home2 Suites by Hilton"
 
 # Acronyms that contain a vowel, so the rule above would otherwise
 # lower-case them.
 [acronyms]
-keep = ["JMA", "OCIDA", "CNY", "USA", "AI"]
+keep = ["JMA", "OCIDA", "CNY", "USA", "AI", "OHB"]

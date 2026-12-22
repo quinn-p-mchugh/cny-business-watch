@@ -5,15 +5,15 @@ from pathlib import Path
 import pytest
 from conftest import ROOT
 
-from cew.compare import compare_editions
-from cew.knowledge import track_companies
-from cew.newsletter import openrouter, render
-from cew.newsletter.config import ConfigError, load_settings
-from cew.newsletter.openrouter import Client, ModelError, choose_free_models
-from cew.newsletter.render import NewsletterInput, render_newsletter
-from cew.newsletter.writer import numbers_in, problems_with
-from cew.prose import entry_anchor
-from cew.site import SiteInfo
+from cbw.compare import compare_editions
+from cbw.knowledge import track_companies
+from cbw.newsletter import openrouter, render
+from cbw.newsletter.config import ConfigError, load_settings
+from cbw.newsletter.openrouter import Client, ModelError, choose_free_models
+from cbw.newsletter.render import NewsletterInput, render_newsletter
+from cbw.newsletter.writer import numbers_in, problems_with
+from cbw.prose import entry_anchor
+from cbw.site import SiteInfo
 
 SETTINGS = load_settings(ROOT / "newsletter.toml")
 BANNED = SETTINGS.banned_phrases
@@ -30,6 +30,10 @@ def test_bad_settings_are_rejected(tmp_path):
     text = (ROOT / "newsletter.toml").read_text().replace('"jobs_new", "role"', '"jobs_new", "nonsense"', 1)
     (tmp_path / "newsletter.toml").write_text(text)
     with pytest.raises(ConfigError, match="nonsense"):
+        load_settings(tmp_path / "newsletter.toml")
+    text = (ROOT / "newsletter.toml").read_text().replace('kind = "Closing", sort', 'kind = "Closing", colour', 1)
+    (tmp_path / "newsletter.toml").write_text(text)
+    with pytest.raises(ConfigError, match="colour"):
         load_settings(tmp_path / "newsletter.toml")
 
 
@@ -94,10 +98,11 @@ def newsletter_input(nov2026):
 def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    assert "From the state's report updated November 23, 2026." in text
-    assert "**How this works.**" in text and "**🔄 Updated** means a fact changed" in text
+    assert "This covers the state's report of November 23, 2026." in text
+    assert "**How this works.**" in text and "- **🔄 Updated**: a fact changed" in text
     assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc. (Clay)**: 9,000 direct jobs" in text
-    assert "- **Project:** **Anheuser-Busch (Baldwinsville)**: $13 million.\n\n  > Anheuser-Busch has" in text
+    project = "- **Project:** **Anheuser-Busch (Baldwinsville)**: $13 million investment."
+    assert project + "\n\n  > Anheuser-Busch has" in text
     assert "(🆕 New)" not in text  # a first report has nothing to compare
     assert (
         "- **Carvana (Cicero)**: $17 to $35 an hour; 200 full-time jobs.\n\n  > Online used-car retailer Carvana"
@@ -105,10 +110,19 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     )
     body = text.split("\n---\n")[0]
     assert "MICRON TECHNOLOGY" not in body and "updated 2026-11-23" not in body  # no shouting names or ISO dates
-    assert "—" not in text and " · " not in text.split("---")[0]
+    assert not {"—", "’", "…"} & set(text) and " · " not in text.split("---")[0]
     assert "AI model" not in text
-    assert any("OPENROUTER_API_KEY" in n for n in notes)
+    assert any("AI paragraphs are turned off" in n for n in notes)
     assert any("[survey] url" in n for n in notes)
+
+
+def test_draft_with_ai_on_but_no_key_says_why(nov2026, monkeypatch):
+    from dataclasses import replace
+
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    settings = replace(SETTINGS, llm=replace(SETTINGS.llm, enabled=True))
+    _, notes = render_newsletter(newsletter_input(nov2026), settings)
+    assert any("No OPENROUTER_API_KEY secret is set" in n for n in notes)
 
 
 def test_draft_lists_each_company_once(nov2026, monkeypatch):
@@ -215,10 +229,10 @@ def test_empty_reply_says_why(monkeypatch):
 def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkeypatch):
     from dataclasses import replace
 
-    from cew.charts import ChartContext, write_charts
-    from cew.newsletter.digest import find_updates
-    from cew.newsletter.render import chart_gallery
-    from cew.newsletter.timeline import calendar
+    from cbw.charts import ChartContext, write_charts
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.render import chart_gallery
+    from cbw.newsletter.timeline import calendar
 
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     inp = newsletter_input(nov2026)
@@ -229,17 +243,34 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     inp = replace(inp, charts=charts)
     text, _ = render_newsletter(inp, SETTINGS)
     assert "## What happens when: job fairs, hiring, layoffs, and projects" in text
-    assert "docs/charts/2026-11-23/calendar.png" in text and "layoffs.png" not in text
+    assert "docs/charts/2026-11-23/calendar.png" in text and "employers.png" not in text
     assert "The same items are listed in the sections below.](" in text  # short alt text
     assert text.index("## In 60 seconds") < text.index("## What happens when") < text.index("## Hiring now")
     gallery = chart_gallery(inp, SETTINGS)
-    assert "Name: `layoffs`" in gallery and "`calendar`" not in gallery
+    assert "Name: `employers`" in gallery and "`calendar`" not in gallery
     assert gallery.count("Alt text: ") == len(charts) - 1
 
 
+def test_calendar_image_pins_today_to_the_edition_date(nov2026):
+    """The PNG draws "today" on the report's date, so rebuilding later does not change it."""
+    import json
+
+    import vl_convert as vlc
+
+    from cbw.charts import fixed_today
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import calendar
+
+    inp = newsletter_input(nov2026)
+    _, _, image = calendar(inp, SETTINGS, find_updates(inp, True))
+    pinned = json.dumps(fixed_today(image.to_dict(), "2026-11-23"))
+    assert "now()" not in pinned and "datetime(2026, 10, 23)" in pinned
+    assert vlc.vegalite_to_svg(json.loads(pinned)).startswith("<svg")
+
+
 def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
-    from cew.newsletter.digest import find_updates
-    from cew.newsletter.timeline import image_rows, later_notes, site_rows, window
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import image_rows, later_notes, site_rows, window
 
     inp = newsletter_input(nov2026)
     rows = site_rows(inp, SETTINGS, find_updates(inp, True))
@@ -248,18 +279,20 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     keys = {r["description"] for r in rows}
     assert len(keys) == len(rows) and len({r["label"] for r in rows}) == len(rows)  # each business once
     lanes = {r["lane"] for r in rows}
-    assert {"Openings and expansions", "Earlier layoffs and closings"} <= lanes  # entries no section shows
-    seven = next(r for r in rows if r["label"] == "7 Brew")
-    assert (seven["lane"], seven["when"]) == ("Openings and expansions", "Opened: September 14, 2026 · Oswego")
-    assert min(r["start"] for r in rows) < first  # the website keeps dates outside the window
-    assert min(r["end"] for r in rows) >= "2025"  # but not old news: recent_years = 1
+    assert "Openings and expansions" in lanes  # entries no section shows
+    seven = next(r for r in rows if r["label"] == "7 Brew (Oswego)")  # the town goes with the name
+    assert (seven["lane"], seven["when"]) == ("Openings and expansions", "Opened: September 14, 2026")
+    assert min(r["end"] for r in rows) >= first  # rows ending before the window would show no mark
+    assert max(r["end"] for r in rows) > last  # later dates stay, for dragging forward
     shown = image_rows(rows, first, last)
     assert shown and all(first <= r["start"] <= r["end"] <= last for r in shown)
-    aquarium = next(r for r in shown if r["label"] == "Aquarium")
+    aquarium = next(r for r in shown if r["label"] == "Aquarium (Syracuse)")
     assert (aquarium["start"], aquarium["end"], aquarium["exact"]) == ("2026-09-22", "2026-12-20", False)
-    joes = next(r for r in shown if r["label"] == "Trader Joe’s")  # "by the end of 2026": a deadline, not a day
+    joes = next(
+        r for r in shown if r["label"] == "Trader Joe's (Camillus)"
+    )  # "by the end of 2026": a deadline, not a day
     assert (joes["start"], joes["end"], joes["exact"]) == ("2026-11-23", "2026-12-31", False)
-    assert next(r for r in shown if r["label"] == "FedEx")["exact"]
+    assert next(r for r in shown if r["label"] == "FedEx (North Syracuse)")["exact"]
     later = {**rows[0], "start": "2028-03-20", "end": "2028-06-20", "date": "Spring 2028", "what": "Planned",
              "lane": "Other projects", "place": "Clay", "status": ""}  # fmt: skip
     assert later_notes([*rows, later], last)[-2].startswith("- **Spring 2028:** ")
@@ -272,7 +305,8 @@ def test_hiring_now_comes_before_jobs_announced_and_skips_old_news(nov2026, monk
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     seekers = text[text.index("## Hiring now") : text.index("## Layoffs")]
     now = seekers[: seekers.index("### Jobs announced, hiring later")]
-    assert "**Trader Joe’s (Camillus)**: $18 to $21 an hour, plus an additional $10 an hour." in now
+    pay = "$18 to $21 an hour, plus an additional $10 an hour for working on Sundays."
+    assert f"**Trader Joe's (Camillus)**: {pay}" in now
     assert "**Micron Technology Inc. (Clay)**" in now  # its October 2026 job fair is recent
     assert "**Carvana**" not in now and "Interstate 81" not in now  # no hiring yet; a 2024 job fair
     assert "330 temporary construction jobs" in seekers
@@ -289,28 +323,34 @@ def test_building_section_skips_contracts_and_sales(nov2026, monkeypatch):
 
 
 def test_readable_names_and_dates():
-    from cew.prose import display_name, long_date
+    from cbw.prose import display_name, long_date
 
     names = ("TRADER JOE’S", "SRC, INC.", "NEW YORK BUS SALES", "THE CASTLE", "JMA WIRELESS")
-    expected = ["Trader Joe’s", "SRC, Inc.", "New York Bus Sales", "The Castle", "JMA Wireless"]
+    expected = ["Trader Joe's", "SRC, Inc.", "New York Bus Sales", "The Castle", "JMA Wireless"]
     assert [display_name(n) for n in names] == expected
     assert long_date("2026-11-23") == "November 23, 2026"
 
 
 def test_figures_read_right(nov2026, monkeypatch):
+    from dataclasses import replace
+
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     building = text[text.index("## Projects and construction") : text.index("## Coming up")]
-    assert "**Fairfield Inn & Suites (Clay)**: $24.1 million." in building  # the project, not its tax break
-    coming = text[text.index("## Coming up") : text.index("\n---\n")]
-    assert "Spring 2027: **Gradiant Corp. (Syracuse)**, opened." in coming  # due within six months of its start
-    assert "- And " in coming and "more in [the full report](report)." in coming
+    assert "**Fairfield Inn & Suites (Clay)**: $24.1 million project." in building  # the project, not its tax break
+    longer = replace(SETTINGS, promises=replace(SETTINGS.promises, max_upcoming=10))
+    full_list, _ = render_newsletter(newsletter_input(nov2026), longer)
+    coming = full_list[full_list.index("## Coming up") : full_list.index("\n---\n")]
+    # Opened already; spring 2027 is when it reaches 75 employees, so the date reads "due", not "opened".
+    assert "Spring 2027: **Gradiant Corp. (Syracuse)**, due." in coming
+    short = text[text.index("## Coming up") : text.index("\n---\n")]
+    assert "- And " in short and "more in [the full report](report)." in short
 
 
 def test_line_keeps_possessive_in_the_reports_sentence():
-    from cew.models import Entry, Section
-    from cew.newsletter.digest import line
-    from cew.newsletter.select import Item
+    from cbw.models import Entry, Section
+    from cbw.newsletter.digest import line
+    from cbw.newsletter.select import Item
 
     entry = Entry(
         "LOCKHEED MARTIN", "LOCKHEED MARTIN", Section.EXPANSIONS,
@@ -322,16 +362,47 @@ def test_line_keeps_possessive_in_the_reports_sentence():
     )
 
 
+def test_shortened_quote_links_to_the_full_entry():
+    from cbw.models import Entry, Section
+    from cbw.newsletter.config import StatusMarks
+    from cbw.newsletter.digest import BRIEF_SENTENCE_CHARS, LineStyle, brief_bullet, line
+    from cbw.newsletter.select import Item
+
+    first = "Acme has announced a $13 million investment in its Salina plant " + "to make more widgets " * 10 + "."
+    entry = Entry("ACME", "ACME", Section.EXPANSIONS, first + " It will train workers.", town="Salina")
+    link = " [Read the full entry on Acme](acme.html)"
+    item = Item(entry, "new", url="acme.html")
+    assert line(item, (), "2026-11-23").endswith("..." + link)  # cut: the link follows the "..."
+    brief = brief_bullet("Project", item, (), StatusMarks())
+    assert brief.endswith("..." + link) and len(brief.split("\n  > ")[1]) < BRIEF_SENTENCE_CHARS + len(link) + 1
+    whole = Entry("ACME", "ACME", Section.EXPANSIONS, "Acme will train workers.", town="Salina")
+    assert line(Item(whole, "new", url="acme.html"), (), "2026-11-23").endswith("> Acme will train workers.")
+    assert "Read DOL" not in line(Item(entry, "new"), (), "2026-11-23")  # no page, no link
+    assert "Read DOL" not in LineStyle("2026-11-23", full=True).line(item, ())  # the full report quotes it all
+
+
 def test_pay_premium_is_added_not_offered_instead():
     from conftest import make_entry
 
-    from cew.facts import extract_facts
-    from cew.prose import pay_phrase
+    from cbw.facts import extract_facts
+    from cbw.prose import pay_phrase
 
     text = "Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays."
     entry = make_entry("TJ", text)
     entry.facts = extract_facts(text, entry.section, "")
-    assert pay_phrase(entry) == "pay of $18 to $21 an hour, plus an additional $10 an hour"
+    assert pay_phrase(entry) == "pay of $18 to $21 an hour, plus an additional $10 an hour for working on Sundays"
+
+
+def test_pay_premium_without_a_condition_stays_as_printed():
+    from conftest import make_entry
+
+    from cbw.facts import extract_facts
+    from cbw.prose import pay_phrase
+
+    text = "Workers earn $20 an hour, with an additional $2 an hour."
+    entry = make_entry("SHOP", text)
+    entry.facts = extract_facts(text, entry.section, "")
+    assert pay_phrase(entry) == "pay of $20 an hour, plus an additional $2 an hour"
 
 
 def test_layoffs_split_into_upcoming_and_recent_past(nov2026, monkeypatch):
@@ -350,7 +421,7 @@ def test_layoffs_split_into_upcoming_and_recent_past(nov2026, monkeypatch):
 def test_undated_event_sentence_joins_the_one_before():
     from conftest import make_entry
 
-    from cew.newsletter.sections import find_events
+    from cbw.newsletter.sections import find_events
 
     entry = make_entry("X", "X held a job fair on June 5, 2026. The job fair was held at the CNY Works Career Center.")
     (event,) = find_events([entry], ("job fair",))
@@ -360,9 +431,9 @@ def test_undated_event_sentence_joins_the_one_before():
 def test_what_changed_names_the_change_and_skips_wording_only():
     from conftest import make_entry
 
-    from cew.models import Edition
-    from cew.newsletter.config import full_report_settings
-    from cew.newsletter.digest import changes_section, find_updates
+    from cbw.models import Edition
+    from cbw.newsletter.config import full_report_settings
+    from cbw.newsletter.digest import changes_section, find_updates
 
     def edition(day, entries):
         return Edition(day, day, "x", 1, entries)
@@ -403,6 +474,28 @@ def test_what_changed_names_the_change_and_skips_wording_only():
     assert f"- **[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**." in full
 
 
+def test_old_news_names_are_cut_at_max_dropped():
+    from dataclasses import replace
+
+    from conftest import make_entry
+
+    from cbw.models import Edition
+    from cbw.newsletter.config import full_report_settings
+    from cbw.newsletter.digest import changes_section, find_updates
+
+    old = Edition("2024-12-19", "2024-12-19", "x", 1, [
+        make_entry(name, f"{name} closed its store.", stage="closed") for name in ("ALPHA", "BETA", "GAMMA")
+    ])  # fmt: skip
+    new = Edition("2025-01-22", "2025-01-22", "x", 1, [])
+    inp = NewsletterInput(new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf")
+    updates = find_updates(inp, redline=True)
+    settings = replace(SETTINGS, changes=replace(SETTINGS.changes, max_dropped=2))
+    text = "\n".join(changes_section(inp, settings, updates, set()))
+    assert "**Happened, or old news:** Alpha, Beta, and 1 more in [the full report](report)." in text
+    full = "\n".join(changes_section(inp, full_report_settings(settings), updates, set()))
+    assert "Gamma" in full  # the full report lists every one
+
+
 @pytest.mark.parametrize(
     ("style", "expected"),
     [
@@ -425,9 +518,9 @@ def test_what_changed_names_the_change_and_skips_wording_only():
 def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
     from conftest import make_entry
 
-    from cew.newsletter.config import StatusMarks
-    from cew.newsletter.digest import LineStyle, Updates, status_lines
-    from cew.newsletter.select import Item
+    from cbw.newsletter.config import StatusMarks
+    from cbw.newsletter.digest import LineStyle, Updates, status_lines
+    from cbw.newsletter.select import Item
 
     items = [
         Item(make_entry("C", "C is open.", town="Salina"), "listed"),
@@ -447,8 +540,8 @@ def test_limits_apply_per_status_and_finished_projects_stay_in_their_section():
 
     from conftest import make_entry
 
-    from cew.newsletter.digest import Updates, blocks
-    from cew.newsletter.select import Item
+    from cbw.newsletter.digest import Updates, blocks
+    from cbw.newsletter.select import Item
 
     audience = replace(SETTINGS.audiences[2], max_new=1, max_updated=1, max_listed=1)
     items = [
@@ -477,7 +570,7 @@ def test_pitch_at_top_and_end(nov2026, monkeypatch):
 
 
 def test_site_footer_on_every_page(tmp_path):
-    from cew.site import write_layout
+    from cbw.site import write_layout
 
     write_layout(tmp_path, "Made by Q & co. [Book a time](https://cal.com/quinnm).")
     assert "{% include pitch.html %}" in (tmp_path / "_layouts" / "default.html").read_text()
@@ -488,8 +581,8 @@ def test_site_footer_on_every_page(tmp_path):
 
 
 def test_brief_groups_its_bullets_by_status():
-    from cew.newsletter.config import StatusMarks
-    from cew.newsletter.digest import _by_status
+    from cbw.newsletter.config import StatusMarks
+    from cbw.newsletter.digest import _by_status
 
     picks = [("new", "- **Hiring:** A"), ("updated", "- **Biggest change:** B"), ("new", "- **Layoff:** C")]
     assert _by_status(picks, StatusMarks()) == [
@@ -506,7 +599,7 @@ def test_brief_groups_its_bullets_by_status():
 def test_successor_matches_whole_names_only():
     from conftest import make_edition, make_entry
 
-    from cew.newsletter.digest import _successor
+    from cbw.newsletter.digest import _successor
 
     new = make_edition("2026-12-17", [make_entry("CAFE", "CAFE serves drinkable yogurt."),
                                       make_entry("ONSEMI", "ONSEMI bought the former INKA plant.")])  # fmt: skip
@@ -522,8 +615,8 @@ def test_cut_updates_are_not_counted_when_also_changed_lists_them():
 
     from conftest import make_entry
 
-    from cew.newsletter.digest import _limited
-    from cew.newsletter.select import Item
+    from cbw.newsletter.digest import _limited
+    from cbw.newsletter.select import Item
 
     items = [Item(make_entry(f"U{n}", "x"), "updated") for n in range(3)] + [Item(make_entry("N", "x"), "new")]
     caps = {"new": 0, "updated": 1, "listed": 1}
@@ -532,11 +625,12 @@ def test_cut_updates_are_not_counted_when_also_changed_lists_them():
     assert _limited(items, caps, no_changes)[1] == 3
 
 
-def test_report_order_contents_and_browse_links(nov2026, monkeypatch):
+def test_report_order_contents_and_table_views(nov2026, monkeypatch):
     from dataclasses import replace
 
-    from cew.newsletter.config import full_report_settings
-    from cew.newsletter.render import browse_links, render_report, report_order, with_contents
+    from cbw.newsletter.config import full_report_settings
+    from cbw.newsletter.digest import table_views_line
+    from cbw.newsletter.render import render_report, report_order, with_contents
 
     full = full_report_settings(SETTINGS)
     order = report_order(full)
@@ -545,24 +639,30 @@ def test_report_order_contents_and_browse_links(nov2026, monkeypatch):
     lines = ["intro", "## One", "## Two, too", "## Three"]
     assert with_contents(lines)[1] == "**On this page:** [One](#one) | [Two, too](#two-too) | [Three](#three)"
     inp = newsletter_input(nov2026)
-    assert browse_links(inp, SETTINGS) == []
-    assert "../tables/2026-11-23.html?kind=Opening&pay=yes" in browse_links(inp, full)[0]
+    hiring, building = (next(a for a in full.audiences if a.id == i) for i in ("hiring", "building"))
+    assert table_views_line(hiring.table_views, inp, SETTINGS) == []  # the newsletter has no table links
+    assert "](../tables/2026-11-23.html?kind=Opening&pay=yes)" in table_views_line(hiring.table_views, inp, full)[0]
+    # Several stages are joined with "|" (encoded), which the table reads as "any of these".
+    assert "stage=Proposed%7CPlanned)" in table_views_line(building.table_views, inp, full)[0]
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     report = render_report(inp, SETTINGS)
     for entry in nov2026.entries:  # every entry, exactly once
         assert report.count(f'<span id="{entry_anchor(entry)}"></span>') == 1
     assert "## Everything else in this report" in report
+    assert "Browse the table" not in report
+    projects = report[report.index("## Projects and construction") :]
+    assert projects.split("\n")[4].startswith("**Search and sort these in a table:** [Approved or under construction]")
 
 
 def test_gap_warning_names_the_dates():
     from conftest import make_edition, make_entry
 
-    from cew.newsletter.digest import Updates, counts_sentence
+    from cbw.newsletter.digest import Updates, counts_sentence
 
     old = make_edition("2025-01-22", [make_entry("A", "A opened.")])
     new = make_edition("2026-11-23", [make_entry("A", "A opened.")])
     inp = NewsletterInput(new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf")
-    assert "between January 22, 2025 and November 23, 2026 are not in our archive" in counts_sentence(
+    assert "missing the reports between January 22, 2025 and November 23, 2026" in counts_sentence(
         inp, Updates(), SETTINGS
     )
 
@@ -570,16 +670,17 @@ def test_gap_warning_names_the_dates():
 def test_calendar_page_links_names_and_fills_the_window(nov2026):
     from dataclasses import replace
 
-    from cew.charts import chart_page, label_links
-    from cew.newsletter.digest import find_updates
-    from cew.newsletter.timeline import calendar, date_marks
+    from cbw.charts import chart_page, label_links
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import calendar, date_marks
 
     inp = replace(newsletter_input(nov2026), profiles={"TRADER JOE": "trader-joe"})
     chart, info, image = calendar(inp, SETTINGS, find_updates(inp, True))
     spec = chart.to_dict()
     page = chart_page(spec, info, "lib.js", "table.html")
     assert info.fluid and "view.width = Math.max(240, document.documentElement.clientWidth" in page
-    assert label_links(spec)["Trader Joe’s"].endswith("/companies/trader-joe.html")
+    assert label_links(spec)["Trader Joe's (Camillus)"].endswith("/companies/trader-joe.html")
+    assert "TOWN_IN_LABEL.exec(label.textContent)" in page  # bold names, plain towns
     panels = {"data": {"values": [{"label": "Retail", "href": "a"}, {"label": "Retail", "href": "b"}]}}
     assert label_links(panels) == {}  # one label, two links: none is right
     assert 'const label = e.target.closest(".role-axis-label text");' in page
@@ -591,8 +692,8 @@ def test_calendar_page_links_names_and_fills_the_window(nov2026):
 
 def test_promised_date_counts_as_passed_only_after_the_grace_period():
     """A date a few days old is not yet called a broken promise; one past the grace period is."""
-    from cew.dates import is_overdue
-    from cew.newsletter.config import PromiseSettings
+    from cbw.dates import is_overdue
+    from cbw.newsletter.config import PromiseSettings
 
     assert not is_overdue("2026-11-18", "2026-11-23")
     assert not is_overdue("2026-11-09", "2026-11-23")
@@ -606,7 +707,7 @@ def test_event_lines_put_the_date_first_and_name_the_business():
     """Upcoming, already held, and undated events, including one whose text does not name the business."""
     from conftest import make_entry
 
-    from cew.newsletter.sections import Event, _event_line
+    from cbw.newsletter.sections import Event, _event_line
 
     e = make_entry("micron", "Micron will hold a job fair.", company="Micron")
     assert _event_line(Event(e, "march 3, 2027", "2027-03-03", "Micron will hold a job fair."), held=False) == (
@@ -618,3 +719,65 @@ def test_event_lines_put_the_date_first_and_name_the_business():
     assert _event_line(Event(e, "", "", "A hearing is planned."), held=False) == (
         "- **Date not given:** A hearing is planned. (listed under **Micron**)"
     )
+
+
+def test_a_passed_milestone_is_not_a_changed_date():
+    from conftest import make_entry
+
+    from cbw.changes import deltas
+
+    text = "Construction should begin in March 2025 and be completed by November 2026."
+    old = make_entry("HQ", text, expected_when="March 2025")  # the next date in January 2025
+    new = make_entry("HQ", text, expected_when="November 2026")  # the next date in November 2026
+    assert deltas(old, new) == []
+    later = make_entry("HQ", text.replace("November 2026", "June 2027"), expected_when="June 2027")
+    assert [(d.was, d.now) for d in deltas(old, later)] == [("November 2026", "June 2027")]  # same milestone
+
+
+def test_calendar_draws_a_year_as_the_whole_year(nov2026):
+    """ "In 2025" and "by 2025" are bars over all of 2025, not dots on December 31, which would read as exact days."""
+    from cbw.newsletter.config import full_report_settings
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import all_pairs, dated_rows
+
+    inp = newsletter_input(nov2026)
+    pairs = all_pairs(inp, full_report_settings(SETTINGS), find_updates(inp, True), True)
+    rows = {r["name"]: r for r in dated_rows(pairs)}  # before the window cut, which leaves 2025 out
+    for name in ("Empire Polymer Solutions", "Marquardt Switches"):
+        row = rows[name]
+        assert (row["start"], row["end"], row["exact"]) == ("2025-01-01", "2025-12-31", False), name
+
+
+def moved_aquarium(nov2026):
+    """The November 2026 report, after one whose aquarium was due in summer 2026 rather than fall."""
+    from dataclasses import replace
+
+    old = [replace(e, text=e.text.replace("fall 2026", "summer 2026"), expected_when="summer 2026",
+                   expected_date="2026-09-22") if e.key == "AQUARIUM" else e
+           for e in nov2026.entries]  # fmt: skip
+    before = replace(nov2026, edition_id="2026-06-01", edition_date="2026-06-01", entries=old)
+    tracks = {t.latest.key: t for t in track_companies([before, nov2026])}
+    site = SiteInfo("owner/repo")
+    return NewsletterInput(nov2026, before, compare_editions(before, nov2026), tracks, site, "report", "pdf")
+
+
+def test_calendar_shows_where_a_moved_date_was(nov2026):
+    """A moved date keeps its old span for a gray outline, says so in words, and loses the outline off the image."""
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import calendar, clipped, site_rows
+
+    inp = moved_aquarium(nov2026)
+    rows = site_rows(inp, SETTINGS, find_updates(inp, True))
+    aquarium = next(r for r in rows if r["name"] == "Aquarium")
+    assert aquarium["status"] == "moved, was summer 2026"
+    assert aquarium["description"] == "Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026."
+    assert (aquarium["was_start"], aquarium["was_end"], aquarium["was_exact"]) == ("2026-06-21", "2026-09-22", False)
+    assert aquarium["was_report"] == "June 1, 2026"
+    assert sum(1 for r in rows if r.get("ghost")) == 1  # nothing else moved
+    assert clipped(aquarium, "2026-09-01", "2027-01-01")["was_start"] == "2026-09-01"
+    assert not clipped(aquarium, "2026-10-01", "2027-01-01")["ghost"]  # old date outside the image
+    chart, info, _ = calendar(inp, SETTINGS, find_updates(inp, True))
+    spec = str(chart.to_dict())
+    assert "Gray dashed outline and arrow: the date in the report of Jun 1, 2026, and where it moved." in spec
+    assert "'strokeDash': [4, 3]" in spec and "triangle-right" in spec
+    assert "Hiring and openings: Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026." in info.lines

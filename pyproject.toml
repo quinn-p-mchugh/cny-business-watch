@@ -1,5 +1,5 @@
 [project]
-name = "cny-employer-watch"
+name = "cny-business-watch"
 dynamic = ["version"]
 description = "Archive, compare, and turn into a newsletter NYS DOL's Central NY Expansions, Contractions and Labor Disputes report."
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [tool.setuptools.dynamic]
-version = { attr = "cew.__version__" }
+version = { attr = "cbw.__version__" }
 
 [dependency-groups]
 # Tools for checks and tests, not needed to run the pipeline.
@@ -60,7 +60,7 @@ max-statements = 25
 "tests/**" = ["D", "PLR0913"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "cew"]
+testpaths = ["tests", "cbw"]
 pythonpath = ["."]
 addopts = "--doctest-modules"
 
@@ -76,13 +76,13 @@ skip_covered = true
 
 [tool.mypy]
 # Checks the type hints. Run: mypy (tests are not checked yet).
-files = ["cew", "pipeline.py", "scripts"]
+files = ["cbw", "pipeline.py", "scripts"]
 python_version = "3.12"
 warn_unused_ignores = true
 
 [tool.pydoclint]
 # Docstrings must describe every argument and the return value (Google
-# style). Run: pydoclint cew pipeline.py scripts
+# style). Run: pydoclint cbw pipeline.py scripts
 style = "google"
 arg-type-hints-in-docstring = false
 check-return-types = false

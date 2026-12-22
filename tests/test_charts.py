@@ -1,4 +1,4 @@
-"""Tests for the accessible charts (cew/charts.py) and the employer table (cew/table.py)."""
+"""Tests for the accessible charts (cbw/charts.py) and the employer table (cbw/table.py)."""
 
 import json
 
@@ -6,7 +6,7 @@ import pytest
 import vl_convert as vlc
 from conftest import make_edition, make_entry
 
-from cew.charts import (
+from cbw.charts import (
     CHARTS,
     CLOSINGS_COLOR,
     OPENINGS_COLOR,
@@ -17,9 +17,9 @@ from cew.charts import (
     site_markdown,
     write_charts,
 )
-from cew.compare import compare_editions
-from cew.models import Fact, Section
-from cew.table import table_page
+from cbw.compare import compare_editions
+from cbw.models import Fact, Section
+from cbw.table import table_page
 
 
 @pytest.fixture(scope="module")
@@ -30,27 +30,12 @@ def nov_charts(nov2026, tmp_path_factory):
 
 
 def test_every_chart_with_data_is_written(nov_charts):
-    # "changes" needs a previous edition and "trend" needs three.
-    assert set(nov_charts) == set(CHARTS) - {"changes", "trend"}
+    assert set(nov_charts) == set(CHARTS)
     for chart in nov_charts.values():
         assert chart.files["png"].read_bytes().startswith(b"\x89PNG")
         assert chart.files["html"].stat().st_size and chart.spec
         assert not chart.files["png"].with_suffix(".json").exists()
         assert chart.lines and chart.alt and chart.audience
-
-
-def test_sector_scorecard_words(nov_charts):
-    sectors = nov_charts["sectors"]
-    assert sectors.title == "Manufacturing is adding the most jobs"
-    assert sectors.lines[0].startswith("Manufacturing: 19 openings, 3 closings,")
-    assert any("Micron Technology Inc." in line and "left out" in line for line in sectors.lines)
-    assert sectors.lines[-1] == "Many entries give no jobs figure, so jobs totals undercount."
-
-
-def test_layoffs_newest_first_and_counts(nov_charts):
-    layoffs = nov_charts["layoffs"]
-    assert layoffs.title == "295 workers affected in the 12 most recent of 21 layoffs and closings"
-    assert layoffs.lines[0] == "Novanta Corporation, March 31, 2027: 49 workers, WARN notice filed."
 
 
 def test_employers_leave_out_megaprojects_and_old_news(nov_charts):
@@ -60,15 +45,13 @@ def test_employers_leave_out_megaprojects_and_old_news(nov_charts):
 
 
 def test_every_mark_has_a_screen_reader_label_and_labels_are_not_read_twice(nov_charts):
-    svg = vlc.vegalite_to_svg(nov_charts["sectors"].spec)
-    assert 'aria-label="Manufacturing: 19 openings"' in svg
+    svg = vlc.vegalite_to_svg(nov_charts["employers"].spec)
+    assert 'aria-label="TTM Technologies: 400 new jobs"' in svg
     assert "text mark" not in svg
-    svg = vlc.vegalite_to_svg(nov_charts["upcoming"].spec)
-    assert 'aria-label="Trader Joe’s: Opening soon, by the end of 2026"' in svg
 
 
 def test_colors_and_text_size(nov_charts):
-    spec = nov_charts["towns"].spec
+    spec = nov_charts["employers"].spec
     assert spec["config"]["axis"]["labelFontSize"] >= 14
     assert spec["config"]["background"] == "#ffffff"
     assert OPENINGS_COLOR in json.dumps(spec) and CLOSINGS_COLOR in json.dumps(spec)
@@ -90,25 +73,6 @@ def test_jobs_filter():
     assert is_recent(edition.entries[2], 2026, 1) and not is_recent(edition.entries[1], 2026, 1)
 
 
-def test_changes_and_trend_appear_with_more_editions(tmp_path):
-    eds = [
-        make_edition("2026-09-01", [jobs_entry("A", 10), jobs_entry("B", 5, section=Section.LAYOFFS)]),
-        make_edition("2026-10-01", [jobs_entry("A", 10), jobs_entry("C", 7, "C closed its bakery in 2026.")]),
-        make_edition(
-            "2026-11-01",
-            [
-                jobs_entry("A", 12, "It will add 12 jobs in 2026."),
-                jobs_entry("D", 3, "D plans a warehouse with loading docks near Route 31 in 2027."),
-            ],
-        ),
-    ]
-    ctx = ChartContext(eds, compare_editions(eds[1], eds[2]))
-    names = [c.name for c in write_charts(tmp_path, ctx)]
-    assert "changes" in names and "trend" in names
-    changes = CHARTS["changes"](ctx)[1]
-    assert changes.title == "1 new, 1 updated, 1 dropped since the last report"
-
-
 def test_stale_chart_files_are_removed(tmp_path):
     (tmp_path / "changes.png").write_bytes(b"old")
     edition = make_edition("2026-11-01", [jobs_entry("A", 10)])
@@ -118,8 +82,9 @@ def test_stale_chart_files_are_removed(tmp_path):
 
 def test_site_markdown(nov_charts):
     md = site_markdown(list(nov_charts.values()), "2026-11-23")
-    assert '<iframe src="../charts/2026-11-23/sectors.html"' in md
-    assert "- Manufacturing: 19 openings, 3 closings," in md
+    assert '<iframe src="../charts/2026-11-23/employers.html"' in md
+    assert "<details><summary>Show the numbers in this chart</summary>" in md
+    assert "<li>Adding: TTM Technologies, 400.</li>" in md
 
 
 def test_plural():
@@ -131,59 +96,41 @@ def test_table_page(nov2026):
     page = table_page(nov2026, "../editions/2026-11-23.html")
     assert page.count("<tr data-kind=") == 104
     assert '<label>Industry<select name="category">' in page
+    assert '<th scope="col">Pay</th>' in page and 'data-key="date">Date' in page and 'name="pay"' in page
     assert 'role="status" aria-live="polite"' in page
     assert '<th scope="row">TTM Technologies</th>' in page
     assert "<script src" not in page and "<link" not in page  # self-contained
-    assert "—" not in page
-
-
-def test_bars_link_to_the_filtered_table_and_profiles(nov_charts):
-    from cew.charts import drill_links
-
-    sectors = drill_links(nov_charts["sectors"].spec)
-    assert ("Manufacturing: 19 openings", "../../tables/2026-11-23.html?category=Manufacturing&kind=Opening") in sectors
-    assert any("sort=jobs-desc" in url for _, url in sectors)
-    assert all(not text.endswith(": 0 openings") for text, _ in sectors)  # empty bars have no link
-    towns = dict(drill_links(nov_charts["towns"].spec))
-    assert towns["Syracuse: 19 openings"] == "../../tables/2026-11-23.html?town=Syracuse&kind=Opening"
+    assert not {"—", "’", "…"} & set(page)  # no em dashes, curly apostrophes, or ellipsis characters
 
 
 def test_employer_marks_link_to_profiles(nov2026, tmp_path):
-    from cew.charts import drill_links
+    from cbw.charts import drill_links
 
     ctx = ChartContext([nov2026], compare_editions(None, nov2026), profiles={"NOVANTA CORPORATION": "novanta"})
     charts = {c.name: c for c in write_charts(tmp_path, ctx)}
-    links = dict(drill_links(charts["layoffs"].spec))
+    links = dict(drill_links(charts["employers"].spec))
     assert "../../companies/novanta.html" in links.values()
     # Without a profile, an employer links to the table searched for its name.
     assert any("?q=PIEDMONT+AIRLINES" in url for url in links.values())
 
 
 def test_chart_page_is_self_contained_keyboard_friendly_and_opens_links_in_the_page(nov_charts):
-    page = nov_charts["sectors"].files["html"].read_text()
+    page = nov_charts["employers"].files["html"].read_text()
     assert '<script src="../vendor/vega-' in page and "cdn.jsdelivr" not in page
     assert 'loader: {target: "_top"}' in page
-    assert "<details><summary>Show the employers behind each bar or point</summary>" in page
-    assert '<a href="../../tables/2026-11-23.html?category=Manufacturing&amp;kind=Opening" target="_top">' in page
+    assert "<details><summary>Show the businesses behind each bar or point</summary>" in page
+    assert '<a href="../../tables/2026-11-23.html?q=TTM+TECHNOLOGIES" target="_top">' in page
     assert "<noscript><img" in page
 
 
 def test_shared_library_is_written_once(nov_charts):
-    folder = nov_charts["sectors"].files["html"].parent.parent / "vendor"
+    folder = nov_charts["employers"].files["html"].parent.parent / "vendor"
     files = list(folder.glob("vega-*.js"))
     assert len(files) == 1 and "vegaEmbed" in files[0].read_text()[-400:]
 
 
-def test_timelines_have_a_today_line_and_work_out_passed_dates_when_drawn(nov_charts):
-    spec = json.dumps(nov_charts["projects"].spec)
-    assert "now()" in spec and "'Today, '" in spec
-    assert "toDate(datum.date) < now()" in spec
-    svg = vlc.vegalite_to_svg(json.loads(spec))
-    assert "Today, " in svg
-
-
 def test_table_reads_filters_from_the_link(nov2026):
-    from cew.table import table_page
+    from cbw.table import table_page
 
     page = table_page(nov2026, "../editions/2026-11-23.html", profiles={"TTM TECHNOLOGIES": "ttm-technologies"})
     for name in ("town", "theme", "stage", "category", "county", "kind"):
@@ -196,7 +143,7 @@ def test_table_reads_filters_from_the_link(nov2026):
 
 
 def test_table_is_always_light_to_match_the_report(nov2026):
-    from cew.table import table_page
+    from cbw.table import table_page
 
     page = table_page(nov2026, "../editions/2026-11-23.html")
     assert "prefers-color-scheme: dark" not in page and "color-scheme: light" in page
@@ -209,9 +156,27 @@ def test_rebuilding_does_not_change_images(nov2026, tmp_path):
     assert first == second
 
 
-def test_images_pin_today_to_the_edition_date(nov_charts):
-    from cew.charts import fixed_today
+def test_a_moved_date_was_the_same_milestone(nov2026):
+    """A moved date names the old date the newsletter names: Micron's production start, not its earlier milestone."""
+    from conftest import ROOT
 
-    pinned = json.dumps(fixed_today(nov_charts["projects"].spec, "2026-11-23"))
-    assert "now()" not in pinned and "datetime(2026, 10, 23)" in pinned
-    assert "Today, Nov 23, 2026" in vlc.vegalite_to_svg(json.loads(pinned))
+    from cbw.changes import date_moved, previous_promise
+    from cbw.models import Edition
+
+    jan2025 = Edition.from_dict(
+        json.loads((ROOT / "data" / "editions" / "2025-01-22.json").read_text(encoding="utf-8"))
+    )
+    old, new = jan2025.by_key()["MICRON TECHNOLOGY INC"], nov2026.by_key()["MICRON TECHNOLOGY INC"]
+    assert date_moved(old, new)
+    assert previous_promise(old, new) == ("2027-12-31", "in 2027")
+    assert not date_moved(None, new) and not date_moved(new, new)
+
+
+def test_calendar_names_are_bold_and_towns_plain():
+    from cbw.charts import plain_towns
+
+    svg = '<text font-weight="bold">Aquarium (Syracuse)</text><text font-weight="bold">Impel</text><text>Oct</text>'
+    assert plain_towns(svg) == (
+        '<text font-weight="bold" xml:space="preserve">Aquarium<tspan font-weight="normal"> (Syracuse)</tspan></text>'
+        '<text font-weight="bold">Impel</text><text>Oct</text>'
+    )

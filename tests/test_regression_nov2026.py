@@ -5,8 +5,13 @@ Workers affected rose from 528 to 538 when number classification moved to
 spaCy, which reads ZERRILLO GARDENS' "operates with 10 staff members".
 """
 
-from cew.models import Section
-from cew.stats import edition_stats
+import json
+
+import pytest
+from conftest import ROOT
+
+from cbw.models import Edition, Section
+from cbw.stats import edition_stats
 
 
 def test_header(nov2026):
@@ -73,5 +78,65 @@ def test_jobs_facts(nov2026):
     by_key = nov2026.by_key()
     assert [(f.kind, f.value) for f in by_key["BYRNE DAIRY"].facts_of("jobs_new")] == [("jobs_new", 224)]
     assert by_key["MARQUARDT SWITCHES"].facts_of("jobs_retained")[0].value == 60
+    # Checked against the PDF: "9,000 direct jobs and an additional 40,000 spin-off jobs".
+    from cbw.changes import largest_phrase
+
+    micron = by_key["MICRON TECHNOLOGY INC"]
+    assert largest_phrase(micron, "jobs_new") == "9,000 direct jobs"
+    assert [f.value for f in micron.facts_of("jobs")] == [40_000]
     unclassified = [f for e in nov2026.entries for f in e.facts_of("other")]
     assert len(unclassified) <= 3
+
+
+def test_promised_date_is_the_next_milestone(nov2026):
+    # Checked against the PDF: each paragraph gives an earlier date that has passed.
+    by_key = nov2026.by_key()
+    assert by_key["HIDDEN LEVEL INC"].expected_when == "November 2026"  # not "begin in March 2025"
+    assert by_key["MICRON TECHNOLOGY INC"].expected_when == "in 2030"  # initial production, not January 16, 2026
+    assert by_key["NEW YORK BUS SALES"].expected_when == "September 2025"  # the move, not August 2024
+    assert by_key["TEMPO BY HILTON"].expected_when == "spring 2026"  # construction, not "later in 2025"
+
+
+def test_money_says_what_kind_it_is(nov2026):
+    from cbw.changes import largest_phrase
+
+    by_key = nov2026.by_key()
+    assert largest_phrase(by_key["WHITE PINE SCIENCE & TECHNOLOGY PARK"], "money") == "$15,000 contract"
+    assert largest_phrase(by_key["NEW YORK BUS SALES"], "money") == "$820,000 in tax breaks"
+    assert largest_phrase(by_key["SAAB"], "money") == "$51 million U.S. Navy radar contract"
+    assert largest_phrase(by_key["ANHEUSER BUSCH"], "money") == "$13 million investment"
+    assert largest_phrase(by_key["AQUARIUM"], "money") == "$85 million"  # not the company's own name in capitals
+
+
+def test_job_count_reaches_its_noun(nov2026):
+    entry = nov2026.by_key()["THE CASTLE"]
+    assert [f.phrase for f in entry.facts_of("jobs_new")] == [
+        "13 full-time and 29 part-time workers",
+        "29 part-time workers",
+    ]
+    assert [f.value for f in entry.facts_of("jobs_new")] == [13, 29]  # both count toward totals
+    assert [f.phrase for f in entry.shown_facts("jobs_new")] == ["13 full-time and 29 part-time workers"]
+
+
+@pytest.mark.parametrize("path", sorted((ROOT / "data" / "editions").glob("*.json")), ids=lambda p: p.stem)
+def test_every_figure_and_date_is_in_the_reports_words(path):
+    # Holds for every archived edition, so a new report's edge cases are caught without a rule per case.
+    from cbw.checks import ungrounded
+
+    edition = Edition.from_dict(json.loads(path.read_text(encoding="utf-8")))
+    assert {e.key: ungrounded(e) for e in edition.entries if ungrounded(e)} == {}
+
+
+def test_review_notes_name_what_was_picked(nov2026):
+    from cbw.checks import review_notes
+
+    notes = review_notes(nov2026, "**Fairfield Inn & Suites (Clay)**, **Trader Joe's (Camillus)**")
+    assert notes == ["Check Fairfield Inn & Suites: dollar figure shown is '$24.1 million project', the largest of 2."]
+
+
+def test_unrecognized_numbers_are_bold_in_the_quote(nov2026):
+    from cbw.report import section_unclassified
+
+    text = "\n".join(section_unclassified(nov2026))
+    assert "- **Onondaga Community College (Syracuse)**\n\n  > The college is recruiting" in text
+    assert "spring semester in **26 of its departments**." in text

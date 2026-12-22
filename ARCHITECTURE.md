@@ -1,6 +1,6 @@
 # Architecture
 
-How CNY Employer Watch works under the hood, from the outside in. The [README](README.md#how-it-works) covers the first two levels: the system in its world (level 1) and its moving parts (level 2). This page goes further:
+How CNY Business Watch works under the hood, from the outside in. The [README](README.md#how-it-works) covers the first two levels: the system in its world (level 1) and its moving parts (level 2). This page goes further:
 
 - **Level 3, components:** the Python modules inside the pipeline and what each does.
 - **Level 4, code:** the data types every stage passes along.
@@ -10,12 +10,12 @@ The levels follow the [C4 model](https://c4model.com/). Each diagram has a text 
 
 ## Level 3: components of the pipeline
 
-`pipeline.py` is a small command line with four commands (`fetch`, `inbox`, `build`, `newsletter`). Everything it runs lives in the `cew` package, one module per job, in this order:
+`pipeline.py` is a small command line with four commands (`fetch`, `inbox`, `build`, `newsletter`). Everything it runs lives in the `cbw` package, one module per job, in this order:
 
 ```mermaid
 flowchart TB
     accTitle: Level 3, components of the pipeline
-    accDescr: The modules of the cew package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into an Edition of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares editions and follows companies. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing and the newsletter.
+    accDescr: The modules of the cbw package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into an Edition of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares editions and follows companies. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing and the newsletter.
 
     subgraph ingest["1 · Ingest"]
         direction LR
@@ -39,12 +39,12 @@ flowchart TB
     end
 
     subgraph publish["5 · Publish"]
-        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, RSS<br/>knowledge.py · profiles, graph, llms.txt"]
+        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, About, RSS<br/>knowledge.py · profiles, graph, llms.txt"]
     end
 
     subgraph letter["6 · Newsletter"]
         direction LR
-        select["newsletter/select.py, digest.py,<br/>sections.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked"] --> render["render.py<br/>the draft"]
+        select["newsletter/select.py, digest.py,<br/>sections.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked<br/>(off by default)"] --> render["render.py<br/>the draft"]
     end
 
     settings[("Plain-text settings<br/>config/*.toml · newsletter.toml · prompts/")]
@@ -64,10 +64,10 @@ In words:
 
 1. **Ingest.** `fetch.py` downloads the PDF from DOL's page. `archive.py` checks it is the report, compares its file and its text with every archived edition (fingerprints are cached in `archive/fingerprints.json`), and stores it only if it is new.
 2. **Parse.** `parse.py` drives the rest. `layout.py` reads the two-column PDF by word position into paragraphs. `entries.py` groups paragraphs into entries, joins entries split across columns, and fills in each one using `extract.py`, `facts.py` (spaCy finds the noun each number counts and the verb governing it), `events.py`, `categories.py`, and `dates.py`.
-3. **Check.** `checks.py` holds back an edition that parsed badly, so it never reaches a report or the newsletter.
+3. **Check.** `checks.py` holds back an edition that parsed badly, including one with any figure or date not word for word in its paragraph, so it never reaches a report, the site, or the newsletter.
 4. **Analyze.** `compare.py` matches entries to the previous edition by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each company's history.
 5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, company profiles, knowledge graph, and `llms.txt`.
-6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries. `writer.py` asks free models through `openrouter.py` for short paragraphs and rejects any that use a number or name not in the data. `render.py` assembles the draft.
+6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft.
 
 Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `newsletter.toml`, and `prompts/`.
 
@@ -75,42 +75,42 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 
 | Module | Job |
 |---|---|
-| `cew/fetch.py` | Download the PDF from DOL, with retries |
-| `cew/archive.py` | Validate it and store it as `archive/<update-date>.pdf`, unless the same file or text is already archived |
-| `cew/layout.py` | PDF word positions to paragraphs in reading order |
-| `cew/entries.py` | Paragraphs to entries, joining entries split across columns; fills in each entry |
-| `cew/extract.py` | Company (with `config/names.toml` corrections), county, town, addresses, union |
-| `cew/nlp.py` | Loads spaCy's English model once |
-| `cew/facts.py` | Every number in an entry, and what it counts |
-| `cew/categories.py` | Industry category |
-| `cew/events.py` | Stage and stated reason |
-| `cew/dates.py` | Promised dates, event dates, and overdue promises |
-| `cew/parse.py` | One PDF to an `Edition` |
-| `cew/checks.py` | Sanity checks that hold back a bad parse |
-| `cew/compare.py` | Added, removed, changed, renamed, and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |
-| `cew/stats.py` | Counts for tables and the feed |
-| `cew/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |
-| `cew/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
-| `cew/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
-| `cew/history.py` | `docs/data/entries.csv` across all editions |
-| `cew/site.py` | GitHub Pages home page and RSS feed |
-| `cew/charts.py` | Accessible charts with drill-down links: PNG and interactive HTML |
-| `cew/table.py` | Searchable, sortable table of every entry |
-| `cew/knowledge.py` | Company histories, profile pages, graph, and `llms.txt` |
-| `cew/newsletter/config.py` | Reads and checks `newsletter.toml` |
-| `cew/newsletter/select.py` | Picks and formats each audience's entries |
-| `cew/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", and "What changed" |
-| `cew/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items |
-| `cew/newsletter/sections.py` | Events and coming up |
-| `cew/newsletter/openrouter.py` | Lists free models and calls them |
-| `cew/newsletter/writer.py` | Asks for paragraphs and rejects ones that break the rules |
-| `cew/newsletter/plain.py` | The line under each section heading saying who it is for |
-| `cew/newsletter/render.py` | Assembles the draft and the chart gallery |
+| `cbw/fetch.py` | Download the PDF from DOL, with retries |
+| `cbw/archive.py` | Validate it and store it as `archive/<update-date>.pdf`, unless the same file or text is already archived |
+| `cbw/layout.py` | PDF word positions to paragraphs in reading order |
+| `cbw/entries.py` | Paragraphs to entries, joining entries split across columns; fills in each entry |
+| `cbw/extract.py` | Company (with `config/names.toml` corrections), county, town, addresses, union |
+| `cbw/nlp.py` | Loads spaCy's English model once |
+| `cbw/facts.py` | Every number in an entry, what it counts, and the words the parse ties to it |
+| `cbw/categories.py` | Industry category |
+| `cbw/events.py` | Stage and stated reason |
+| `cbw/dates.py` | Promised dates (the next one ahead of the report), event dates, and overdue promises |
+| `cbw/parse.py` | One PDF to an `Edition` |
+| `cbw/checks.py` | Sanity checks that hold back a bad parse, including any figure not in the report's words; figures picked from several, for the draft's notes |
+| `cbw/compare.py` | Added, removed, changed, renamed, and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |
+| `cbw/stats.py` | Counts for tables and the feed |
+| `cbw/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |
+| `cbw/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
+| `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
+| `cbw/history.py` | `docs/data/entries.csv` across all editions, one row per business from `track_companies` |
+| `cbw/site.py` | GitHub Pages home page (`write_home`), About page (`about_markdown`), and RSS feed |
+| `cbw/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
+| `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
+| `cbw/knowledge.py` | Company histories, profile pages (with "At a glance"), graph, and `llms.txt` |
+| `cbw/newsletter/config.py` | Reads and checks `newsletter.toml` |
+| `cbw/newsletter/select.py` | Picks and formats each audience's entries |
+| `cbw/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "What changed", and the full report's links to the filtered table |
+| `cbw/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items, with each moved date's old span (`with_move`, using `cbw.changes.date_moved`) |
+| `cbw/newsletter/sections.py` | Events and coming up, and what a future date marks (`future_mark`, shared with the calendar) |
+| `cbw/newsletter/openrouter.py` | Lists free models and calls them |
+| `cbw/newsletter/writer.py` | Asks for paragraphs and rejects ones that break the rules |
+| `cbw/newsletter/plain.py` | The line under each section heading saying who it is for |
+| `cbw/newsletter/render.py` | Assembles the draft and the chart gallery |
 | `pipeline.py` | Command line that wires them together |
 
 ## Level 4: the data every stage passes along
 
-Stages hand each other typed objects, defined mostly in `cew/models.py`. Only `to_dict` and `from_dict` know the JSON layout in `data/editions/*.json`.
+Stages hand each other typed objects, defined mostly in `cbw/models.py`. Only `to_dict` and `from_dict` know the JSON layout in `data/editions/*.json`.
 
 ```mermaid
 classDiagram
@@ -216,7 +216,7 @@ What happens when DOL posts a new edition:
 ```mermaid
 sequenceDiagram
     accTitle: A scheduled run that finds a new edition
-    accDescr: The Watch workflow downloads the PDF from DOL, archives it, runs the tests, rebuilds every edition, writes the newsletter draft with paragraphs from OpenRouter, commits everything, and opens an issue with the draft. The Publish site workflow then builds and deploys the site. The maintainer gets the issue by email, pastes the draft into Substack, and publishes it.
+    accDescr: The Watch workflow downloads the PDF from DOL, archives it, runs the tests, rebuilds every edition, writes the newsletter draft (with paragraphs from OpenRouter only when AI paragraphs are on), commits everything, and opens an issue with the draft. The Publish site workflow then builds and deploys the site. The maintainer gets the issue by email, pastes the draft into Substack, and publishes it.
 
     autonumber
     participant Cron as GitHub schedule
@@ -233,10 +233,13 @@ sequenceDiagram
     Watch->>DOL: pipeline.py fetch
     DOL-->>Watch: current PDF
     Watch->>Watch: archive it if its file and text are new
-    Watch->>Watch: pytest (stop if the parser is broken)
+    Watch->>Watch: pytest, all but tests/test_pipeline.py (stop if the parser is broken)
     Watch->>Watch: pipeline.py build: parse every edition, check, compare, publish
-    Watch->>OR: pipeline.py newsletter: list free models, ask for paragraphs
-    OR-->>Watch: paragraphs (any with unknown numbers or names are rejected)
+    opt AI paragraphs on ([llm] enabled, off by default)
+        Watch->>OR: pipeline.py newsletter: list free models, ask for paragraphs
+        OR-->>Watch: paragraphs (any with unknown numbers or names are rejected)
+    end
+    Watch->>Watch: pytest tests/test_pipeline.py (a fresh run matches what was written)
     Watch->>Repo: commit archive/, data/, docs/, newsletter/
     Watch->>You: issue "Newsletter draft: date" (by email)
     Repo->>Pages: after the watch run finishes

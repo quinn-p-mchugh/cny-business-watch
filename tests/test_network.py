@@ -10,9 +10,9 @@ import pytest
 from conftest import ROOT
 
 import pipeline
-from cew import fetch
-from cew.newsletter import openrouter
-from cew.newsletter.openrouter import Client, ModelError
+from cbw import fetch
+from cbw.newsletter import openrouter
+from cbw.newsletter.openrouter import Client, ModelError
 
 REPORT_PDF = (ROOT / "archive" / "2026-11-23.pdf").read_bytes()
 
@@ -50,7 +50,7 @@ def test_fetch_once_names_the_project_and_follows_redirects(monkeypatch):
     assert (reply.body, reply.url, reply.content_type, reply.is_pdf) == (
         b"%PDF-1.7", "https://dol/r.pdf", "application/pdf", True
     )  # fmt: skip
-    assert "cny-employer-watch" in sent[0].get_header("User-agent")
+    assert "cny-business-watch" in sent[0].get_header("User-agent")
 
 
 def test_download_current_takes_a_pdf_served_directly(monkeypatch):

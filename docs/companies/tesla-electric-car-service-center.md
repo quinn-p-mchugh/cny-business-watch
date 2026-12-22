@@ -4,13 +4,18 @@ title: "Tesla Electric Car Service Center"
 
 # Tesla Electric Car Service Center
 
-Listed in 3 reports since December 19, 2024. It is in the latest report.
+Listed in 4 reports since December 19, 2024. It is in the latest report.
+
+## At a glance
+
+- **Now:** Opened.
+- **2024:** Opened, reported December 2024.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-tesla-electric-car-service-center), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-tesla-electric-car-service-center), the latest.*
 
-The first electric vehicle-only service center in Onondaga County, **Tesla Electric Car Service Center**, is located at 5427 North Burdick Street in the town of Manlius.
+> The first electric vehicle-only service center in Onondaga County, **Tesla Electric Car Service Center**, is located at 5427 North Burdick Street in the town of Manlius.
 
 ## Key facts
 
@@ -22,20 +27,26 @@ The first electric vehicle-only service center in Onondaga County, **Tesla Elect
 
 ## History
 
-### [The December 2024 report (December 19, 2024)](../editions/2024-12-19.html#entry-tesla-electric-car-service-center)
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-tesla-electric-car-service-center)
 
-Listed under openings and expansions. The first electric vehicle-only service center in Onondaga County, Tesla Electric Car Service Center, is located at 5427 North Burdick Street in the town of Manlius.
+Listed under openings and expansions.
 
-### [The January 2025 report (January 22, 2025)](../editions/2025-01-22.html#entry-tesla-electric-car-service-center)
+> The first electric vehicle-only service center in Onondaga County, Tesla Electric Car Service Center, is located at 5427 North Burdick Street in the town of Manlius.
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-tesla-electric-car-service-center)
 
 No change from the report before.
 
-### [The November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-tesla-electric-car-service-center)
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-tesla-electric-car-service-center)
+
+No change from the report before.
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-tesla-electric-car-service-center)
 
 No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/tesla-electric-car-service-center.md)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
+- [All business profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/tesla-electric-car-service-center.md)

@@ -4,13 +4,18 @@ title: "Gradiant Corp."
 
 # Gradiant Corp.
 
-First listed on November 23, 2026. It is in the latest report.
+Listed in 2 reports since November 23, 2026. It is in the latest report.
+
+## At a glance
+
+- **Now:** Opened.
+- **2026:** Opened: 75 employees, spring 2027, reported November 2026.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-gradiant-corp), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-gradiant-corp), the latest.*
 
-**Gradiant Corp.** has opened a new office in downtown Syracuse (Onondaga County) at 250 S. Clinton Street. The company deploys machines, such as an advanced membrane system, to purify and recycle water for semiconductor fabs and data centers. The company will have 75 employees in Syracuse by spring 2027. Positions at the company include technical sales, engineers and operations staff.
+> **Gradiant Corp.** has opened a new office in downtown Syracuse (Onondaga County) at 250 S. Clinton Street. The company deploys machines, such as an advanced membrane system, to purify and recycle water for semiconductor fabs and data centers. The company will have 75 employees in Syracuse by spring 2027. Positions at the company include technical sales, engineers and operations staff.
 
 ## Key facts
 
@@ -25,10 +30,20 @@ First listed on November 23, 2026. It is in the latest report.
 
 - **New jobs:** 75 employees
 
-Listed only in [the November 2026 report (November 23, 2026)](../editions/2026-11-23.html#entry-gradiant-corp).
+## History
+
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-gradiant-corp)
+
+Listed under openings and expansions.
+
+> Gradiant Corp. has opened a new office in downtown Syracuse (Onondaga County) at 250 S. Clinton Street. The company deploys machines, such as an advanced membrane system, to purify and recycle water for semiconductor fabs and data centers. The company will have 75 employees in Syracuse by spring 2027. Positions at the company include technical sales, engineers and operations staff.
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-gradiant-corp)
+
+No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the November 2026 report](../tables/2026-11-23.html)
-- [All company profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-employer-watch/blob/main/docs/companies/gradiant-corp.md)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
+- [All business profiles](./)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/gradiant-corp.md)

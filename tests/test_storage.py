@@ -6,12 +6,12 @@ from datetime import UTC, datetime
 import pytest
 from conftest import NOV_2026_PDF, make_edition, make_entry
 
-from cew.archive import archive_pdf, archived_pdfs, next_edition_id
-from cew.fetch import find_pdf_link
-from cew.history import build_history, write_history_csv
-from cew.models import Edition
-from cew.parse import NotTheReportError, ScannedPdfError, parse_pdf
-from cew.site import SiteInfo, feed_xml, index_markdown
+from cbw.archive import archive_pdf, archived_pdfs, next_edition_id
+from cbw.fetch import find_pdf_link
+from cbw.history import build_history, write_history_csv
+from cbw.models import Edition
+from cbw.parse import NotTheReportError, ScannedPdfError, parse_pdf
+from cbw.site import SiteInfo, feed_xml, index_markdown
 
 
 def test_archive_pdf_names_by_update_date_and_skips_duplicates(tmp_path):
@@ -50,6 +50,17 @@ def test_history_tracks_first_and_last_seen(tmp_path):
     assert [r["key"] for r in csv.DictReader(path.open())] == ["A", "B"]
 
 
+def test_history_keeps_same_name_in_another_town_apart():
+    # House rule: the same name in a different town is a different business.
+    first = make_edition("2026-11-23", [make_entry("CAFE", "CAFE opened in DeWitt.", town="DeWitt")])
+    second = make_edition("2026-12-17", [make_entry("CAFE", "CAFE opened in Fairmount.", town="Fairmount")])
+    rows = build_history([first, second])
+    assert [(r.key, r.town, r.editions, r.in_latest) for r in rows] == [
+        ("CAFE", "DeWitt", 1, False),
+        ("CAFE", "Fairmount", 1, True),
+    ]
+
+
 def test_edition_round_trips_through_json(nov2026):
     assert Edition.from_dict(nov2026.to_dict()) == nov2026
 
@@ -58,10 +69,14 @@ def test_site_index_and_feed():
     site = SiteInfo("owner/repo")
     eds = [make_edition("2026-11-23", []), make_edition("2026-12-17", [])]
     index = index_markdown(site, eds)
-    assert index.index("updated December 17, 2026]") < index.index("updated November 23, 2026]")
+    assert index.index("[Report of December 17, 2026]") < index.index("[Report of November 23, 2026]")
+    assert "By email" not in index  # no signup link without a Substack address
+    signup = index_markdown(SiteInfo("owner/repo", subscribe_url="https://x.substack.com"), eds)
+    assert "**By email:** [Subscribe by email on Substack](https://x.substack.com)" in signup
     feed = feed_xml(site, eds, {"2026-12-17": "summary & more"}, datetime(2026, 12, 17, tzinfo=UTC))
     assert "https://owner.github.io/repo/editions/2026-12-17.html" in feed
     assert "summary &amp; more" in feed
+    assert "<title>Report of December 17, 2026</title>" in feed
 
 
 def test_same_text_with_different_bytes_is_not_a_new_edition(tmp_path):
@@ -106,3 +121,53 @@ def test_scanned_pdf_is_named_as_such(tmp_path):
         parse_pdf(path)
     with pytest.raises(ScannedPdfError, match="not supported"):
         archive_pdf(path.read_bytes(), "scan", tmp_path / "archive")
+
+
+def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
+    from cbw.site import HOME_HEADLINE, Home
+
+    eds = [make_edition("2026-11-23", [])]
+    home = Home(
+        tracked=182,
+        listed=104,
+        anchors=(("Jobs announced, hiring later", "jobs-announced-hiring-later"),),
+    )
+    index = index_markdown(SiteInfo("owner/repo"), eds, home)
+    order = [
+        HOME_HEADLINE,
+        "**[Read the November 23, 2026 report](editions/2026-11-23.html)**",
+        "## Find what you need",
+        "## Get each new report",
+        "## How it's made",
+        "**Why I built this.**",
+        "## Acknowledgements",
+        "## Every report",
+    ]
+    assert [index.index(x) for x in order] == sorted(index.index(x) for x in order)
+    assert (
+        "So far, that's **182** businesses, **104** of them in the "
+        "[latest report, from November 23, 2026](editions/2026-11-23.html)." in index
+    )
+    later = "[Businesses with jobs announced, hiring later](editions/2026-11-23.html#jobs-announced-hiring-later)"
+    assert later in index
+    assert "[How it works and how it's checked](about.html)" in index
+    assert "What's new" not in index
+    for task in (
+        "Looking for work",
+        "Researching a business",
+        "Tracking layoffs and closings",
+        "Following the local economy",
+        "Using the data",
+    ):
+        assert f"- **{task}:** [" in index
+
+
+def test_about_page_says_how_reports_are_checked_and_where_to_report_mistakes():
+    from cbw.checks import MIN_ENTRIES
+    from cbw.site import about_markdown
+
+    about = about_markdown(SiteInfo("owner/repo"))
+    assert f"fewer than {MIN_ENTRIES} entries" in about
+    assert "more than 10% of entries" in about
+    assert "## Found a mistake?" in about
+    assert "[report a mistake on GitHub](https://github.com/owner/repo/issues)" in about

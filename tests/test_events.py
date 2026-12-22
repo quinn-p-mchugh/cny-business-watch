@@ -1,9 +1,9 @@
-"""Tests for stages and reasons (cew/events.py)."""
+"""Tests for stages and reasons (cbw/events.py)."""
 
 import pytest
 
-from cew.events import find_reason, pipeline_stages, reason_theme, stage_label, stage_of
-from cew.models import Section
+from cbw.events import find_reason, pipeline_stages, reason_theme, stage_label, stage_of
+from cbw.models import Section
 
 EXP, LAY = Section.EXPANSIONS, Section.LAYOFFS
 
