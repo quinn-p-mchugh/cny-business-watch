@@ -23,7 +23,7 @@ So I made it easier to keep up with. I save each report here, compare it with th
 ## Get each new report
 
 - **By email:** [Subscribe by email on Substack](https://cnybusinesswatch.substack.com). It's free.
-- **In a feed reader app:** [RSS feed of new reports](feed.xml).
+- **In a feed reader app:** [RSS feed of new reports](feed.xml). [What is a feed?](https://aboutfeeds.com/)
 
 ## How it's made
 
@@ -31,7 +31,7 @@ So I made it easier to keep up with. I save each report here, compare it with th
 
 **The numbers are theirs, not mine.** Job counts, pay, dollar amounts, and dates are taken word for word from the report. Before a new report goes up, the site checks that each one appears in the state's entry for that business. It can still put a correct number under the wrong label, so check the original before you make a big decision.
 
-**This site was built with the help of AI but does not run on AI.** I made it with Claude, an AI model. But when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. Fixed rules, plus a grammar tool locked to one version, pull each listing from the report, so the same report always gives the same result. I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.
+**This site was built with the help of AI but does not run on AI.** I made it with [Claude, an AI model made by Anthropic](https://www.anthropic.com/claude). But when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. Fixed rules, plus a grammar tool locked to one version, pull each listing from the report, so the same report always gives the same result. I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.
 
 **Why AI?** This site has a page for every business, a calendar, charts described in text for screen readers, and more than 170 automatic checks. That's usually a job for a small team. I'm one person doing this in my spare time. AI let me build it to that standard in about two weeks, and it's why I can keep it free.
 

@@ -127,6 +127,18 @@ HOME_SUBHEAD = "Free and independent. No sign-up needed."
 DOL_REGION_PAGE = "https://dol.ny.gov/labor-statistics-central-new-york-region"
 """The state's Central New York page, where its latest report and other local job data are posted."""
 
+CLAUDE_URL = "https://www.anthropic.com/claude"
+"""Anthropic's page about Claude, the AI model the site was built with."""
+
+SPACY_URL = "https://spacy.io/"
+"""spaCy's home page: the grammar tool the parser uses."""
+
+FEEDS_URL = "https://aboutfeeds.com/"
+"""A plain explainer of what a feed (RSS) is and how to follow one."""
+
+GITHUB_SIGNUP_URL = "https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github"
+"""GitHub's guide to creating a free account, needed to report a mistake."""
+
 HOME_HOW_MADE = (
     "## How it's made",
     "",
@@ -138,8 +150,9 @@ HOME_HOW_MADE = (
     "for that business. It can still put a correct number under the wrong label, so check the original before "
     "you make a big decision.",
     "",
-    "**This site was built with the help of AI but does not run on AI.** I made it with Claude, an AI model. But "
-    "when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. Fixed rules, plus a "
+    "**This site was built with the help of AI but does not run on AI.** I made it with "
+    f"[Claude, an AI model made by Anthropic]({CLAUDE_URL}). But when a new report comes in, "
+    "no AI chatbot reads it, summarizes it, or writes about it. Fixed rules, plus a "
     "grammar tool locked to one version, pull each listing from the report, so the same report always gives the "
     "same result. "
     "I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.",
@@ -282,7 +295,10 @@ def _follow(site: SiteInfo) -> list[str]:
     lines = ["## Get each new report", ""]
     if site.subscribe_url:
         lines.append(f"- **By email:** [Subscribe by email on Substack]({site.subscribe_url}). It's free.")
-    lines += ["- **In a feed reader app:** [RSS feed of new reports](feed.xml).", ""]
+    lines += [
+        f"- **In a feed reader app:** [RSS feed of new reports](feed.xml). [What is a feed?]({FEEDS_URL})",
+        "",
+    ]
     return lines
 
 
@@ -343,8 +359,9 @@ def about_markdown(site: SiteInfo) -> str:
         "",
         "1. The site reads the text of the PDF.",
         "2. It splits the text into one entry per business, in the report's own sections.",
-        "3. Fixed rules pick out job counts, pay, dollar amounts, and dates. A grammar tool called spaCy helps tell "
-        "what each number refers to, such as 400 jobs or $400 million, and which words are town names. It is "
+        "3. Fixed rules pick out job counts, pay, dollar amounts, and dates. A grammar tool called "
+        f"[spaCy]({SPACY_URL}) helps tell what each number refers to, such as 400 jobs or $400 million, "
+        "and which words are town names. It is "
         "locked to one version, so it can't change on its own. It is not a chatbot and writes nothing. The same "
         "report always gives the same result.",
         "4. It compares each business with the report before. A business counts as updated only when a fact "
@@ -372,14 +389,16 @@ def about_markdown(site: SiteInfo) -> str:
         "",
         "## How AI was used",
         "",
-        "This site was built with the help of AI but does not run on AI. I made it with Claude, an AI model. But "
-        "when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. I keep it running "
+        "This site was built with the help of AI but does not run on AI. I made it with "
+        f"[Claude, an AI model made by Anthropic]({CLAUDE_URL}). But when a new report comes in, "
+        "no AI chatbot reads it, summarizes it, or writes about it. I keep it running "
         "myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.",
         "",
         "## Found a mistake?",
         "",
-        f"Please [report a mistake on GitHub]({issues}). You'll need a free GitHub account. Tell me the business, the "
-        "report's date, and what looks wrong.",
+        f"Please [report a mistake on GitHub]({issues}). You'll need a free GitHub account "
+        f"([how to create a GitHub account]({GITHUB_SIGNUP_URL})). Tell me the business, the report's date, and "
+        "what looks wrong.",
         "",
         "## The code and the data",
         "",
