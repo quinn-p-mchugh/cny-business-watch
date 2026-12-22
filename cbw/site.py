@@ -179,7 +179,8 @@ HOME_THANKS = (
     f"[Find the state's latest report and other Central New York job data]({DOL_REGION_PAGE})",
     "",
     "CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor. Please "
-    "send questions about this site to me, not to them: see [Found a mistake?](about.html#found-a-mistake)",
+    "send questions about this site to me, not to them. "
+    "[How to report a mistake on this site](about.html#found-a-mistake)",
     "",
 )
 """Thanks to the office that prepares the report, with its address, and the independence note."""
@@ -197,7 +198,8 @@ def _intro(home: Home, latest: Edition) -> list[str]:
     """
     page = f"editions/{latest.edition_id}.html"
     counts = (
-        f" So far, that's **{home.tracked}** businesses, **{home.listed}** of them in the [latest report]({page})."
+        f" So far, that's **{home.tracked}** businesses, **{home.listed}** of them in the "
+        f"[latest report, from {long_date(latest.edition_date)}]({page})."
         if home.tracked
         else ""
     )
@@ -232,19 +234,29 @@ def _find(home: Home, site: SiteInfo, latest: Edition) -> list[str]:
     page = f"editions/{latest.edition_id}.html"
     anchors = dict(home.anchors)
 
-    def section(title: str) -> str:
+    def section(title: str, text: str) -> str:
         """A link to one section of the latest report, or "" when it has none.
 
         Args:
             title: The section's heading.
+            text: The link's text, which names the section on its own.
 
         Returns:
             A Markdown link, or "".
         """
-        return f"[{title}]({page}#{anchors[title]})" if title in anchors else ""
+        return f"[{text}]({page}#{anchors[title]})" if title in anchors else ""
 
-    jobs = " · ".join(x for x in (section("Hiring now"), section("Jobs announced, hiring later")) if x)
-    layoffs = section("Layoffs") or f"[Report of {long_date(latest.edition_date)}]({page})"
+    jobs = " · ".join(
+        x
+        for x in (
+            section("Hiring now", "Businesses hiring now"),
+            section("Jobs announced, hiring later", "Businesses with jobs announced, hiring later"),
+        )
+        if x
+    )
+    layoffs = (
+        section("Layoffs", "Layoffs in the latest report") or f"[Report of {long_date(latest.edition_date)}]({page})"
+    )
     return [
         "## Find what you need",
         "",
@@ -252,7 +264,7 @@ def _find(home: Home, site: SiteInfo, latest: Edition) -> list[str]:
         "- **Researching a business:** [A page for every business](companies/)",
         f"- **Tracking layoffs and closings:** {layoffs}",
         f"- **Following the local economy:** [Report of {long_date(latest.edition_date)}]({page})",
-        f"- **Using the data:** [Download it as a spreadsheet (CSV)](data/entries.csv) · "
+        f"- **Using the data:** [Download every business as a spreadsheet (CSV file)](data/entries.csv) · "
         f"[The code on GitHub](https://github.com/{site.repo})",
         "",
     ]
@@ -269,8 +281,8 @@ def _follow(site: SiteInfo) -> list[str]:
     """
     lines = ["## Get each new report", ""]
     if site.subscribe_url:
-        lines.append(f"- **By email:** [subscribe on Substack]({site.subscribe_url}). It's free.")
-    lines += ["- **In a feed reader app:** [RSS feed](feed.xml).", ""]
+        lines.append(f"- **By email:** [Subscribe by email on Substack]({site.subscribe_url}). It's free.")
+    lines += ["- **In a feed reader app:** [RSS feed of new reports](feed.xml).", ""]
     return lines
 
 
@@ -293,7 +305,7 @@ def index_markdown(site: SiteInfo, editions: list[Edition], home: Home | None = 
     lines += [*HOME_HOW_MADE, *HOME_ORIGIN, "", *HOME_THANKS, "## Every report", ""]
     lines += [
         f"- [{report_name(ed)}](editions/{ed.edition_id}.html) "
-        f"([the state's original PDF]({site.pdf_url(ed.edition_id)}))"
+        f"([the state's original PDF of {long_date(ed.edition_date)}]({site.pdf_url(ed.edition_id)}))"
         for ed in reversed(editions)
     ]
     return "\n".join([*lines, ""])
@@ -320,11 +332,12 @@ def about_markdown(site: SiteInfo) -> str:
         "",
         "Everything here comes from one source: the report on business expansions, contractions, and labor "
         "disputes in Central New York that the New York State Department of Labor's Division of Policy, Strategy & "
-        f"Research prepares. The state posts it on [its website]({DOL_PAGE}). Each new report replaces the last one "
-        "there.",
+        "Research prepares. The state posts it on "
+        f"[the Department of Labor's page for the report]({DOL_PAGE}). Each new report replaces the last one there.",
         "",
         "The site checks that page every weekday afternoon and evening. When a new report appears, it saves the PDF "
-        "and rebuilds every page. You can find each saved PDF under Every report on the [home page](./).",
+        "and rebuilds every page. You can find each saved PDF in "
+        "[the list of every report on the home page](./#every-report).",
         "",
         "## How a report becomes these pages",
         "",
@@ -365,7 +378,7 @@ def about_markdown(site: SiteInfo) -> str:
         "",
         "## Found a mistake?",
         "",
-        f"Please [report it on GitHub]({issues}). You'll need a free GitHub account. Tell me the business, the "
+        f"Please [report a mistake on GitHub]({issues}). You'll need a free GitHub account. Tell me the business, the "
         "report's date, and what looks wrong.",
         "",
         "## The code and the data",
@@ -373,7 +386,7 @@ def about_markdown(site: SiteInfo) -> str:
         f"Anyone can read and reuse [the code on GitHub](https://github.com/{site.repo}) or "
         "[download the data as a spreadsheet (CSV)](data/entries.csv).",
         "",
-        "[Back to the home page](./)",
+        "[Back to the CNY Business Watch home page](./)",
         "",
     ]
     return "\n".join(lines)

@@ -6,9 +6,9 @@ title: "How CNY Business Watch works"
 
 ## Where the information comes from
 
-Everything here comes from one source: the report on business expansions, contractions, and labor disputes in Central New York that the New York State Department of Labor's Division of Policy, Strategy & Research prepares. The state posts it on [its website](https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes). Each new report replaces the last one there.
+Everything here comes from one source: the report on business expansions, contractions, and labor disputes in Central New York that the New York State Department of Labor's Division of Policy, Strategy & Research prepares. The state posts it on [the Department of Labor's page for the report](https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes). Each new report replaces the last one there.
 
-The site checks that page every weekday afternoon and evening. When a new report appears, it saves the PDF and rebuilds every page. You can find each saved PDF under Every report on the [home page](./).
+The site checks that page every weekday afternoon and evening. When a new report appears, it saves the PDF and rebuilds every page. You can find each saved PDF in [the list of every report on the home page](./#every-report).
 
 ## How a report becomes these pages
 
@@ -33,10 +33,10 @@ This site was built with the help of AI but does not run on AI. I made it with C
 
 ## Found a mistake?
 
-Please [report it on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch/issues). You'll need a free GitHub account. Tell me the business, the report's date, and what looks wrong.
+Please [report a mistake on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch/issues). You'll need a free GitHub account. Tell me the business, the report's date, and what looks wrong.
 
 ## The code and the data
 
 Anyone can read and reuse [the code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch) or [download the data as a spreadsheet (CSV)](data/entries.csv).
 
-[Back to the home page](./)
+[Back to the CNY Business Watch home page](./)

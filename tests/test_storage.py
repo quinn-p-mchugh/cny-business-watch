@@ -72,7 +72,7 @@ def test_site_index_and_feed():
     assert index.index("[Report of December 17, 2026]") < index.index("[Report of November 23, 2026]")
     assert "By email" not in index  # no signup link without a Substack address
     signup = index_markdown(SiteInfo("owner/repo", subscribe_url="https://x.substack.com"), eds)
-    assert "**By email:** [subscribe on Substack](https://x.substack.com)" in signup
+    assert "**By email:** [Subscribe by email on Substack](https://x.substack.com)" in signup
     feed = feed_xml(site, eds, {"2026-12-17": "summary & more"}, datetime(2026, 12, 17, tzinfo=UTC))
     assert "https://owner.github.io/repo/editions/2026-12-17.html" in feed
     assert "summary &amp; more" in feed
@@ -145,9 +145,11 @@ def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
     ]
     assert [index.index(x) for x in order] == sorted(index.index(x) for x in order)
     assert (
-        "So far, that's **182** businesses, **104** of them in the [latest report](editions/2026-11-23.html)." in index
+        "So far, that's **182** businesses, **104** of them in the "
+        "[latest report, from November 23, 2026](editions/2026-11-23.html)." in index
     )
-    assert "[Jobs announced, hiring later](editions/2026-11-23.html#jobs-announced-hiring-later)" in index
+    later = "[Businesses with jobs announced, hiring later](editions/2026-11-23.html#jobs-announced-hiring-later)"
+    assert later in index
     assert "[How it works and how it's checked](about.html)" in index
     assert "What's new" not in index
     for task in (
@@ -168,4 +170,4 @@ def test_about_page_says_how_reports_are_checked_and_where_to_report_mistakes():
     assert f"fewer than {MIN_ENTRIES} entries" in about
     assert "more than 10% of entries" in about
     assert "## Found a mistake?" in about
-    assert "[report it on GitHub](https://github.com/owner/repo/issues)" in about
+    assert "[report a mistake on GitHub](https://github.com/owner/repo/issues)" in about
