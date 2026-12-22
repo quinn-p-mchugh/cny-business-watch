@@ -22,8 +22,8 @@
   },
   "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
   "header": {
-   "labelFontSize": 15,
-   "labelFontWeight": 600,
+   "labelFontSize": 18,
+   "labelFontWeight": 700,
    "labelColor": "#191919",
    "titleFontSize": 0
   },
@@ -33,7 +33,7 @@
    "color": "#191919"
   },
   "title": {
-   "fontSize": 18,
+   "fontSize": 20,
    "fontWeight": 600,
    "color": "#191919",
    "anchor": "start",
@@ -54,15 +54,15 @@
     "start": "2026-11-23",
     "end": "2028-12-31",
     "exact": false,
-    "what": "Due",
+    "what": "Expected",
     "date": "By the end of 2028",
-    "dated": "Due: By the end of 2028",
+    "dated": "Expected: By the end of 2028",
     "when": "By the end of 2028",
     "status": "",
     "href": "",
-    "description": "Saab (DeWitt), Due: By the end of 2028.",
+    "description": "Saab (DeWitt), Expected: By the end of 2028.",
     "report": "2026-11-23",
-    "label": "Due",
+    "label": "Expected",
     "order": 0,
     "text": "By the end of 2028"
    }
@@ -74,8 +74,8 @@
    "header": {
     "labelAnchor": "start",
     "labelAngle": 0,
-    "labelFontSize": 15,
-    "labelFontWeight": 600,
+    "labelFontSize": 18,
+    "labelFontWeight": 700,
     "labelOrient": "top",
     "labelPadding": 6,
     "title": null
@@ -766,7 +766,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2026 to 2028. Openings and expansions: Saab (DeWitt), Due: By the end of 2028.",
+ "description": "Calendar: each change in the state's reports, 2026 to 2028. Openings and expansions: Saab (DeWitt), Expected: By the end of 2028.",
  "resolve": {
   "axis": {
    "x": "independent"

@@ -39,7 +39,7 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-cayuga-milk-ingredients)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-cayuga-milk-ingredients):** Went from planned (due spring 2023) to complete; jobs changed from ~~more than 400 construction jobs~~ to **74 new jobs**.
+**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-cayuga-milk-ingredients):** Went from planned (expected spring 2023) to complete; jobs changed from ~~more than 400 construction jobs~~ to **74 new jobs**.
 
 What changed (removed words struck through, added words in bold):
 

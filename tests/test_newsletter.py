@@ -242,10 +242,10 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     charts = write_charts(folder, ChartContext([nov2026], compare_editions(None, nov2026)), [cal])
     inp = replace(inp, charts=charts)
     text, _ = render_newsletter(inp, SETTINGS)
-    assert "## What happens when: job fairs, hiring, layoffs, and projects" in text
+    assert "## What's happening when: job fairs, hiring, layoffs, and projects" in text
     assert "docs/charts/2026-11-23/calendar.png" in text and "employers.png" not in text
     assert "The same items are listed in the sections below.](" in text  # short alt text
-    assert text.index("## In 60 seconds") < text.index("## What happens when") < text.index("## Hiring now")
+    assert text.index("## In 60 seconds") < text.index("## What's happening when") < text.index("## Hiring now")
     gallery = chart_gallery(inp, SETTINGS)
     assert "Name: `employers`" in gallery and "`calendar`" not in gallery
     assert gallery.count("Alt text: ") == len(charts) - 1
@@ -341,8 +341,8 @@ def test_figures_read_right(nov2026, monkeypatch):
     longer = replace(SETTINGS, promises=replace(SETTINGS.promises, max_upcoming=10))
     full_list, _ = render_newsletter(newsletter_input(nov2026), longer)
     coming = full_list[full_list.index("## Coming up") : full_list.index("\n---\n")]
-    # Opened already; spring 2027 is when it reaches 75 employees, so the date reads "due", not "opened".
-    assert "Spring 2027: **Gradiant Corp. (Syracuse)**, due." in coming
+    # Opened already; spring 2027 is when it reaches 75 employees, so the date reads "expected", not "opened".
+    assert "Spring 2027: **Gradiant Corp. (Syracuse)**, expected." in coming
     short = text[text.index("## Coming up") : text.index("\n---\n")]
     assert "- And " in short and "more in [the full report](report)." in short
 
@@ -468,7 +468,7 @@ def test_what_changed_names_the_change_and_skips_wording_only():
     assert "*1 more business had wording changes only." in text
     hidden = "\n".join(changes_section(inp, SETTINGS, updates, {"PICKLE"}))
     assert "### 🔄 Updated" not in hidden  # already shown in a section
-    assert "**Never confirmed**\n\n- **Baghdad**: last listed as opening soon, due January 30, 2024." in text
+    assert "**Never confirmed**\n\n- **Baghdad**: last listed as opening soon, expected January 30, 2024." in text
     assert f"**Happened, or old news:** [Nexgen]({page}/nexgen.html)." in text  # names only in the newsletter
     full = "\n".join(changes_section(inp, full_report_settings(SETTINGS), updates, set()))
     assert f"- **[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**." in full
@@ -685,7 +685,7 @@ def test_calendar_page_links_names_and_fills_the_window(nov2026):
     assert label_links(panels) == {}  # one label, two links: none is right
     assert 'const label = e.target.closest(".role-axis-label text");' in page
     saab = next(e for e in nov2026.entries if e.key == "SAAB")
-    assert date_marks(saab, ("2026-11-23", "2028-12-31", "By the end of 2028"), "2026-11-23") == "Due"
+    assert date_marks(saab, ("2026-11-23", "2028-12-31", "By the end of 2028"), "2026-11-23") == "Expected"
     novanta = next(e for e in nov2026.entries if e.key == "NOVANTA CORPORATION")
     assert date_marks(novanta, ("2027-03-31", "2027-03-31", "March 31, 2027"), "2026-11-23") == "Layoffs"
 

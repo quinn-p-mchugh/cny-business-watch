@@ -22,8 +22,8 @@
   },
   "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
   "header": {
-   "labelFontSize": 15,
-   "labelFontWeight": 600,
+   "labelFontSize": 18,
+   "labelFontWeight": 700,
    "labelColor": "#191919",
    "titleFontSize": 0
   },
@@ -33,7 +33,7 @@
    "color": "#191919"
   },
   "title": {
-   "fontSize": 18,
+   "fontSize": 20,
    "fontWeight": 600,
    "color": "#191919",
    "anchor": "start",
@@ -54,15 +54,15 @@
     "start": "2024-09-22",
     "end": "2024-12-20",
     "exact": false,
-    "what": "Due",
+    "what": "Expected",
     "date": "Fall 2024",
-    "dated": "Due: Fall 2024",
+    "dated": "Expected: Fall 2024",
     "when": "Fall 2024",
     "status": "",
     "href": "",
-    "description": "Drakos Urgent Care (Cicero), Due: Fall 2024.",
+    "description": "Drakos Urgent Care (Cicero), Expected: Fall 2024.",
     "report": "2024-12-19",
-    "label": "Due",
+    "label": "Expected",
     "order": 0,
     "text": "Fall 2024"
    }
@@ -74,8 +74,8 @@
    "header": {
     "labelAnchor": "start",
     "labelAngle": 0,
-    "labelFontSize": 15,
-    "labelFontWeight": 600,
+    "labelFontSize": 18,
+    "labelFontWeight": 700,
     "labelOrient": "top",
     "labelPadding": 6,
     "title": null
@@ -766,7 +766,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2024. Openings and expansions: Drakos Urgent Care (Cicero), Due: Fall 2024.",
+ "description": "Calendar: each change in the state's reports, 2024. Openings and expansions: Drakos Urgent Care (Cicero), Expected: Fall 2024.",
  "resolve": {
   "axis": {
    "x": "independent"

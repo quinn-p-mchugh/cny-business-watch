@@ -26,7 +26,7 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 <iframe src="../charts/companies/saab.html" title="Saab: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
-<ul><li><strong>2028</strong><ul><li>By the end of 2028: Due, $51 million U.S. Navy radar contract.</li></ul></li></ul>
+<ul><li><strong>2028</strong><ul><li>By the end of 2028: Expected, $51 million U.S. Navy radar contract.</li></ul></li></ul>
 </details>
 
 [Chart image](../charts/companies/saab.png)

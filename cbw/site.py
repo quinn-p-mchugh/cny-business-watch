@@ -97,8 +97,9 @@ def write_edition_pages(
     folder.mkdir(parents=True, exist_ok=True)
     for ed in editions:
         front_matter = f'---\ntitle: "{report_name(ed)}"\n---\n\n'
+        footer = "\n[All reports](../#every-report)\n"
         (folder / f"{ed.edition_id}.md").write_text(
-            front_matter + reports[ed.edition_id] + "\n\n" + extras.get(ed.edition_id, "") + "\n[All reports](../)\n",
+            front_matter + reports[ed.edition_id] + "\n\n" + extras.get(ed.edition_id, "") + footer,
             encoding="utf-8",
         )
 

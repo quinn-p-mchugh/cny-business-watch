@@ -27,7 +27,7 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 <iframe src="../charts/companies/gradiant-corp.html" title="Gradiant Corp.: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
-<ul><li><strong>2027</strong><ul><li>Spring 2027: Due, 75 employees.</li></ul></li></ul>
+<ul><li><strong>2027</strong><ul><li>Spring 2027: Expected, 75 employees.</li></ul></li></ul>
 </details>
 
 [Chart image](../charts/companies/gradiant-corp.png)

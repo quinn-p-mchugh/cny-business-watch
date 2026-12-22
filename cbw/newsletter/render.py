@@ -328,7 +328,7 @@ def report_nav(inp: NewsletterInput, settings: Settings) -> list[str]:
     links = []
     if inp.previous:
         links.append(f"[Previous report: {long_date(inp.previous.edition_date)}]({inp.previous.edition_id}.html)")
-    links.append("[All reports](../)")
+    links.append("[All reports](../#every-report)")
     if inp.next_edition:
         links.append(f"[Next report: {long_date(inp.next_edition.edition_date)}]({inp.next_edition.edition_id}.html)")
     return [" · ".join(links), ""]  # not "|", which the website reads as a table

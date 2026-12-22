@@ -22,8 +22,8 @@
   },
   "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
   "header": {
-   "labelFontSize": 15,
-   "labelFontWeight": 600,
+   "labelFontSize": 18,
+   "labelFontWeight": 700,
    "labelColor": "#191919",
    "titleFontSize": 0
   },
@@ -33,7 +33,7 @@
    "color": "#191919"
   },
   "title": {
-   "fontSize": 18,
+   "fontSize": 20,
    "fontWeight": 600,
    "color": "#191919",
    "anchor": "start",
@@ -54,15 +54,15 @@
     "start": "2027-03-20",
     "end": "2027-06-20",
     "exact": false,
-    "what": "Due",
+    "what": "Expected",
     "date": "Spring 2027",
-    "dated": "Due: Spring 2027",
+    "dated": "Expected: Spring 2027",
     "when": "Spring 2027",
     "status": "",
     "href": "",
-    "description": "Gradiant Corp. (Syracuse), Due: Spring 2027.",
+    "description": "Gradiant Corp. (Syracuse), Expected: Spring 2027.",
     "report": "2026-11-23",
-    "label": "Due",
+    "label": "Expected",
     "order": 0,
     "text": "Spring 2027"
    }
@@ -74,8 +74,8 @@
    "header": {
     "labelAnchor": "start",
     "labelAngle": 0,
-    "labelFontSize": 15,
-    "labelFontWeight": 600,
+    "labelFontSize": 18,
+    "labelFontWeight": 700,
     "labelOrient": "top",
     "labelPadding": 6,
     "title": null
@@ -766,7 +766,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2027. Openings and expansions: Gradiant Corp. (Syracuse), Due: Spring 2027.",
+ "description": "Calendar: each change in the state's reports, 2027. Openings and expansions: Gradiant Corp. (Syracuse), Expected: Spring 2027.",
  "resolve": {
   "axis": {
    "x": "independent"

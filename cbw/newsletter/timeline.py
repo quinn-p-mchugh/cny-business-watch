@@ -46,7 +46,7 @@ NAME_CHARS = 26
 OTHER_LANE = "Other news with a date"
 """Row title for dated entries that no section shows and no `[charts] calendar_groups` group takes."""
 
-TITLE = "What happens when: job fairs, hiring, layoffs, and projects"
+TITLE = "What's happening when: job fairs, hiring, layoffs, and projects"
 """The calendar's title."""
 
 
@@ -336,7 +336,7 @@ def date_marks(entry: Entry, span: tuple[str, str, str], as_of: str) -> str:
 
     A date still ahead on an entry whose stage says it already happened
     ("opened", but "spring 2027") is a promise about something else, such
-    as a second location, so it reads "Due" rather than "Opened". A future
+    as a second location, so it reads "Expected" rather than "Opened". A future
     date on a closing or layoff still says which ("Layoffs", "Closing").
 
     Args:
