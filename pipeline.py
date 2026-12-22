@@ -30,12 +30,12 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from cbw.archive import archive_pdf, archived_pdfs
-from cbw.charts import VENDOR_DIR, ChartContext, site_markdown, write_charts
+from cbw.charts import VENDOR_DIR, ChartContext, draw_saved_images, site_markdown, write_charts
 from cbw.checks import edition_problems, review_notes
 from cbw.compare import compare_editions
 from cbw.fetch import download_current
 from cbw.history import build_history, write_history_csv
-from cbw.knowledge import profile_slugs, track_companies, write_knowledge
+from cbw.knowledge import BUSINESS_CHARTS, profile_slugs, track_companies, write_knowledge
 from cbw.models import Edition
 from cbw.newsletter.config import Settings, load_settings
 from cbw.newsletter.digest import find_updates
@@ -229,6 +229,24 @@ def parse_archive(paths: Paths) -> tuple[list[Edition], list[str]]:
     return editions, problems
 
 
+def cmd_images(paths: Paths) -> None:
+    """Draw each business's timeline image from the spec `build` saved, for publishing the site.
+
+    The publish workflow runs this before building the site, so these
+    images are never committed (see `write_timelines`).
+
+    Args:
+        paths: Repository folders.
+    """
+    saved = sorted((paths.data / "editions").glob("*.json"))
+    if not saved:
+        print("No saved editions yet; run build first.")
+        return
+    latest = json.loads(saved[-1].read_text(encoding="utf-8"))["edition_date"]
+    count = draw_saved_images(paths.charts / BUSINESS_CHARTS, latest)
+    print(f"Drew {count} business timeline image(s).")
+
+
 def edition_input(
     paths: Paths, site: SiteInfo, settings: Settings, editions: list[Edition], index: int, slugs: dict
 ) -> NewsletterInput:
@@ -293,7 +311,8 @@ def newsletter_input(site: SiteInfo, editions: list[Edition], index: int, charts
 def remove_orphans(paths: Paths) -> None:
     """Delete derived files for editions no longer in the archive.
 
-    Newsletter drafts are kept: they record what was sent.
+    Newsletter drafts are kept: they record what was sent. Business
+    timeline charts are not per edition; `write_knowledge` keeps them.
 
     Args:
         paths: Repository folders.
@@ -306,7 +325,7 @@ def remove_orphans(paths: Paths) -> None:
         *(paths.root / "docs" / "maintainers").glob("*.md"),
     ]
     for folder in paths.charts.glob("*") if paths.charts.exists() else []:
-        if folder.is_dir() and folder.name not in archived and folder.name != VENDOR_DIR:
+        if folder.is_dir() and folder.name not in archived and folder.name not in (VENDOR_DIR, BUSINESS_CHARTS):
             print(f"Removing {folder.relative_to(paths.root)}: its PDF is no longer archived.")
             shutil.rmtree(folder)
     for path in derived:
@@ -473,7 +492,7 @@ def main(argv: list[str] | None = None) -> int:
         A process exit code.
     """
     parser = argparse.ArgumentParser(description="CNY Business Watch pipeline.")
-    parser.add_argument("command", choices=["fetch", "inbox", "build", "newsletter"])
+    parser.add_argument("command", choices=["fetch", "inbox", "build", "newsletter", "images"])
     parser.add_argument("--edition", help="Edition id for `newsletter` (default: the latest).")
     args = parser.parse_args(argv)
     paths = Paths(Path(__file__).resolve().parent)
@@ -483,6 +502,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "newsletter":
         cmd_newsletter(paths, site, args.edition)
+        return 0
+    if args.command == "images":
+        cmd_images(paths)
         return 0
     new = cmd_fetch(paths) if args.command == "fetch" else cmd_inbox(paths)
     set_github_output(new="true" if new else "false", editions=" ".join(new))

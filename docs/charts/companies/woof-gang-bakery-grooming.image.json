@@ -1,0 +1,790 @@
+{
+ "config": {
+  "view": {
+   "continuousWidth": 300,
+   "continuousHeight": 300,
+   "stroke": null
+  },
+  "axis": {
+   "labelFontSize": 14,
+   "labelLineHeight": 21,
+   "titleFontSize": 14,
+   "labelColor": "#191919",
+   "titleColor": "#555555",
+   "domainColor": "#c2c2c2",
+   "tickColor": "#c2c2c2",
+   "grid": false,
+   "labelLimit": 210
+  },
+  "background": "#ffffff",
+  "concat": {
+   "spacing": 16
+  },
+  "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+  "header": {
+   "labelFontSize": 15,
+   "labelFontWeight": 600,
+   "labelColor": "#191919",
+   "titleFontSize": 0
+  },
+  "padding": 12,
+  "text": {
+   "fontSize": 14,
+   "color": "#191919"
+  },
+  "title": {
+   "fontSize": 18,
+   "fontWeight": 600,
+   "color": "#191919",
+   "anchor": "start",
+   "offset": 12,
+   "subtitleFontSize": 14,
+   "subtitleColor": "#555555",
+   "subtitleLineHeight": 21,
+   "subtitlePadding": 7
+  }
+ },
+ "data": {
+  "values": [
+   {
+    "key": "WOOF GANG BAKERY & GROOMING",
+    "lane": "Openings and expansions",
+    "name": "Woof Gang Bakery & Grooming",
+    "place": "Fayetteville",
+    "start": "2024-12-19",
+    "end": "2024-12-19",
+    "exact": true,
+    "what": "Opening soon",
+    "date": "Reported December 19, 2024",
+    "dated": "Opening soon: Reported December 19, 2024",
+    "when": "Reported December 19, 2024",
+    "status": "",
+    "href": "",
+    "description": "Woof Gang Bakery & Grooming (Fayetteville), Opening soon: Reported December 19, 2024.",
+    "reported": true,
+    "report": "2024-12-19",
+    "label": "Opening soon",
+    "order": 0,
+    "text": "Reported Dec 19, 2024"
+   }
+  ]
+ },
+ "facet": {
+  "row": {
+   "field": "lane",
+   "header": {
+    "labelAnchor": "start",
+    "labelAngle": 0,
+    "labelFontSize": 15,
+    "labelFontWeight": 600,
+    "labelOrient": "top",
+    "labelPadding": 6,
+    "title": null
+   },
+   "sort": [
+    "Openings and expansions"
+   ],
+   "type": "nominal"
+  }
+ },
+ "spec": {
+  "layer": [
+   {
+    "mark": {
+     "type": "rule",
+     "aria": false,
+     "color": "#767676",
+     "strokeDash": [
+      5,
+      4
+     ],
+     "strokeWidth": 1.5
+    },
+    "encoding": {
+     "x": {
+      "field": "today",
+      "scale": {
+       "domain": [
+        "2024-01-01",
+        "2028-12-31"
+       ]
+      },
+      "type": "temporal"
+     }
+    },
+    "transform": [
+     {
+      "aggregate": [
+       {
+        "op": "count",
+        "as": "rows"
+       }
+      ]
+     },
+     {
+      "calculate": "now()",
+      "as": "today"
+     }
+    ]
+   },
+   {
+    "mark": {
+     "type": "bar",
+     "aria": false,
+     "cornerRadius": 5,
+     "cursor": "pointer",
+     "height": 10,
+     "strokeDash": [
+      4,
+      3
+     ],
+     "strokeWidth": 1.5
+    },
+    "encoding": {
+     "description": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "fill": {
+      "value": "#ffffff"
+     },
+     "href": {
+      "field": "href",
+      "type": "nominal"
+     },
+     "stroke": {
+      "value": "#555555"
+     },
+     "tooltip": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "x": {
+      "field": "was_start",
+      "scale": {
+       "domain": [
+        "2024-01-01",
+        "2028-12-31"
+       ]
+      },
+      "title": null,
+      "type": "temporal"
+     },
+     "x2": {
+      "field": "was_end"
+     },
+     "y": {
+      "axis": {
+       "domain": false,
+       "labelFontSize": 14,
+       "labelFontWeight": "bold",
+       "labelLimit": 320,
+       "labelPadding": 8,
+       "ticks": false
+      },
+      "field": "label",
+      "sort": {
+       "field": "order"
+      },
+      "title": null,
+      "type": "nominal"
+     }
+    },
+    "transform": [
+     {
+      "calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane",
+      "as": "tone"
+     },
+     {
+      "filter": "datum.ghost"
+     },
+     {
+      "filter": "!datum.was_exact"
+     }
+    ]
+   },
+   {
+    "mark": {
+     "type": "point",
+     "aria": false,
+     "cursor": "pointer",
+     "filled": true,
+     "opacity": 1,
+     "size": 100,
+     "strokeDash": [
+      2,
+      2
+     ],
+     "strokeWidth": 1.5
+    },
+    "encoding": {
+     "description": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "fill": {
+      "value": "#ffffff"
+     },
+     "href": {
+      "field": "href",
+      "type": "nominal"
+     },
+     "stroke": {
+      "value": "#555555"
+     },
+     "tooltip": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "x": {
+      "field": "was_start",
+      "scale": {
+       "domain": [
+        "2024-01-01",
+        "2028-12-31"
+       ]
+      },
+      "title": null,
+      "type": "temporal"
+     },
+     "y": {
+      "axis": {
+       "domain": false,
+       "labelFontSize": 14,
+       "labelFontWeight": "bold",
+       "labelLimit": 320,
+       "labelPadding": 8,
+       "ticks": false
+      },
+      "field": "label",
+      "sort": {
+       "field": "order"
+      },
+      "title": null,
+      "type": "nominal"
+     }
+    },
+    "transform": [
+     {
+      "calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane",
+      "as": "tone"
+     },
+     {
+      "filter": "datum.ghost"
+     },
+     {
+      "filter": "datum.was_exact"
+     }
+    ]
+   },
+   {
+    "mark": {
+     "type": "rule",
+     "aria": false,
+     "strokeWidth": 1.5,
+     "yOffset": -11
+    },
+    "encoding": {
+     "description": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "fill": {
+      "value": "#555555"
+     },
+     "href": {
+      "field": "href",
+      "type": "nominal"
+     },
+     "stroke": {
+      "value": "#555555"
+     },
+     "tooltip": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "x": {
+      "field": "was_end",
+      "title": null,
+      "type": "temporal"
+     },
+     "x2": {
+      "field": "end"
+     },
+     "y": {
+      "axis": {
+       "domain": false,
+       "labelFontSize": 14,
+       "labelFontWeight": "bold",
+       "labelLimit": 320,
+       "labelPadding": 8,
+       "ticks": false
+      },
+      "field": "label",
+      "sort": {
+       "field": "order"
+      },
+      "title": null,
+      "type": "nominal"
+     }
+    },
+    "transform": [
+     {
+      "calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane",
+      "as": "tone"
+     },
+     {
+      "filter": "datum.ghost"
+     }
+    ]
+   },
+   {
+    "mark": {
+     "type": "point",
+     "aria": false,
+     "filled": true,
+     "opacity": 1,
+     "size": 50,
+     "yOffset": -11
+    },
+    "encoding": {
+     "description": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "fill": {
+      "value": "#555555"
+     },
+     "href": {
+      "field": "href",
+      "type": "nominal"
+     },
+     "shape": {
+      "condition": {
+       "test": "datum.end < datum.was_end",
+       "value": "triangle-left"
+      },
+      "value": "triangle-right"
+     },
+     "stroke": {
+      "value": "#555555"
+     },
+     "tooltip": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "x": {
+      "field": "end",
+      "title": null,
+      "type": "temporal"
+     },
+     "y": {
+      "axis": {
+       "domain": false,
+       "labelFontSize": 14,
+       "labelFontWeight": "bold",
+       "labelLimit": 320,
+       "labelPadding": 8,
+       "ticks": false
+      },
+      "field": "label",
+      "sort": {
+       "field": "order"
+      },
+      "title": null,
+      "type": "nominal"
+     }
+    },
+    "transform": [
+     {
+      "calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane",
+      "as": "tone"
+     },
+     {
+      "filter": "datum.ghost"
+     }
+    ]
+   },
+   {
+    "mark": {
+     "type": "bar",
+     "cornerRadius": 5,
+     "cursor": "pointer",
+     "height": 10,
+     "strokeWidth": 2
+    },
+    "encoding": {
+     "description": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "fill": {
+      "field": "tone",
+      "legend": null,
+      "scale": {
+       "domain": [
+        "Openings and expansions",
+        "Openings and expansions (past)"
+       ],
+       "range": [
+        "#6f42c1",
+        "#b7a0e0"
+       ]
+      },
+      "type": "nominal"
+     },
+     "href": {
+      "field": "href",
+      "type": "nominal"
+     },
+     "stroke": {
+      "field": "lane",
+      "legend": null,
+      "scale": {
+       "domain": [
+        "Openings and expansions"
+       ],
+       "range": [
+        "#6f42c1"
+       ]
+      },
+      "type": "nominal"
+     },
+     "tooltip": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "x": {
+      "axis": {
+       "grid": true,
+       "gridColor": "#e7e7e7",
+       "labelAngle": 0,
+       "labelExpr": "[timeFormat(datum.value, '%b'), timeFormat(datum.value, '%Y')]",
+       "labelOverlap": true,
+       "tickCount": 5
+      },
+      "field": "start",
+      "scale": {
+       "domain": [
+        "2024-01-01",
+        "2028-12-31"
+       ]
+      },
+      "title": null,
+      "type": "temporal"
+     },
+     "x2": {
+      "field": "end"
+     },
+     "y": {
+      "axis": {
+       "domain": false,
+       "labelFontSize": 14,
+       "labelFontWeight": "bold",
+       "labelLimit": 320,
+       "labelPadding": 8,
+       "ticks": false
+      },
+      "field": "label",
+      "sort": {
+       "field": "order"
+      },
+      "title": null,
+      "type": "nominal"
+     }
+    },
+    "transform": [
+     {
+      "calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane",
+      "as": "tone"
+     },
+     {
+      "filter": "!datum.segment"
+     },
+     {
+      "filter": "!datum.exact"
+     }
+    ]
+   },
+   {
+    "mark": {
+     "type": "point",
+     "cursor": "pointer",
+     "filled": true,
+     "opacity": 1,
+     "size": 100,
+     "strokeWidth": 2
+    },
+    "encoding": {
+     "description": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "fill": {
+      "field": "tone",
+      "legend": null,
+      "scale": {
+       "domain": [
+        "Openings and expansions",
+        "Openings and expansions (past)"
+       ],
+       "range": [
+        "#6f42c1",
+        "#b7a0e0"
+       ]
+      },
+      "type": "nominal"
+     },
+     "href": {
+      "field": "href",
+      "type": "nominal"
+     },
+     "stroke": {
+      "field": "lane",
+      "legend": null,
+      "scale": {
+       "domain": [
+        "Openings and expansions"
+       ],
+       "range": [
+        "#6f42c1"
+       ]
+      },
+      "type": "nominal"
+     },
+     "tooltip": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "x": {
+      "axis": {
+       "grid": true,
+       "gridColor": "#e7e7e7",
+       "labelAngle": 0,
+       "labelExpr": "[timeFormat(datum.value, '%b'), timeFormat(datum.value, '%Y')]",
+       "labelOverlap": true,
+       "tickCount": 5
+      },
+      "field": "start",
+      "scale": {
+       "domain": [
+        "2024-01-01",
+        "2028-12-31"
+       ]
+      },
+      "title": null,
+      "type": "temporal"
+     },
+     "y": {
+      "axis": {
+       "domain": false,
+       "labelFontSize": 14,
+       "labelFontWeight": "bold",
+       "labelLimit": 320,
+       "labelPadding": 8,
+       "ticks": false
+      },
+      "field": "label",
+      "sort": {
+       "field": "order"
+      },
+      "title": null,
+      "type": "nominal"
+     }
+    },
+    "transform": [
+     {
+      "calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane",
+      "as": "tone"
+     },
+     {
+      "filter": "!datum.segment"
+     },
+     {
+      "filter": "datum.exact && !datum.reported"
+     }
+    ]
+   },
+   {
+    "mark": {
+     "type": "point",
+     "cursor": "pointer",
+     "filled": true,
+     "opacity": 1,
+     "size": 100,
+     "strokeWidth": 2
+    },
+    "encoding": {
+     "description": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "fill": {
+      "value": "#ffffff"
+     },
+     "href": {
+      "field": "href",
+      "type": "nominal"
+     },
+     "stroke": {
+      "field": "lane",
+      "legend": null,
+      "scale": {
+       "domain": [
+        "Openings and expansions"
+       ],
+       "range": [
+        "#6f42c1"
+       ]
+      },
+      "type": "nominal"
+     },
+     "tooltip": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "x": {
+      "axis": {
+       "grid": true,
+       "gridColor": "#e7e7e7",
+       "labelAngle": 0,
+       "labelExpr": "[timeFormat(datum.value, '%b'), timeFormat(datum.value, '%Y')]",
+       "labelOverlap": true,
+       "tickCount": 5
+      },
+      "field": "start",
+      "scale": {
+       "domain": [
+        "2024-01-01",
+        "2028-12-31"
+       ]
+      },
+      "title": null,
+      "type": "temporal"
+     },
+     "y": {
+      "axis": {
+       "domain": false,
+       "labelFontSize": 14,
+       "labelFontWeight": "bold",
+       "labelLimit": 320,
+       "labelPadding": 8,
+       "ticks": false
+      },
+      "field": "label",
+      "sort": {
+       "field": "order"
+      },
+      "title": null,
+      "type": "nominal"
+     }
+    },
+    "transform": [
+     {
+      "calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane",
+      "as": "tone"
+     },
+     {
+      "filter": "!datum.segment"
+     },
+     {
+      "filter": "datum.reported"
+     }
+    ]
+   },
+   {
+    "mark": {
+     "type": "text",
+     "align": "left",
+     "aria": false,
+     "cursor": "pointer",
+     "dx": 9,
+     "fontSize": 13
+    },
+    "encoding": {
+     "description": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "fill": {
+      "value": "#191919"
+     },
+     "href": {
+      "field": "href",
+      "type": "nominal"
+     },
+     "stroke": {
+      "value": null
+     },
+     "text": {
+      "field": "text",
+      "type": "nominal"
+     },
+     "tooltip": {
+      "field": "description",
+      "type": "nominal"
+     },
+     "x": {
+      "field": "end",
+      "scale": {
+       "domain": [
+        "2024-01-01",
+        "2028-12-31"
+       ]
+      },
+      "type": "temporal"
+     },
+     "y": {
+      "axis": {
+       "domain": false,
+       "labelFontSize": 14,
+       "labelFontWeight": "bold",
+       "labelLimit": 320,
+       "labelPadding": 8,
+       "ticks": false
+      },
+      "field": "label",
+      "sort": {
+       "field": "order"
+      },
+      "title": null,
+      "type": "nominal"
+     }
+    },
+    "transform": [
+     {
+      "calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane",
+      "as": "tone"
+     },
+     {
+      "filter": "!datum.segment"
+     }
+    ]
+   }
+  ],
+  "height": {
+   "step": 30
+  },
+  "width": 290
+ },
+ "description": "Calendar: each change in the state's reports, 2024. Openings and expansions: Woof Gang Bakery & Grooming (Fayetteville), Opening soon: Reported December 19, 2024.",
+ "resolve": {
+  "axis": {
+   "x": "independent"
+  },
+  "scale": {
+   "y": "independent"
+  }
+ },
+ "spacing": 36,
+ "title": {
+  "text": "Woof Gang Bakery & Grooming: what happened when",
+  "offset": 39,
+  "subtitle": [
+   "Each change in the state's reports, 2024",
+   "Dashed line: today. Faded marks have passed. Bars are seasons, months, years, or deadlines; dots are exact days.",
+   "Rings: no date given; placed on the date of the report that gave the news."
+  ]
+ },
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"
+}

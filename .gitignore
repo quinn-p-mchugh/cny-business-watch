@@ -229,3 +229,8 @@ notes-*.md
 body.md
 issue.md
 backfill-downloads/
+
+# Business timeline images: drawn by `python pipeline.py images` when the
+# site is published (.github/workflows/pages.yml), so the repository does
+# not keep a new copy of each one with every report.
+docs/charts/companies/*.png

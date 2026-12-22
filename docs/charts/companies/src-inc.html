@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRC, Inc.: what happened when</title>
+<style>
+body { margin: 0 32px; background: #ffffff; color: #191919; font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+.hint { margin: 4px 12px 8px; color: #555555; font-size: 14px; }
+details { margin: 0 12px 12px; font-size: 14px; }
+summary { cursor: pointer; color: #1b64be; min-height: 24px; }
+details li { margin: 4px 0; }
+:focus-visible { outline: 3px solid #1b64be; outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }
+a { color: #1b64be; }
+svg a:focus-visible path, svg a:focus-visible rect { stroke: #191919; stroke-width: 3px; }
+img { max-width: 100%; height: auto; }
+.role-axis-label text { pointer-events: auto; cursor: pointer; }
+#chart, #chart.vega-embed { display: block; overflow-x: auto; }
+</style>
+</head>
+<body>
+<div id="chart" role="figure" aria-label="SRC, Inc.: what happened when"></div>
+
+
+<div class="sr-only"><p>SRC, Inc.: what happened when. In numbers:</p><ul><li>Reported November 23, 2026: Funding or contract, up to $500 million contract, 28 open jobs.</li></ul></div>
+<noscript><img src="src-inc.png" alt="Calendar: each change in the state&#x27;s reports, 2026. Openings and expansions: SRC, Inc. (Cicero), Funding or contract: Reported November 23, 2026."></noscript>
+<script src="../vendor/vega-1.9.0.js"></script>
+<script>
+// Axis labels that name a business open its page too, like its bar or point.
+const LABEL_LINKS = {};
+// A drag that starts on a linked mark moves the chart; it should not also open the link.
+let pressed = null;
+const box = document.getElementById("chart");
+box.addEventListener("pointerdown", e => { pressed = [e.clientX, e.clientY]; }, true);
+box.addEventListener("click", e => {
+  const from = pressed;
+  pressed = null;
+  // e.detail is 0 for a keyboard activation, which has no pointer position.
+  if (e.detail !== 0 && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) {
+    e.stopPropagation(); e.preventDefault(); return;
+  }
+  const label = e.target.closest(".role-axis-label text");  // its text includes a town split off below
+  const href = label && LABEL_LINKS[label.textContent];
+  if (href) window.top.location.href = href;
+}, true);
+// Names are drawn bold; set each town in parentheses back to normal weight, as plain_towns does for the image.
+// Vega redraws labels when the chart moves, so this runs after every change.
+const TOWN_IN_LABEL = new RegExp("^(.*\\S) (\\([^()]*\\))$");
+function plainTowns() {
+  for (const label of box.querySelectorAll('.role-axis-label text[font-weight="bold"]')) {
+    const found = label.querySelector("tspan") ? null : TOWN_IN_LABEL.exec(label.textContent);
+    if (!found) continue;
+    const town = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+    town.setAttribute("font-weight", "normal");
+    town.textContent = " " + found[2];
+    label.textContent = found[1];
+    label.appendChild(town);
+  }
+}
+new MutationObserver(plainTowns).observe(box, {childList: true, subtree: true, characterData: true});
+// Name the report and the day viewed under the subtitle, so a saved copy says when it was made.
+const VIEWED = new Date();
+function stamp(spec) {
+  const day = VIEWED.toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"});
+  const title = typeof spec.title === "object" ? spec.title : {text: spec.title || ""};
+  title.subtitle = [].concat(title.subtitle || [], "Data from the report of Dec 14, 2026" + ". Viewed " + day + ".");
+  spec.title = title;
+  return spec;
+}
+// The file name ends with the reader's own date, as YYYY-MM-DD.
+const SAVED_AS = "src-inc" + "-" + VIEWED.toLocaleDateString("en-CA");
+function draw(spec) {
+  return vegaEmbed("#chart", spec, {renderer: "svg", loader: {target: "_top"}, downloadFileName: SAVED_AS,
+      actions: {export: true, source: false, compiled: false, editor: false}})
+    .catch(err => { document.getElementById("chart").innerHTML = "<img src=\"src-inc.png\" alt=\"Calendar: each change in the state&#x27;s reports, 2026. Openings and expansions: SRC, Inc. (Cicero), Funding or contract: Reported November 23, 2026.\">"; console.error(err); });
+}
+const spec = stamp({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"labelFontSize": 14, "labelLineHeight": 21, "titleFontSize": 14, "labelColor": "#191919", "titleColor": "#555555", "domainColor": "#c2c2c2", "tickColor": "#c2c2c2", "grid": false, "labelLimit": 210}, "background": "#ffffff", "concat": {"spacing": 16}, "font": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif", "header": {"labelFontSize": 15, "labelFontWeight": 600, "labelColor": "#191919", "titleFontSize": 0}, "padding": 12, "text": {"fontSize": 14, "color": "#191919"}, "title": {"fontSize": 18, "fontWeight": 600, "color": "#191919", "anchor": "start", "offset": 12, "subtitleFontSize": 14, "subtitleColor": "#555555", "subtitleLineHeight": 21, "subtitlePadding": 7}}, "data": {"values": [{"key": "SRC INC", "lane": "Openings and expansions", "name": "SRC, Inc.", "place": "Cicero", "start": "2026-11-23", "end": "2026-11-23", "exact": true, "what": "Funding or contract", "date": "Reported November 23, 2026", "dated": "Funding or contract: Reported November 23, 2026", "when": "Reported November 23, 2026", "status": "", "href": "", "description": "SRC, Inc. (Cicero), Funding or contract: Reported November 23, 2026.", "reported": true, "report": "2026-11-23", "label": "Funding or contract", "order": 0, "text": "Reported Nov 23, 2026"}]}, "facet": {"row": {"field": "lane", "header": {"labelAnchor": "start", "labelAngle": 0, "labelFontSize": 15, "labelFontWeight": 600, "labelOrient": "top", "labelPadding": 6, "title": null}, "sort": ["Openings and expansions"], "type": "nominal"}}, "spec": {"layer": [{"mark": {"type": "rule", "aria": false, "clip": true, "color": "#767676", "strokeDash": [5, 4], "strokeWidth": 1.5}, "encoding": {"x": {"field": "today", "scale": {"domain": ["2026-01-01", "2027-12-31"]}, "type": "temporal"}}, "name": "view_48edc84a74fbc8c4_0", "transform": [{"aggregate": [{"op": "count", "as": "rows"}]}, {"calculate": "now()", "as": "today"}]}, {"mark": {"type": "bar", "aria": false, "clip": true, "cornerRadius": 5, "cursor": "pointer", "height": 10, "strokeDash": [4, 3], "strokeWidth": 1.5}, "encoding": {"description": {"field": "description", "type": "nominal"}, "fill": {"value": "#ffffff"}, "href": {"field": "href", "type": "nominal"}, "stroke": {"value": "#555555"}, "tooltip": {"field": "description", "type": "nominal"}, "x": {"field": "was_start", "scale": {"domain": ["2026-01-01", "2027-12-31"]}, "title": null, "type": "temporal"}, "x2": {"field": "was_end"}, "y": {"axis": {"domain": false, "labelFontSize": 14, "labelFontWeight": "bold", "labelLimit": 320, "labelPadding": 8, "ticks": false}, "field": "label", "sort": {"field": "order"}, "title": null, "type": "nominal"}}, "transform": [{"calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane", "as": "tone"}, {"filter": "datum.ghost"}, {"filter": "!datum.was_exact"}]}, {"mark": {"type": "point", "aria": false, "clip": true, "cursor": "pointer", "filled": true, "opacity": 1, "size": 100, "strokeDash": [2, 2], "strokeWidth": 1.5}, "encoding": {"description": {"field": "description", "type": "nominal"}, "fill": {"value": "#ffffff"}, "href": {"field": "href", "type": "nominal"}, "stroke": {"value": "#555555"}, "tooltip": {"field": "description", "type": "nominal"}, "x": {"field": "was_start", "scale": {"domain": ["2026-01-01", "2027-12-31"]}, "title": null, "type": "temporal"}, "y": {"axis": {"domain": false, "labelFontSize": 14, "labelFontWeight": "bold", "labelLimit": 320, "labelPadding": 8, "ticks": false}, "field": "label", "sort": {"field": "order"}, "title": null, "type": "nominal"}}, "transform": [{"calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane", "as": "tone"}, {"filter": "datum.ghost"}, {"filter": "datum.was_exact"}]}, {"mark": {"type": "rule", "aria": false, "clip": true, "strokeWidth": 1.5, "yOffset": -11}, "encoding": {"description": {"field": "description", "type": "nominal"}, "fill": {"value": "#555555"}, "href": {"field": "href", "type": "nominal"}, "stroke": {"value": "#555555"}, "tooltip": {"field": "description", "type": "nominal"}, "x": {"field": "was_end", "title": null, "type": "temporal"}, "x2": {"field": "end"}, "y": {"axis": {"domain": false, "labelFontSize": 14, "labelFontWeight": "bold", "labelLimit": 320, "labelPadding": 8, "ticks": false}, "field": "label", "sort": {"field": "order"}, "title": null, "type": "nominal"}}, "transform": [{"calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane", "as": "tone"}, {"filter": "datum.ghost"}]}, {"mark": {"type": "point", "aria": false, "clip": true, "filled": true, "opacity": 1, "size": 50, "yOffset": -11}, "encoding": {"description": {"field": "description", "type": "nominal"}, "fill": {"value": "#555555"}, "href": {"field": "href", "type": "nominal"}, "shape": {"condition": {"test": "datum.end < datum.was_end", "value": "triangle-left"}, "value": "triangle-right"}, "stroke": {"value": "#555555"}, "tooltip": {"field": "description", "type": "nominal"}, "x": {"field": "end", "title": null, "type": "temporal"}, "y": {"axis": {"domain": false, "labelFontSize": 14, "labelFontWeight": "bold", "labelLimit": 320, "labelPadding": 8, "ticks": false}, "field": "label", "sort": {"field": "order"}, "title": null, "type": "nominal"}}, "transform": [{"calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane", "as": "tone"}, {"filter": "datum.ghost"}]}, {"mark": {"type": "bar", "clip": true, "cornerRadius": 5, "cursor": "pointer", "height": 10, "strokeWidth": 2}, "encoding": {"description": {"field": "description", "type": "nominal"}, "fill": {"field": "tone", "legend": null, "scale": {"domain": ["Openings and expansions", "Openings and expansions (past)"], "range": ["#6f42c1", "#b7a0e0"]}, "type": "nominal"}, "href": {"field": "href", "type": "nominal"}, "stroke": {"field": "lane", "legend": null, "scale": {"domain": ["Openings and expansions"], "range": ["#6f42c1"]}, "type": "nominal"}, "tooltip": {"field": "description", "type": "nominal"}, "x": {"axis": {"grid": true, "gridColor": "#e7e7e7", "labelAngle": 0, "labelExpr": "[timeFormat(datum.value, '%b'), timeFormat(datum.value, '%Y')]", "labelOverlap": true, "tickCount": 5}, "field": "start", "scale": {"domain": ["2026-01-01", "2027-12-31"]}, "title": null, "type": "temporal"}, "x2": {"field": "end"}, "y": {"axis": {"domain": false, "labelFontSize": 14, "labelFontWeight": "bold", "labelLimit": 320, "labelPadding": 8, "ticks": false}, "field": "label", "sort": {"field": "order"}, "title": null, "type": "nominal"}}, "transform": [{"calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane", "as": "tone"}, {"filter": "!datum.segment"}, {"filter": "!datum.exact"}]}, {"mark": {"type": "point", "clip": true, "cursor": "pointer", "filled": true, "opacity": 1, "size": 100, "strokeWidth": 2}, "encoding": {"description": {"field": "description", "type": "nominal"}, "fill": {"field": "tone", "legend": null, "scale": {"domain": ["Openings and expansions", "Openings and expansions (past)"], "range": ["#6f42c1", "#b7a0e0"]}, "type": "nominal"}, "href": {"field": "href", "type": "nominal"}, "stroke": {"field": "lane", "legend": null, "scale": {"domain": ["Openings and expansions"], "range": ["#6f42c1"]}, "type": "nominal"}, "tooltip": {"field": "description", "type": "nominal"}, "x": {"axis": {"grid": true, "gridColor": "#e7e7e7", "labelAngle": 0, "labelExpr": "[timeFormat(datum.value, '%b'), timeFormat(datum.value, '%Y')]", "labelOverlap": true, "tickCount": 5}, "field": "start", "scale": {"domain": ["2026-01-01", "2027-12-31"]}, "title": null, "type": "temporal"}, "y": {"axis": {"domain": false, "labelFontSize": 14, "labelFontWeight": "bold", "labelLimit": 320, "labelPadding": 8, "ticks": false}, "field": "label", "sort": {"field": "order"}, "title": null, "type": "nominal"}}, "transform": [{"calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane", "as": "tone"}, {"filter": "!datum.segment"}, {"filter": "datum.exact && !datum.reported"}]}, {"mark": {"type": "point", "clip": true, "cursor": "pointer", "filled": true, "opacity": 1, "size": 100, "strokeWidth": 2}, "encoding": {"description": {"field": "description", "type": "nominal"}, "fill": {"value": "#ffffff"}, "href": {"field": "href", "type": "nominal"}, "stroke": {"field": "lane", "legend": null, "scale": {"domain": ["Openings and expansions"], "range": ["#6f42c1"]}, "type": "nominal"}, "tooltip": {"field": "description", "type": "nominal"}, "x": {"axis": {"grid": true, "gridColor": "#e7e7e7", "labelAngle": 0, "labelExpr": "[timeFormat(datum.value, '%b'), timeFormat(datum.value, '%Y')]", "labelOverlap": true, "tickCount": 5}, "field": "start", "scale": {"domain": ["2026-01-01", "2027-12-31"]}, "title": null, "type": "temporal"}, "y": {"axis": {"domain": false, "labelFontSize": 14, "labelFontWeight": "bold", "labelLimit": 320, "labelPadding": 8, "ticks": false}, "field": "label", "sort": {"field": "order"}, "title": null, "type": "nominal"}}, "transform": [{"calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane", "as": "tone"}, {"filter": "!datum.segment"}, {"filter": "datum.reported"}]}, {"mark": {"type": "text", "align": "left", "aria": false, "clip": true, "cursor": "pointer", "dx": 9, "fontSize": 13}, "encoding": {"description": {"field": "description", "type": "nominal"}, "fill": {"value": "#191919"}, "href": {"field": "href", "type": "nominal"}, "opacity": {"condition": {"test": "+toDate(datum.end) >= +domain('x')[0]", "value": 1}, "value": 0}, "stroke": {"value": null}, "text": {"field": "text", "type": "nominal"}, "tooltip": {"field": "description", "type": "nominal"}, "x": {"field": "end", "scale": {"domain": ["2026-01-01", "2027-12-31"]}, "type": "temporal"}, "y": {"axis": {"domain": false, "labelFontSize": 14, "labelFontWeight": "bold", "labelLimit": 320, "labelPadding": 8, "ticks": false}, "field": "label", "sort": {"field": "order"}, "title": null, "type": "nominal"}}, "transform": [{"calculate": "toDate(datum.end) < now() ? datum.lane + ' (past)' : datum.lane", "as": "tone"}, {"filter": "!datum.segment"}]}], "height": {"step": 30}, "width": 290}, "description": "Calendar: each change in the state's reports, 2026. Openings and expansions: SRC, Inc. (Cicero), Funding or contract: Reported November 23, 2026.", "params": [{"name": "move", "select": {"type": "interval", "encodings": ["x"]}, "bind": "scales", "views": ["view_48edc84a74fbc8c4_0"]}], "resolve": {"axis": {"x": "independent"}, "scale": {"y": "independent"}}, "spacing": 36, "title": {"text": "SRC, Inc.: what happened when", "offset": 39, "subtitle": ["Each change in the state's reports, 2026", "Dashed line: today. Faded marks have passed. Bars are seasons, months, years, or deadlines; dots are exact days. Drag or scroll to see later dates.", "Rings: no date given; placed on the date of the report that gave the news."]}, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"});
+let shown = null;
+function fit() {
+  const view = spec.spec || spec;
+  view.width = Math.max(240, document.documentElement.clientWidth - 584);
+  if (shown) shown.finalize();  // release the previous drawing's listeners and timers
+  return draw(spec).then(result => { shown = result || null; });
+}
+let resizing;
+window.addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(fit, 200); });
+fit(); // src-inc fills the window
+</script>
+</body>
+</html>

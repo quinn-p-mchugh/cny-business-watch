@@ -100,11 +100,11 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/site.py` | GitHub Pages home page (`write_home`), About page (`about_markdown`), and RSS feed |
 | `cbw/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
 | `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
-| `cbw/knowledge.py` | Company histories, profile pages (with "At a glance"), graph, and `llms.txt` |
+| `cbw/knowledge.py` | Company histories, profile pages (description, key facts, latest entry, timeline, history), graph, and `llms.txt` |
 | `cbw/newsletter/config.py` | Reads and checks `newsletter.toml` |
 | `cbw/newsletter/select.py` | Picks and formats each audience's entries |
 | `cbw/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "What changed", and the full report's links to the filtered table |
-| `cbw/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items, with each moved date's old span (`with_move`, using `cbw.changes.date_moved`) |
+| `cbw/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items, with each moved date's old span (`with_move`, using `cbw.changes.date_moved`); also each business page's timeline rows and chart (`business_rows`, `business_chart`), from the same functions |
 | `cbw/newsletter/sections.py` | Events and coming up, and what a future date marks (`future_mark`, shared with the calendar) |
 | `cbw/newsletter/openrouter.py` | Lists free models and calls them |
 | `cbw/newsletter/writer.py` | Asks for paragraphs and rejects ones that break the rules |
@@ -118,6 +118,7 @@ Every file or folder a module opens, and during which `pipeline.py` command. `te
 
 | File or folder | Module | Reads or writes | During |
 |---|---|---|---|
+| `config/business_metadata.toml` | `cbw/knowledge.py` | reads | `build` |
 | `config/categories.toml` | `cbw/categories.py` | reads | `build` |
 | `config/events.toml` | `cbw/events.py` | reads | `build` |
 | `config/facts.toml` | `cbw/facts.py` | reads | `build` |
@@ -131,9 +132,10 @@ Every file or folder a module opens, and during which `pipeline.py` command. `te
 | `archive/` | `cbw/archive.py` | writes | `fetch`, `inbox` |
 | `inbox/` | `pipeline.py` | reads | `inbox` |
 | `data/` | `pipeline.py` | writes | `build`, `newsletter` |
+| `data/` | `pipeline.py` | reads | `images` |
 | `data/` | `cbw/knowledge.py` | writes | `build` |
 | `docs/` | `pipeline.py` | writes | `build` |
-| `docs/` | `cbw/charts.py` | writes | `build` |
+| `docs/` | `cbw/charts.py` | writes | `build`, `images` |
 | `docs/` | `cbw/history.py` | writes | `build` |
 | `docs/` | `cbw/knowledge.py` | writes | `build` |
 | `docs/` | `cbw/site.py` | writes | `build` |
@@ -278,6 +280,7 @@ sequenceDiagram
     Watch->>Repo: commit archive/, inbox/, data/, docs/, newsletter/
     Watch->>You: issue "Newsletter draft: date" (by email)
     Repo->>Pages: after the watch run finishes
+    Pages->>Pages: pipeline.py images: draw business timeline images
     Pages->>Pages: Jekyll builds docs/
     Pages-->>You: site updated on GitHub Pages
     You->>Sub: paste the draft, review, publish
@@ -291,7 +294,7 @@ In words:
 4. `pipeline.py build` re-parses every archived edition from scratch, holds back any that fail the checks, compares each with the one before, and rewrites `data/` and `docs/`. A correction to a config file therefore reaches every past edition at once. Files are written only when they change.
 5. `pipeline.py newsletter` writes the draft. Lists and figures come straight from the data. Free models write the short paragraphs, and each paragraph is checked; without a working model the draft still goes out, without them.
 6. The workflow commits, then opens a **"Newsletter draft"** issue, which GitHub emails to you.
-7. The **Publish site** workflow starts when the watch run finishes and deploys `docs/` to GitHub Pages.
+7. The **Publish site** workflow starts when the watch run finishes. `pipeline.py images` draws each business's timeline image from the spec `build` saved beside its page (`docs/charts/companies/<slug>.image.json`); these images are never committed, since every report would add a new copy of all of them. Then it deploys `docs/` to GitHub Pages.
 8. You paste the draft into Substack, review it, and publish.
 
 If anything needs a person (a failed download, a rejected upload, an edition that failed the checks, or no new edition for 45 days), the workflow opens an issue saying what and why. See [What needs you, and when](README.md#what-needs-you-and-when).

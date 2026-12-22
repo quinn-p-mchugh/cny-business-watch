@@ -21,12 +21,14 @@ from __future__ import annotations
 import json
 import re
 import shutil
-from collections.abc import Callable
+import tomllib
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from cbw.changes import DAY_IN_DATE, DONE_STAGES, change_text, deltas, largest_phrase, word_diff
+from cbw.changes import DONE_STAGES, change_text, largest_phrase, word_diff
 from cbw.compare import compare_editions, same_text
 from cbw.events import stage_label
 from cbw.models import Edition, Entry, Section
@@ -42,6 +44,14 @@ from cbw.prose import (
     report_name,
 )
 from cbw.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
+
+if TYPE_CHECKING:
+    import altair as alt
+
+    from cbw.charts import ChartInfo
+
+METADATA_PATH = Path(__file__).resolve().parents[1] / "config" / "business_metadata.toml"
+"""What the maintainer writes about each business, by profile slug (see `business_metadata`)."""
 
 GRAPH_FORMAT = "node-link"
 """The graph layout: {"nodes": [...], "edges": [...]}, one object per node and edge."""
@@ -148,27 +158,6 @@ def track_companies(editions: list[Edition]) -> list[Track]:
     return tracks
 
 
-FACT_LABELS = {
-    "jobs_new": "new jobs",
-    "jobs_lost": "jobs lost or affected",
-    "jobs_retained": "jobs kept",
-    "jobs_existing": "current jobs",
-    "jobs": "jobs",
-    "money": "money",
-    "wage": "pay",
-    "area_sqft": "building size",
-    "feet": "size or length",
-    "acres": "land",
-    "power_mw": "power",
-    "percent": "percentage",
-    "rooms": "rooms",
-    "housing_units": "homes",
-    "locations": "locations",
-    "floors": "floors",
-    "contracts": "contracts or grants",
-}
-"""Plain names for each kind of figure, for profile pages."""
-
 SECTION_PLAIN = {
     Section.EXPANSIONS: "openings and expansions",
     Section.LAYOFFS: "layoffs and closings",
@@ -178,20 +167,6 @@ SECTION_PLAIN = {
 
 Link = Callable[[Edition], str]
 """Returns the address of an edition's page, or "" for no link."""
-
-
-def _fact_lines(entry: Entry) -> list[str]:
-    """One line per classified figure, such as "- **Building size:** 80,000-square-foot".
-
-    Args:
-        entry: An entry.
-
-    Returns:
-        Markdown list lines.
-    """
-    return [
-        f"- **{FACT_LABELS[f.kind].capitalize()}:** {f.phrase}" for f in entry.shown_facts() if f.kind in FACT_LABELS
-    ]
 
 
 def edition_heading(edition: Edition) -> str:
@@ -220,45 +195,30 @@ def _entry_link(link: Link, appearance: Appearance) -> str:
     return f"{url}#{entry_anchor(appearance.entry)}" if url else ""
 
 
-def latest_change(track: Track, latest_edition: str, link: Link) -> list[str]:
-    """What changed in a company's last report, compared with the report that listed it before.
+def change_line(before: Appearance, now: Appearance, link: Link) -> str:
+    """One sentence on what changed in a report, compared with the report before it, naming that report.
 
-    The facts that changed come first, in plain words ("Stage changed from
-    planned to opened"); then the paragraph word by word, removed words
-    struck through and added words in bold.
+    The latest entry and each heading in the history use it, so the two
+    always agree.
 
     Args:
-        track: The company's entries.
-        latest_edition: Id of the newest edition.
+        before: The business in the previous report that listed it.
+        now: The business in the report described.
         link: Address of each edition's page.
 
     Returns:
-        Markdown lines, or none when the company was listed only once or its
-        text did not change. Companies no longer listed get it too: it shows
-        their last update before they dropped off.
+        The sentence, such as "Changed since the report of January 22, 2025:
+        stage changed from planned to opened."
     """
-    if len(track.appearances) < 2:
-        return []
-    before, now = track.appearances[-2], track.appearances[-1]
-    if same_text(before.entry.text, now.entry.text):
-        return []
     report = linked(f"report of {long_date(before.edition.edition_date)}", _entry_link(link, before))
-    name = display_name(now.entry.company)
-    lines = ["## What changed", "", f"*Compared with the {report}, where {name} had its previous entry.*", ""]
+    if same_text(before.entry.text, now.entry.text):
+        return f"No change from the {report}."
     facts = change_text(before.entry, now.entry) or "Only the wording changed. No dates, figures, or stages changed."
-    old, new = readable_text(before.entry.text, before.entry), readable_text(now.entry.text, now.entry)
-    lines += [
-        f"- **In short:** {facts}",
-        "- **Exact wording** (crossed out: removed; bold: added):",
-        "",
-        f"  > {word_diff(old, new)}",
-        "",
-    ]
-    return lines
+    return f"**Changed since the {report}:** {facts}"
 
 
 def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
-    """The company's latest entry, under a fixed heading, with a line saying which report it is from.
+    """The company's latest entry, word for word, with which report it is from and what changed in it.
 
     Args:
         track: The company's entries.
@@ -274,12 +234,39 @@ def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
         source = f"*From the state Department of Labor's {report}, the latest.*"
     else:
         source = f"*From the state Department of Labor's {report}. Later reports no longer list it.*"
+    change = [change_line(track.appearances[-2], last, link), ""] if len(track.appearances) > 1 else []
     quote = bold_name(readable_text(last.entry.text, last.entry), last.entry)
-    return ["## Latest entry", "", source, "", f"> {quote}", ""]
+    return ["## Latest entry", "", source, "", *change, f"> {quote}", ""]
 
 
-def _timeline(track: Track, link: Link) -> list[str]:
-    """Each report that lists the company, with its text or what changed.
+def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> list[str]:
+    """One report in a business's history: its full text, what changed in it word by word, or that nothing did.
+
+    Args:
+        before: The business in the previous report that listed it, or None for its first report.
+        now: The business in this report.
+        link: Address of each edition's page.
+
+    Returns:
+        Markdown lines, under the report's heading.
+    """
+    e = now.entry
+    url = _entry_link(link, now)
+    heading = edition_heading(now.edition)
+    lines = [f"### [{heading}]({url})" if url else f"### {heading}", ""]
+    text = readable_text(e.text, e)
+    if before is None:
+        return [*lines, f"Listed under {SECTION_PLAIN[e.section]}.", "", f"> {text}", ""]
+    lines += [change_line(before, now, link), ""]
+    if same_text(before.entry.text, e.text):
+        return lines
+    moved = "" if before.entry.section is e.section else f"Moved to {SECTION_PLAIN[e.section]}. "
+    diff = word_diff(readable_text(before.entry.text, before.entry), text)
+    return [*lines, f"{moved}What changed (removed words struck through, added words in bold):", "", f"> {diff}", ""]
+
+
+def history(track: Track, link: Link) -> list[str]:
+    """Each report that lists the company, newest first, with its text or what changed.
 
     Args:
         track: The company's entries.
@@ -288,43 +275,25 @@ def _timeline(track: Track, link: Link) -> list[str]:
     Returns:
         Markdown lines, one heading and paragraph per report.
     """
+    found = track.appearances
     lines: list[str] = []
-    previous: Entry | None = None
-    for a in track.appearances:
-        e = a.entry
-        heading = edition_heading(a.edition)
-        url = _entry_link(link, a)
-        lines += [f"### [{heading}]({url})" if url else f"### {heading}", ""]
-        text = readable_text(e.text, e)
-        if previous is None:
-            lines += [f"Listed under {SECTION_PLAIN[e.section]}.", "", f"> {text}"]
-        elif same_text(previous.text, e.text):
-            lines.append("No change from the report before.")
-        else:
-            moved = "" if previous.section is e.section else f"Moved to {SECTION_PLAIN[e.section]}. "
-            diff = word_diff(readable_text(previous.text, previous), text)
-            lines += [f"{moved}What changed (removed words struck through, added words in bold):", "", f"> {diff}"]
-        lines.append("")
-        previous = e
+    for i in reversed(range(len(found))):
+        lines += _history_entry(found[i - 1] if i else None, found[i], link)
     return lines
 
 
-def _status(track: Track, latest_edition: str) -> str:
-    """How long the archive has listed the company, and whether it still does.
+def _listed(track: Track) -> str:
+    """Which reports list the company: how many, and the first and last.
 
     Args:
         track: The company's entries.
-        latest_edition: Id of the newest edition.
 
     Returns:
-        One sentence.
+        A phrase, such as "4 reports, December 19, 2024 to December 14, 2026".
     """
-    first = long_date(track.first_seen[:10])
+    first, last = long_date(track.first_seen[:10]), long_date(track.last_seen[:10])
     count = len(track.appearances)
-    listed = f"Listed in {count} reports since {first}." if count > 1 else f"First listed on {first}."
-    if track.last_seen == latest_edition:
-        return f"{listed} It is in the latest report."
-    return f"{listed} It is not in the latest report; it was last listed on {long_date(track.last_seen[:10])}."
+    return f"{count} reports, {first} to {last}" if count > 1 else f"1 report, {first}"
 
 
 def _figures(entry: Entry) -> str:
@@ -339,47 +308,6 @@ def _figures(entry: Entry) -> str:
     workers = f"{entry.workers_affected:,} workers affected" if entry.workers_affected else ""
     parts = [largest_phrase(entry, "money"), largest_phrase(entry, "jobs_new"), workers, pay_phrase(entry)]
     return ", ".join(p for p in parts if p)
-
-
-def _when(appearance: Appearance) -> tuple[str, str]:
-    """The year a change belongs under, and the words saying when.
-
-    A change the report dates, such as an opening on June 22, 2026, goes
-    under that year. Anything else goes under the year it was reported,
-    with the date the report expects, if it gives one.
-
-    Args:
-        appearance: One report's entry for a business.
-
-    Returns:
-        The year and the phrase, such as ("2024", "expected in 2025, reported December 2024").
-    """
-    e = appearance.entry
-    if e.event_when and e.stage in DONE_STAGES:
-        return e.event_date[:4], f"{'on' if DAY_IN_DATE.search(e.event_when) else 'in'} {e.event_when}"
-    reported = appearance.edition.edition_date
-    phrase = f"reported {long_date(reported).split()[0]} {reported[:4]}"
-    if e.expected_when:
-        # A layoff dated "by mid-2025" is past or under way, not expected.
-        phrase = f"{'' if e.stage in DONE_STAGES else 'expected '}{e.expected_when}, {phrase}"
-    return reported[:4], phrase
-
-
-def _glance_line(appearance: Appearance) -> tuple[str, str]:
-    """One change in a business's story, such as "Opened: $130 million expansion, 400 new jobs, on June 22, 2026".
-
-    Args:
-        appearance: The report entry where the change shows.
-
-    Returns:
-        The year it belongs under, and the line.
-    """
-    e = appearance.entry
-    year, when = _when(appearance)
-    stage = stage_label(e.stage) or "Listed"
-    figures = _figures(e)
-    joiner = " " if when.startswith(("on ", "in ")) else ", "
-    return year, f"{stage}: {figures}, {when}." if figures else f"{stage}{joiner}{when}."
 
 
 def _now(track: Track, latest_edition: str) -> str:
@@ -403,29 +331,113 @@ def _now(track: Track, latest_edition: str) -> str:
     return now
 
 
-def glance(track: Track, latest_edition: str) -> list[str]:
-    """A business's story year by year: what it is doing now, then each real change, newest year first.
+SECTION_LANES = {section: words.capitalize() for section, words in SECTION_PLAIN.items()}
+"""Row group titles on a business timeline: the report's section."""
 
-    A report counts as a change only when a fact changed (`deltas` in
-    `cbw/changes.py`), so wording-only edits are left out, as in the newsletter.
+
+def timeline_rows(track: Track) -> list[dict]:
+    """A business's timeline rows, as its chart draws them (`cbw.newsletter.timeline.business_rows`).
 
     Args:
         track: The business's entries.
-        latest_edition: Id of the newest edition.
 
     Returns:
-        Markdown lines, ending with a blank line.
+        The rows.
     """
-    events: list[tuple[str, str]] = []
-    for i, appearance in enumerate(track.appearances):
-        if i == 0 or deltas(track.appearances[i - 1].entry, appearance.entry):
-            event = _glance_line(appearance)
-            if event not in events:
-                events.append(event)
-    lines = ["## At a glance", "", f"- **Now:** {_now(track, latest_edition)}."]
-    for year in sorted({y for y, _ in events}, reverse=True):
-        lines += [f"- **{year}:** {line}" for y, line in reversed(events) if y == year]
+    from cbw.newsletter.timeline import business_rows  # it imports this module, and Altair, which is slow to load
+
+    return business_rows(track, SECTION_LANES)
+
+
+def _timeline_line(row: dict, entry: Entry) -> str:
+    """One change on a business's timeline as a sentence: the date first, then what happened.
+
+    Args:
+        row: A main row from `timeline_rows`.
+        entry: The entry it comes from.
+
+    Returns:
+        The sentence, such as "In 2030: Opening soon, $100 billion over 20
+        years, 9,000 direct jobs. Earlier dates: in 2025 (report of December
+        19, 2024)."
+    """
+    figures = _figures(entry)
+    line = f"{row['date']}: {row['what']}{f', {figures}' if figures else ''}."
+    moves = row.get("moves", [])
+    if moves:
+        line += " Earlier dates: " + "; ".join(f"{was} (report of {report})" for was, report in moves) + "."
+    return line
+
+
+def timeline_groups(track: Track, rows: list[dict]) -> dict[str, list[str]]:
+    """A business's timeline as sentences grouped by year, newest first: the chart's text version.
+
+    Args:
+        track: The business's entries.
+        rows: Its rows from `timeline_rows`.
+
+    Returns:
+        Year to sentences, newest first in both.
+    """
+    entries = {a.edition.edition_id: a.entry for a in track.appearances}
+    groups: dict[str, list[str]] = {}
+    for row in sorted((r for r in rows if not r.get("segment")), key=lambda r: r["end"], reverse=True):
+        groups.setdefault(row["end"][:4], []).append(_timeline_line(row, entries[row["report"]]))
+    return groups
+
+
+def timeline(track: Track, chart: ChartInfo | None) -> list[str]:
+    """The timeline section: the chart, with its list folded under it, or the list alone when there is no chart.
+
+    Args:
+        track: The business's entries.
+        chart: Its chart, or None.
+
+    Returns:
+        Markdown lines.
+    """
+    groups = timeline_groups(track, timeline_rows(track))
+    if chart is not None:
+        from cbw.charts import chart_embed
+
+        return ["## Timeline", "", *chart_embed(chart, BUSINESS_CHARTS, groups)]
+    lines = ["## Timeline", ""]
+    for year, found in groups.items():
+        lines += [f"- **{year}**", *(f"  - {line}" for line in found)]
     return [*lines, ""]
+
+
+BUSINESS_CHARTS = "companies"
+"""The folder under `docs/charts/` holding each business's timeline chart."""
+
+
+@cache
+def business_metadata(path: Path = METADATA_PATH) -> dict[str, dict[str, str]]:
+    """What the maintainer wrote about each business, by profile slug: a description and its source.
+
+    Args:
+        path: The TOML file.
+
+    Returns:
+        Slug to fields.
+    """
+    return tomllib.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def description(slug: str) -> list[str]:
+    """The business's description line, with a link to where it comes from, if the maintainer wrote one.
+
+    Args:
+        slug: The profile's slug.
+
+    Returns:
+        Markdown lines, or none.
+    """
+    found = business_metadata().get(slug, {})
+    if not found.get("description"):
+        return []
+    source = f" ([source]({found['source']}))" if found.get("source") else ""
+    return [f"**Description:** {found['description']}{source}", ""]
 
 
 def profile_titles(tracks: list[Track]) -> dict[str, str]:
@@ -469,8 +481,41 @@ def profile_titles(tracks: list[Track]) -> dict[str, str]:
     return titles
 
 
-def company_profile(track: Track, latest_edition: str, link: Link = lambda _: "", title: str = "") -> str:
+def key_facts(track: Track, latest_edition: str) -> list[str]:
+    """Where the business stands, what it is, where it is, and which reports list it.
+
+    Args:
+        track: The company's entries.
+        latest_edition: Id of the newest edition.
+
+    Returns:
+        Markdown lines.
+    """
+    e = track.latest
+    where = ", ".join(x for x in (e.town, f"{e.county} County" if e.county else "") if x)
+    details = [
+        ("Status", _now(track, latest_edition)),
+        ("Industry", e.category),
+        ("Where", where),
+        ("Address", "; ".join(e.addresses)),
+        ("Listed in", _listed(track)),
+        ("WARN notice filed", f"yes ({WARN_NOTE})" if e.warn_notice else ""),
+    ]
+    return ["## Key facts", "", *[f"- **{name}:** {value}" for name, value in details if value], ""]
+
+
+def company_profile(
+    track: Track,
+    latest_edition: str,
+    link: Link = lambda _: "",
+    title: str = "",
+    chart: ChartInfo | None = None,
+    top: str = "",
+) -> str:
     """Write one company's profile in plain words.
+
+    The order: description, key facts, the latest entry (what is true now),
+    the timeline, then every report's entry, newest first.
 
     Args:
         track: The company's entries.
@@ -478,34 +523,20 @@ def company_profile(track: Track, latest_edition: str, link: Link = lambda _: ""
             company is still listed.
         link: Address of each edition's page, for the history headings.
         title: The page heading; the company's name when empty.
+        chart: The timeline chart; without one, the timeline is a list.
+        top: A line of links to print under the heading, or "".
 
     Returns:
         Markdown.
     """
     e = track.latest
-    where = ", ".join(x for x in (e.town, f"{e.county} County" if e.county else "") if x)
-    details = [
-        ("Industry", e.category),
-        ("Where", where),
-        ("Address", "; ".join(e.addresses)),
-        ("Part of the report", SECTION_PLAIN[e.section].capitalize()),
-        ("Stage", stage_label(e.stage)),
-        ("Reason given", e.reason),
-        ("Union", e.union),
-        ("Workers affected", f"{e.workers_affected:,}" if e.workers_affected else ""),
-        ("Expected", e.expected_when),
-        ("WARN notice filed", f"yes ({WARN_NOTE})" if e.warn_notice else ""),
-    ]
-    lines = [f"# {title or display_name(e.company)}", "", _status(track, latest_edition), ""]
-    lines += glance(track, latest_edition)
+    lines = [f"# {title or display_name(e.company)}", "", *([top, ""] if top else [])]
+    lines += description(track.slug)
+    lines += key_facts(track, latest_edition)
     lines += latest_entry(track, latest_edition, link)
-    lines += latest_change(track, latest_edition, link)
-    lines += ["## Key facts", "", *[f"- **{name}:** {value}" for name, value in details if value], ""]
-    facts = _fact_lines(e)
-    if facts:
-        lines += ["## Figures in the latest entry", "", *facts, ""]
+    lines += timeline(track, chart)
     if len(track.appearances) > 1:
-        lines += ["## History", "", *_timeline(track, link)]
+        lines += ["## History", "", *history(track, link)]
     else:
         url = _entry_link(link, track.appearances[0])
         heading = edition_heading(track.appearances[0].edition)
@@ -650,28 +681,27 @@ def profile_slugs(tracks: list[Track]) -> dict[str, dict[str, str]]:
     return slugs
 
 
-def site_profile(track: Track, latest_edition: str, repo: str, title: str = "") -> str:
-    """A company profile as a site page, with links to its editions and the table.
+def site_profile(track: Track, latest_edition: str, repo: str, title: str = "", chart: ChartInfo | None = None) -> str:
+    """A company profile as a site page, with links to its editions and every profile.
 
     Args:
         track: The company's entries.
         latest_edition: Id of the newest edition.
         repo: GitHub "owner/name", for the data file link.
         title: The page title (see `profile_titles`); the company's name when empty.
+        chart: The timeline chart, if one was drawn.
 
     Returns:
         Markdown with front matter.
     """
     title = title or display_name(track.latest.company)
-    body = company_profile(track, latest_edition, lambda ed: f"../editions/{ed.edition_id}.html", title)
-    title = title.replace('"', "'")
-    last = next(a.edition for a in reversed(track.appearances))
-    links = [
-        f"[Every business in the report of {long_date(last.edition_date)}](../tables/{last.edition_id}.html)",
+    top = " · ".join([
         "[All business profiles](./)",
         f"[This page as plain text](https://github.com/{repo}/blob/main/docs/companies/{track.slug}.md)",
-    ]
-    return f'---\ntitle: "{title}"\n---\n\n{body}\n' + "\n".join(f"- {x}" for x in links) + "\n"
+    ])  # fmt: skip
+    body = company_profile(track, latest_edition, lambda ed: f"../editions/{ed.edition_id}.html", title, chart, top)
+    title = title.replace('"', "'")
+    return f'---\ntitle: "{title}"\n---\n\n{body}'
 
 
 def site_index(tracks: list[Track], latest_edition: str) -> str:
@@ -696,6 +726,58 @@ def site_index(tracks: list[Track], latest_edition: str) -> str:
     return "\n".join([*lines, "", "[Back to the home page](../)", ""])
 
 
+def timeline_charts(
+    tracks: list[Track], as_of: str
+) -> Iterator[tuple[Track, alt.TopLevelMixin, ChartInfo, alt.TopLevelMixin]]:
+    """Each business's timeline chart, its words, and the chart for its image.
+
+    Args:
+        tracks: Company tracks.
+        as_of: The newest report's date, ISO.
+
+    Yields:
+        tuple[Track, alt.TopLevelMixin, ChartInfo, alt.TopLevelMixin]: The
+        track, the website's chart, its words (named by slug, listing the
+        timeline's sentences), and the image's chart.
+    """
+    from cbw.newsletter.timeline import business_chart
+
+    titles = profile_titles(tracks)
+    for track in tracks:
+        rows = timeline_rows(track)
+        chart, info, image = business_chart(rows, titles[track.slug], as_of)
+        info.name = track.slug
+        info.lines = [line for lines in timeline_groups(track, rows).values() for line in lines]
+        yield track, chart, info, image
+
+
+def write_timelines(folder: Path, tracks: list[Track], as_of: str) -> dict[str, ChartInfo]:
+    """Write each business's timeline page and its image's spec, and remove charts of businesses gone from the data.
+
+    The images themselves are drawn from the specs when the site is
+    published (`python pipeline.py images`), so the repository does not keep
+    a new copy of each image with every report.
+
+    Args:
+        folder: The business charts folder, `docs/charts/companies/`.
+        tracks: Company tracks.
+        as_of: The newest report's date, ISO.
+
+    Returns:
+        Each chart's words, by slug.
+    """
+    from cbw.charts import IMAGE_SPEC, save_image_spec, save_page
+
+    charts = {}
+    for track, chart, info, image in timeline_charts(tracks, as_of):
+        charts[track.slug] = save_image_spec(image, save_page(chart, info, folder, as_of), folder)
+    keep = {f"{slug}{end}" for slug in charts for end in (".html", ".png", IMAGE_SPEC)}
+    for stale in folder.glob("*.*"):
+        if stale.name not in keep:
+            stale.unlink()
+    return charts
+
+
 def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list[Track]:
     """Write company profile pages, the graph, and llms.txt.
 
@@ -713,8 +795,9 @@ def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list
     shutil.rmtree(pages, ignore_errors=True)
     pages.mkdir(parents=True)
     titles = profile_titles(tracks)
+    charts = write_timelines(root / "docs" / "charts" / BUSINESS_CHARTS, tracks, editions[-1].edition_date)
     for track in tracks:
-        page = site_profile(track, latest, site.repo, titles[track.slug])
+        page = site_profile(track, latest, site.repo, titles[track.slug], charts[track.slug])
         (pages / f"{track.slug}.md").write_text(page, encoding="utf-8")
     (pages / "index.md").write_text(site_index(tracks, latest), encoding="utf-8")
     (root / "data").mkdir(parents=True, exist_ok=True)

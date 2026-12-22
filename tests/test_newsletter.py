@@ -677,7 +677,7 @@ def test_calendar_page_links_names_and_fills_the_window(nov2026):
     inp = replace(newsletter_input(nov2026), profiles={"TRADER JOE": "trader-joe"})
     chart, info, image = calendar(inp, SETTINGS, find_updates(inp, True))
     spec = chart.to_dict()
-    page = chart_page(spec, info, "lib.js", "table.html")
+    page = chart_page(spec, info, "lib.js", "table.html", "2026-11-23")
     assert info.fluid and "view.width = Math.max(240, document.documentElement.clientWidth" in page
     assert label_links(spec)["Trader Joe's (Camillus)"].endswith("/companies/trader-joe.html")
     assert "TOWN_IN_LABEL.exec(label.textContent)" in page  # bold names, plain towns
