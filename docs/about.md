@@ -1,0 +1,42 @@
+---
+title: "How CNY Business Watch works"
+---
+
+# How CNY Business Watch works
+
+## Where the information comes from
+
+Everything here comes from one source: the report on business expansions, contractions, and labor disputes in Central New York that the New York State Department of Labor's Division of Policy, Strategy & Research prepares. The state posts it on [its website](https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes). Each new report replaces the last one there.
+
+The site checks that page every weekday afternoon and evening. When a new report appears, it saves the PDF and rebuilds every page. You can find each saved PDF under Every report on the [home page](./).
+
+## How a report becomes these pages
+
+1. The site reads the text of the PDF.
+2. It splits the text into one entry per business, in the report's own sections.
+3. Fixed rules pick out job counts, pay, dollar amounts, and dates. A pinned language parser, spaCy's small English model, helps tell which word a number belongs to and which words are place names. It is not a chatbot and writes nothing. The same report always gives the same result.
+4. It compares each business with the report before. A business counts as updated only when a fact changes: its stage, a date, jobs, workers, pay, money, a WARN notice, or its section. Changes to wording alone aren't listed.
+5. It writes the report page, a page for every business, the charts, and the data file.
+
+## How it's checked
+
+- **Every figure must be in the state's words.** Each job count, pay rate, dollar amount, and date must appear word for word in that business's entry. If even one doesn't, the whole report is held back from the site and I get an alert.
+- **A report that looks broken is held back.** That covers one with fewer than 30 entries, one where more than 10% of entries have no business name, and one missing its expansions or layoffs section.
+- **Automated tests run on every change.** There are more than 170. One rebuilds every saved report from scratch and checks the result matches what's published.
+- **I review each newsletter before it goes out.** The website updates on its own, so it relies on the checks above.
+
+What the checks can't catch: a correct number under the wrong label. The labels around the state's figures, such as New, Updated, a project's stage, and totals, are this site's. Check the original before you make a big decision.
+
+## How AI was used
+
+This site was built with the help of AI but does not run on AI. I made it with Claude, an AI model. But when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.
+
+## Found a mistake?
+
+Please [open an issue on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch/issues). It needs a free GitHub account. Tell me the business, the report's date, and what looks wrong.
+
+## The code and the data
+
+Anyone can read and reuse [the code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch) or [download the data (CSV)](data/entries.csv).
+
+[Back to the home page](./)

@@ -1,41 +1,60 @@
 # CNY Business Watch
 
-**A free guide to who's hiring, expanding, cutting jobs, or closing in Central New York.**
+**See which Central New York businesses are hiring, expanding, cutting jobs, or closing.**
 
-*Latest report: [December 14, 2026](editions/2026-12-14.html)*
+Free and independent. No sign-up needed.
 
-Every few weeks, the New York State Department of Labor updates a report on businesses in Cayuga, Cortland, Madison, Onondaga, and Oswego counties that are opening, expanding, laying people off, or closing. Entries often include job counts, pay, and dates, which makes the report one of the best early signs of where local jobs are headed. But it's a PDF, each update replaces the last, and nothing marks what changed.
+Every few weeks, the New York State Department of Labor puts out a report on businesses in Cayuga, Cortland, Madison, Onondaga, and Oswego counties that are opening, expanding, laying people off, or closing. It's one of the best early looks at where local jobs are headed.
 
-CNY Business Watch fills that gap. It saves every report, shows what changed since the one before, and puts it all in plain English. So far it tracks **183** businesses, **102** of them in the latest report. Every report links to the state's original PDF. It's free, independent, and open to everyone, with no sign-up needed.
+The catch is that it's hard to follow. It's a long PDF that's tough to read on a phone. Each new report replaces the last one, so the older ones disappear. And nothing marks what changed, so you have to compare them line by line yourself.
 
-## How people use it
+So I made it easier to keep up with. I save each report here, compare it with the one before, and give every business its own page. The job counts, pay, and dates come straight from the state's report. So far, that's **183** businesses, **102** of them in the [latest report](editions/2026-12-14.html).
 
-**Looking for work.** New to the area, or not sure which local businesses are growing? The latest report lists **23** businesses planning to hire later. See who's adding jobs, how many, and when, so you can research them and reach out before the listing goes up. [Hiring now](editions/2026-12-14.html#hiring-now) · [Jobs announced, hiring later](editions/2026-12-14.html#jobs-announced-hiring-later)
+**[Read the December 14, 2026 report](editions/2026-12-14.html)**
 
-**Researching a business.** Whether you want to work there, bid on its projects, or sell to it, see where a business is headed. Each one has a page that collects everything the state has reported about it: new locations, expansions, hiring plans, investments, layoffs, and closings, with job counts, dollar amounts, and dates. At a glance, you can tell whether it's growing or pulling back. [Business profiles](companies/)
+## Find what you need
 
-**Tracking layoffs and closings.** See which businesses have announced layoffs or closings, how many workers are affected, and whether they filed a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn), New York's required 90 days' warning. Not every layoff is reported, so no news isn't a guarantee. If you're affected, find local help for laid-off workers. [Layoffs](editions/2026-12-14.html#layoffs)
-
-**Following the local economy.** See which businesses, industries, and towns are gaining or losing jobs over time, and how many jobs each report shows being announced, cut, or moved. Look up any business's history to see how its plans played out. [Report of December 14, 2026](editions/2026-12-14.html) · [Business profiles](companies/)
-
-**Using the data.** Download every business in every report as a spreadsheet. Anyone can see and reuse the code. [Download the data (CSV)](data/entries.csv) · [The code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch)
-
-**Why I built this.** When I moved to Syracuse, this report was the best guide I found to which local businesses were growing, and which to steer clear of. I used it to choose businesses to reach out to before they posted jobs. Keeping up with it by hand was hard, so I built this, and I made it free so others could use it too.
-
-*Quinn McHugh*
+- **Looking for work:** [Hiring now](editions/2026-12-14.html#hiring-now) · [Jobs announced, hiring later](editions/2026-12-14.html#jobs-announced-hiring-later)
+- **Researching a business:** [Business profiles](companies/)
+- **Tracking layoffs and closings:** [Layoffs](editions/2026-12-14.html#layoffs)
+- **Following the local economy:** [Report of December 14, 2026](editions/2026-12-14.html)
+- **Using the data:** [Download the data (CSV)](data/entries.csv) · [The code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch)
 
 ## Get each new report
 
 - **By email:** [subscribe on Substack](https://cnybusinesswatch.substack.com). It's free.
 - **In a feed reader app:** [RSS feed](feed.xml).
 
-## What's new in the report of December 14, 2026
+## How it's made
 
-Since the report of November 23, 2026, **1** businesses are **🆕 New**, **3** are **🔄 Updated**, and **3** are **➖ Off the list**.
+**It all starts with the state's report.** Every business listing comes from the Department of Labor's report, and every report page here links to the original PDF.
 
-**🆕 New** means the business wasn't in the previous report. **🔄 Updated** means a fact changed, such as a date, a job count, or a project's stage. **➖ Off the list** means the state stopped listing it, which usually means it's old news.
+**The numbers are theirs, not mine.** Job counts, pay, dollar amounts, and dates are taken word for word from the report. Before a new report goes up, the site checks that each one appears in the state's entry for that business. It can still put a correct number under the wrong label, so check the original before you make a big decision.
 
-**[Read what changed](editions/2026-12-14.html)**
+**This site was built with the help of AI but does not run on AI.** I made it with Claude, an AI model. But when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. Fixed rules and a pinned language parser pull each listing from the report, so the same report always gives the same result. I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.
+
+**Why AI?** This site has a page for every business, a calendar, charts described in text for screen readers, and more than 170 automated tests. That's usually a job for a small team. I'm one person doing this in my spare time. AI let me build it to that standard in about two weeks, and it's why I can keep it free.
+
+[How it works and how it's checked](about.html)
+
+**Why I built this.** When I moved to Syracuse, this report was the best guide I found to which local businesses were growing, and which to steer clear of. I used it to choose businesses to reach out to before they posted jobs. Keeping up with it by hand was hard, so I built this, and I made it free so others could use it too.
+
+*Quinn McHugh*
+
+## Acknowledgements
+
+This site exists because of the people at the New York State Department of Labor who research and keep this record. Every business listing here starts with their work.
+
+**Report prepared by:**  
+New York State Dept. of Labor  
+Division of Policy, Strategy & Research  
+450 South Salina Street, Room 300  
+Syracuse, NY 13202  
+(315) 479-3391
+
+[Find the state's latest report and other Central New York job data](https://dol.ny.gov/labor-statistics-central-new-york-region)
+
+CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor. Please send questions about this site to me, not to them: see [Found a mistake?](about.html#found-a-mistake)
 
 ## Every report
 
@@ -43,9 +62,3 @@ Since the report of November 23, 2026, **1** businesses are **🆕 New**, **3** 
 - [Report of November 23, 2026](editions/2026-11-23.html) ([the state's original PDF](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-11-23.pdf))
 - [Report of January 22, 2025](editions/2025-01-22.html) ([the state's original PDF](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2025-01-22.pdf))
 - [Report of December 19, 2024](editions/2024-12-19.html) ([the state's original PDF](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2024-12-19.pdf))
-
-## Where this comes from
-
-Everything here comes from the [Department of Labor's report](https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes). Figures are picked out of its text automatically, so mistakes are possible. Check the original before relying on a single figure.
-
-CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor.

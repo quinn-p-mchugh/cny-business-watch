@@ -62,6 +62,13 @@ def test_sanity_checks(nov2026):
     assert any("Layoffs" in p for p in problems)
 
 
+def test_a_figure_not_in_the_reports_words_holds_the_edition_back(nov2026):
+    """A garbled date must keep the whole edition off the site, not just get a review note."""
+    garbled = make_entry("ACME", "ACME will open in June 2027.", expected_when="June 5, 2027")
+    problems = edition_problems(make_edition("2026-12-01", [*nov2026.entries, garbled]))
+    assert problems == ["Acme: 'June 5, 2027' is not in the report's words."]
+
+
 @pytest.mark.parametrize(
     ("text", "name"),
     [
