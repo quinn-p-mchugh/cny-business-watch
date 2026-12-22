@@ -1,12 +1,21 @@
 """Tests for company tracking, profiles, the graph, and llms.txt."""
 
 import json
+from dataclasses import replace
 
-from conftest import make_edition, make_entry
+import pytest
+from conftest import ROOT, make_edition, make_entry
 
 from cbw.knowledge import graph, llms_txt, slugify, track_companies, write_knowledge
 from cbw.models import Section
 from cbw.site import SiteInfo
+
+
+@pytest.fixture(scope="module")
+def four_reports():
+    from cbw.parse import parse_pdf
+
+    return [parse_pdf(ROOT / "archive" / f"{d}.pdf") for d in ("2024-12-19", "2025-01-22", "2026-11-23", "2026-12-14")]
 
 
 def three_editions():
@@ -35,14 +44,26 @@ def test_graph_links_companies_places_and_editions():
 
 
 def test_write_knowledge(tmp_path):
+    from cbw.charts import draw_saved_images
+
     (tmp_path / "docs").mkdir()
     editions = three_editions()
     write_knowledge(tmp_path, SiteInfo("owner/repo"), editions)
     profile = (tmp_path / "docs" / "companies" / "acme.md").read_text()
     assert not (tmp_path / "data" / "companies").exists()  # one copy only
     assert "# Acme Inc" in profile
-    assert "It is not in the latest report; it was last listed on December 17, 2026." in profile
+    assert "- **Status:** No longer on the state's list. Last listed in the report of December 17, 2026" in profile
+    assert "- **Listed in:** 2 reports, November 23, 2026 to December 17, 2026" in profile
     assert "~~March~~ **April**" in profile
+    charts = tmp_path / "docs" / "charts" / "companies"
+    # Images are drawn when the site is published, from the saved specs, and never committed.
+    assert {p.name for p in charts.iterdir()} == {"acme.html", "acme.image.json", "beta.html", "beta.image.json"}
+    assert draw_saved_images(charts, "2027-01-20") == 2
+    assert (charts / "acme.png").read_bytes().startswith(b"\x89PNG")
+    assert '<iframe src="../charts/companies/acme.html"' in profile
+    (charts / "gone.html").write_text("old")
+    write_knowledge(tmp_path, SiteInfo("owner/repo"), editions)
+    assert not (charts / "gone.html").exists()  # a business no longer in the data loses its chart
     assert json.loads((tmp_path / "data" / "graph.json").read_text())["format"] == "node-link"
     assert "raw.githubusercontent.com/owner/repo/main/data/graph.json" in (tmp_path / "docs" / "llms.txt").read_text()
 
@@ -66,7 +87,13 @@ def test_profiles_are_published_on_the_site(tmp_path):
     page = (tmp_path / "docs" / "companies" / "acme.md").read_text()
     assert page.startswith('---\ntitle: "Acme Inc"\n---')
     assert "### [Report of November 23, 2026](../editions/2026-11-23.html#entry-acme)" in page
-    assert "https://github.com/owner/repo/blob/main/docs/companies/acme.md" in page
+    # Links to every profile and the plain text sit under the heading, not at the foot of the page.
+    top = page.split("\n\n")[2]
+    assert top == (
+        "[All business profiles](./) · "
+        "[This page as plain text](https://github.com/owner/repo/blob/main/docs/companies/acme.md)"
+    )
+    assert "Every business in the report" not in page
     index = (tmp_path / "docs" / "companies" / "index.md").read_text()
     assert "- [Acme Inc](acme.html) (last listed December 17, 2026)" in index
     assert profile_slugs(tracks)["2026-12-17"] == {"ACME INC": "acme"}
@@ -89,31 +116,56 @@ def test_shared_names_get_their_town():
     assert titles == ["Saab", "Starbucks, Camillus", "Starbucks, Manlius"]
 
 
-def test_profile_shows_latest_entry_then_what_changed():
+def test_profile_order_latest_entry_and_history():
     from cbw.knowledge import company_profile
 
-    editions = three_editions()[:2]
+    editions = [*three_editions()[:2], make_edition("2027-01-20", [])]
     editions[0].entries[0].expected_when = "March 2027"
     editions[1].entries[0].expected_when = "April 2027"
+    editions[2].entries.append(replace(editions[1].entries[0]))  # the same entry, word for word
     (track,) = track_companies(editions)
-    page = company_profile(track, "2026-12-17", lambda ed: f"../editions/{ed.edition_id}.html")
-    latest = page[page.index("## Latest entry") : page.index("## What changed")]
+    page = company_profile(track, "2027-01-20", lambda ed: f"../editions/{ed.edition_id}.html")
+    headings = [line for line in page.splitlines() if line.startswith("## ")]
+    assert headings == ["## Key facts", "## Latest entry", "## Timeline", "## History"]
+    assert "Figures in the latest entry" not in page and "## What changed" not in page
+    latest = page[page.index("## Latest entry") : page.index("## Timeline")]
     assert (
-        "*From the state Department of Labor's [report of December 17, 2026]"
-        "(../editions/2026-12-17.html#entry-acme-inc), the latest.*"
+        "*From the state Department of Labor's [report of January 20, 2027]"
+        "(../editions/2027-01-20.html#entry-acme-inc), the latest.*"
     ) in latest
+    assert "No change from the [report of December 17, 2026](../editions/2026-12-17.html#entry-acme-inc)." in latest
     assert "\n> **Acme Inc**" in latest  # DOL's words in a quote block, as in the newsletter
-    change = page[page.index("## What changed") : page.index("## Key facts")]
+    history = page[page.index("## History") :]
+    # Newest first; the latest report is listed even with no change, so readers see how long nothing changed.
+    assert history.index("### [Report of January 20, 2027]") < history.index("### [Report of December 17, 2026]")
+    assert history.index("### [Report of December 17, 2026]") < history.index("### [Report of November 23, 2026]")
     assert (
-        "*Compared with the [report of November 23, 2026](../editions/2026-11-23.html#entry-acme), "
-        "where Acme Inc had its previous entry.*"
-    ) in change
-    assert "- **In short:** Expected date moved from ~~March 2027~~ to **April 2027**." in change
-    assert "- **Exact wording** (crossed out: removed; bold: added):\n\n  > " in change
-    assert "~~March~~ **April**" in change
-    gone = company_profile(track, "2027-01-20")  # no longer listed: its last update still shows
-    assert "December 17, 2026. Later reports no longer list it.*" in gone
-    assert "## What changed" in gone
+        "**Changed since the [report of November 23, 2026](../editions/2026-11-23.html#entry-acme):** "
+        "Expected date moved from ~~March 2027~~ to **April 2027**."
+    ) in history
+    assert "~~March~~ **April**" in history
+    assert "Listed under openings and expansions.\n\n> Acme will open" in history  # the first report in full
+    gone = company_profile(track, "2027-02-20")  # no longer listed: its last entry still shows
+    assert "January 20, 2027. Later reports no longer list it.*" in gone
+
+
+def test_profile_shows_the_maintainers_description(monkeypatch):
+    import cbw.knowledge
+    from cbw.knowledge import business_metadata, company_profile
+
+    (track, _) = track_companies(three_editions())
+    monkeypatch.setattr(
+        cbw.knowledge,
+        "business_metadata",
+        lambda: {"acme": {"description": "A hardware store.", "source": "https://a"}},
+    )
+    page = company_profile(track, "2027-01-20")
+    assert page.index("**Description:** A hardware store. ([source](https://a))") < page.index("## Key facts")
+    monkeypatch.setattr(cbw.knowledge, "business_metadata", dict)
+    assert "**Description:**" not in company_profile(track, "2027-01-20")
+    assert (
+        business_metadata.__wrapped__(ROOT / "config" / "business_metadata.toml") == {}
+    )  # every example commented out
 
 
 def test_companies_table_has_every_business_with_when_it_was_listed():
@@ -153,60 +205,54 @@ def test_site_serves_the_companies_table_not_the_plain_list(tmp_path):
     assert "exclude:\n  - companies/index.md\n" in (tmp_path / "_config.yml").read_text()
 
 
-def test_at_a_glance_tells_each_business_story_by_year():
-    # Checked against the PDFs of December 19, 2024 and November 23, 2026.
-    from conftest import ROOT
+def test_timeline_tells_each_business_story_by_year(four_reports):
+    # Checked against the PDFs of December 19, 2024 to December 14, 2026.
+    from cbw.knowledge import timeline_groups, timeline_rows
 
-    from cbw.knowledge import glance
-    from cbw.parse import parse_pdf
+    tracks = {t.latest.key: t for t in track_companies(four_reports)}
 
-    editions = [parse_pdf(ROOT / "archive" / f"{d}.pdf") for d in ("2024-12-19", "2025-01-22", "2026-11-23")]
-    tracks = {t.latest.key: t for t in track_companies(editions)}
-    latest = editions[-1].edition_id
+    def groups(key):
+        return timeline_groups(tracks[key], timeline_rows(tracks[key]))
 
-    def lines(key):
-        return glance(tracks[key], latest)
+    # A report with no date of its own is placed on the report's date and says so.
+    assert groups("TTM TECHNOLOGIES") == {
+        "2026": ["June 22, 2026: Opened, $130 million expansion, 400 new jobs, pay of $53,000 to $112,000 a year."],
+        "2024": [
+            "Reported December 19, 2024: Planned, $130 million expansion, 400 new jobs, "
+            "pay of $53,000 to $112,000 a year."
+        ],
+    }
+    # The January 2025 report repeats the layoff, so it shows once.
+    assert groups("MARQUARDT SWITCHES") == {"2025": ["By mid-2025: Layoffs, 180 workers affected."]}
+    assert groups("BARNES & NOBLE") == {"2024": ["August 28, 2024: Opened."]}
+    # The opening moved twice: summer 2026, then fall 2026, then December 18, 2026.
+    assert groups("AQUARIUM") == {
+        "2026": [
+            "December 18, 2026: Proposed, $85 million, hundreds of construction jobs. Earlier dates: summer 2026 "
+            "(report of January 22, 2025); fall 2026 (report of November 23, 2026)."
+        ]
+    }
 
-    assert lines("TTM TECHNOLOGIES") == [
-        "## At a glance",
-        "",
-        "- **Now:** Opened.",
-        "- **2026:** Opened: $130 million expansion, 400 new jobs, pay of $53,000 to $112,000 a year,"
-        " on June 22, 2026.",
-        "- **2024:** Planned: $130 million expansion, 400 new jobs, pay of $53,000 to $112,000 a year,"
-        " reported December 2024.",
-        "",
+
+def test_timeline_chart_draws_the_whole_chain_of_moves(four_reports):
+    from cbw.knowledge import timeline_rows
+    from cbw.newsletter.timeline import business_chart
+
+    tracks = {t.latest.key: t for t in track_companies(four_reports)}
+    rows = timeline_rows(tracks["AQUARIUM"])
+    # The row, then one segment for the move before the last: two outlines and two arrows in all.
+    assert [(r["label"], r["end"], r["was_end"], r.get("segment", False)) for r in rows] == [
+        ("Proposed", "2026-12-18", "2026-12-20", False),
+        ("Proposed", "2026-12-20", "2026-09-22", True),
     ]
-    # A layoff's date is not "expected"; the January 2025 report repeats it, so it shows once.
-    assert lines("MARQUARDT SWITCHES")[2:4] == [
-        "- **Now:** Layoffs.",
-        "- **2024:** Layoffs: 180 workers affected, by mid-2025, reported December 2024.",
+    chart, info, image = business_chart(rows, "Aquarium", "2026-12-14")
+    assert info.title == "Aquarium: what happened when"
+    assert info.lines == [
+        "Openings and expansions: Aquarium (Syracuse), Proposed: December 18, 2026, moved, was fall 2026."
     ]
-    # The next date shows in "Now" while it is still ahead.
-    assert lines("MICRON TECHNOLOGY INC")[2] == "- **Now:** Opening soon, expected in 2030."
-    assert lines("BARNES & NOBLE")[2].startswith("- **Now:** No longer on the state's list.")
-
-
-def test_at_a_glance_leaves_out_wording_only_edits():
-    from cbw.knowledge import glance
-
-    text = "ACME opened a store in Cicero (Onondaga County) on June 1, 2026."
-    editions = [
-        make_edition(
-            "2026-06-10", [make_entry("ACME", text, stage="opened", event_when="June 1, 2026", event_date="2026-06-01")]
-        ),
-        make_edition(
-            "2026-07-10",
-            [
-                make_entry(
-                    "ACME",
-                    text.replace("a store", "its store"),
-                    stage="opened",
-                    event_when="June 1, 2026",
-                    event_date="2026-06-01",
-                )
-            ],
-        ),
-    ]
-    (track,) = track_companies(editions)
-    assert glance(track, "2026-07-10")[2:] == ["- **Now:** Opened.", "- **2026:** Opened on June 1, 2026.", ""]
+    key = chart.to_dict()["title"]["subtitle"]
+    assert "Gray dashed outline and arrow: a date an earlier report gave, and where it moved." in key
+    ring = timeline_rows(tracks["TTM TECHNOLOGIES"])
+    assert ring[0]["reported"] and ring[0]["start"] == ring[0]["end"] == "2024-12-19"
+    key = business_chart(ring, "TTM", "2026-12-14")[0].to_dict()["title"]["subtitle"]
+    assert "Rings: no date given; placed on the date of the report that gave the news." in key

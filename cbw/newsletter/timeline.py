@@ -9,18 +9,23 @@ Both versions open on a window (`[charts] calendar_days_back` to
 website's is interactive: it can be dragged or zoomed to later dates. The
 newsletter's image shows the entries in the window and lists later ones
 as text.
+
+Each business page has its own timeline (`business_rows`,
+`business_chart`): the same rows and chart, one row per change in its
+story, with every earlier date of a moved promise drawn as a chain.
 """
 
 from __future__ import annotations
 
+import math
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from cbw.changes import date_moved, previous_promise
+from cbw.changes import date_moved, deltas, previous_promise
 from cbw.charts import calendar_chart
 from cbw.dates import DATE_PATTERN, earliest_date
 from cbw.events import stage_label
-from cbw.models import Entry
+from cbw.models import Entry, Section
 from cbw.newsletter.config import full_report_settings
 from cbw.newsletter.digest import Updates, blocks, candidates
 from cbw.newsletter.sections import find_events, future_mark
@@ -31,6 +36,7 @@ if TYPE_CHECKING:
     import altair as alt
 
     from cbw.charts import ChartInfo
+    from cbw.knowledge import Appearance, Track
     from cbw.newsletter.config import Settings
     from cbw.newsletter.render import NewsletterInput
 
@@ -237,7 +243,8 @@ def with_move(row: dict, entry: Entry, old: Entry | None, before: str) -> dict:
 
     The row's status becomes "moved, was summer 2026", and it gains the
     old span ("was_start", "was_end", "was_exact") for the gray outline,
-    and "was_report", the previous report's date in words, for the key.
+    the old date in words ("was_when"), and "was_report", the previous
+    report's date in words, for the key.
     Rows dated by something other than the promised date (a job fair)
     are left as they are.
 
@@ -258,7 +265,7 @@ def with_move(row: dict, entry: Entry, old: Entry | None, before: str) -> dict:
     return {
         **row, "status": status, "description": describe(row["name"], row["place"], row["dated"], status),
         "ghost": True, "was_start": start, "was_end": was_date, "was_exact": start == was_date,
-        "was_report": long_date(before),
+        "was_when": was, "was_report": long_date(before),
     }  # fmt: skip
 
 
@@ -476,3 +483,131 @@ def calendar(
     shown = image_rows(everything, first, last)
     image = calendar_chart(shown, first, last, TITLE, f"From {period}", False) if shown else None
     return site[0], site[1], image[0] if image else None
+
+
+LABEL_ROOM = 0.35
+"""Years a business timeline adds after its last date, as a share of the years it covers, for the date labels."""
+
+BUSINESS_TITLE = "{name}: what happened when"
+"""A business timeline's title."""
+
+
+def business_row(appearance: Appearance, lane: str) -> dict:
+    """One change in a business's story as a calendar row, placed at the date it gives or else its report's date.
+
+    Args:
+        appearance: The report entry where the change shows.
+        lane: The row group's title.
+
+    Returns:
+        A row from `make_row`, with "report" (the edition id). A row with
+        no date of its own gets "reported", and its date reads "Reported
+        December 19, 2024".
+    """
+    e, as_of = appearance.entry, appearance.edition.edition_date
+    item = Item(e, "")
+    span = item_span(item, as_of)
+    if span[1]:
+        row = make_row(lane, item, span, date_marks(e, span, as_of) or "Listed")
+    else:
+        row = make_row(lane, item, (as_of, as_of, f"Reported {long_date(as_of)}"), stage_label(e.stage) or "Listed")
+        row["reported"] = True
+    # The row's label already says what the date marks, so the label beside the mark gives only the date.
+    return {**row, "when": row["date"], "report": appearance.edition.edition_id}
+
+
+def business_rows(track: Track, lanes: dict[Section, str]) -> list[dict]:
+    """A business's timeline: one row per report where a fact changed, a moved date joined to the row it moved from.
+
+    A report counts as a change only when a fact changed (`deltas` in
+    `cbw/changes.py`), as in the newsletter. When the promised date moved
+    (`with_move`), the new date replaces the old on the same row; each
+    date before the last one stays as a "segment" row, so the chart draws
+    the whole chain of outlines and arrows. Each main row lists its
+    earlier dates in "moves": (date in words, report date in words).
+
+    Args:
+        track: The business's entries.
+        lanes: Row group title for each report section.
+
+    Returns:
+        Rows, each main row followed by its segments, labeled with what
+        the date marks (made unique with the year when two rows share it).
+    """
+    stories: list[list[dict]] = []
+    for i, appearance in enumerate(track.appearances):
+        before = track.appearances[i - 1] if i else None
+        if before and not deltas(before.entry, appearance.entry):
+            continue
+        row = business_row(appearance, lanes[appearance.entry.section])
+        if before is not None:
+            # The label beside the mark keeps to the date, so it fits; the outline, key, and list say it moved.
+            row = {**with_move(row, appearance.entry, before.entry, before.edition.edition_date), "status": ""}
+        if row.get("ghost"):
+            _join_move(stories, row)
+        elif not any(s[0]["what"] == row["what"] and s[0]["end"] == row["end"] for s in stories):
+            stories.append([row])
+    return _story_labels(stories)
+
+
+def _join_move(stories: list[list[dict]], row: dict) -> None:
+    """Put a row whose date moved on the story it moved from, keeping that story's last date as a segment.
+
+    Args:
+        stories: Each story's main row, then its segments; changed in place.
+        row: A row from `with_move` with "ghost".
+    """
+    story = next((s for s in reversed(stories) if s[0]["end"] == row["was_end"]), None)
+    if story is None:  # the earlier date was never drawn: the outline stands alone
+        stories.append([{**row, "moves": [(row["was_when"], row["was_report"])]}])
+        return
+    if story[0].get("ghost"):
+        story.insert(1, {**story[0], "segment": True})
+    story[0] = {**row, "moves": [*story[0].get("moves", []), (row["was_when"], row["was_report"])]}
+
+
+def _story_labels(stories: list[list[dict]]) -> list[dict]:
+    """Label each story's rows with what its date marks, adding the year when two stories share a label.
+
+    Args:
+        stories: Each story's main row, then its segments.
+
+    Returns:
+        The rows, flattened.
+    """
+    used: set[str] = set()
+    rows = []
+    for story in stories:
+        label = story[0]["what"]
+        if label in used:
+            label = f"{label} ({story[0]['end'][:4]})"
+        used.add(label)
+        rows += [{**r, "label": label} for r in story]
+    return rows
+
+
+def business_chart(rows: list[dict], name: str, as_of: str) -> tuple[alt.TopLevelMixin, ChartInfo, alt.TopLevelMixin]:
+    """A business's timeline chart, from its first year to a year or more past its last, so date labels fit.
+
+    The dates shown reach the newest report's date, so the image's today
+    line is always on the chart.
+
+    Args:
+        rows: Rows from `business_rows`.
+        name: The business's name, for the title.
+        as_of: The newest report's date, ISO.
+
+    Returns:
+        The website's chart, which readers can drag and zoom; its words;
+        and the image's chart, which cannot move.
+    """
+    days = [d for r in rows for d in (r["start"], r["end"], r.get("was_start", ""), r.get("was_end", "")) if d]
+    first, last = min(days)[:4], max(days)[:4]
+    years = first if first == last else f"{first} to {last}"
+    title, subtitle = BUSINESS_TITLE.format(name=name), f"Each change in the state's reports, {years}"
+    final = int(max(last, as_of[:4]))
+    room = max(1, math.ceil((final - int(first) + 1) * LABEL_ROOM))
+    start, end = f"{first}-01-01", f"{final + room}-12-31"
+    site, info = calendar_chart(rows, start, end, title, subtitle, True)
+    image, _ = calendar_chart(rows, start, end, title, subtitle, False)
+    return site, info, image

@@ -1,0 +1,11 @@
+# What the maintainer writes about a business, shown on its page.
+#
+# DOL's report says what a business is doing, not what it is. Add a short
+# description here when it helps readers, with a link to where it comes
+# from. Each table is a business page's slug: the file name under
+# docs/companies/ without ".md". Both fields are optional; a business with
+# no description shows none.
+#
+# [micron-technology-inc]
+# description = "Maker of computer memory and storage chips, based in Boise, Idaho."
+# source = "https://www.micron.com/about"

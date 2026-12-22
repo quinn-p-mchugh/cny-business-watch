@@ -4,12 +4,15 @@ title: "Spaghetti Warehouse"
 
 # Spaghetti Warehouse
 
-First listed on November 23, 2026. It is not in the latest report; it was last listed on November 23, 2026.
+[All business profiles](./) · [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/spaghetti-warehouse.md)
 
-## At a glance
+## Key facts
 
-- **Now:** No longer on the state's list. Last listed in the report of November 23, 2026.
-- **2025:** Closed on December 31, 2025.
+- **Status:** No longer on the state's list. Last listed in the report of November 23, 2026
+- **Industry:** Food and drink
+- **Where:** Syracuse, Onondaga County
+- **Address:** 689 N. Clinton Street
+- **Listed in:** 1 report, November 23, 2026
 
 ## Latest entry
 
@@ -17,19 +20,16 @@ First listed on November 23, 2026. It is not in the latest report; it was last l
 
 > **Spaghetti Warehouse** restaurant at 689 N. Clinton Street in Syracuse (Onondaga County) closed on December 31, 2025, due to rising costs and economic challenges.
 
-## Key facts
+## Timeline
 
-- **Industry:** Food and drink
-- **Where:** Syracuse, Onondaga County
-- **Address:** 689 N. Clinton Street
-- **Part of the report:** Layoffs and closings
-- **Stage:** Closed
-- **Reason given:** due to rising costs and economic challenges
+<iframe src="../charts/companies/spaghetti-warehouse.html" title="Spaghetti Warehouse: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+
+<details><summary>Show the numbers in this chart</summary>
+<ul><li><strong>2025</strong><ul><li>December 31, 2025: Closed.</li></ul></li></ul>
+</details>
+
+[Chart image](../charts/companies/spaghetti-warehouse.png)
 
 Listed only in [teport of November 23, 2026](../editions/2026-11-23.html#entry-spaghetti-warehouse).
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
-
-- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
-- [All business profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/spaghetti-warehouse.md)
