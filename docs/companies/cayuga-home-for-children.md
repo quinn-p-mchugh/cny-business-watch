@@ -4,7 +4,7 @@ title: "Cayuga Home for Children"
 
 # Cayuga Home for Children
 
-First listed on November 23, 2026. It is in the latest report.
+Listed in 2 reports since November 23, 2026. It is in the latest report.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-cayuga-home-for-children), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-cayuga-home-for-children), the latest.*
 
 > According to a WARN notice filed with the state, **Cayuga Home for Children** will lay off 14 employees on June 30, 2026. The layoff is due to contract loss/termination and economic funding loss. The social services organization is located at 101 Hamilton Avenue in Auburn (Cayuga County) and employs a total of 106 people.
 
@@ -34,10 +34,20 @@ First listed on November 23, 2026. It is in the latest report.
 - **Jobs lost or affected:** 14 employees
 - **Current jobs:** 106 people
 
-Listed only in [teport of November 23, 2026](../editions/2026-11-23.html#entry-cayuga-home-for-children).
+## History
+
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-cayuga-home-for-children)
+
+Listed under layoffs and closings.
+
+> According to a WARN notice filed with the state, Cayuga Home for Children will lay off 14 employees on June 30, 2026. The layoff is due to contract loss/termination and economic funding loss. The social services organization is located at 101 Hamilton Avenue in Auburn (Cayuga County) and employs a total of 106 people.
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-cayuga-home-for-children)
+
+No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
 - [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/cayuga-home-for-children.md)

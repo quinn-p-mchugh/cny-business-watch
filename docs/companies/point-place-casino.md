@@ -4,7 +4,7 @@ title: "Point Place Casino"
 
 # Point Place Casino
 
-Listed in 3 reports since December 19, 2024. It is in the latest report.
+Listed in 4 reports since December 19, 2024. It is in the latest report.
 
 ## At a glance
 
@@ -14,18 +14,9 @@ Listed in 3 reports since December 19, 2024. It is in the latest report.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-point-place-casino), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-point-place-casino), the latest.*
 
 > The Oneida Indian Nation-owned **Point Place Casino** at 450 State Route 31 in Bridgeport (Madison County) has undergone a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant.
-
-## What changed
-
-*Compared with the [report of January 22, 2025](../editions/2025-01-22.html#entry-point-place-casino), where Point Place Casino had its previous entry.*
-
-- **In short:** Went from expanding to complete.
-- **Exact wording** (crossed out: removed; bold: added):
-
-  > The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion ... gaming floor and a new restaurant.
 
 ## Key facts
 
@@ -58,8 +49,12 @@ What changed (removed words struck through, added words in bold):
 
 > The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion ... gaming floor and a new restaurant.
 
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-point-place-casino)
+
+No change from the report before.
+
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
 - [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/point-place-casino.md)

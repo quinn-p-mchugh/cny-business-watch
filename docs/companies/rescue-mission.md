@@ -4,7 +4,7 @@ title: "Rescue Mission"
 
 # Rescue Mission
 
-First listed on November 23, 2026. It is in the latest report.
+Listed in 2 reports since November 23, 2026. It is in the latest report.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-rescue-mission), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-rescue-mission), the latest.*
 
 > The **Rescue Mission** will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County). It will contain retail shops, storage space and offices. The project will create 10 to 14 new jobs. The new building should be completed by December 2026. The Rescue Mission provides emergency shelter, meals, housing, job training and mental health services. It also runs thrift shops across the Central New York region.
 
@@ -31,10 +31,20 @@ First listed on November 23, 2026. It is in the latest report.
 - **Money:** $11 million Mission Exchange Building
 - **New jobs:** 10 to 14 new jobs
 
-Listed only in [teport of November 23, 2026](../editions/2026-11-23.html#entry-rescue-mission).
+## History
+
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-rescue-mission)
+
+Listed under openings and expansions.
+
+> The Rescue Mission will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County). It will contain retail shops, storage space and offices. The project will create 10 to 14 new jobs. The new building should be completed by December 2026. The Rescue Mission provides emergency shelter, meals, housing, job training and mental health services. It also runs thrift shops across the Central New York region.
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-rescue-mission)
+
+No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
 - [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/rescue-mission.md)

@@ -7,7 +7,7 @@
    "label": "AQUARIUM",
    "profile": "docs/companies/aquarium.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "county:onondaga",
@@ -41,6 +41,12 @@
    "type": "edition",
    "label": "2026-11-23",
    "month": "November 2026"
+  },
+  {
+   "id": "edition:2026-12-14",
+   "type": "edition",
+   "label": "2026-12-14",
+   "month": "December 2026"
   },
   {
    "id": "company:athleta",
@@ -144,7 +150,7 @@
    "label": "CarMax Auto Superstores Inc.",
    "profile": "docs/companies/carmax-auto-superstores-inc.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:cicero",
@@ -157,7 +163,7 @@
    "label": "CAYUGA MILK INGREDIENTS",
    "profile": "docs/companies/cayuga-milk-ingredients.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:aurelius",
@@ -206,7 +212,7 @@
    "label": "Clinton's Ditch Co-op",
    "profile": "docs/companies/clinton-ditch-co-operative-co.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "category:other",
@@ -219,7 +225,7 @@
    "label": "COMMUNITY BANK, N.A.",
    "profile": "docs/companies/community-bank-n-a.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "category:finance-and-professional-services",
@@ -284,7 +290,7 @@
    "label": "DALDROP SBB",
    "profile": "docs/companies/daldrop-sbb.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:schroeppel",
@@ -305,7 +311,7 @@
    "label": "DELTA SONIC",
    "profile": "docs/companies/delta-sonic.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:dg-market",
@@ -353,7 +359,7 @@
    "label": "EMPIRE POLYMER SOLUTIONS",
    "profile": "docs/companies/empire-polymer-solutions.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:van-buren",
@@ -382,7 +388,7 @@
    "label": "FELIX SCHOELLER NORTH AMERICA",
    "profile": "docs/companies/felix-schoeller-north-america.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:pulaski",
@@ -395,7 +401,7 @@
    "label": "HANNAFORD",
    "profile": "docs/companies/hannaford.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:hart-lyman-cos",
@@ -403,7 +409,7 @@
    "label": "HART-LYMAN COS.",
    "profile": "docs/companies/hart-lyman-cos.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:hematology-oncology-associates-of-cny",
@@ -437,7 +443,7 @@
    "label": "HIDDEN LEVEL INC.",
    "profile": "docs/companies/hidden-level-inc.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:home-2-suites-by-hilton",
@@ -453,7 +459,7 @@
    "label": "IMPEL",
    "profile": "docs/companies/impel.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:inka",
@@ -469,7 +475,7 @@
    "label": "INTERSTATE 81",
    "profile": "docs/companies/interstate-81.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:ispice",
@@ -477,7 +483,7 @@
    "label": "ISPICE",
    "profile": "docs/companies/ispice.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "county:cortland",
@@ -503,7 +509,7 @@
    "label": "JMA WIRELESS",
    "profile": "docs/companies/jma-wireless.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:kid-to-kid",
@@ -540,7 +546,7 @@
    "label": "Lockheed Martin",
    "profile": "docs/companies/lockheed-martin.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:lotte-global",
@@ -548,7 +554,7 @@
    "label": "LOTTE GLOBAL",
    "profile": "docs/companies/lotte-global.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:east-syracuse",
@@ -577,7 +583,7 @@
    "label": "MICRON TECHNOLOGY INC.",
    "profile": "docs/companies/micron-technology-inc.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:moochi",
@@ -585,7 +591,7 @@
    "label": "MOOCHI",
    "profile": "docs/companies/moochi.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:new-york-bus-sales",
@@ -593,7 +599,7 @@
    "label": "NEW YORK BUS SALES",
    "profile": "docs/companies/new-york-bus-sales.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:chittenango",
@@ -622,7 +628,7 @@
    "label": "OSWEGO BEER PROJECT",
    "profile": "docs/companies/oswego-beer-project.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:physical-medicine-and-rehabilitation",
@@ -638,7 +644,7 @@
    "label": "POINT PLACE CASINO",
    "profile": "docs/companies/point-place-casino.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:bridgeport",
@@ -651,7 +657,7 @@
    "label": "POPEYES",
    "profile": "docs/companies/popeyes.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:port-of-oswego",
@@ -659,7 +665,7 @@
    "label": "PORT OF OSWEGO",
    "profile": "docs/companies/port-of-oswego.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:ppc-broadband",
@@ -707,7 +713,7 @@
    "label": "STARBUCKS",
    "profile": "docs/companies/starbucks-2.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:st-joseph-hospital-health-center",
@@ -747,7 +753,7 @@
    "label": "TESLA ELECTRIC CAR SERVICE CENTER",
    "profile": "docs/companies/tesla-electric-car-service-center.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:manlius",
@@ -781,7 +787,7 @@
    "label": "TRAMMELL CROW CO.",
    "profile": "docs/companies/trammell-crow-co.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "category:logistics-and-transportation",
@@ -802,7 +808,7 @@
    "label": "TTM TECHNOLOGIES",
    "profile": "docs/companies/ttm-technologies.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:warby-parker",
@@ -826,7 +832,7 @@
    "label": "WHITE PINE SCIENCE & TECHNOLOGY PARK",
    "profile": "docs/companies/white-pine-science-technology-park.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:whole-me",
@@ -855,7 +861,7 @@
    "label": "AMERICAN FREIGHT FURNITURE AND MATTRESS",
    "profile": "docs/companies/american-freight-furniture-and-mattress.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:at-home",
@@ -916,7 +922,7 @@
    "label": "MARQUARDT SWITCHES",
    "profile": "docs/companies/marquardt-switches.md",
    "first_seen": "2024-12-19",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:cazenovia",
@@ -1101,7 +1107,7 @@
    "label": "BYRNE DAIRY",
    "profile": "docs/companies/byrne-dairy.md",
    "first_seen": "2025-01-22",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:cortlandville",
@@ -1114,7 +1120,7 @@
    "label": "GRAZE CRAZE",
    "profile": "docs/companies/graze-craze.md",
    "first_seen": "2025-01-22",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:onsemi",
@@ -1122,7 +1128,7 @@
    "label": "onsemi",
    "profile": "docs/companies/onsemi.md",
    "first_seen": "2025-01-22",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:starbucks-3",
@@ -1162,7 +1168,7 @@
    "label": "7 BREW",
    "profile": "docs/companies/7-brew.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:amazon",
@@ -1170,7 +1176,7 @@
    "label": "AMAZON",
    "profile": "docs/companies/amazon.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:american-steel-and-aluminum",
@@ -1178,7 +1184,7 @@
    "label": "AMERICAN STEEL AND ALUMINUM",
    "profile": "docs/companies/american-steel-and-aluminum.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:anheuser-busch",
@@ -1186,7 +1192,7 @@
    "label": "ANHEUSER-BUSCH",
    "profile": "docs/companies/anheuser-busch.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:baldwinsville",
@@ -1199,7 +1205,7 @@
    "label": "BURLINGTON STORES INC.",
    "profile": "docs/companies/burlington-stores-inc.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:byrne-dairy-deli",
@@ -1207,7 +1213,7 @@
    "label": "BYRNE DAIRY & DELI",
    "profile": "docs/companies/byrne-dairy-deli.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:canandaigua-national-bank-trust",
@@ -1215,7 +1221,7 @@
    "label": "CANANDAIGUA NATIONAL BANK & TRUST",
    "profile": "docs/companies/canandaigua-national-bank-trust.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:carvana",
@@ -1223,7 +1229,7 @@
    "label": "CARVANA",
    "profile": "docs/companies/carvana.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:charcoal-grill-modern-buffet",
@@ -1231,7 +1237,7 @@
    "label": "CHARCOAL GRILL & MODERN BUFFET",
    "profile": "docs/companies/charcoal-grill-modern-buffet.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:chick-fil-a-2",
@@ -1239,7 +1245,7 @@
    "label": "Chick-fil-A",
    "profile": "docs/companies/chick-fil-a-2.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:fairmount",
@@ -1252,7 +1258,7 @@
    "label": "CONTINUUM PARTNERS",
    "profile": "docs/companies/continuum-partners.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:erie-boulevard-deli",
@@ -1260,7 +1266,7 @@
    "label": "ERIE BOULEVARD DELI",
    "profile": "docs/companies/erie-boulevard-deli.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:fairfield-inn-suites",
@@ -1268,7 +1274,7 @@
    "label": "FAIRFIELD INN & SUITES",
    "profile": "docs/companies/fairfield-inn-suites.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:five-iron-golf",
@@ -1276,7 +1282,7 @@
    "label": "FIVE IRON GOLF",
    "profile": "docs/companies/five-iron-golf.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "category:fitness-and-recreation",
@@ -1289,7 +1295,7 @@
    "label": "GOLDEN SUN BUS SERVICE",
    "profile": "docs/companies/golden-sun-bus-service.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "category:education-and-childcare",
@@ -1302,7 +1308,7 @@
    "label": "GRADIANT CORP.",
    "profile": "docs/companies/gradiant-corp.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:holiday-inn-express",
@@ -1310,7 +1316,7 @@
    "label": "HOLIDAY INN EXPRESS",
    "profile": "docs/companies/holiday-inn-express.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:lauter-metal-technologies",
@@ -1318,7 +1324,7 @@
    "label": "LAUTER METAL TECHNOLOGIES",
    "profile": "docs/companies/lauter-metal-technologies.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:geddes",
@@ -1331,7 +1337,7 @@
    "label": "McFarland Johnson",
    "profile": "docs/companies/mcfarland-johnson.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:mi-rancho-alegre",
@@ -1339,7 +1345,7 @@
    "label": "MI RANCHO ALEGRE",
    "profile": "docs/companies/mi-rancho-alegre.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:onondaga-community-college",
@@ -1347,7 +1353,7 @@
    "label": "ONONDAGA COMMUNITY COLLEGE",
    "profile": "docs/companies/onondaga-community-college.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:onondaga-hotel",
@@ -1355,7 +1361,7 @@
    "label": "ONONDAGA HOTEL",
    "profile": "docs/companies/onondaga-hotel.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:oswego-health-medical-practice",
@@ -1363,7 +1369,7 @@
    "label": "OSWEGO HEALTH MEDICAL PRACTICE",
    "profile": "docs/companies/oswego-health-medical-practice.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:oxbow-hill-solar",
@@ -1371,7 +1377,7 @@
    "label": "OXBOW HILL SOLAR",
    "profile": "docs/companies/oxbow-hill-solar.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:fenner",
@@ -1384,7 +1390,7 @@
    "label": "PLANET FITNESS",
    "profile": "docs/companies/planet-fitness.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:playa-bowls",
@@ -1392,7 +1398,7 @@
    "label": "PLAYA BOWLS",
    "profile": "docs/companies/playa-bowls.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:pressed-caffe-and-roastery",
@@ -1400,7 +1406,7 @@
    "label": "PRESSED CAFFE AND ROASTERY",
    "profile": "docs/companies/pressed-caffe-and-roastery.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:ranalli-super-dc-llc",
@@ -1408,7 +1414,7 @@
    "label": "RANALLI SUPER DC, LLC",
    "profile": "docs/companies/ranalli-super-dc-llc.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:lysander",
@@ -1421,7 +1427,7 @@
    "label": "RESCUE MISSION",
    "profile": "docs/companies/rescue-mission.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:rise-n-shine",
@@ -1429,7 +1435,7 @@
    "label": "RISE N SHINE",
    "profile": "docs/companies/rise-n-shine.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:saab",
@@ -1437,7 +1443,7 @@
    "label": "SAAB",
    "profile": "docs/companies/saab.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:schneider-packaging-equipment-co",
@@ -1445,7 +1451,7 @@
    "label": "SCHNEIDER PACKAGING EQUIPMENT CO.",
    "profile": "docs/companies/schneider-packaging-equipment-co.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "town:brewerton",
@@ -1458,7 +1464,7 @@
    "label": "SHAKE SHACK",
    "profile": "docs/companies/shake-shack.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:sidney-federal-credit-union",
@@ -1466,7 +1472,7 @@
    "label": "SIDNEY FEDERAL CREDIT UNION",
    "profile": "docs/companies/sidney-federal-credit-union.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:src-inc",
@@ -1474,7 +1480,7 @@
    "label": "SRC, INC.",
    "profile": "docs/companies/src-inc.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:steigs-grillhouse",
@@ -1482,7 +1488,7 @@
    "label": "STEIGS GRILLHOUSE",
    "profile": "docs/companies/steigs-grillhouse.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:stewart-shops",
@@ -1490,7 +1496,7 @@
    "label": "STEWART’S SHOPS",
    "profile": "docs/companies/stewart-shops.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:st-joseph-health-orthopedic-and-spine-care",
@@ -1506,7 +1512,7 @@
    "label": "SUPER IMPERIAL MARKET",
    "profile": "docs/companies/super-imperial-market.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:tempo-by-hilton",
@@ -1514,7 +1520,7 @@
    "label": "TEMPO BY HILTON",
    "profile": "docs/companies/tempo-by-hilton.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:the-mizpah",
@@ -1522,7 +1528,7 @@
    "label": "THE MIZPAH",
    "profile": "docs/companies/the-mizpah.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:the-pink-telegram",
@@ -1530,7 +1536,7 @@
    "label": "THE PINK TELEGRAM",
    "profile": "docs/companies/the-pink-telegram.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:trader-joe",
@@ -1538,7 +1544,7 @@
    "label": "TRADER JOE’S",
    "profile": "docs/companies/trader-joe.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:tully-tenders",
@@ -1546,7 +1552,7 @@
    "label": "TULLY’S TENDERS",
    "profile": "docs/companies/tully-tenders.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:united-auto-supply",
@@ -1554,7 +1560,7 @@
    "label": "UNITED AUTO SUPPLY",
    "profile": "docs/companies/united-auto-supply.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:upstate-medical-university",
@@ -1562,7 +1568,7 @@
    "label": "UPSTATE MEDICAL UNIVERSITY",
    "profile": "docs/companies/upstate-medical-university.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:village-bagel-co",
@@ -1570,7 +1576,7 @@
    "label": "VILLAGE BAGEL CO.",
    "profile": "docs/companies/village-bagel-co.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:wendy",
@@ -1578,7 +1584,7 @@
    "label": "WENDY’S",
    "profile": "docs/companies/wendy.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:wonik-materials",
@@ -1586,7 +1592,7 @@
    "label": "WONIK MATERIALS",
    "profile": "docs/companies/wonik-materials.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:cayuga-home-for-children",
@@ -1594,7 +1600,7 @@
    "label": "CAYUGA HOME FOR CHILDREN",
    "profile": "docs/companies/cayuga-home-for-children.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:central-new-york-business-journal",
@@ -1602,7 +1608,7 @@
    "label": "CENTRAL NEW YORK BUSINESS JOURNAL",
    "profile": "docs/companies/central-new-york-business-journal.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "category:media-and-communications",
@@ -1615,7 +1621,7 @@
    "label": "CountryMax",
    "profile": "docs/companies/countrymax.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:crunch-fitness",
@@ -1623,7 +1629,7 @@
    "label": "CRUNCH FITNESS",
    "profile": "docs/companies/crunch-fitness.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:dick-sporting-goods",
@@ -1631,7 +1637,7 @@
    "label": "DICK’S SPORTING GOODS",
    "profile": "docs/companies/dick-sporting-goods.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:fedex",
@@ -1639,7 +1645,7 @@
    "label": "FedEx",
    "profile": "docs/companies/fedex.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:fulton-thermal-corp",
@@ -1647,7 +1653,7 @@
    "label": "FULTON THERMAL CORP.",
    "profile": "docs/companies/fulton-thermal-corp.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:interfaith-works-of-central-new-york",
@@ -1655,7 +1661,7 @@
    "label": "INTERFAITH WORKS OF CENTRAL NEW YORK",
    "profile": "docs/companies/interfaith-works-of-central-new-york.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:laboratory-alliance-of-central-new-york-llc",
@@ -1663,7 +1669,7 @@
    "label": "LABORATORY ALLIANCE OF CENTRAL NEW YORK, LLC",
    "profile": "docs/companies/laboratory-alliance-of-central-new-york-llc.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:limp-lizard-roadside-cantina",
@@ -1671,7 +1677,7 @@
    "label": "LIMP LIZARD ROADSIDE CANTINA",
    "profile": "docs/companies/limp-lizard-roadside-cantina.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:maurer-funeral-home",
@@ -1679,7 +1685,7 @@
    "label": "MAURER FUNERAL HOME",
    "profile": "docs/companies/maurer-funeral-home.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "category:personal-services",
@@ -1692,7 +1698,7 @@
    "label": "M. LEMP JEWELERS",
    "profile": "docs/companies/m-lemp-jewelers.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:novanta-corporation",
@@ -1700,7 +1706,7 @@
    "label": "NOVANTA CORPORATION",
    "profile": "docs/companies/novanta-corporation.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:oswego-beverage-company",
@@ -1708,7 +1714,7 @@
    "label": "OSWEGO BEVERAGE COMPANY",
    "profile": "docs/companies/oswego-beverage-company.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "union:teamsters-local-1149",
@@ -1721,7 +1727,7 @@
    "label": "PIEDMONT AIRLINES",
    "profile": "docs/companies/piedmont-airlines.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "union:communications-workers-of-america-cwa",
@@ -1734,7 +1740,7 @@
    "label": "SOLVAY RECREATION ALLEYS",
    "profile": "docs/companies/solvay-recreation-alleys.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:spaghetti-warehouse",
@@ -1750,7 +1756,7 @@
    "label": "STYLUXE",
    "profile": "docs/companies/styluxe.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
   },
   {
    "id": "company:zerrillo-gardens",
@@ -1758,7 +1764,15 @@
    "label": "ZERRILLO GARDENS",
    "profile": "docs/companies/zerrillo-gardens.md",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-23"
+   "last_seen": "2026-12-14"
+  },
+  {
+   "id": "company:heidelberg-material-jamesville-quarry",
+   "type": "company",
+   "label": "HEIDELBERG MATERIAL’S JAMESVILLE QUARRY",
+   "profile": "docs/companies/heidelberg-material-jamesville-quarry.md",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14"
   }
  ],
  "edges": [
@@ -1792,6 +1806,12 @@
   {
    "source": "company:aquarium",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:aquarium",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -1988,6 +2008,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:carmax-auto-superstores-inc",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:cayuga-milk-ingredients",
    "target": "town:aurelius",
    "type": "located_in"
@@ -2019,6 +2045,13 @@
   {
    "source": "company:cayuga-milk-ingredients",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 74.0
+  },
+  {
+   "source": "company:cayuga-milk-ingredients",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 74.0
@@ -2104,6 +2137,13 @@
    "jobs_new_max": 15.0
   },
   {
+   "source": "company:clinton-ditch-co-operative-co",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 15.0
+  },
+  {
    "source": "company:community-bank-n-a",
    "target": "town:syracuse",
    "type": "located_in"
@@ -2128,6 +2168,12 @@
   {
    "source": "company:community-bank-n-a",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:community-bank-n-a",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2267,6 +2313,13 @@
    "jobs_new_max": 20.0
   },
   {
+   "source": "company:daldrop-sbb",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 20.0
+  },
+  {
    "source": "company:dave-hot-chicken",
    "target": "town:cicero",
    "type": "located_in"
@@ -2313,6 +2366,12 @@
   {
    "source": "company:delta-sonic",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:delta-sonic",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2469,6 +2528,13 @@
    "jobs_new_max": 30.0
   },
   {
+   "source": "company:empire-polymer-solutions",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 30.0
+  },
+  {
    "source": "company:erie-canal-pickleball-center",
    "target": "town:dewitt",
    "type": "located_in"
@@ -2551,6 +2617,13 @@
    "jobs_new_max": 30.0
   },
   {
+   "source": "company:felix-schoeller-north-america",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 30.0
+  },
+  {
    "source": "company:hannaford",
    "target": "town:fayetteville",
    "type": "located_in"
@@ -2579,6 +2652,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:hannaford",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:hart-lyman-cos",
    "target": "town:clay",
    "type": "located_in"
@@ -2603,6 +2682,12 @@
   {
    "source": "company:hart-lyman-cos",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:hart-lyman-cos",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2694,6 +2779,13 @@
    "jobs_new_max": 100.0
   },
   {
+   "source": "company:hidden-level-inc",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 100.0
+  },
+  {
    "source": "company:home-2-suites-by-hilton",
    "target": "town:salina",
    "type": "located_in"
@@ -2740,6 +2832,12 @@
   {
    "source": "company:impel",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:impel",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2794,6 +2892,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:interstate-81",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:ispice",
    "target": "town:cortland",
    "type": "located_in"
@@ -2825,6 +2929,13 @@
   {
    "source": "company:ispice",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 350.0
+  },
+  {
+   "source": "company:ispice",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 350.0
@@ -2878,6 +2989,13 @@
   {
    "source": "company:jma-wireless",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 40.0
+  },
+  {
+   "source": "company:jma-wireless",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 40.0
@@ -2985,6 +3103,13 @@
    "jobs_new_max": 70.0
   },
   {
+   "source": "company:lockheed-martin",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 70.0
+  },
+  {
    "source": "company:lotte-global",
    "target": "town:east-syracuse",
    "type": "located_in"
@@ -3016,6 +3141,13 @@
   {
    "source": "company:lotte-global",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 70.0
+  },
+  {
+   "source": "company:lotte-global",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 70.0
@@ -3096,6 +3228,13 @@
    "jobs_new_max": 9000.0
   },
   {
+   "source": "company:micron-technology-inc",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 9000.0
+  },
+  {
    "source": "company:moochi",
    "target": "town:syracuse",
    "type": "located_in"
@@ -3120,6 +3259,12 @@
   {
    "source": "company:moochi",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:moochi",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3155,6 +3300,13 @@
   {
    "source": "company:new-york-bus-sales",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 22.0
+  },
+  {
+   "source": "company:new-york-bus-sales",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 22.0
@@ -3232,6 +3384,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:oswego-beer-project",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:physical-medicine-and-rehabilitation",
    "target": "town:clay",
    "type": "located_in"
@@ -3289,6 +3447,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:point-place-casino",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:popeyes",
    "target": "town:auburn",
    "type": "located_in"
@@ -3313,6 +3477,12 @@
   {
    "source": "company:popeyes",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:popeyes",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3343,6 +3513,13 @@
   {
    "source": "company:port-of-oswego",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 19.0
+  },
+  {
+   "source": "company:port-of-oswego",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 19.0
@@ -3488,6 +3665,12 @@
   {
    "source": "company:starbucks-2",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:starbucks-2",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3617,6 +3800,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:tesla-electric-car-service-center",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:the-castle",
    "target": "town:syracuse",
    "type": "located_in"
@@ -3701,6 +3890,13 @@
    "jobs_new_max": 1500.0
   },
   {
+   "source": "company:trammell-crow-co",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 1500.0
+  },
+  {
    "source": "company:tropical-smoothie",
    "target": "town:camillus",
    "type": "located_in"
@@ -3749,6 +3945,13 @@
   {
    "source": "company:ttm-technologies",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 400.0
+  },
+  {
+   "source": "company:ttm-technologies",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 400.0
@@ -3826,6 +4029,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:white-pine-science-technology-park",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:whole-me",
    "target": "town:syracuse",
    "type": "located_in"
@@ -3894,6 +4103,12 @@
   {
    "source": "company:american-freight-furniture-and-mattress",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "layoffs"
+  },
+  {
+   "source": "company:american-freight-furniture-and-mattress",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4072,6 +4287,13 @@
   {
    "source": "company:marquardt-switches",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 180
+  },
+  {
+   "source": "company:marquardt-switches",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 180
@@ -4542,6 +4764,13 @@
    "jobs_new_max": 224.0
   },
   {
+   "source": "company:byrne-dairy",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 224.0
+  },
+  {
    "source": "company:graze-craze",
    "target": "town:clay",
    "type": "located_in"
@@ -4560,6 +4789,12 @@
   {
    "source": "company:graze-craze",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:graze-craze",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4583,6 +4818,13 @@
   {
    "source": "company:onsemi",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 80.0
+  },
+  {
+   "source": "company:onsemi",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 80.0
@@ -4668,6 +4910,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:7-brew",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:amazon",
    "target": "town:clay",
    "type": "located_in"
@@ -4684,6 +4932,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:amazon",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:american-steel-and-aluminum",
    "target": "town:clay",
    "type": "located_in"
@@ -4696,6 +4950,13 @@
   {
    "source": "company:american-steel-and-aluminum",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 25.0
+  },
+  {
+   "source": "company:american-steel-and-aluminum",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 25.0
@@ -4722,6 +4983,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:anheuser-busch",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:burlington-stores-inc",
    "target": "town:cicero",
    "type": "located_in"
@@ -4734,6 +5001,12 @@
   {
    "source": "company:burlington-stores-inc",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:burlington-stores-inc",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4754,6 +5027,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:byrne-dairy-deli",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:canandaigua-national-bank-trust",
    "target": "town:dewitt",
    "type": "located_in"
@@ -4766,6 +5045,12 @@
   {
    "source": "company:canandaigua-national-bank-trust",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:canandaigua-national-bank-trust",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4787,6 +5072,13 @@
    "jobs_new_max": 200.0
   },
   {
+   "source": "company:carvana",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 200.0
+  },
+  {
    "source": "company:charcoal-grill-modern-buffet",
    "target": "town:syracuse",
    "type": "located_in"
@@ -4799,6 +5091,12 @@
   {
    "source": "company:charcoal-grill-modern-buffet",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:charcoal-grill-modern-buffet",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4824,6 +5122,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:chick-fil-a-2",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:continuum-partners",
    "target": "town:dewitt",
    "type": "located_in"
@@ -4836,6 +5140,12 @@
   {
    "source": "company:continuum-partners",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:continuum-partners",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4856,6 +5166,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:erie-boulevard-deli",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:fairfield-inn-suites",
    "target": "town:clay",
    "type": "located_in"
@@ -4868,6 +5184,12 @@
   {
    "source": "company:fairfield-inn-suites",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:fairfield-inn-suites",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4888,6 +5210,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:five-iron-golf",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:golden-sun-bus-service",
    "target": "county:oswego",
    "type": "located_in"
@@ -4900,6 +5228,13 @@
   {
    "source": "company:golden-sun-bus-service",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 6.0
+  },
+  {
+   "source": "company:golden-sun-bus-service",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 6.0
@@ -4922,6 +5257,13 @@
    "jobs_new_max": 75.0
   },
   {
+   "source": "company:gradiant-corp",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 75.0
+  },
+  {
    "source": "company:holiday-inn-express",
    "target": "town:salina",
    "type": "located_in"
@@ -4934,6 +5276,12 @@
   {
    "source": "company:holiday-inn-express",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:holiday-inn-express",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4959,6 +5307,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:lauter-metal-technologies",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:mcfarland-johnson",
    "target": "town:salina",
    "type": "located_in"
@@ -4971,6 +5325,13 @@
   {
    "source": "company:mcfarland-johnson",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 5.0
+  },
+  {
+   "source": "company:mcfarland-johnson",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 5.0
@@ -4997,6 +5358,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:mi-rancho-alegre",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:onondaga-community-college",
    "target": "town:syracuse",
    "type": "located_in"
@@ -5009,6 +5376,12 @@
   {
    "source": "company:onondaga-community-college",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:onondaga-community-college",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5030,6 +5403,13 @@
    "jobs_new_max": 330.0
   },
   {
+   "source": "company:onondaga-hotel",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 330.0
+  },
+  {
    "source": "company:oswego-health-medical-practice",
    "target": "town:baldwinsville",
    "type": "located_in"
@@ -5042,6 +5422,12 @@
   {
    "source": "company:oswego-health-medical-practice",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:oswego-health-medical-practice",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5068,6 +5454,13 @@
    "jobs_new_max": 330.0
   },
   {
+   "source": "company:oxbow-hill-solar",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 330.0
+  },
+  {
    "source": "company:planet-fitness",
    "target": "town:camillus",
    "type": "located_in"
@@ -5080,6 +5473,12 @@
   {
    "source": "company:planet-fitness",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:planet-fitness",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5100,6 +5499,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:playa-bowls",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:pressed-caffe-and-roastery",
    "target": "town:solvay",
    "type": "located_in"
@@ -5112,6 +5517,12 @@
   {
    "source": "company:pressed-caffe-and-roastery",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:pressed-caffe-and-roastery",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5137,6 +5548,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:ranalli-super-dc-llc",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:rescue-mission",
    "target": "town:syracuse",
    "type": "located_in"
@@ -5149,6 +5566,13 @@
   {
    "source": "company:rescue-mission",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 10.0
+  },
+  {
+   "source": "company:rescue-mission",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 10.0
@@ -5170,6 +5594,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:rise-n-shine",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:saab",
    "target": "town:dewitt",
    "type": "located_in"
@@ -5182,6 +5612,12 @@
   {
    "source": "company:saab",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:saab",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5208,6 +5644,13 @@
    "jobs_new_max": 20.0
   },
   {
+   "source": "company:schneider-packaging-equipment-co",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 20.0
+  },
+  {
    "source": "company:shake-shack",
    "target": "town:cicero",
    "type": "located_in"
@@ -5224,6 +5667,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:shake-shack",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:sidney-federal-credit-union",
    "target": "town:syracuse",
    "type": "located_in"
@@ -5236,6 +5685,12 @@
   {
    "source": "company:sidney-federal-credit-union",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:sidney-federal-credit-union",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5257,6 +5712,13 @@
    "jobs_new_max": 28.0
   },
   {
+   "source": "company:src-inc",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 28.0
+  },
+  {
    "source": "company:steigs-grillhouse",
    "target": "town:manlius",
    "type": "located_in"
@@ -5273,6 +5735,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:steigs-grillhouse",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:stewart-shops",
    "target": "town:clay",
    "type": "located_in"
@@ -5285,6 +5753,12 @@
   {
    "source": "company:stewart-shops",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:stewart-shops",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5322,6 +5796,13 @@
    "jobs_new_max": 35.0
   },
   {
+   "source": "company:super-imperial-market",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 35.0
+  },
+  {
    "source": "company:tempo-by-hilton",
    "target": "town:syracuse",
    "type": "located_in"
@@ -5338,6 +5819,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:tempo-by-hilton",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:the-mizpah",
    "target": "town:syracuse",
    "type": "located_in"
@@ -5350,6 +5837,12 @@
   {
    "source": "company:the-mizpah",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:the-mizpah",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5370,6 +5863,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:the-pink-telegram",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:trader-joe",
    "target": "town:camillus",
    "type": "located_in"
@@ -5382,6 +5881,12 @@
   {
    "source": "company:trader-joe",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:trader-joe",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5402,6 +5907,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:tully-tenders",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:united-auto-supply",
    "target": "town:geddes",
    "type": "located_in"
@@ -5414,6 +5925,13 @@
   {
    "source": "company:united-auto-supply",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 100.0
+  },
+  {
+   "source": "company:united-auto-supply",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
@@ -5436,6 +5954,13 @@
    "jobs_new_max": 25.0
   },
   {
+   "source": "company:upstate-medical-university",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 25.0
+  },
+  {
    "source": "company:village-bagel-co",
    "target": "town:baldwinsville",
    "type": "located_in"
@@ -5448,6 +5973,12 @@
   {
    "source": "company:village-bagel-co",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
+   "source": "company:village-bagel-co",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5468,6 +5999,12 @@
    "section": "expansions"
   },
   {
+   "source": "company:wendy",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
+  },
+  {
    "source": "company:wonik-materials",
    "target": "town:clay",
    "type": "located_in"
@@ -5480,6 +6017,13 @@
   {
    "source": "company:wonik-materials",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "expansions",
+   "jobs_new_max": 100.0
+  },
+  {
+   "source": "company:wonik-materials",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
@@ -5502,6 +6046,13 @@
    "workers_affected": 14
   },
   {
+   "source": "company:cayuga-home-for-children",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 14
+  },
+  {
    "source": "company:central-new-york-business-journal",
    "target": "category:media-and-communications",
    "type": "in_category"
@@ -5509,6 +6060,13 @@
   {
    "source": "company:central-new-york-business-journal",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 12
+  },
+  {
+   "source": "company:central-new-york-business-journal",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 12
@@ -5530,6 +6088,12 @@
    "section": "layoffs"
   },
   {
+   "source": "company:countrymax",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs"
+  },
+  {
    "source": "company:crunch-fitness",
    "target": "town:dewitt",
    "type": "located_in"
@@ -5542,6 +6106,12 @@
   {
    "source": "company:crunch-fitness",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "layoffs"
+  },
+  {
+   "source": "company:crunch-fitness",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -5562,6 +6132,12 @@
    "section": "layoffs"
   },
   {
+   "source": "company:dick-sporting-goods",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs"
+  },
+  {
    "source": "company:fedex",
    "target": "town:north-syracuse",
    "type": "located_in"
@@ -5574,6 +6150,13 @@
   {
    "source": "company:fedex",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 22
+  },
+  {
+   "source": "company:fedex",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 22
@@ -5596,6 +6179,13 @@
    "workers_affected": 32
   },
   {
+   "source": "company:fulton-thermal-corp",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 32
+  },
+  {
    "source": "company:interfaith-works-of-central-new-york",
    "target": "town:syracuse",
    "type": "located_in"
@@ -5608,6 +6198,13 @@
   {
    "source": "company:interfaith-works-of-central-new-york",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 19
+  },
+  {
+   "source": "company:interfaith-works-of-central-new-york",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 19
@@ -5630,6 +6227,13 @@
    "workers_affected": 45
   },
   {
+   "source": "company:laboratory-alliance-of-central-new-york-llc",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 45
+  },
+  {
    "source": "company:limp-lizard-roadside-cantina",
    "target": "town:north-syracuse",
    "type": "located_in"
@@ -5642,6 +6246,12 @@
   {
    "source": "company:limp-lizard-roadside-cantina",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "layoffs"
+  },
+  {
+   "source": "company:limp-lizard-roadside-cantina",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -5663,6 +6273,13 @@
    "workers_affected": 8
   },
   {
+   "source": "company:maurer-funeral-home",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 8
+  },
+  {
    "source": "company:m-lemp-jewelers",
    "target": "town:syracuse",
    "type": "located_in"
@@ -5679,6 +6296,12 @@
    "section": "layoffs"
   },
   {
+   "source": "company:m-lemp-jewelers",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs"
+  },
+  {
    "source": "company:novanta-corporation",
    "target": "town:north-syracuse",
    "type": "located_in"
@@ -5691,6 +6314,13 @@
   {
    "source": "company:novanta-corporation",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 49
+  },
+  {
+   "source": "company:novanta-corporation",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 49
@@ -5718,6 +6348,13 @@
    "workers_affected": 59
   },
   {
+   "source": "company:oswego-beverage-company",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 59
+  },
+  {
    "source": "company:piedmont-airlines",
    "target": "town:syracuse",
    "type": "located_in"
@@ -5740,6 +6377,13 @@
    "workers_affected": 88
   },
   {
+   "source": "company:piedmont-airlines",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 88
+  },
+  {
    "source": "company:solvay-recreation-alleys",
    "target": "town:solvay",
    "type": "located_in"
@@ -5752,6 +6396,12 @@
   {
    "source": "company:solvay-recreation-alleys",
    "target": "edition:2026-11-23",
+   "type": "listed_in",
+   "section": "layoffs"
+  },
+  {
+   "source": "company:solvay-recreation-alleys",
+   "target": "edition:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -5788,6 +6438,12 @@
    "section": "layoffs"
   },
   {
+   "source": "company:styluxe",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs"
+  },
+  {
    "source": "company:zerrillo-gardens",
    "target": "town:east-syracuse",
    "type": "located_in"
@@ -5803,6 +6459,29 @@
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 10
+  },
+  {
+   "source": "company:zerrillo-gardens",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "layoffs",
+   "workers_affected": 10
+  },
+  {
+   "source": "company:heidelberg-material-jamesville-quarry",
+   "target": "county:onondaga",
+   "type": "located_in"
+  },
+  {
+   "source": "company:heidelberg-material-jamesville-quarry",
+   "target": "category:semiconductors-and-technology",
+   "type": "in_category"
+  },
+  {
+   "source": "company:heidelberg-material-jamesville-quarry",
+   "target": "edition:2026-12-14",
+   "type": "listed_in",
+   "section": "expansions"
   }
  ]
 }

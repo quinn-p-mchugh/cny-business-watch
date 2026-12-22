@@ -4,7 +4,7 @@ title: "Company profiles"
 
 # Company profiles
 
-Every business the reports have listed, 182 in all. Each page tells what the reports say about it and how that changed from one report to the next. Businesses no longer in the latest report (November 23, 2026) show when they were last listed.
+Every business the reports have listed, 183 in all. Each page tells what the reports say about it and how that changed from one report to the next. Businesses no longer in the latest report (December 14, 2026) show when they were last listed.
 
 - [7 Brew](7-brew.html)
 - [Amazon](amazon.html)
@@ -70,6 +70,7 @@ Every business the reports have listed, 182 in all. Each page tells what the rep
 - [Graze Craze](graze-craze.html)
 - [Hannaford](hannaford.html)
 - [Hart-Lyman Cos.](hart-lyman-cos.html)
+- [Heidelberg Material's Jamesville Quarry](heidelberg-material-jamesville-quarry.html)
 - [Hematology-Oncology Associates of CNY](hematology-oncology-associates-of-cny.html) (last listed January 22, 2025)
 - [Hidden Fish](hidden-fish.html) (last listed January 22, 2025)
 - [Hidden Level Inc.](hidden-level-inc.html)
@@ -145,9 +146,9 @@ Every business the reports have listed, 182 in all. Each page tells what the rep
 - [Skaneateles Lodge](skaneateles-lodge.html) (last listed January 22, 2025)
 - [Soccer and Lacrosse Complex](soccer-and-lacrosse-complex.html) (last listed January 22, 2025)
 - [Solvay Recreation Alleys](solvay-recreation-alleys.html)
-- [Spaghetti Warehouse](spaghetti-warehouse.html)
+- [Spaghetti Warehouse](spaghetti-warehouse.html) (last listed November 23, 2026)
 - [SRC, Inc.](src-inc.html)
-- [St. Joseph's Health Orthopedic and Spine Care](st-joseph-health-orthopedic-and-spine-care.html)
+- [St. Joseph's Health Orthopedic and Spine Care](st-joseph-health-orthopedic-and-spine-care.html) (last listed November 23, 2026)
 - [St. Joseph's Hospital Health Center](st-joseph-hospital-health-center.html) (last listed January 22, 2025)
 - [Starbucks, Camillus](starbucks.html) (last listed January 22, 2025)
 - [Starbucks, Manlius](starbucks-3.html) (last listed January 22, 2025)
@@ -165,7 +166,7 @@ Every business the reports have listed, 182 in all. Each page tells what the rep
 - [Taphouse on Walton](taphouse-on-walton.html) (last listed January 22, 2025)
 - [Tempo by Hilton](tempo-by-hilton.html)
 - [Tesla Electric Car Service Center](tesla-electric-car-service-center.html)
-- [The Castle](the-castle.html)
+- [The Castle](the-castle.html) (last listed November 23, 2026)
 - [The Mizpah](the-mizpah.html)
 - [The Pink Telegram](the-pink-telegram.html)
 - [The Whiskey Coop](the-whiskey-coop.html) (last listed January 22, 2025)

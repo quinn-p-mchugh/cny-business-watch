@@ -4,7 +4,7 @@ title: "United Auto Supply"
 
 # United Auto Supply
 
-First listed on November 23, 2026. It is in the latest report.
+Listed in 2 reports since November 23, 2026. It is in the latest report.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-united-auto-supply), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-united-auto-supply), the latest.*
 
 > **United Auto Supply** completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site.
 
@@ -32,10 +32,20 @@ First listed on November 23, 2026. It is in the latest report.
 - **Money:** $1.5 million in tax exemptions
 - **Current jobs:** 600 people
 
-Listed only in [teport of November 23, 2026](../editions/2026-11-23.html#entry-united-auto-supply).
+## History
+
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-united-auto-supply)
+
+Listed under openings and expansions.
+
+> United Auto Supply completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site.
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-united-auto-supply)
+
+No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
 - [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/united-auto-supply.md)

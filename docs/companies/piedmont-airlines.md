@@ -4,7 +4,7 @@ title: "Piedmont Airlines"
 
 # Piedmont Airlines
 
-First listed on November 23, 2026. It is in the latest report.
+Listed in 2 reports since November 23, 2026. It is in the latest report.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ First listed on November 23, 2026. It is in the latest report.
 
 ## Latest entry
 
-*From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-piedmont-airlines), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-piedmont-airlines), the latest.*
 
 > **Piedmont Airlines** filed a WARN notice with the state regarding its closure on September 10, 2026, due to a contract loss. The company operates at 1000 Col. Eileen Collins Blvd. in Syracuse (Onondaga County). Eighty-eight workers will be impacted. Workers are represented by the Communications Workers of America (CWA) union.
 
@@ -33,10 +33,20 @@ First listed on November 23, 2026. It is in the latest report.
 
 - **Jobs lost or affected:** Eighty-eight workers
 
-Listed only in [teport of November 23, 2026](../editions/2026-11-23.html#entry-piedmont-airlines).
+## History
+
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-piedmont-airlines)
+
+Listed under layoffs and closings.
+
+> Piedmont Airlines filed a WARN notice with the state regarding its closure on September 10, 2026, due to a contract loss. The company operates at 1000 Col. Eileen Collins Blvd. in Syracuse (Onondaga County). Eighty-eight workers will be impacted. Workers are represented by the Communications Workers of America (CWA) union.
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-piedmont-airlines)
+
+No change from the report before.
 
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
 
-- [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
+- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
 - [All business profiles](./)
 - [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/piedmont-airlines.md)
