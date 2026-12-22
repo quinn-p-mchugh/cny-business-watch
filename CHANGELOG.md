@@ -31,6 +31,8 @@
 - A "Job fairs and other events" block near the top of the newsletter: job fairs, public hearings, and similar events, date first, upcoming before recently held. Keywords, the look-back window (60 days) and the note are set in `[events]` in `newsletter.toml`.
 - `past_days` for newsletter sections. The Layoffs section is split into "Upcoming" and "Past", and leaves out layoffs dated more than 90 days before the report.
 
+- ARCHITECTURE.md is now checked against the code. A test fails when a module is missing from "Every module", or when "Files each module opens" disagrees with what `build` and `newsletter` actually open. It records every file opened during the existing end-to-end test run with Python's built-in audit hooks (`tests/test_pipeline.py`), so it adds no dependency and no extra run.
+
 ### Changed
 
 - The home page is rewritten in the maintainer's voice. The headline is now "See which Central New York businesses are hiring, expanding, cutting jobs, or closing.", followed by "Free and independent. No sign-up needed." The intro names what makes the state's report hard to follow and ends with a link to the latest report. "How people use it" is now "Find what you need", one line of links per task. New sections: "How it's made" (the source, the accuracy check, and how AI was and wasn't used) and "Acknowledgements" (the state office that prepares the report, with its address and phone, and a link to its Central New York page). "What's new" and "Where this comes from" are gone: the latest report already says what changed, and "How it's made" covers the source.
@@ -87,6 +89,8 @@
 
 ### Fixed
 
+- CI no longer fails on CVE-2026-137940. It is in Pillow's `ImageMath`, which nothing here uses, and has no fixed release yet. The ignore and when to remove it are in CONTRIBUTING.md, "Known vulnerabilities".
+- ARCHITECTURE.md had drifted from the code: it left out `cbw/models.py`, the `updated` and `reworded` fields of a comparison, `newsletter.toml` feeding `build`, `table.py` using the newsletter's wording code, and `inbox/` in what a run commits. The Level 3 diagram now also names `changes.py`, `prose.py`, `timeline.py`, and `plain.py`.
 - Links on the site, in the feed, and in the newsletter point to https://quinn-p-mchugh.github.io/cny-business-watch/, where the site is. They pointed to `cnybusinesswatch`, which does not exist, so every absolute link returned 404. The same mismatch made the scheduled watch fail, because GitHub Actions builds with the repository's real name.
 - The scheduled watch no longer fails on every new edition. It ran the end-to-end test, which compares a fresh run with the committed output, before building that output, so the December 14, 2026 edition was fetched but never archived. That test now runs after the build and the draft. It also no longer expects the newest draft to be November 23, 2026, and it allows earlier editions' drafts to stay in `newsletter/`.
 - `entries.csv` has one row per business, grouped like the business profiles. It used to group by DOL's entry name, which merged same-name businesses in different towns (Chick-fil-A in DeWitt and Fairmount) and mixed up stores whose numbering changed between reports ("STARBUCKS #2" was North Syracuse in December 2024 and Camillus in January 2025). It now has 182 rows, matching the site.

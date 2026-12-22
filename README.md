@@ -275,7 +275,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 ## Code layout
 
-Each module does one job, in pipeline order. [ARCHITECTURE.md](ARCHITECTURE.md) lists them all, with a component diagram and the data types they pass along. Shared types live in `cbw/models.py`. Docstrings follow the Google style, and `ruff` enforces them.
+Each module does one job, in pipeline order. [ARCHITECTURE.md](ARCHITECTURE.md) lists them all, with a component diagram, the files each one opens, and the data types they pass along. A test fails if that list and the code disagree. Shared types live in `cbw/models.py`. Docstrings follow the Google style, and `ruff` enforces them.
 
 ## Limitations
 

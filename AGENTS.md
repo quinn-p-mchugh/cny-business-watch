@@ -21,7 +21,7 @@ python -m pytest -q tests/test_newsletter.py -k grace
 Then run every check CI runs before saying a change is done:
 
 ```bash
-ruff check . && ruff format --check . && pydoclint cbw pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
+ruff check . && ruff format --check . && pydoclint cbw pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip --ignore-vuln CVE-2026-137940
 ```
 
 When a change to the report is intended, refresh the golden file, then read the diff of `tests/golden/`:
@@ -44,7 +44,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 **Always**
 - Run the checks above, and show their output.
 - If output changes, run `build` and `newsletter`, and commit the regenerated files with the code. `tests/test_pipeline.py` fails until you do.
-- Update README.md, ARCHITECTURE.md, and CHANGELOG.md in the same change when behavior changes. Keep the changelog for people, grouped as Added, Changed, and Fixed under an Unreleased heading ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
+- Update README.md, ARCHITECTURE.md, and CHANGELOG.md in the same change when behavior changes. `tests/test_pipeline.py` fails when ARCHITECTURE.md's module list or "Files each module opens" table disagrees with the code; fix the doc it names, and check the Level 3 diagram still matches. Keep the changelog for people, grouped as Added, Changed, and Fixed under an Unreleased heading ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
 **Ask the maintainer first**
 - Any change to what readers see: wording, labels, headings, sections, order, or chart design. Give the reason and the evidence with the proposal.

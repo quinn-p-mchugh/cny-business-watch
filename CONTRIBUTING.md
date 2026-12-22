@@ -65,7 +65,7 @@ python -c "from cbw.nlp import parse; print([(t.text, t.lemma_, t.dep_, t.head.t
 ## Before a pull request
 
 ```bash
-ruff check . && ruff format --check . && pydoclint cbw pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip
+ruff check . && ruff format --check . && pydoclint cbw pipeline.py scripts && mypy && python -m pytest -q && pip-audit -r requirements.txt --require-hashes --disable-pip --ignore-vuln CVE-2026-137940
 ```
 
 CI runs the same checks, and runs the tests under [coverage.py](https://coverage.readthedocs.io/) to list the lines and branches no test runs. To see that list locally:
@@ -94,3 +94,9 @@ uv pip compile pyproject.toml --group dev --generate-hashes --universal --python
 ```
 
 To upgrade everything the pins allow, add `--upgrade`. When upgrading spaCy, upgrade `en_core_web_sm` to the matching release. Then run the tests and read the golden-file diff: a new model can change which numbers are classified.
+
+### Known vulnerabilities
+
+CI runs `pip-audit` on `requirements.txt` and fails on any known vulnerability, except ones ignored with `--ignore-vuln`. Ignore one only when the affected code can't be reached and no fixed release exists, and say why in `.github/workflows/ci.yml`. Currently ignored:
+
+- **CVE-2026-137940**, Pillow before 13.1.0 ([Debian tracker](https://security-tracker.debian.org/tracker/CVE-2026-137940)). A crafted TIFF can crash `ImageMath` integer division. Nothing here calls `ImageMath`: neither `cbw/`, `pipeline.py`, `scripts/`, nor pdfplumber. When Pillow 13.1.0 is on PyPI, upgrade it and remove the ignore from `ci.yml`, AGENTS.md, and this file.
