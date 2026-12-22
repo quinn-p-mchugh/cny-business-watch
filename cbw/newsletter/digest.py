@@ -294,9 +294,7 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str, grace_
         extra.append(f"Reason given: {reason_phrase(entry.reason)}.")
     if "expected" in fields and entry.expected_when and entry.expected_when not in said:
         if is_overdue(entry.expected_date, as_of, grace_days):
-            extra.append(f"Was due {entry.expected_when}; no update in the report yet.")
-        elif entry.expected_date < as_of:
-            extra.append(f"Due {entry.expected_when}.")
+            extra.append(f"Was expected {entry.expected_when}; no update in the report yet.")
         else:
             extra.append(f"Expected {entry.expected_when}.")
     if "next_step" in fields:
@@ -881,7 +879,7 @@ def _dropped_line(inp: NewsletterInput, e: Entry, pending: bool) -> str:
         A Markdown list line.
     """
     stage = stage_label(e.stage).lower()
-    due = f", due {e.expected_when}" if pending and e.expected_when else ""
+    due = f", expected {e.expected_when}" if pending and e.expected_when else ""
     text = f"last listed as {stage}{due}." if stage else "no stage given."
     successor = _successor(inp, e)
     if successor:

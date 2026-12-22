@@ -237,7 +237,7 @@ def _done_text(old: Entry, new: Entry | None, done: str) -> str:
         The phrase, without a final period.
     """
     was = stage_label(old.stage).lower() or "listed"
-    due = f" (due {old.expected_when})" if old.expected_when else ""
+    due = f" (expected {old.expected_when})" if old.expected_when else ""
     when = ""
     if new is not None and new.event_when and new.event_date > (old.event_date or ""):
         when = f" {'on' if DAY_IN_DATE.search(new.event_when) else 'in'} {new.event_when}"
@@ -268,7 +268,7 @@ def delta_text(delta: Delta, old: Entry, redline: bool = True, new: Entry | None
         >>> old = Entry("A", "A", Section.EXPANSIONS, "", stage="opening_soon", expected_when="May 2026")
         >>> new = Entry("A", "A", Section.EXPANSIONS, "", event_when="June 2, 2026", event_date="2026-06-02")
         >>> delta_text(Delta("stage", "Opening soon", "Opened"), old, new=new)
-        'Went from opening soon (due May 2026) to open on June 2, 2026'
+        'Went from opening soon (expected May 2026) to open on June 2, 2026'
     """
     if delta.field == "warn":
         return "WARN notice now filed"

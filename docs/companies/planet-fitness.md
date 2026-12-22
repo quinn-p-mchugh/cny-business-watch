@@ -22,7 +22,7 @@ Listed in 2 reports since November 23, 2026. It is in the latest report.
 
 *Compared with the [report of November 23, 2026](../editions/2026-11-23.html#entry-planet-fitness), where Planet Fitness had its previous entry.*
 
-- **In short:** Went from opening soon (due October 2026) to open on November 23, 2026.
+- **In short:** Went from opening soon (expected October 2026) to open on November 23, 2026.
 - **Exact wording** (crossed out: removed; bold: added):
 
   > Planet Fitness ~~plans to open~~ **opened** a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) ~~at the end of October~~ **on November 23,** 2026.
