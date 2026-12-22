@@ -1,5 +1,5 @@
 [project]
-name = "cnybusinesswatch"
+name = "cny-business-watch"
 dynamic = ["version"]
 description = "Archive, compare, and turn into a newsletter NYS DOL's Central NY Expansions, Contractions and Labor Disputes report."
 readme = "README.md"

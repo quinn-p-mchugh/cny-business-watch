@@ -50,7 +50,7 @@ def test_fetch_once_names_the_project_and_follows_redirects(monkeypatch):
     assert (reply.body, reply.url, reply.content_type, reply.is_pdf) == (
         b"%PDF-1.7", "https://dol/r.pdf", "application/pdf", True
     )  # fmt: skip
-    assert "cnybusinesswatch" in sent[0].get_header("User-agent")
+    assert "cny-business-watch" in sent[0].get_header("User-agent")
 
 
 def test_download_current_takes_a_pdf_served_directly(monkeypatch):
