@@ -104,7 +104,7 @@ This covers the newsletter, the report, company pages, and chart text.
 - **Dates:**
   - Write dates in full in text: "October 1, 2026".
   - Charts use short months, "Oct 1, 2026", through `short_months` in `cbw/prose.py`. The GOV.UK style guide allows truncated months "when space is an issue" ([GOV.UK A to Z](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)). Alt text keeps full months.
-- **Outreach copy stays factual and in the third person.** This is the line about the maintainer's work in `[pitch]`. The one exception is the signed "Why I built this" note on the home page (`HOME_ORIGIN` in `cbw/site.py`), which is the maintainer's own story in the first person. **House rule.**
+- **Outreach copy stays factual and in the third person.** This is the line about the maintainer's work in `[pitch]`. The exceptions are the home page and the About page (`cbw/site.py`), which the maintainer signs and writes in the first person: the intro, "How it's made" (`HOME_HOW_MADE`), "Why I built this" (`HOME_ORIGIN`), and `about_markdown`. **House rule.**
 
 ## Charts
 

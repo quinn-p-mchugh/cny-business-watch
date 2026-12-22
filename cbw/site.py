@@ -8,12 +8,13 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+from cbw.checks import MAX_LOW_CONFIDENCE_SHARE, MIN_ENTRIES
 from cbw.models import Edition
 from cbw.prose import WARN_URL, long_date, report_name
 
 SITE_TITLE = "CNY Business Watch"
 SITE_DESCRIPTION = (
-    "See who's hiring, expanding, laying off, or closing in Central New York, "
+    "See which Central New York businesses are hiring, expanding, cutting jobs, or closing, "
     "and what changed since the state's last report."
 )
 DOL_PAGE = "https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes"
@@ -107,32 +108,63 @@ class Home:
     """What the home page says about the businesses and the latest report.
 
     Attributes:
-        new: Businesses new in the latest report (`Comparison.added`).
-        updated: Businesses with a changed fact (`Comparison.updated`).
-        dropped: Businesses no longer listed (`Comparison.removed`).
-        since: Date (ISO) of the report it was compared with; "" for the first report.
-        marks: The three statuses as readers see them, such as "🆕 New".
-        gap: A note that reports between the two are missing, or "".
         tracked: Businesses in any report.
         listed: Businesses in the latest report.
-        hiring_later: Businesses the latest report lists under "Jobs announced, hiring later".
         anchors: Report section headings to their anchors on the report page.
     """
 
-    new: int
-    updated: int
-    dropped: int
-    since: str
-    marks: tuple[str, str, str]
-    gap: str = ""
     tracked: int = 0
     listed: int = 0
-    hiring_later: int = 0
     anchors: tuple[tuple[str, str], ...] = ()
 
 
-HOME_HEADLINE = "A free guide to who's hiring, expanding, cutting jobs, or closing in Central New York."
+HOME_HEADLINE = "See which Central New York businesses are hiring, expanding, cutting jobs, or closing."
 """The home page's first line, under the site's name."""
+
+HOME_SUBHEAD = "Free and independent. No sign-up needed."
+"""The line under the headline."""
+
+DOL_REGION_PAGE = "https://dol.ny.gov/labor-statistics-central-new-york-region"
+"""The state's Central New York page, where its latest report and other local job data are posted."""
+
+CLAUDE_URL = "https://www.anthropic.com/claude"
+"""Anthropic's page about Claude, the AI model the site was built with."""
+
+SPACY_URL = "https://spacy.io/"
+"""spaCy's home page: the grammar tool the parser uses."""
+
+FEEDS_URL = "https://aboutfeeds.com/"
+"""A plain explainer of what a feed (RSS) is and how to follow one."""
+
+GITHUB_SIGNUP_URL = "https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github"
+"""GitHub's guide to creating a free account, needed to report a mistake."""
+
+HOME_HOW_MADE = (
+    "## How it's made",
+    "",
+    "**It all starts with the state's report.** Every business listing comes from the Department of Labor's "
+    "report, and every report page here links to the original PDF.",
+    "",
+    "**The numbers are theirs, not mine.** Job counts, pay, dollar amounts, and dates are taken word for word "
+    "from the report. Before a new report goes up, the site checks that each one appears in the state's entry "
+    "for that business. It can still put a correct number under the wrong label, so check the original before "
+    "you make a big decision.",
+    "",
+    "**This site was built with the help of AI but does not run on AI.** I made it with "
+    f"[Claude, an AI model made by Anthropic]({CLAUDE_URL}). But when a new report comes in, "
+    "no AI chatbot reads it, summarizes it, or writes about it. Fixed rules, plus a "
+    "grammar tool locked to one version, pull each listing from the report, so the same report always gives the "
+    "same result. "
+    "I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.",
+    "",
+    "**Why AI?** This site has a page for every business, a calendar, charts described in text for screen "
+    "readers, and more than 170 automatic checks. That's usually a job for a small team. I'm one person doing this "
+    "in my spare time. AI let me build it to that standard in about two weeks, and it's why I can keep it free.",
+    "",
+    "[How it works and how it's checked](about.html)",
+    "",
+)
+"""How the site is made: its source, its checks, and its use of AI, in the maintainer's voice."""
 
 HOME_ORIGIN = (
     "**Why I built this.** When I moved to Syracuse, this report was the best guide I found to which local "
@@ -142,42 +174,70 @@ HOME_ORIGIN = (
     "",
     "*Quinn McHugh*",
 )
-"""The maintainer's note on why the site exists, in the first person and signed (AGENTS.md allows this one)."""
+"""The maintainer's note on why the site exists, in the first person and signed (AGENTS.md allows first person here)."""
+
+HOME_THANKS = (
+    "## Acknowledgements",
+    "",
+    "This site exists because of the people at the New York State Department of Labor who research and keep this "
+    "record. Every business listing here starts with their work.",
+    "",
+    "**Report prepared by:**  ",
+    "New York State Dept. of Labor  ",
+    "Division of Policy, Strategy & Research  ",
+    "450 South Salina Street, Room 300  ",
+    "Syracuse, NY 13202  ",
+    "(315) 479-3391",
+    "",
+    f"[Find the state's latest report and other Central New York job data]({DOL_REGION_PAGE})",
+    "",
+    "CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor. Please "
+    "send questions about this site to me, not to them. "
+    "[How to report a mistake on this site](about.html#found-a-mistake)",
+    "",
+)
+"""Thanks to the office that prepares the report, with its address, and the independence note."""
 
 
-def _intro(home: Home) -> list[str]:
+def _intro(home: Home, latest: Edition) -> list[str]:
     """What the state's report is, what's hard about it, and what this site does about it.
 
     Args:
         home: The counts to show.
+        latest: The latest edition.
 
     Returns:
         Markdown lines.
     """
+    page = f"editions/{latest.edition_id}.html"
     counts = (
-        f" So far it tracks **{home.tracked}** businesses, **{home.listed}** of them in the latest report."
+        f" So far, that's **{home.tracked}** businesses, **{home.listed}** of them in the "
+        f"[latest report, from {long_date(latest.edition_date)}]({page})."
         if home.tracked
         else ""
     )
     return [
-        "Every few weeks, the New York State Department of Labor updates a report on businesses in Cayuga, "
+        "Every few weeks, the New York State Department of Labor puts out a report on businesses in Cayuga, "
         "Cortland, Madison, Onondaga, and Oswego counties that are opening, expanding, laying people off, or "
-        "closing. Entries often include job counts, pay, and dates, which makes the report one of the best early "
-        "signs of where local jobs are headed. But it's a PDF, each update replaces the last, and nothing marks "
-        "what changed.",
+        "closing. It's one of the best early looks at where local jobs are headed.",
         "",
-        "CNY Business Watch fills that gap. It saves every report, shows what changed since the one before, and "
-        f"puts it all in plain English.{counts} Every report links to the state's original PDF. It's free, "
-        "independent, and open to everyone, with no sign-up needed.",
+        "The catch is that it's hard to follow. It's a long PDF that's tough to read on a phone. Each new report "
+        "replaces the last one, so the older ones disappear. And nothing marks what changed, so you have to compare "
+        "them line by line yourself.",
+        "",
+        "So I made it easier to keep up with. I save each report here, compare it with the one before, and give "
+        f"every business its own page. The job counts, pay, and dates come straight from the state's report.{counts}",
+        "",
+        f"**[Read the {long_date(latest.edition_date)} report]({page})**",
         "",
     ]
 
 
-def _uses(home: Home, site: SiteInfo, latest: Edition) -> list[str]:
-    """How people use the site, one task per paragraph, each with its links.
+def _find(home: Home, site: SiteInfo, latest: Edition) -> list[str]:
+    """Where to go for each thing people come to do, one line each.
 
     Args:
-        home: Counts and the report's section anchors.
+        home: The report's section anchors.
         site: Site locations.
         latest: The latest edition.
 
@@ -187,77 +247,40 @@ def _uses(home: Home, site: SiteInfo, latest: Edition) -> list[str]:
     page = f"editions/{latest.edition_id}.html"
     anchors = dict(home.anchors)
 
-    def section(title: str) -> str:
+    def section(title: str, text: str) -> str:
         """A link to one section of the latest report, or "" when it has none.
 
         Args:
             title: The section's heading.
+            text: The link's text, which names the section on its own.
 
         Returns:
             A Markdown link, or "".
         """
-        return f"[{title}]({page}#{anchors[title]})" if title in anchors else ""
+        return f"[{text}]({page}#{anchors[title]})" if title in anchors else ""
 
-    planning = (
-        f" The latest report lists **{home.hiring_later}** businesses planning to hire later."
-        if home.hiring_later
-        else ""
+    jobs = " · ".join(
+        x
+        for x in (
+            section("Hiring now", "Businesses hiring now"),
+            section("Jobs announced, hiring later", "Businesses with jobs announced, hiring later"),
+        )
+        if x
     )
-    jobs = " · ".join(x for x in (section("Hiring now"), section("Jobs announced, hiring later")) if x)
-    layoffs = section("Layoffs")
+    layoffs = (
+        section("Layoffs", "Layoffs in the latest report") or f"[Report of {long_date(latest.edition_date)}]({page})"
+    )
     return [
-        "## How people use it",
+        "## Find what you need",
         "",
-        f"**Looking for work.** New to the area, or not sure which local businesses are growing?{planning} See who's "
-        "adding jobs, how many, and when, so you can research them and reach out before the listing goes up."
-        + (f" {jobs}" if jobs else ""),
-        "",
-        "**Researching a business.** Whether you want to work there, bid on its projects, or sell to it, see where a "
-        "business is headed. Each one has a page that collects everything the state has reported about it: new "
-        "locations, expansions, hiring plans, investments, layoffs, and closings, with job counts, dollar amounts, "
-        "and dates. At a glance, you can tell whether it's growing or pulling back. [Business profiles](companies/)",
-        "",
-        "**Tracking layoffs and closings.** See which businesses have announced layoffs or closings, how many "
-        f"workers are affected, and whether they filed a [WARN notice]({WARN_URL}), New York's required 90 days' "
-        "warning. Not every layoff is reported, so no news isn't a guarantee. If you're affected, find local help "
-        "for laid-off workers." + (f" {layoffs}" if layoffs else ""),
-        "",
-        "**Following the local economy.** See which businesses, industries, and towns are gaining or losing jobs "
-        "over time, and how many jobs each report shows being announced, cut, or moved. Look up any business's "
-        f"history to see how its plans played out. [Report of {long_date(latest.edition_date)}]({page}) · "
-        "[Business profiles](companies/)",
-        "",
-        "**Using the data.** Download every business in every report as a spreadsheet. Anyone can see and reuse the "
-        f"code. [Download the data (CSV)](data/entries.csv) · [The code on GitHub](https://github.com/{site.repo})",
+        f"- **Looking for work:** {jobs or f'[Report of {long_date(latest.edition_date)}]({page})'}",
+        "- **Researching a business:** [A page for every business](companies/)",
+        f"- **Tracking layoffs and closings:** {layoffs}",
+        f"- **Following the local economy:** [Report of {long_date(latest.edition_date)}]({page})",
+        f"- **Using the data:** [Download every business as a spreadsheet (CSV file)](data/entries.csv) · "
+        f"[The code on GitHub](https://github.com/{site.repo})",
         "",
     ]
-
-
-def _whats_new(home: Home, latest: Edition) -> list[str]:
-    """The home page's summary of the latest report, with what each status means.
-
-    Args:
-        home: What to say about the latest report.
-        latest: The latest edition.
-
-    Returns:
-        Markdown lines.
-    """
-    page = f"editions/{latest.edition_id}.html"
-    lines = [f"## What's new in the report of {long_date(latest.edition_date)}", ""]
-    if home.since:
-        new, updated, dropped = home.marks
-        lines += [
-            f"Since the report of {long_date(home.since)}, "
-            f"**{home.new}** businesses are **{new}**, **{home.updated}** are **{updated}**, "
-            f"and **{home.dropped}** are **{dropped}**." + (f" {home.gap}" if home.gap else ""),
-            "",
-            f"**{new}** means the business wasn't in the previous report. **{updated}** means a fact changed, "
-            f"such as a date, a job count, or a project's stage. **{dropped}** means the state stopped listing it, "
-            "which usually means it's old news.",
-            "",
-        ]
-    return [*lines, f"**[Read what changed]({page})**", ""]
 
 
 def _follow(site: SiteInfo) -> list[str]:
@@ -271,42 +294,118 @@ def _follow(site: SiteInfo) -> list[str]:
     """
     lines = ["## Get each new report", ""]
     if site.subscribe_url:
-        lines.append(f"- **By email:** [subscribe on Substack]({site.subscribe_url}). It's free.")
-    lines += ["- **In a feed reader app:** [RSS feed](feed.xml).", ""]
+        lines.append(f"- **By email:** [Subscribe by email on Substack]({site.subscribe_url}). It's free.")
+    lines += [
+        f"- **In a feed reader app:** [RSS feed of new reports](feed.xml). [What is a feed?]({FEEDS_URL})",
+        "",
+    ]
     return lines
 
 
 def index_markdown(site: SiteInfo, editions: list[Edition], home: Home | None = None) -> str:
-    """Build the home page: what this is, what's new, what you can do here, and where it comes from.
+    """Build the home page: what this is, where to go, how it's made, who made it, and every report.
 
     Args:
         site: Site locations.
         editions: All editions, oldest first.
-        home: What to say about the latest report; None leaves out "What's new"
-            and the report's sections.
+        home: Counts and the report's section anchors; None leaves out the
+            counts and the links to sections.
 
     Returns:
         Markdown for `index.md`.
     """
     latest = editions[-1]
-    home = home or Home(0, 0, 0, "", ("", "", ""))
-    lines = [f"# {SITE_TITLE}", "", f"**{HOME_HEADLINE}**", ""]
-    lines += [f"*Latest report: [{long_date(latest.edition_date)}](editions/{latest.edition_id}.html)*", ""]
-    lines += _intro(home) + _uses(home, site, latest) + [*HOME_ORIGIN, ""] + _follow(site) + _whats_new(home, latest)
-    lines += ["## Every report", ""]
+    home = home or Home()
+    lines = [f"# {SITE_TITLE}", "", f"**{HOME_HEADLINE}**", "", HOME_SUBHEAD, ""]
+    lines += _intro(home, latest) + _find(home, site, latest) + _follow(site)
+    lines += [*HOME_HOW_MADE, *HOME_ORIGIN, "", *HOME_THANKS, "## Every report", ""]
     lines += [
         f"- [{report_name(ed)}](editions/{ed.edition_id}.html) "
-        f"([the state's original PDF]({site.pdf_url(ed.edition_id)}))"
+        f"([the state's original PDF of {long_date(ed.edition_date)}]({site.pdf_url(ed.edition_id)}))"
         for ed in reversed(editions)
     ]
-    lines += [
+    return "\n".join([*lines, ""])
+
+
+def about_markdown(site: SiteInfo) -> str:
+    """Build the About page: where the information comes from, how it's processed and checked, and AI's part.
+
+    Args:
+        site: Site locations.
+
+    Returns:
+        Markdown for `about.md`.
+    """
+    issues = f"https://github.com/{site.repo}/issues"
+    lines = [
+        "---",
+        'title: "How CNY Business Watch works"',
+        "---",
         "",
-        "## Where this comes from",
+        "# How CNY Business Watch works",
         "",
-        f"Everything here comes from the [Department of Labor's report]({DOL_PAGE}). Figures are picked out of its "
-        "text automatically, so mistakes are possible. Check the original before relying on a single figure.",
+        "## Where the information comes from",
         "",
-        "CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor.",
+        "Everything here comes from one source: the report on business expansions, contractions, and labor "
+        "disputes in Central New York that the New York State Department of Labor's Division of Policy, Strategy & "
+        "Research prepares. The state posts it on "
+        f"[the Department of Labor's page for the report]({DOL_PAGE}). Each new report replaces the last one there.",
+        "",
+        "The site checks that page every weekday afternoon and evening. When a new report appears, it saves the PDF "
+        "and rebuilds every page. You can find each saved PDF in "
+        "[the list of every report on the home page](./#every-report).",
+        "",
+        "## How a report becomes these pages",
+        "",
+        "1. The site reads the text of the PDF.",
+        "2. It splits the text into one entry per business, in the report's own sections.",
+        "3. Fixed rules pick out job counts, pay, dollar amounts, and dates. A grammar tool called "
+        f"[spaCy]({SPACY_URL}) helps tell what each number refers to, such as 400 jobs or $400 million, "
+        "and which words are town names. It is "
+        "locked to one version, so it can't change on its own. It is not a chatbot and writes nothing. The same "
+        "report always gives the same result.",
+        "4. It compares each business with the report before. A business counts as updated only when a fact "
+        "changes: its stage, a date, jobs, workers, pay, money, a "
+        f"[WARN notice]({WARN_URL}) (the warning New York requires before large layoffs), or its section. Changes "
+        "to wording alone aren't listed.",
+        "5. It writes the report page, a page for every business, the charts, and the spreadsheet.",
+        "",
+        "## How it's checked",
+        "",
+        "- **Every figure must be in the state's words.** Each job count, pay rate, dollar amount, and date must "
+        "appear word for word in that business's entry. If even one doesn't, the whole report is held back from "
+        "the site and I get an alert.",
+        f"- **A report that looks broken is held back.** That covers one with fewer than {MIN_ENTRIES} entries, one "
+        f"where more than {MAX_LOW_CONFIDENCE_SHARE:.0%} of entries have no business name, and one missing its "
+        "expansions or layoffs section.",
+        "- **Automatic checks run every time the code changes.** There are more than 170. One rebuilds every saved "
+        "report from scratch and checks that the result matches what's on the site.",
+        "- **I review each newsletter before it goes out.** The website updates on its own, so it relies on the "
+        "checks above.",
+        "",
+        "What the checks can't catch: a correct number under the wrong label. The labels around the state's "
+        "figures, such as New, Updated, a project's stage, and totals, are this site's. Check the original before "
+        "you make a big decision.",
+        "",
+        "## How AI was used",
+        "",
+        "This site was built with the help of AI but does not run on AI. I made it with "
+        f"[Claude, an AI model made by Anthropic]({CLAUDE_URL}). But when a new report comes in, "
+        "no AI chatbot reads it, summarizes it, or writes about it. I keep it running "
+        "myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.",
+        "",
+        "## Found a mistake?",
+        "",
+        f"Please [report a mistake on GitHub]({issues}). You'll need a free GitHub account "
+        f"([how to create a GitHub account]({GITHUB_SIGNUP_URL})). Tell me the business, the report's date, and "
+        "what looks wrong.",
+        "",
+        "## The code and the data",
+        "",
+        f"Anyone can read and reuse [the code on GitHub](https://github.com/{site.repo}) or "
+        "[download the data as a spreadsheet (CSV)](data/entries.csv).",
+        "",
+        "[Back to the CNY Business Watch home page](./)",
         "",
     ]
     return "\n".join(lines)
@@ -460,5 +559,6 @@ def write_site(
     (docs / "data").mkdir(parents=True, exist_ok=True)
     write_config(docs)
     write_edition_pages(docs, editions, reports, extras)
+    (docs / "about.md").write_text(about_markdown(site), encoding="utf-8")
     latest = datetime.fromisoformat(editions[-1].edition_date).replace(tzinfo=UTC)
     (docs / "feed.xml").write_text(feed_xml(site, editions, summaries, latest), encoding="utf-8")

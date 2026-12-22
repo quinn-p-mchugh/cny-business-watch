@@ -40,7 +40,7 @@ flowchart TB
     end
 
     subgraph publish["5 · Publish"]
-        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, RSS<br/>knowledge.py · profiles, graph, llms.txt<br/>prose.py · plain-English names, dates, pay"]
+        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, About, RSS<br/>knowledge.py · profiles, graph, llms.txt<br/>prose.py · plain-English names, dates, pay"]
     end
 
     subgraph letter["6 · Newsletter"]
@@ -67,7 +67,7 @@ In words:
 
 1. **Ingest.** `fetch.py` downloads the PDF from DOL's page. `archive.py` checks it is the report, compares its file and its text with every archived edition (fingerprints are cached in `archive/fingerprints.json`), and stores it only if it is new.
 2. **Parse.** `parse.py` drives the rest. `layout.py` reads the two-column PDF by word position into paragraphs. `entries.py` groups paragraphs into entries, joins entries split across columns, and fills in each one using `extract.py`, `facts.py` (spaCy finds the noun each number counts and the verb governing it), `events.py`, `categories.py`, and `dates.py`.
-3. **Check.** `checks.py` holds back an edition that parsed badly, so it never reaches a report or the newsletter.
+3. **Check.** `checks.py` holds back an edition that parsed badly, including one with any figure or date not word for word in its paragraph, so it never reaches a report, the site, or the newsletter.
 4. **Analyze.** `compare.py` matches entries to the previous edition by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each company's history. `changes.py` says, fact by fact, what changed in a business between two reports.
 5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, company profiles, knowledge graph, and `llms.txt`. `newsletter.toml` sets the charts' windows and the site's links, so `build` reads it too. `table.py` borrows wording from `newsletter/select.py`, so the table and the newsletter describe an entry the same way.
 6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries; `timeline.py` builds the calendar's rows and `plain.py` the line under each heading. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft.
@@ -90,14 +90,14 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/events.py` | Stage and stated reason |
 | `cbw/dates.py` | Promised dates (the next one ahead of the report), event dates, and overdue promises |
 | `cbw/parse.py` | One PDF to an `Edition` |
-| `cbw/checks.py` | Sanity checks that hold back a bad parse; figures not in the report's words, and figures picked from several, for the draft's notes |
+| `cbw/checks.py` | Sanity checks that hold back a bad parse, including any figure not in the report's words; figures picked from several, for the draft's notes |
 | `cbw/compare.py` | Added, removed, changed, renamed, and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |
 | `cbw/stats.py` | Counts for tables and the feed |
 | `cbw/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |
 | `cbw/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
 | `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
 | `cbw/history.py` | `docs/data/entries.csv` across all editions, one row per business from `track_companies` |
-| `cbw/site.py` | GitHub Pages home page (`write_home`) and RSS feed |
+| `cbw/site.py` | GitHub Pages home page (`write_home`), About page (`about_markdown`), and RSS feed |
 | `cbw/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
 | `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
 | `cbw/knowledge.py` | Company histories, profile pages (with "At a glance"), graph, and `llms.txt` |

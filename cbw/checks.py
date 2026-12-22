@@ -2,9 +2,10 @@
 
 DOL edits the report by hand. If a layout change breaks the parser, the
 result is usually far fewer entries than normal, or many entries with no
-company name. Editions that fail these checks are still archived and saved
-as JSON, but they are left out of reports, the site, and the newsletter,
-and the workflow opens an issue.
+company name. A figure or date that is not word for word in its
+paragraph means the parser invented or garbled it. Editions that fail
+these checks are still archived and saved as JSON, but they are left out
+of reports, the site, and the newsletter, and the workflow opens an issue.
 """
 
 from __future__ import annotations
@@ -43,6 +44,11 @@ def edition_problems(edition: Edition) -> list[str]:
     low = sum(1 for e in edition.entries if e.low_confidence)
     if total and low / total > MAX_LOW_CONFIDENCE_SHARE:
         problems.append(f"{low} of {total} entries have no company name.")
+    problems += [
+        f"{display_name(e.company)}: {phrase!r} is not in the report's words."
+        for e in edition.entries
+        for phrase in ungrounded(e)
+    ]
     return problems
 
 
