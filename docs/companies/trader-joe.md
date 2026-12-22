@@ -36,9 +36,7 @@ title: "Trader Joe's"
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-trader-joe)
 
-**Changed since the [report of November 23, 2026](../editions/2026-11-23.html#entry-trader-joe):** Expected date moved from ~~by the end of 2026~~ to **December 8, 2026**.
-
-What changed (removed words struck through, added words in bold):
+Expected date moved from ~~by the end of 2026~~ to **December 8, 2026**.
 
 > A new Trader Joe's grocery store ... Fair Plaza in Camillus (Onondaga County) ~~by the end of~~ **on December 8,** 2026. The company has started hiring ... an hour for working on Sundays.
 

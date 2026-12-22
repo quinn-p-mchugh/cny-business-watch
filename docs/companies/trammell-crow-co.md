@@ -35,19 +35,17 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-trammell-crow-co)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-trammell-crow-co).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-trammell-crow-co)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-trammell-crow-co):** Only the wording changed. No dates, figures, or stages changed.
-
-What changed (removed words struck through, added words in bold):
+Only the wording changed. No dates, figures, or stages changed.
 
 > In November 2019, a proposed five-story, ... began construction in the spring of ~~2020 and will complete the building in winter 2021.~~ **2020.** It was announced on May 18, ... the largest warehouses in the world.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-trammell-crow-co)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-trammell-crow-co).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-trammell-crow-co)
 

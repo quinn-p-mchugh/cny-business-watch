@@ -35,19 +35,17 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-cayuga-milk-ingredients)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-cayuga-milk-ingredients).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-cayuga-milk-ingredients)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-cayuga-milk-ingredients):** Went from planned (expected spring 2023) to complete; jobs changed from ~~more than 400 construction jobs~~ to **74 new jobs**.
-
-What changed (removed words struck through, added words in bold):
+Went from planned (expected spring 2023) to complete; jobs changed from ~~more than 400 construction jobs~~ to **74 new jobs**.
 
 > Cayuga Milk Ingredients milk plant in Aurelius (Cayuga County) ~~is planning~~ **completed** a $150 million expansion project that ... currently employing 91 people. The company ~~plans to add~~ **added** aseptic beverages to its product line that use sterilization equipment to provide increased shelf life. ~~It plans to break ground on the project in spring 2023. The project would also support more than 400 construction jobs.~~
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-cayuga-milk-ingredients)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-cayuga-milk-ingredients).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-cayuga-milk-ingredients)
 

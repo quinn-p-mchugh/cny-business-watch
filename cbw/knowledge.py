@@ -213,8 +213,23 @@ def change_line(before: Appearance, now: Appearance, link: Link) -> str:
     report = linked(f"report of {long_date(before.edition.edition_date)}", _entry_link(link, before))
     if same_text(before.entry.text, now.entry.text):
         return f"No change from the {report}."
-    facts = change_text(before.entry, now.entry) or "Only the wording changed. No dates, figures, or stages changed."
-    return f"**Changed since the {report}:** {facts}"
+    return f"**Changed since the {report}:** {change_summary(before.entry, now.entry)}"
+
+
+def change_summary(before: Entry, now: Entry) -> str:
+    """What changed between two entries for the same business, in plain words, or that nothing did.
+
+    Args:
+        before: The entry in the earlier report.
+        now: The entry in the later report.
+
+    Returns:
+        The sentence, such as "Expected date moved from ~~fall 2026~~ to **December 18, 2026**."
+    """
+    if same_text(before.text, now.text):
+        return "No change."
+    moved = "" if before.section is now.section else f"Moved to {SECTION_PLAIN[now.section]}. "
+    return moved + (change_text(before, now) or "Only the wording changed. No dates, figures, or stages changed.")
 
 
 def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
@@ -240,7 +255,7 @@ def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
 
 
 def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> list[str]:
-    """One report in a business's history: its full text, what changed in it word by word, or that nothing did.
+    """One report in a business's history: its full text, or what changed in a sentence and then word by word.
 
     Args:
         before: The business in the previous report that listed it, or None for its first report.
@@ -257,12 +272,10 @@ def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> li
     text = readable_text(e.text, e)
     if before is None:
         return [*lines, f"Listed under {SECTION_PLAIN[e.section]}.", "", f"> {text}", ""]
-    lines += [change_line(before, now, link), ""]
+    lines += [change_summary(before.entry, e), ""]
     if same_text(before.entry.text, e.text):
         return lines
-    moved = "" if before.entry.section is e.section else f"Moved to {SECTION_PLAIN[e.section]}. "
-    diff = word_diff(readable_text(before.entry.text, before.entry), text)
-    return [*lines, f"{moved}What changed (removed words struck through, added words in bold):", "", f"> {diff}", ""]
+    return [*lines, f"> {word_diff(readable_text(before.entry.text, before.entry), text)}", ""]
 
 
 def history(track: Track, link: Link) -> list[str]:

@@ -36,7 +36,7 @@ No change from the [report of December 19, 2024](../editions/2024-12-19.html#ent
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-home-2-suites-by-hilton)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-home-2-suites-by-hilton).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-home-2-suites-by-hilton)
 

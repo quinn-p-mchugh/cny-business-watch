@@ -35,19 +35,17 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-hidden-level-inc)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-hidden-level-inc).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-hidden-level-inc)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-hidden-level-inc):** Only the wording changed. No dates, figures, or stages changed.
-
-What changed (removed words struck through, added words in bold):
+Only the wording changed. No dates, figures, or stages changed.
 
 > Hidden Level Inc. is planning a ... should begin in March 2025 and ~~by~~ **be** completed by November 2026. The expansion ... in tax breaks for the project.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-hidden-level-inc)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-hidden-level-inc).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-hidden-level-inc)
 

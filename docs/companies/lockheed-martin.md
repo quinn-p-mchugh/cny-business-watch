@@ -35,19 +35,17 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-lockheed-martin)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-lockheed-martin).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-lockheed-martin)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-lockheed-martin):** Jobs changed from ~~about 100 jobs~~ to **at least 70 jobs**; dollar figure changed from ~~$276 million~~ to **up to $1.36 billion**.
-
-What changed (removed words struck through, added words in bold):
+Jobs changed from ~~about 100 jobs~~ to **at least 70 jobs**; dollar figure changed from ~~$276 million~~ to **up to $1.36 billion**.
 
 > It was reported on ~~March 27, 2024,~~ **February 7, 2025,** that the U.S. ~~Air Force~~ **Navy** has awarded Lockheed Martin's plant in Salina (Onondaga County) **a contract worth up to $1.36 billion to produce** an ~~initial contract~~ **electronic warfare system for most** of ~~$276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3).~~ **the nation's fleet of submarines.** The new defense contract ~~is not expected~~ **helps** to ~~lead to any immediate new hiring, but the~~ **preserve 200 jobs. The** company is ~~still~~ seeking to fill ~~about 100~~ **at least 70** jobs this ~~year.~~ **year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs.** The local plant currently employs ~~about 2,600 employees and contractors.~~ **2,670 people.**
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-lockheed-martin)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-lockheed-martin).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-lockheed-martin)
 

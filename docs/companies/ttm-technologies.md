@@ -36,19 +36,17 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-ttm-technologies)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-ttm-technologies).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-ttm-technologies)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-ttm-technologies):** Went from planned to open on June 22, 2026.
-
-What changed (removed words struck through, added words in bold):
+Went from planned to open on June 22, 2026.
 
 > TTM Technologies ~~is planning~~ **opened** a $130 million expansion ~~to build~~ **on June 22, 2026, of** a new **electronics** plant next to its existing manufacturing ... add 400 new jobs. The expansion ~~will allow~~ **allows** the company to produce cutting-edge printed ... to $112,000 a year. The company ~~broke ground on the expansion in 2024 and want to begin production by 2025. The company~~ currently employs ~~600~~ **over 500** local workers. New York State ~~will provide~~ **is providing** the company with up to $17 ... for some equipment costs. The company ~~will~~ **is** also ~~receive~~ **receiving** a $30 million grant from the U.S. Department of Defense for the expansion.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-ttm-technologies)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-ttm-technologies).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-ttm-technologies)
 

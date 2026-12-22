@@ -36,15 +36,15 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-american-freight-furniture-and-mattress)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-american-freight-furniture-and-mattress).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-american-freight-furniture-and-mattress)
 
-No change from the [report of January 22, 2025](../editions/2025-01-22.html#entry-american-freight-furniture-and-mattress).
+No change.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-american-freight-furniture-and-mattress)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-american-freight-furniture-and-mattress).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-american-freight-furniture-and-mattress)
 
