@@ -35,19 +35,17 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-white-pine-science-technology-park)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-white-pine-science-technology-park).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-white-pine-science-technology-park)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-white-pine-science-technology-park):** Only the wording changed. No dates, figures, or stages changed.
-
-What changed (removed words struck through, added words in bold):
+Only the wording changed. No dates, figures, or stages changed.
 
 > The Onondaga County Industrial Development Agency ... 31 in Clay (Onondaga County). The **105-acre** industrial park will be for spinoff ... services related to the industrial park.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-white-pine-science-technology-park)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-white-pine-science-technology-park).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-white-pine-science-technology-park)
 

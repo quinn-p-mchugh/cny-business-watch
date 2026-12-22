@@ -36,9 +36,7 @@ title: "Tropical Smoothie"
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-tropical-smoothie)
 
-**Changed since the [report of December 19, 2024](../editions/2024-12-19.html#entry-tropical-smoothie):** Only the wording changed. No dates, figures, or stages changed.
-
-What changed (removed words struck through, added words in bold):
+Only the wording changed. No dates, figures, or stages changed.
 
 > Tropical Smoothie CAFÉ opened two more ... other location in a new plaza ~~opening~~ at the corner of Erie Boulevard ... offers smoothies, wraps, sandwiches, and flatbreads.
 

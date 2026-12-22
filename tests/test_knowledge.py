@@ -139,11 +139,14 @@ def test_profile_order_latest_entry_and_history():
     # Newest first; the latest report is listed even with no change, so readers see how long nothing changed.
     assert history.index("### [Report of January 20, 2027]") < history.index("### [Report of December 17, 2026]")
     assert history.index("### [Report of December 17, 2026]") < history.index("### [Report of November 23, 2026]")
+    # Each report: what changed in a sentence, then the paragraph word by word, with no lead-in.
     assert (
-        "**Changed since the [report of November 23, 2026](../editions/2026-11-23.html#entry-acme):** "
-        "Expected date moved from ~~March 2027~~ to **April 2027**."
+        "### [Report of December 17, 2026](../editions/2026-12-17.html#entry-acme-inc)\n\n"
+        "Expected date moved from ~~March 2027~~ to **April 2027**.\n\n> "
     ) in history
     assert "~~March~~ **April**" in history
+    assert "Changed since" not in history and "What changed" not in history
+    assert "### [Report of January 20, 2027](../editions/2027-01-20.html#entry-acme-inc)\n\nNo change.\n" in history
     assert "Listed under openings and expansions.\n\n> Acme will open" in history  # the first report in full
     gone = company_profile(track, "2027-02-20")  # no longer listed: its last entry still shows
     assert "January 20, 2027. Later reports no longer list it.*" in gone

@@ -208,15 +208,30 @@ def change(before: Appearance, now: Appearance, link: Link) -> dict:
 
     Returns:
         The report before (its date and link), whether the wording is the
-        same, and what changed, fact by fact ("" when only the wording did).
+        same, and what changed (`change_summary`).
     """
-    same = same_text(before.entry.text, now.entry.text)
     return {
         "report": long_date(before.edition.edition_date),
         "url": _entry_link(link, before),
-        "same": same,
-        "facts": "" if same else change_text(before.entry, now.entry),
+        "same": same_text(before.entry.text, now.entry.text),
+        "summary": change_summary(before.entry, now.entry),
     }
+
+
+def change_summary(before: Entry, now: Entry) -> str:
+    """What changed between two entries for the same business, in plain words, or that nothing did.
+
+    Args:
+        before: The entry in the earlier report.
+        now: The entry in the later report.
+
+    Returns:
+        The sentence, such as "Expected date moved from ~~fall 2026~~ to **December 18, 2026**."
+    """
+    if same_text(before.text, now.text):
+        return "No change."
+    moved = "" if before.section is now.section else f"Moved to {SECTION_PLAIN[now.section]}. "
+    return moved + (change_text(before, now) or "Only the wording changed. No dates, figures, or stages changed.")
 
 
 def latest_entry(track: Track, latest_edition: str, link: Link) -> dict:
@@ -241,7 +256,7 @@ def latest_entry(track: Track, latest_edition: str, link: Link) -> dict:
 
 
 def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> dict:
-    """One report in a business's history: its full text, what changed in it word by word, or that nothing did.
+    """One report in a business's history: its full text, or what changed in a sentence and then word by word.
 
     Args:
         before: The business in the previous report that listed it, or None for its first report.
@@ -262,7 +277,6 @@ def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> di
     }
     if before is not None:
         found["change"] = change(before, now, link)
-        found["moved"] = "" if before.entry.section is e.section else SECTION_PLAIN[e.section]
         found["diff"] = word_diff(readable_text(before.entry.text, before.entry), text)
     return found
 

@@ -35,11 +35,11 @@ No change from the [report of January 22, 2025](../editions/2025-01-22.html#entr
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-the-castle)
 
-No change from the [report of January 22, 2025](../editions/2025-01-22.html#entry-the-castle).
+No change.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-the-castle)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-the-castle).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-the-castle)
 

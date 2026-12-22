@@ -35,23 +35,19 @@ title: "Aquarium"
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-aquarium)
 
-**Changed since the [report of November 23, 2026](../editions/2026-11-23.html#entry-aquarium):** Expected date moved from ~~fall 2026~~ to **December 18, 2026**.
-
-What changed (removed words struck through, added words in bold):
+Expected date moved from ~~fall 2026~~ to **December 18, 2026**.
 
 > Onondaga County Executive Ryan McMahon proposed ... the aquarium is slated to open ~~in fall~~ **on December 18,** 2026. The 80,000-square-foot aquarium will create ... run the aquarium for the county.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-aquarium)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-aquarium):** Expected date moved from ~~summer 2026~~ to **fall 2026**.
-
-What changed (removed words struck through, added words in bold):
+Expected date moved from ~~summer 2026~~ to **fall 2026**.
 
 > Onondaga County Executive Ryan McMahon ~~has~~ proposed building an $85 million Aquarium ... was approved by the county legislature. ~~Preparation work on the land has started.~~ Work on the foundation began in May 2024 and the aquarium is slated to open in ~~summer~~ **fall** 2026. The 80,000-square-foot aquarium ~~would~~ **will** create hundreds of construction jobs and permanent jobs. **ZoOceanarium is the company that will run the aquarium for the county.**
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-aquarium)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-aquarium).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-aquarium)
 

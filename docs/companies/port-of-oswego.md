@@ -35,19 +35,17 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-port-of-oswego)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-port-of-oswego).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-port-of-oswego)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-port-of-oswego):** Only the wording changed. No dates, figures, or stages changed.
-
-What changed (removed words struck through, added words in bold):
+Only the wording changed. No dates, figures, or stages changed.
 
 > The Port of Oswego (Oswego County) ... store temperature-sensitive materials like chemicals and ~~gasses~~ **gases** used in the chipmaking process. The ... cannot be put on an airplane.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-port-of-oswego)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-port-of-oswego).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-port-of-oswego)
 

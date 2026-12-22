@@ -12,21 +12,21 @@
     latest        .report, .url, .still_listed, .change (see "change" below, or none), .quote
     timeline      the chart, as HTML ("" when there is none), and .groups: year -> sentences, newest first
     history       each report that lists it, newest first: .heading, .url, .first (its first report),
-                  .section, .text, .change, .moved (the section it moved to, or ""), .diff
+                  .section, .text, .change, .diff (the paragraph with changed words marked)
     only          when one report lists it: .heading, .url; otherwise none
 #}
 {% macro link(text, url) %}{% if url %}[{{ text }}]({{ url }}){% else %}{{ text }}{% endif %}{% endmacro %}
 {#
   What changed in a report, compared with the report before it, naming that report.
   change.report and change.url name the report before; change.same is true when the wording is the same;
-  change.facts says what changed, or "" when only the wording did.
+  change.summary says what changed in one sentence (cbw/knowledge.py, change_summary).
 #}
 {% macro change_line(change) -%}
 {% set report = link("report of " ~ change.report, change.url) %}
 {% if change.same %}
 No change from the {{ report }}.
 {%- else %}
-**Changed since the {{ report }}:** {{ change.facts or "Only the wording changed. No dates, figures, or stages changed." }}
+**Changed since the {{ report }}:** {{ change.summary }}
 {%- endif %}
 {%- endmacro %}
 {#
@@ -109,11 +109,9 @@ Listed under {{ report.section }}.
 > {{ report.text }}
 
 {% else %}
-{{ change_line(report.change) }}
+{{ report.change.summary }}
 
 {% if not report.change.same %}
-{% if report.moved %}Moved to {{ report.moved }}. {% endif %}What changed (removed words struck through, added words in bold):
-
 > {{ report.diff }}
 
 {% endif %}

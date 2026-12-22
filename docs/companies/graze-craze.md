@@ -36,11 +36,11 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-graze-craze)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-graze-craze).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-graze-craze)
 
-No change from the [report of January 22, 2025](../editions/2025-01-22.html#entry-graze-craze).
+No change.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-graze-craze)
 

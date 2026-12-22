@@ -36,7 +36,7 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-oswego-beverage-company)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-oswego-beverage-company).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-oswego-beverage-company)
 

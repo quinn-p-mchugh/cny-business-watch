@@ -36,19 +36,17 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-interstate-81)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-interstate-81).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-interstate-81)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-interstate-81):** Only the wording changed. No dates, figures, or stages changed.
-
-What changed (removed words struck through, added words in bold):
+Only the wording changed. No dates, figures, or stages changed.
 
 > The first two contracts have been ... to CNY Alliance in July 2024. **A fifth contract was awarded to Salt City Constructors, LLC in April 2025. Contract 6A was awarded to Lancaster Development and Tully Construction in September 2026.** Two outreach centers are available to ... its staff from local disadvantaged areas.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-interstate-81)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-interstate-81).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-interstate-81)
 

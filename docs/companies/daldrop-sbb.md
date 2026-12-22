@@ -35,19 +35,17 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ### [Report of December 14, 2026](../editions/2026-12-14.html#entry-daldrop-sbb)
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-daldrop-sbb).
+No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-daldrop-sbb)
 
-**Changed since the [report of January 22, 2025](../editions/2025-01-22.html#entry-daldrop-sbb):** Only the wording changed. No dates, figures, or stages changed.
-
-What changed (removed words struck through, added words in bold):
+Only the wording changed. No dates, figures, or stages changed.
 
 > Daldrop SBB, a cleanroom manufacturer for ... consolidate those operations into the new ~~site when it is complete later in 2023.~~ **site.** Empire State Development is offering the ... firm is committed to adding at ~~last~~ **least** 20 new jobs.
 
 ### [Report of January 22, 2025](../editions/2025-01-22.html#entry-daldrop-sbb)
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-daldrop-sbb).
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-daldrop-sbb)
 
