@@ -233,12 +233,13 @@ sequenceDiagram
     Watch->>DOL: pipeline.py fetch
     DOL-->>Watch: current PDF
     Watch->>Watch: archive it if its file and text are new
-    Watch->>Watch: pytest (stop if the parser is broken)
+    Watch->>Watch: pytest, all but tests/test_pipeline.py (stop if the parser is broken)
     Watch->>Watch: pipeline.py build: parse every edition, check, compare, publish
     opt AI paragraphs on ([llm] enabled, off by default)
         Watch->>OR: pipeline.py newsletter: list free models, ask for paragraphs
         OR-->>Watch: paragraphs (any with unknown numbers or names are rejected)
     end
+    Watch->>Watch: pytest tests/test_pipeline.py (a fresh run matches what was written)
     Watch->>Repo: commit archive/, data/, docs/, newsletter/
     Watch->>You: issue "Newsletter draft: date" (by email)
     Repo->>Pages: after the watch run finishes

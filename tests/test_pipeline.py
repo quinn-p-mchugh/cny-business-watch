@@ -7,6 +7,7 @@ import pytest
 from conftest import ROOT
 
 import pipeline
+from cbw.archive import archived_pdfs
 from cbw.site import SiteInfo
 
 TEXT_SUFFIXES = {".md", ".html", ".json", ".csv", ".xml", ".yml", ".txt", ".js"}
@@ -39,13 +40,17 @@ def test_a_fresh_run_reproduces_the_committed_output(built, folder):
     """If this fails, the code changed the output: run `build` and `newsletter`, and commit what they write."""
     root, _ = built
     made, committed = text_files(root / folder), text_files(ROOT / folder) - {Path("DATA.md")}  # written by hand
-    assert made == committed
+    if folder == "newsletter":
+        # A run drafts only the newest edition; drafts of earlier editions stay committed.
+        assert made <= committed, f"Draft not committed: {sorted(map(str, made - committed))}"
+    else:
+        assert made == committed
     differ = [str(p) for p in sorted(made) if (root / folder / p).read_bytes() != (ROOT / folder / p).read_bytes()]
     assert not differ, f"Rebuild and commit: {differ[:10]}"
 
 
 def test_newsletter_drafts_the_latest_edition_and_says_why_ai_is_off(built):
     root, draft = built
-    assert draft == root / "newsletter" / "2026-11-23.md"
+    assert draft == root / "newsletter" / f"{archived_pdfs(ROOT / 'archive')[-1].stem}.md"
     assert "AI paragraphs are turned off in newsletter.toml." in (root / "newsletter-notes.md").read_text()
     assert not (root / "problems.md").exists()

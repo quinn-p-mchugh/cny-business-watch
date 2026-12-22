@@ -61,8 +61,11 @@ jobs:
           fi
 
       - name: Test the parser
+        # tests/test_pipeline.py compares a fresh run with the committed
+        # output, which is out of date until this run builds it. It runs
+        # after the build and the draft instead.
         if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
-        run: python -m pytest -q
+        run: python -m pytest -q --ignore=tests/test_pipeline.py
 
       - name: Build data, reports, and site
         id: build
@@ -86,6 +89,10 @@ jobs:
             [ -f newsletter-notes.md ] && mv newsletter-notes.md "notes-$id.md"
             echo "edition=$id" >> "$GITHUB_OUTPUT"
           done
+
+      - name: Check a fresh run reproduces what this run wrote
+        if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
+        run: python -m pytest -q tests/test_pipeline.py
 
       - name: Commit
         id: commit
