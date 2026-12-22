@@ -45,4 +45,4 @@ Source: the New York State Department of Labor's report on Central New York empl
 
 - [Every business in the report of November 23, 2026](../tables/2026-11-23.html)
 - [All business profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cnybusinesswatch/blob/main/docs/companies/onsemi.md)
+- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/onsemi.md)

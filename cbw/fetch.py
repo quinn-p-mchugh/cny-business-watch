@@ -15,7 +15,7 @@ REPORT_PAGE = "https://dol.ny.gov/statistics-central-ny-expansions-contractions-
 """DOL's report page. It usually redirects straight to the current PDF."""
 
 USER_AGENT = (
-    f"Mozilla/5.0 (compatible; cnybusinesswatch/{__version__}; +https://github.com/quinn-p-mchugh/cnybusinesswatch)"
+    f"Mozilla/5.0 (compatible; cnybusinesswatch/{__version__}; +https://github.com/quinn-p-mchugh/cny-business-watch)"
 )
 TIMEOUT_SECONDS = 60
 RETRY_DELAYS_SECONDS = (10, 60)

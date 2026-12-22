@@ -12,7 +12,7 @@ from cbw.newsletter.render import NewsletterInput, render_newsletter, render_rep
 from cbw.site import SiteInfo
 
 GOLDEN = Path(__file__).parent / "golden" / "2026-11-23.md"
-SITE = SiteInfo("quinn-p-mchugh/cnybusinesswatch")
+SITE = SiteInfo("quinn-p-mchugh/cny-business-watch")
 SETTINGS = load_settings(Path(__file__).parent.parent / "newsletter.toml")
 
 

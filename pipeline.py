@@ -56,7 +56,7 @@ from cbw.site import Home, SiteInfo, footer_html, write_home, write_layout, writ
 from cbw.stats import one_line_summary
 from cbw.table import write_companies_table, write_table
 
-DEFAULT_REPO = "quinn-p-mchugh/cnybusinesswatch"
+DEFAULT_REPO = "quinn-p-mchugh/cny-business-watch"
 """Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
 
 

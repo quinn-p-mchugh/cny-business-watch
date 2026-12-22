@@ -18,7 +18,7 @@ CNY Business Watch fills that gap. It saves every report, shows what changed sin
 
 **Following the local economy.** See which businesses, industries, and towns are gaining or losing jobs over time, and how many jobs each report shows being announced, cut, or moved. Look up any business's history to see how its plans played out. [Report of November 23, 2026](editions/2026-11-23.html) · [Business profiles](companies/)
 
-**Using the data.** Download every business in every report as a spreadsheet. Anyone can see and reuse the code. [Download the data (CSV)](data/entries.csv) · [The code on GitHub](https://github.com/quinn-p-mchugh/cnybusinesswatch)
+**Using the data.** Download every business in every report as a spreadsheet. Anyone can see and reuse the code. [Download the data (CSV)](data/entries.csv) · [The code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch)
 
 **Why I built this.** When I moved to Syracuse, this report was the best guide I found to which local businesses were growing, and which to steer clear of. I used it to choose businesses to reach out to before they posted jobs. Keeping up with it by hand was hard, so I built this, and I made it free so others could use it too.
 
@@ -39,9 +39,9 @@ Since the report of January 22, 2025, **68** businesses are **🆕 New**, **6** 
 
 ## Every report
 
-- [Report of November 23, 2026](editions/2026-11-23.html) ([the state's original PDF](https://github.com/quinn-p-mchugh/cnybusinesswatch/raw/main/archive/2026-11-23.pdf))
-- [Report of January 22, 2025](editions/2025-01-22.html) ([the state's original PDF](https://github.com/quinn-p-mchugh/cnybusinesswatch/raw/main/archive/2025-01-22.pdf))
-- [Report of December 19, 2024](editions/2024-12-19.html) ([the state's original PDF](https://github.com/quinn-p-mchugh/cnybusinesswatch/raw/main/archive/2024-12-19.pdf))
+- [Report of November 23, 2026](editions/2026-11-23.html) ([the state's original PDF](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-11-23.pdf))
+- [Report of January 22, 2025](editions/2025-01-22.html) ([the state's original PDF](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2025-01-22.pdf))
+- [Report of December 19, 2024](editions/2024-12-19.html) ([the state's original PDF](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2024-12-19.pdf))
 
 ## Where this comes from
 
