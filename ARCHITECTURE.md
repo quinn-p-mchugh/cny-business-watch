@@ -15,7 +15,7 @@ The levels follow the [C4 model](https://c4model.com/). Each diagram has a text 
 ```mermaid
 flowchart TB
     accTitle: Level 3, components of the pipeline
-    accDescr: The modules of the cbw package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into an Edition of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares editions and follows companies. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing and the newsletter.
+    accDescr: The modules of the cbw package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into an Edition of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares editions and follows companies. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing, publishing, and the newsletter. Publishing also uses the newsletter's wording code.
 
     subgraph ingest["1 · Ingest"]
         direction LR
@@ -35,16 +35,17 @@ flowchart TB
     subgraph analyze["4 · Analyze"]
         direction LR
         compare["compare.py<br/>new, changed, renamed,<br/>removed"] --> knowledge["knowledge.py<br/>each company's<br/>history"]
+        changes["changes.py<br/>what changed,<br/>fact by fact"]
         stats["stats.py<br/>counts"]
     end
 
     subgraph publish["5 · Publish"]
-        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, RSS<br/>knowledge.py · profiles, graph, llms.txt"]
+        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, RSS<br/>knowledge.py · profiles, graph, llms.txt<br/>prose.py · plain-English names, dates, pay"]
     end
 
     subgraph letter["6 · Newsletter"]
         direction LR
-        select["newsletter/select.py, digest.py,<br/>sections.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked<br/>(off by default)"] --> render["render.py<br/>the draft"]
+        select["newsletter/select.py, digest.py,<br/>sections.py, timeline.py, plain.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked<br/>(off by default)"] --> render["render.py<br/>the draft"]
     end
 
     settings[("Plain-text settings<br/>config/*.toml · newsletter.toml · prompts/")]
@@ -53,7 +54,9 @@ flowchart TB
     analyze --> publish
     analyze --> letter
     settings -. "word lists" .-> parse
+    settings -. "chart and site settings" .-> publish
     settings -. "audiences, prompts" .-> letter
+    letter -. "table.py uses select.py" .-> publish
 
     classDef default fill:#ffffff,stroke:#1b64be,color:#191919
     classDef store fill:#eef4fc,stroke:#1b64be,color:#191919
@@ -65,9 +68,9 @@ In words:
 1. **Ingest.** `fetch.py` downloads the PDF from DOL's page. `archive.py` checks it is the report, compares its file and its text with every archived edition (fingerprints are cached in `archive/fingerprints.json`), and stores it only if it is new.
 2. **Parse.** `parse.py` drives the rest. `layout.py` reads the two-column PDF by word position into paragraphs. `entries.py` groups paragraphs into entries, joins entries split across columns, and fills in each one using `extract.py`, `facts.py` (spaCy finds the noun each number counts and the verb governing it), `events.py`, `categories.py`, and `dates.py`.
 3. **Check.** `checks.py` holds back an edition that parsed badly, so it never reaches a report or the newsletter.
-4. **Analyze.** `compare.py` matches entries to the previous edition by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each company's history.
-5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, company profiles, knowledge graph, and `llms.txt`.
-6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft.
+4. **Analyze.** `compare.py` matches entries to the previous edition by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each company's history. `changes.py` says, fact by fact, what changed in a business between two reports.
+5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, company profiles, knowledge graph, and `llms.txt`. `newsletter.toml` sets the charts' windows and the site's links, so `build` reads it too. `table.py` borrows wording from `newsletter/select.py`, so the table and the newsletter describe an entry the same way.
+6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries; `timeline.py` builds the calendar's rows and `plain.py` the line under each heading. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft.
 
 Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `newsletter.toml`, and `prompts/`.
 
@@ -75,6 +78,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 
 | Module | Job |
 |---|---|
+| `cbw/models.py` | The data types every stage passes along (`Edition`, `Entry`, `Fact`, `Section`) and their JSON layout |
 | `cbw/fetch.py` | Download the PDF from DOL, with retries |
 | `cbw/archive.py` | Validate it and store it as `archive/<update-date>.pdf`, unless the same file or text is already archived |
 | `cbw/layout.py` | PDF word positions to paragraphs in reading order |
@@ -107,6 +111,36 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/newsletter/plain.py` | The line under each section heading saying who it is for |
 | `cbw/newsletter/render.py` | Assembles the draft and the chart gallery |
 | `pipeline.py` | Command line that wires them together |
+
+### Files each module opens
+
+Every file or folder a module opens, and during which `pipeline.py` command. `tests/test_pipeline.py` runs `build` and `newsletter` while recording every file opened, and fails if this table and the run disagree, either way. Rows for `fetch` and `inbox`, and rows with a condition, aren't exercised by that run, so the test only checks that the file and module exist. Reads of a folder by a module that also writes it (to skip unchanged files) are left out.
+
+| File or folder | Module | Reads or writes | During |
+|---|---|---|---|
+| `config/categories.toml` | `cbw/categories.py` | reads | `build` |
+| `config/events.toml` | `cbw/events.py` | reads | `build` |
+| `config/facts.toml` | `cbw/facts.py` | reads | `build` |
+| `config/names.toml` | `cbw/extract.py` | reads | `build` |
+| `config/names.toml` | `cbw/prose.py` | reads | `build` |
+| `config/places.toml` | `cbw/extract.py` | reads | `build` |
+| `newsletter.toml` | `cbw/newsletter/config.py` | reads | `build`, `newsletter` |
+| `prompts/` | `cbw/newsletter/config.py` | reads | `newsletter`, when AI paragraphs are on |
+| `archive/` | `cbw/parse.py` | reads | `build`, `newsletter` |
+| `archive/` | `cbw/archive.py` | reads | `fetch`, `inbox` |
+| `archive/` | `cbw/archive.py` | writes | `fetch`, `inbox` |
+| `inbox/` | `pipeline.py` | reads | `inbox` |
+| `data/` | `pipeline.py` | writes | `build`, `newsletter` |
+| `data/` | `cbw/knowledge.py` | writes | `build` |
+| `docs/` | `pipeline.py` | writes | `build` |
+| `docs/` | `cbw/charts.py` | writes | `build` |
+| `docs/` | `cbw/history.py` | writes | `build` |
+| `docs/` | `cbw/knowledge.py` | writes | `build` |
+| `docs/` | `cbw/site.py` | writes | `build` |
+| `docs/` | `cbw/table.py` | writes | `build` |
+| `newsletter/` | `cbw/newsletter/render.py` | writes | `newsletter` |
+| `newsletter-notes.md` | `pipeline.py` | writes | `newsletter` |
+| `problems.md` | `pipeline.py` | writes | `inbox`, `build`, `newsletter`, when something needs a person |
 
 ## Level 4: the data every stage passes along
 
@@ -154,7 +188,8 @@ classDiagram
     class Comparison {
         baseline: bool
         added, removed: list~str~
-        changed, moved, renamed: list~str~
+        changed, updated, reworded: list~str~
+        moved, renamed: list~str~
         matches: dict
     }
     class Track {
@@ -202,7 +237,7 @@ In words:
 - An **Edition** is one parsed PDF. It holds **Entries**, one per company paragraph, each in a **Section** (expansions, layoffs, or labor disputes).
 - An **Entry** keeps its text and everything pulled from it. `company` is the name to show; `name_as_printed` is exactly what DOL printed, and the `key` comes from it, so name corrections never break matching or move a profile page.
 - A **Fact** is one number with what it counts: a kind (new jobs, jobs lost, money, pay, square feet, ...), its value or range, and the phrase and sentence it came from.
-- A **Comparison** says how an edition differs from the one before it. `matches` pairs current keys with previous ones, including renames.
+- A **Comparison** says how an edition differs from the one before it. `updated` lists entries where a fact changed and `reworded` those where only the wording did; `updated` is the one source for every "updated" count. `matches` pairs current keys with previous ones, including renames.
 - A **Track** follows one company across editions; each **Appearance** pairs an edition with that company's entry. Tracks become profile pages and the graph.
 - **ChartContext** holds what charts are built from, including the links for drill-down; each chart comes back as a **ChartInfo** with its words (title, alt text, numbers as sentences) and files.
 - **Settings** is `newsletter.toml`, read and checked: audiences, chart choices, AI model settings, and the order of the newsletter's parts.
@@ -240,7 +275,7 @@ sequenceDiagram
         OR-->>Watch: paragraphs (any with unknown numbers or names are rejected)
     end
     Watch->>Watch: pytest tests/test_pipeline.py (a fresh run matches what was written)
-    Watch->>Repo: commit archive/, data/, docs/, newsletter/
+    Watch->>Repo: commit archive/, inbox/, data/, docs/, newsletter/
     Watch->>You: issue "Newsletter draft: date" (by email)
     Repo->>Pages: after the watch run finishes
     Pages->>Pages: Jekyll builds docs/
