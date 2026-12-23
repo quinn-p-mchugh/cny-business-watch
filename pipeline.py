@@ -200,7 +200,8 @@ def parse_archive(paths: Paths) -> tuple[list[Report], list[str]]:
 
     Each PDF is parsed on its own, so one that fails does not stop the
     others. Reports that fail `report_problems` are saved as JSON but
-    not returned, so they never reach a report or the newsletter.
+    not returned, so they never reach a report or the newsletter. Entries
+    of the reports returned get their `business_id`.
 
     Args:
         paths: Repository folders.
@@ -210,6 +211,7 @@ def parse_archive(paths: Paths) -> tuple[list[Report], list[str]]:
     """
     out_dir = paths.data / "reports"
     out_dir.mkdir(parents=True, exist_ok=True)
+    parsed: list[Report] = []
     reports: list[Report] = []
     problems: list[str] = []
     for pdf in archived_pdfs(paths.archive):
@@ -218,14 +220,19 @@ def parse_archive(paths: Paths) -> tuple[list[Report], list[str]]:
         except Exception as e:  # any parser failure is reported, not fatal
             problems.append(f"`archive/{pdf.name}` could not be parsed: {type(e).__name__}: {e}")
             continue
-        (out_dir / f"{report.report_id}.json").write_text(
-            json.dumps(report.to_dict(), indent=1, ensure_ascii=False), encoding="utf-8"
-        )
+        parsed.append(report)
         found = report_problems(report)
         if found:
             problems += [f"Report {report.report_id} held back: {p}" for p in found]
             continue
         reports.append(report)
+    for track in track_businesses(reports):
+        for appearance in track.appearances:
+            appearance.entry.business_id = track.slug
+    for report in parsed:
+        (out_dir / f"{report.report_id}.json").write_text(
+            json.dumps(report.to_dict(), indent=1, ensure_ascii=False), encoding="utf-8"
+        )
     return reports, problems
 
 

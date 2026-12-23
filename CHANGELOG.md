@@ -4,6 +4,8 @@
 
 ### Added
 
+- A `business_id` on each entry in `data/reports/*.json`, and as the first column of `site/data/entries.csv`: the business's id across every report, the same as its page's address (`trader-joe` for `site/businesses/trader-joe.html`). Following a business from report to report used to mean matching names and texts again; now it is one lookup. Keys alone can't do it: Starbucks entries take " #2" and " #3" in different orders from report to report.
+
 - Every promised date on the calendar, not just one per business. Each other promise is a mark on the business's row, labeled "Expected" for openings and projects, and its tooltip quotes DOL's sentence. Micron now shows June 2027, 2030, 2033, and 2041, and Novanta both layoff dates, March 31 and April 14, 2027. A business listed for a job fair also gets its own row for its promises (`with_promises` in `cbw/newsletter/timeline.py`).
 
 - A `dates` list on each entry in `data/reports/*.json`: every date the entry gives, each with the date as printed, the first and last day of its period, its sentence, and whether it is a promise. Only two were kept before, so Micron's entry kept "in 2030" and "January 16, 2026" and dropped nine others, such as "in 2033" and "in 2041" (`date_mentions` in `cbw/dates.py`). Pages and the newsletter are unchanged.

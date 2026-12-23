@@ -65,3 +65,15 @@ def test_missing_values_are_null():
         objects += [item for e in report["entries"] for item in e["facts"] + e["dates"]]
         blanks += [f"{path.name}: {k}" for obj in objects for k, v in obj.items() if v == ""]
     assert blanks == []
+
+
+def test_business_ids_name_business_pages():
+    """Each entry's business_id is its business page's address, and no two entries in a report share one.
+
+    A key is not enough to follow a business: Starbucks entries take " #2" and
+    " #3" in different orders from report to report, but each keeps its id.
+    """
+    for path in sorted((ROOT / "data" / "reports").glob("*.json")):
+        ids = [e["business_id"] for e in json.loads(path.read_text(encoding="utf-8"))["entries"]]
+        assert len(set(ids)) == len(ids), path.name
+        assert [i for i in ids if not (ROOT / "site" / "businesses" / f"{i}.md").exists()] == [], path.name

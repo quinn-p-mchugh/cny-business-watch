@@ -129,6 +129,10 @@ class Entry:
             unless `config/names.toml` corrects it.
         section: Report section the entry appears in.
         text: Full paragraph text, normalized.
+        business_id: The business's id across every report, the same as its
+            page's address (`site/businesses/<business_id>.html`), from
+            `cbw.knowledge.track_businesses`; None until the reports are
+            linked, and in a report held back from publishing.
         county: County named in the entry, or None when none is stated.
         town: Town, village, or city named with the county, or None.
         addresses: Street addresses in the entry, as printed.
@@ -160,6 +164,7 @@ class Entry:
     business: str
     section: Section
     text: str
+    business_id: str | None = None
     county: str | None = None
     town: str | None = None
     addresses: list[str] = field(default_factory=list)
