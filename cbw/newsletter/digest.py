@@ -51,6 +51,7 @@ from cbw.prose import (
     reason_phrase,
     where,
 )
+from cbw.templates import say
 
 if TYPE_CHECKING:
     from cbw.newsletter.config import Audience, Group, Settings, TableView
@@ -258,7 +259,7 @@ def full_entry_link(item: Item, quote: str) -> str:
     whole = readable_text(item.entry.text, item.entry)
     if not item.url or " ".join(quote.split()) == " ".join(whole.split()):
         return ""
-    return f" [Read the full entry on {display_name(item.entry.company)}]({item.url})"
+    return say("full_entry_link", name=display_name(item.entry.company), url=item.url)
 
 
 def next_step(entry: Entry) -> str:
@@ -291,16 +292,14 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str, grace_
     """
     extra = []
     if "reason" in fields and entry.reason and entry.reason not in said:
-        extra.append(f"Reason given: {reason_phrase(entry.reason)}.")
+        extra.append(say("reason", phrase=reason_phrase(entry.reason)))
     if "expected" in fields and entry.expected_when and entry.expected_when not in said:
-        if is_overdue(entry.expected_date, as_of, grace_days):
-            extra.append(f"Was expected {entry.expected_when}; no update in the report yet.")
-        else:
-            extra.append(f"Expected {entry.expected_when}.")
+        overdue = is_overdue(entry.expected_date, as_of, grace_days)
+        extra.append(say("was_expected" if overdue else "expected", when=entry.expected_when))
     if "next_step" in fields:
         step = next_step(entry)
         if step and step not in said:
-            extra.append(f"Next step: {step}")
+            extra.append(say("next_step", step=step))
     return extra
 
 
@@ -700,10 +699,7 @@ def missing_reports_note(since: str, until: str) -> str:
     Returns:
         One sentence.
     """
-    return (
-        f"We're missing the reports between {since} and {until}, "
-        "so these changes may have built up over several reports."
-    )
+    return say("missing_reports", since=since, until=until)
 
 
 def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) -> str:
@@ -719,25 +715,8 @@ def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) 
     """
     c, m = inp.comparison, settings.marks
     since = long_date(inp.previous.edition_date) if inp.previous else ""
-
-    def count(n: int, status: str, noun: bool = False) -> str:
-        """A count with its status: "67 businesses are 🆕 New".
-
-        Args:
-            n: The count.
-            status: The status, for its mark and word.
-            noun: Say "business" or "businesses" after the number.
-
-        Returns:
-            The phrase.
-        """
-        what = (" business" if n == 1 else " businesses") if noun else ""
-        return f"{n}{what} {'is' if n == 1 else 'are'} **{m.tag(status)}**"
-
-    text = (
-        f"Since the state's report of {since}, {count(len(c.added), 'new', noun=True)}, "
-        f"{count(len(updates.text), 'updated')}, and {count(len(c.removed), 'dropped')}."
-    )
+    tags = {status: m.tag(status) for status in ("new", "updated", "dropped")}
+    text = say("counts", since=since, new=len(c.added), updated=len(updates.text), dropped=len(c.removed), tags=tags)
     if report_gap(inp.previous, inp.edition, settings.changes.gap_days):
         text += " " + missing_reports_note(since, long_date(inp.edition.edition_date))
     return text
@@ -794,12 +773,13 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     if best:
         item = Item(best, "updated", url=inp.profile_url(best.key))
         fields = ("jobs_new", "wage", "jobs_lost", "money")
-        picks.append(("updated", brief_bullet("Biggest change", item, fields, settings.marks, updates.text[best.key])))
-    counts = [f"- **What changed:** {counts_sentence(inp, updates, settings)}"] if compare else []
+        label = say("biggest_change")
+        picks.append(("updated", brief_bullet(label, item, fields, settings.marks, updates.text[best.key])))
+    counts = [say("what_changed", counts=counts_sentence(inp, updates, settings))] if compare else []
     picks = picks[: max(0, settings.brief_items - len(counts))]
     if not picks and not counts:
         return []
-    lines = ["## In 60 seconds", "", *counts]
+    lines = [say("brief_heading"), "", *counts]
     if not compare:
         return [*lines, *[b for _, b in picks], ""]
     return [*lines, *_by_status(picks, settings.marks), ""]
@@ -878,12 +858,8 @@ def _dropped_line(inp: NewsletterInput, e: Entry, pending: bool) -> str:
     Returns:
         A Markdown list line.
     """
-    stage = stage_label(e.stage).lower()
-    due = f", expected {e.expected_when}" if pending and e.expected_when else ""
-    text = f"last listed as {stage}{due}." if stage else "no stage given."
-    successor = _successor(inp, e)
-    if successor:
-        text += f" Now mentioned under **{successor}**."
+    due = e.expected_when if pending else ""
+    text = say("dropped", stage=stage_label(e.stage).lower(), due=due, successor=_successor(inp, e))
     return f"- {name_and_place(e, inp.profile_url(e.key, previous=True))}: {text}"
 
 
@@ -924,12 +900,7 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
     lines += _dropped_lines(inp, settings, gone)
     if updates.wording_only:
         n = len(updates.wording_only)
-        where_marked = (
-            "Their quotes in this report mark every word that changed."
-            if settings.full
-            else f"[The full report]({inp.report_url}) marks every word that changed."
-        )
-        lines += [f"*{n} more {'business' if n == 1 else 'businesses'} had wording changes only. {where_marked}*", ""]
+        lines += [say("wording_only", n=n, full=settings.full, report_url=inp.report_url), ""]
     return lines
 
 
@@ -967,9 +938,9 @@ def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, lis
     items = [Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key)) for e in rest]
     fields = ("wage", "jobs_new", "jobs_existing", "jobs_lost", "warn", "money", "reason", "expected")
     lines = [
-        "## Everything else in this report",
+        say("rest_heading"),
         "",
-        "Entries that fit none of the sections above, often older news the report still carries.",
+        say("rest_intro"),
         "",
         *status_lines(items, fields, line_style(inp, settings, updates), not inp.comparison.baseline),
         "",
@@ -1008,13 +979,13 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
     lines = [f"### {settings.marks.tag('dropped')}", ""]
     if cfg.dropped_note:
         lines += [cfg.dropped_note, ""]
-    for title, pending in (("Never confirmed", True), ("Happened, or old news", False)):
+    for title, pending in ((say("never_confirmed"), True), (say("happened"), False)):
         group = [e for e in gone if is_pending(e) == pending]
         if group and not pending and not settings.full:
             # What happened is old news: the newsletter names these; the full report gives each a line.
+            names = _dropped_names(inp, group[: cfg.max_dropped])
             hidden = len(group) - cfg.max_dropped
-            more = f", and {hidden} more in [the full report]({inp.report_url})" if hidden > 0 else ""
-            lines += [f"**{title}:** {_dropped_names(inp, group[: cfg.max_dropped])}{more}.", ""]
+            lines += [say("dropped_names", title=title, names=names, hidden=hidden, url=inp.report_url), ""]
         elif group:
             lines += [f"**{title}**", ""]
             for e in group[: cfg.max_dropped]:

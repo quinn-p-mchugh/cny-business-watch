@@ -31,6 +31,7 @@ from cbw.newsletter.digest import Updates, blocks, candidates
 from cbw.newsletter.sections import find_events, future_mark
 from cbw.newsletter.select import Item, entry_status, item_date
 from cbw.prose import display_name, linked, long_date, where
+from cbw.templates import say
 
 if TYPE_CHECKING:
     import altair as alt
@@ -455,7 +456,7 @@ def later_notes(rows: list[dict], last: str) -> list[str]:
     later = sorted((r for r in rows if r["start"] > last), key=lambda r: r["start"])
     if not later:
         return []
-    return [f"**Later than {long_date(last)}:**", "", *(later_line(r) for r in later), ""]
+    return [say("later_than", date=long_date(last)), "", *(later_line(r) for r in later), ""]
 
 
 def calendar(
