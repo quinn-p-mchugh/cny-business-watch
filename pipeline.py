@@ -38,7 +38,7 @@ from cbw.history import build_history, write_history_csv
 from cbw.knowledge import BUSINESS_CHARTS, profile_slugs, track_businesses, write_knowledge
 from cbw.maintainers import maintainer_notes
 from cbw.models import Report
-from cbw.newsletter.config import Settings, load_settings
+from cbw.newsletter.config import Settings, full_report_settings, load_settings
 from cbw.newsletter.digest import find_updates
 from cbw.newsletter.render import (
     NewsletterInput,
@@ -384,7 +384,7 @@ def build_report(
     """
     ed = reports[index]
     inp = report_input(paths, site, settings, reports, index, slugs)
-    footer = footer_html(settings.pitch.site)
+    footer = footer_html()
     since = inp.previous.report_date if inp.previous else ""
     write_table(paths.root / "site", ed, inp.comparison, slugs.get(ed.report_id, {}), footer, since)
     c = inp.comparison
@@ -393,8 +393,8 @@ def build_report(
     maintainers.mkdir(parents=True, exist_ok=True)
     (maintainers / f"{ed.report_id}.md").write_text(maintainer_notes(ed), encoding="utf-8")
     shown = {
-        chart.name for chart in chosen_charts(inp, settings)
-    }  # in the report already, where the newsletter has them
+        chart.name for chart in chosen_charts(inp, full_report_settings(settings))
+    }  # in the report already, where the layout places them
     more_charts = [chart for chart in inp.charts if chart.name not in shown]
     notes = f"\n*For maintainers: [parser checks for this report](../maintainers/{ed.report_id}.html).*\n"
     extra = site_markdown(more_charts, ed.report_id) + notes  # the footer already links the table
@@ -442,7 +442,7 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     settings = load_settings(paths.root / "config" / "newsletter.toml")
     site = replace(site, subscribe_url=settings.subscribe_url)
     tracks = write_knowledge(paths.root, site, reports)
-    write_businesses_table(paths.root / "site", tracks, reports[-1].report_id, footer_html(settings.pitch.site))
+    write_businesses_table(paths.root / "site", tracks, reports[-1].report_id, footer_html())
     slugs = profile_slugs(tracks)
     pages, summaries, extras, rows = {}, {}, {}, []
     for i, ed in enumerate(reports):
@@ -451,9 +451,9 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         )
         rows.append(row)
     write_site(paths.root, site, reports, pages, summaries, extras)
-    write_reports_table(paths.root / "site", site, rows, footer_html(settings.pitch.site))
+    write_reports_table(paths.root / "site", site, rows, footer_html())
     write_home(paths.root / "site", site, reports, home_info(settings, site, reports))
-    write_layout(paths.root / "site", settings.pitch.site)
+    write_layout(paths.root / "site")
     print(f"Built {len(reports)} report(s); latest {reports[-1].report_id}.")
 
 
