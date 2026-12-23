@@ -13,6 +13,7 @@ title: "Oswego Health Medical Practice"
 - **Where:** Baldwinsville, Onondaga County
 - **Address:** 3448 State Route 31
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

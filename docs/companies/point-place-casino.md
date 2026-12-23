@@ -13,6 +13,7 @@ title: "Point Place Casino"
 - **Where:** Bridgeport, Madison County
 - **Address:** 450 State Route 31
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

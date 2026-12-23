@@ -13,6 +13,7 @@ title: "Crunch Fitness"
 - **Where:** DeWitt, Onondaga County
 - **Address:** 3179 Erie Boulevard
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

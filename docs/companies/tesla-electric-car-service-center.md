@@ -13,6 +13,7 @@ title: "Tesla Electric Car Service Center"
 - **Where:** Manlius, Onondaga County
 - **Address:** 5427 North Burdick Street
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of December 19, 2024
 
 ## Latest entry
 

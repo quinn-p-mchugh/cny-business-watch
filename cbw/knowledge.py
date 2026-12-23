@@ -28,7 +28,7 @@ from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from cbw.changes import DONE_STAGES, change_text, largest_phrase, word_diff
+from cbw.changes import DONE_STAGES, change_text, deltas, largest_phrase, word_diff
 from cbw.compare import compare_editions, same_text
 from cbw.events import stage_label
 from cbw.models import Edition, Entry
@@ -96,6 +96,20 @@ class Track:
     def last_seen(self) -> str:
         """Id of the last edition with the company."""
         return self.appearances[-1].edition.edition_id
+
+    @property
+    def unchanged_since(self) -> str:
+        """Date (ISO) of the report where a fact last changed, or that first listed the company.
+
+        A fact is what `cbw.changes.deltas` compares, the same test as
+        `Comparison.updated`, so a business shown as unchanged has been
+        unchanged since this report. Wording-only edits don't reset it.
+        "" when that report is its latest one: it is new or updated there.
+        """
+        pairs = list(zip(self.appearances, self.appearances[1:], strict=False))
+        changed = [now for before, now in pairs if deltas(before.entry, now.entry)]
+        since = changed[-1] if changed else self.appearances[0]
+        return "" if since is self.appearances[-1] else since.edition.edition_date
 
 
 def slugify(key: str) -> str:
@@ -480,7 +494,23 @@ def key_facts(track: Track, latest_edition: str) -> dict:
         },
         "warn": bool(e.warn_notice),
         "warn_note": WARN_NOTE,
+        "unchanged_since": _unchanged_since(track, latest_edition),
     }
+
+
+def _unchanged_since(track: Track, latest_edition: str) -> str:
+    """The report a business still listed has been unchanged since, in words.
+
+    Args:
+        track: The company's entries.
+        latest_edition: Id of the newest edition.
+
+    Returns:
+        A date such as "December 19, 2024", or "" when the latest report
+        does not list it or changed a fact (or first listed it).
+    """
+    since = track.unchanged_since
+    return long_date(since) if since and track.last_seen == latest_edition else ""
 
 
 @dataclass(frozen=True)

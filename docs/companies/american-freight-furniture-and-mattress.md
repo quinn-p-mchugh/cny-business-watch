@@ -13,6 +13,7 @@ title: "American Freight Furniture and Mattress"
 - **Where:** Clay, Onondaga County
 - **Address:** 4124 NYS 31; 2410 Erie Blvd. East
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of December 19, 2024
 
 ## Latest entry
 

@@ -39,6 +39,19 @@ class Item:
     track: Track | None = None
     url: str = ""
 
+    @property
+    def since(self) -> str:
+        """For an unchanged business, the date (ISO) of the report it has been unchanged since; else "".
+
+        See `Track.unchanged_since`.
+        """
+        return self.track.unchanged_since if self.status == "listed" and self.track else ""
+
+    @property
+    def since_order(self) -> int:
+        """A sort key that puts the most recently changed of the unchanged businesses first; 0 for others."""
+        return -int(self.since.replace("-", "")) if self.since else 0
+
 
 def entry_status(entry: Entry, comparison: Comparison) -> str:
     """Say whether an entry is new, changed, or unchanged since the last edition.
@@ -187,7 +200,7 @@ class Ranker:
         return size * change_share(old, item.entry, self.weights)
 
     def key(self, item: Item, measure: str) -> tuple[float, ...]:
-        """A sort key: status, then importance, then other figures to break ties.
+        """A sort key: status, then (if unchanged) most recently changed first, then importance, then ties.
 
         Args:
             item: The item.
@@ -199,6 +212,7 @@ class Ranker:
         e = item.entry
         return (
             STATUS_ORDER[item.status],
+            item.since_order,
             -self.importance(item, measure),
             -rank_value(e, "jobs"),
             -rank_value(e, "money"),

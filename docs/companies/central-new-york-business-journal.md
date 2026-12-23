@@ -11,6 +11,7 @@ title: "Central New York Business Journal"
 - **Status:** Closed
 - **Industry:** Media and communications
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

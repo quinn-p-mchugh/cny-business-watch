@@ -13,6 +13,7 @@ title: "Rescue Mission"
 - **Where:** Syracuse, Onondaga County
 - **Address:** 120 Seymour Street
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

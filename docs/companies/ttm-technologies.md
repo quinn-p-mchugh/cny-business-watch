@@ -13,6 +13,7 @@ title: "TTM Technologies"
 - **Where:** DeWitt, Onondaga County
 - **Address:** 6635 Kirkville Road
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

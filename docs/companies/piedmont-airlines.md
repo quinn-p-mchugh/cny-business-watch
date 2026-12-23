@@ -13,6 +13,7 @@ title: "Piedmont Airlines"
 - **Where:** Syracuse, Onondaga County
 - **Address:** 1000 Col. Eileen Collins Blvd.
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 - **WARN notice filed:** yes (a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) is the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees)
 
 ## Latest entry

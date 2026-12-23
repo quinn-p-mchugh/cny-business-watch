@@ -12,6 +12,7 @@ title: "Onondaga Community College"
 - **Industry:** Education and childcare
 - **Where:** Syracuse, Onondaga County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 
