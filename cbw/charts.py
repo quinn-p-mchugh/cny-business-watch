@@ -211,6 +211,9 @@ than the date labels above the other group titles do (measured on the
 rendered image), so its offset adds them back.
 """
 
+UNTITLED_GAP = 12
+"""The title's offset above a calendar with one untitled group, such as a business's timeline."""
+
 
 def leading(size: int) -> int:
     """The line height for text of one size, at `LINE_SPACING`.
@@ -609,17 +612,19 @@ def calendar_chart(
         key.append(_moved_key(reports[0] if len(reports) == 1 else "", "outline"))
     if any(r.get("reported") for r in rows):
         key.append(REPORTED_KEY)
+    # A business's timeline has one untitled group: no group title, so the rows sit closer to the title.
     header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=18,
-                        labelFontWeight=700, labelPadding=6)  # fmt: skip
+                        labelFontWeight=700, labelPadding=6) if any(lanes) else None  # fmt: skip
+    offset = FIRST_SECTION_GAP if header else UNTITLED_GAP
     chart = (
         layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data),
                      spacing=SECTION_GAP)
         .resolve_scale(y="independent")
         .resolve_axis(x="independent")
-        .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), *key], offset=FIRST_SECTION_GAP))
+        .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), *key], offset=offset))
         .configure(**_theme())
     )  # fmt: skip
-    lines = [f"{r['lane']}: {r['description']}" for r in rows if not r.get("segment")]
+    lines = [": ".join(filter(None, (r["lane"], r["description"]))) for r in rows if not r.get("segment")]
     info = _info("calendar", title, subtitle, lines, "Everyone", "Calendar")
     info.fluid = interactive
     return chart, info

@@ -25,7 +25,7 @@ from cbw.changes import date_moved, deltas, previous_promise
 from cbw.charts import calendar_chart
 from cbw.dates import DATE_PATTERN, earliest_date
 from cbw.events import stage_label
-from cbw.models import Entry, Section
+from cbw.models import Entry
 from cbw.newsletter.config import full_report_settings
 from cbw.newsletter.digest import Updates, blocks, candidates
 from cbw.newsletter.sections import find_events, future_mark
@@ -492,12 +492,13 @@ BUSINESS_TITLE = "{name}: what happened when"
 """A business timeline's title."""
 
 
-def business_row(appearance: Appearance, lane: str) -> dict:
+def business_row(appearance: Appearance) -> dict:
     """One change in a business's story as a calendar row, placed at the date it gives or else its report's date.
+
+    Every row shares one untitled group, so the chart is one timeline.
 
     Args:
         appearance: The report entry where the change shows.
-        lane: The row group's title.
 
     Returns:
         A row from `make_row`, with "report" (the edition id). A row with
@@ -508,15 +509,15 @@ def business_row(appearance: Appearance, lane: str) -> dict:
     item = Item(e, "")
     span = item_span(item, as_of)
     if span[1]:
-        row = make_row(lane, item, span, date_marks(e, span, as_of) or "Listed")
+        row = make_row("", item, span, date_marks(e, span, as_of) or "Listed")
     else:
-        row = make_row(lane, item, (as_of, as_of, f"Reported {long_date(as_of)}"), stage_label(e.stage) or "Listed")
+        row = make_row("", item, (as_of, as_of, f"Reported {long_date(as_of)}"), stage_label(e.stage) or "Listed")
         row["reported"] = True
     # The row's label already says what the date marks, so the label beside the mark gives only the date.
     return {**row, "when": row["date"], "report": appearance.edition.edition_id}
 
 
-def business_rows(track: Track, lanes: dict[Section, str]) -> list[dict]:
+def business_rows(track: Track) -> list[dict]:
     """A business's timeline: one row per report where a fact changed, a moved date joined to the row it moved from.
 
     A report counts as a change only when a fact changed (`deltas` in
@@ -528,7 +529,6 @@ def business_rows(track: Track, lanes: dict[Section, str]) -> list[dict]:
 
     Args:
         track: The business's entries.
-        lanes: Row group title for each report section.
 
     Returns:
         Rows, each main row followed by its segments, labeled with what
@@ -539,7 +539,7 @@ def business_rows(track: Track, lanes: dict[Section, str]) -> list[dict]:
         before = track.appearances[i - 1] if i else None
         if before and not deltas(before.entry, appearance.entry):
             continue
-        row = business_row(appearance, lanes[appearance.entry.section])
+        row = business_row(appearance)
         if before is not None:
             # The label beside the mark keeps to the date, so it fits; the outline, key, and list say it moved.
             row = {**with_move(row, appearance.entry, before.entry, before.edition.edition_date), "status": ""}

@@ -38,6 +38,7 @@
 
 ### Changed
 
+- A business's timeline puts every change on one timeline, with no section title such as "Openings and expansions" over it. Each bar's label already names the stage, and the title only took up room. A business listed in both sections would now share one timeline too. The report calendar keeps its section titles, since there they group many businesses.
 - The website's wording and layout moved out of the Python code into Jinja templates in `templates/`: the home and About pages, each report page's frame, business pages, the plain list of business pages, the searchable tables, chart pages, chart frames, the feed, the footer, the page layout, and `llms.txt`. A new `cbw/templates.py` fills them in. Python still works out every number, date, link, and sentence built from the report's facts. The pages say the same thing as before; `templates/README.md` says which file is which page. `jinja2`, already installed for Altair, is now a direct dependency.
 - "All reports" on a report page now goes to the "Every report" list on the home page (`../#every-report`), not the top of the home page.
 - The calendar is now called "What's happening when", and its group titles are larger and bold (18px, up from 15px) so they stand out. The chart's title goes from 18px to 20px to stay above them.

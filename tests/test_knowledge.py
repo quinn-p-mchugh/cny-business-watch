@@ -250,9 +250,9 @@ def test_timeline_chart_draws_the_whole_chain_of_moves(four_reports):
     ]
     chart, info, image = business_chart(rows, "Aquarium", "2026-12-14")
     assert info.title == "Aquarium: what happened when"
-    assert info.lines == [
-        "Openings and expansions: Aquarium (Syracuse), Proposed: December 18, 2026, moved, was fall 2026."
-    ]
+    # One timeline: no section title over the rows, in the chart or its text version.
+    assert info.lines == ["Aquarium (Syracuse), Proposed: December 18, 2026, moved, was fall 2026."]
+    assert chart.to_dict()["facet"]["row"]["header"] is None
     key = chart.to_dict()["title"]["subtitle"]
     assert "Gray dashed outline and arrow: a date an earlier report gave, and where it moved." in key
     ring = timeline_rows(tracks["TTM TECHNOLOGIES"])

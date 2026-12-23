@@ -48,7 +48,7 @@
   "values": [
    {
     "key": "INTERSTATE 81",
-    "lane": "Openings and expansions",
+    "lane": "",
     "name": "Interstate 81",
     "place": "Syracuse",
     "start": "2024-05-01",
@@ -71,17 +71,9 @@
  "facet": {
   "row": {
    "field": "lane",
-   "header": {
-    "labelAnchor": "start",
-    "labelAngle": 0,
-    "labelFontSize": 18,
-    "labelFontWeight": 700,
-    "labelOrient": "top",
-    "labelPadding": 6,
-    "title": null
-   },
+   "header": null,
    "sort": [
-    "Openings and expansions"
+    ""
    ],
    "type": "nominal"
   }
@@ -422,8 +414,8 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions",
-        "Openings and expansions (past)"
+        "",
+        " (past)"
        ],
        "range": [
         "#6f42c1",
@@ -441,7 +433,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -524,8 +516,8 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions",
-        "Openings and expansions (past)"
+        "",
+        " (past)"
        ],
        "range": [
         "#6f42c1",
@@ -543,7 +535,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -630,7 +622,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -766,7 +758,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2024. Openings and expansions: Interstate 81 (Syracuse), Funding or contract: May 2024.",
+ "description": "Calendar: each change in the state's reports, 2024. Interstate 81 (Syracuse), Funding or contract: May 2024.",
  "resolve": {
   "axis": {
    "x": "independent"
@@ -778,7 +770,7 @@
  "spacing": 36,
  "title": {
   "text": "Interstate 81: what happened when",
-  "offset": 39,
+  "offset": 12,
   "subtitle": [
    "Each change in the state's reports, 2024",
    "Dashed line: today. Faded marks have passed. Bars are seasons, months, years, or deadlines; dots are exact days."

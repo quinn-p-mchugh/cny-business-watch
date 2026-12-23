@@ -48,7 +48,7 @@
   "values": [
    {
     "key": "AMAZON",
-    "lane": "Openings and expansions",
+    "lane": "",
     "name": "Amazon",
     "place": "Clay",
     "start": "2026-11-23",
@@ -72,17 +72,9 @@
  "facet": {
   "row": {
    "field": "lane",
-   "header": {
-    "labelAnchor": "start",
-    "labelAngle": 0,
-    "labelFontSize": 18,
-    "labelFontWeight": 700,
-    "labelOrient": "top",
-    "labelPadding": 6,
-    "title": null
-   },
+   "header": null,
    "sort": [
-    "Openings and expansions"
+    ""
    ],
    "type": "nominal"
   }
@@ -423,8 +415,8 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions",
-        "Openings and expansions (past)"
+        "",
+        " (past)"
        ],
        "range": [
         "#6f42c1",
@@ -442,7 +434,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -525,8 +517,8 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions",
-        "Openings and expansions (past)"
+        "",
+        " (past)"
        ],
        "range": [
         "#6f42c1",
@@ -544,7 +536,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -631,7 +623,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -767,7 +759,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2026. Openings and expansions: Amazon (Clay), Proposed: Reported November 23, 2026.",
+ "description": "Calendar: each change in the state's reports, 2026. Amazon (Clay), Proposed: Reported November 23, 2026.",
  "resolve": {
   "axis": {
    "x": "independent"
@@ -779,7 +771,7 @@
  "spacing": 36,
  "title": {
   "text": "Amazon: what happened when",
-  "offset": 39,
+  "offset": 12,
   "subtitle": [
    "Each change in the state's reports, 2026",
    "Dashed line: today. Faded marks have passed. Bars are seasons, months, years, or deadlines; dots are exact days.",
