@@ -117,7 +117,7 @@ def test_a_fresh_run_reproduces_the_committed_output(built, folder):
     root, _, _ = built
     made, committed = text_files(root / folder), text_files(ROOT / folder) - {Path("DATA.md")}  # written by hand
     if folder == "newsletter":
-        # A run drafts only the newest edition; drafts of earlier editions stay committed.
+        # A run drafts only the newest report; drafts of earlier reports stay committed.
         assert made <= committed, f"Draft not committed: {sorted(map(str, made - committed))}"
     else:
         assert made == committed
@@ -125,7 +125,7 @@ def test_a_fresh_run_reproduces_the_committed_output(built, folder):
     assert not differ, f"Rebuild and commit: {differ[:10]}"
 
 
-def test_newsletter_drafts_the_latest_edition_and_says_why_ai_is_off(built):
+def test_newsletter_drafts_the_latest_report_and_says_why_ai_is_off(built):
     root, draft, _ = built
     assert draft == root / "newsletter" / f"{archived_pdfs(ROOT / 'archive')[-1].stem}.md"
     assert "AI paragraphs are turned off in newsletter.toml." in (root / "newsletter-notes.md").read_text()

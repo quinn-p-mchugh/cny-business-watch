@@ -4,9 +4,9 @@ New here? Read [How it works](README.md#how-it-works) in the README, then [ARCHI
 
 ## When the parser breaks
 
-DOL writes the report in Word and edits it by hand. Most breakages come from a layout change. The pipeline then holds the edition back and opens a "Pipeline needs a look" issue, so nothing wrong is published.
+DOL writes the report in Word and edits it by hand. Most breakages come from a layout change. The pipeline then holds the report back and opens a "Pipeline needs a look" issue, so nothing wrong is published.
 
-Smaller problems show up as "Check ..." lines in the newsletter draft's notes: a figure picked from several, or one not found in the report's words. Fix the cause in the parse (`cbw/facts.py`, `cbw/dates.py`) so it holds for every report, not with a rule for one business; `tests/test_regression_nov2026.py` checks every archived edition.
+Smaller problems show up as "Check ..." lines in the newsletter draft's notes: a figure picked from several, or one not found in the report's words. Fix the cause in the parse (`cbw/facts.py`, `cbw/dates.py`) so it holds for every report, not with a rule for one business; `tests/test_regression_nov2026.py` checks every archived report.
 
 1. **Reproduce it.** Copy the PDF from `archive/` and run:
 
@@ -30,7 +30,7 @@ Smaller problems show up as "Check ..." lines in the newsletter draft's notes: a
    - If paragraphs look right but entries do not, check `SECTION_HEADINGS` and `BOILERPLATE_PREFIXES` in `cbw/entries.py`. DOL may have reworded a heading.
    - If entries look right but a field is wrong, the fix is usually in a `config/` file (below), not code.
 
-3. **Pin the fix with a test.** Add a regression test for the new edition next to `tests/test_regression_nov2026.py`, with counts you checked by hand against the PDF.
+3. **Pin the fix with a test.** Add a regression test for the new report next to `tests/test_regression_nov2026.py`, with counts you checked by hand against the PDF.
 
 4. **Rebuild and check the golden file:**
 
@@ -44,7 +44,7 @@ The sanity limits live in `cbw/checks.py`. Change them only if DOL's report real
 
 ## Scanned PDFs
 
-Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not supported. The parser reads text, so it refuses them with "Page 1 has no text, so this looks like a scanned image." OCR was tried and misread enough business names to break matching across editions. Use a PDF with text instead, such as the one DOL publishes.
+Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not supported. The parser reads text, so it refuses them with "Page 1 has no text, so this looks like a scanned image." OCR was tried and misread enough business names to break matching across reports. Use a PDF with text instead, such as the one DOL publishes.
 
 ## Fixing a field without code
 

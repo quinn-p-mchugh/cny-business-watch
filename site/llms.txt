@@ -4,10 +4,10 @@
 
 ## Data
 
-- [Latest edition, parsed](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/data/editions/2026-12-14.json): every entry with business, section, town, county, addresses, category, and classified figures (jobs, money, wages, area).
-- [Latest report](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/site/editions/2026-12-14.md): what changed since the previous edition.
-- [Business profiles](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/site/businesses/index.md): one Markdown file per business with its history across editions.
-- [Knowledge graph](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/data/graph.json): businesses, towns, counties, categories, unions, and editions as nodes and edges.
+- [Latest report, parsed](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/data/reports/2026-12-14.json): every entry with business, section, town, county, addresses, category, and classified figures (jobs, money, wages, area).
+- [Latest report](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/site/reports/2026-12-14.md): what changed since the previous report.
+- [Business profiles](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/site/businesses/index.md): one Markdown file per business with its history across reports.
+- [Knowledge graph](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/data/graph.json): businesses, towns, counties, categories, unions, and reports as nodes and edges.
 - [All entries](https://raw.githubusercontent.com/quinn-p-mchugh/cny-business-watch/main/site/data/entries.csv): one row per business ever listed.
 
 ## Optional

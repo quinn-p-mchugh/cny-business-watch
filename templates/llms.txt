@@ -4,7 +4,7 @@
   Values filled in by cbw/knowledge.py:
     site_title, site_description, repo
     raw       the address of the repository's files on the main branch
-    latest    the latest edition's id
+    latest    the latest report's id
 #}
 # {{ site_title }}
 
@@ -12,10 +12,10 @@
 
 ## Data
 
-- [Latest edition, parsed]({{ raw }}/data/editions/{{ latest }}.json): every entry with business, section, town, county, addresses, category, and classified figures (jobs, money, wages, area).
-- [Latest report]({{ raw }}/site/editions/{{ latest }}.md): what changed since the previous edition.
-- [Business profiles]({{ raw }}/site/businesses/index.md): one Markdown file per business with its history across editions.
-- [Knowledge graph]({{ raw }}/data/graph.json): businesses, towns, counties, categories, unions, and editions as nodes and edges.
+- [Latest report, parsed]({{ raw }}/data/reports/{{ latest }}.json): every entry with business, section, town, county, addresses, category, and classified figures (jobs, money, wages, area).
+- [Latest report]({{ raw }}/site/reports/{{ latest }}.md): what changed since the previous report.
+- [Business profiles]({{ raw }}/site/businesses/index.md): one Markdown file per business with its history across reports.
+- [Knowledge graph]({{ raw }}/data/graph.json): businesses, towns, counties, categories, unions, and reports as nodes and edges.
 - [All entries]({{ raw }}/site/data/entries.csv): one row per business ever listed.
 
 ## Optional

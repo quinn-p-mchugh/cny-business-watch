@@ -16,7 +16,7 @@ title: "Onondaga Community College"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-onondaga-community-college), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-onondaga-community-college), the latest.*
 
 > **Onondaga Community College** (OCC) held a job fair on October 3, 2026, from noon to 3:00 pm at the Whitney Applied Technology Center on its campus in Syracuse. The college is recruiting adjunct professors for the upcoming spring semester in 26 of its departments.
 
@@ -32,11 +32,11 @@ title: "Onondaga Community College"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-onondaga-community-college)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-onondaga-community-college)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-onondaga-community-college)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-onondaga-community-college)
 
 Listed under "Expansions, Openings, Recalls".
 

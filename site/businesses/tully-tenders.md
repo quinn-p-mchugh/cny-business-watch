@@ -17,7 +17,7 @@ title: "Tully's Tenders"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-tully-tenders), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-tully-tenders), the latest.*
 
 > **Tully's Tenders** restaurant opened on June 16, 2026, at 3547 Route 31 in Clay (Onondaga County). It specializes in chicken tenders, sandwiches, salads, rice bowls and shakes. There is a drive-thru, inside service counter and some seating available.
 
@@ -33,11 +33,11 @@ title: "Tully's Tenders"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-tully-tenders)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-tully-tenders)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-tully-tenders)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-tully-tenders)
 
 Listed under "Expansions, Openings, Recalls".
 

@@ -40,6 +40,15 @@
 
 ### Changed
 
+- One word for each thing, everywhere: "business", never "company" or "employer", and "report", never "edition". This covers code names, data fields, files, folders, and web addresses, as well as what readers see. DOL's own words and proper names, such as Oswego Beverage Company, stay as printed. Breaking changes for anyone who used the old addresses or fields:
+  - Business pages moved from `companies/` to `businesses/`, and their timelines from `charts/companies/` to `charts/businesses/`.
+  - Report pages moved from `editions/` to `reports/`, and the parsed data from `data/editions/` to `data/reports/`.
+  - The chart called `employers` is now `businesses`.
+  - In the JSON and `entries.csv`, `company` is now `business`, and `edition_id`, `edition_date`, and `edition_month` are now `report_id`, `report_date`, and `report_month`. The `entries.csv` column `editions` is now `reports`. Graph nodes are `business:<slug>` and `report:<id>`. The newsletter setting `repeat_companies` is now `repeat_businesses`.
+  - Old addresses are not redirected.
+- The website's files moved from `docs/` to `site/`, because `docs/` usually means documentation. Pages publishes `site/` through the workflow, so web addresses don't change.
+- `newsletter.toml` and `prompts/` moved into `config/` with the other settings. Prompt paths in `newsletter.toml` are now relative to `config/`.
+- `cbw/report.py` (maintainers' notes) is now `cbw/maintainers.py`, so "report" in code always means DOL's report or its page.
 - The calendar has one group per kind of news. "Hiring and openings" and "Openings and expansions" are now one group, "Hiring, openings, and expansions", "Earlier layoffs and closings" joins "Layoffs and closings", and "Other projects" joins "Projects". The split only followed which newsletter section a business is in, which the calendar doesn't show, so the two names read like the same thing. Each group is sorted by date. A `[charts.calendar_groups]` group with a section's `calendar_label` joins that section's group (`lane_order` in `cbw/newsletter/timeline.py`), and each group keeps its color from report to report instead of taking the next color in line.
 
 - Lists put the biggest changes first. An updated business is ranked by its size times how much of it the change touches: opening, closing, finishing, a WARN notice, or a date pushed back a year or more counts fully; a shorter date move counts in proportion, and a jobs change by its percentage. Size counts on a tenfold scale, so a giant business can't top the list with a small edit. One rule (`Ranker` in `cbw/newsletter/select.py`) now orders each section, the "In 60 seconds" bullets, "Biggest change", and "Also changed"; before, sections ranked updates by business size and "Biggest change" had its own rule. The weights are in `[ranking]` in `newsletter.toml`. Ties go to the larger jobs figure, then dollars, instead of the report's order. On December 14, 2026, Planet Fitness opening now leads "In 60 seconds" ahead of Trader Joe's date firming up; on November 23, 2026, "Biggest change" is Micron's production start moving from 2027 to 2030.

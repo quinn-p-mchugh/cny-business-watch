@@ -1,5 +1,5 @@
 {#
-  The top of the newsletter and of each report page (site/editions/), down to the first section.
+  The top of the newsletter and of each report page (site/reports/), down to the first section.
 
   Values filled in by cbw/newsletter/render.py:
     full       true for the website's report page, false for the newsletter

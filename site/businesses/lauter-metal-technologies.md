@@ -16,7 +16,7 @@ title: "Lauter Metal Technologies"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-lauter-metal-technologies), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-lauter-metal-technologies), the latest.*
 
 > New signs show that **Lauter Metal Technologies** is hiring. The company was founded in 2025 and has acquired the real estate of the now-bankrupt Crucible Steel plant in the Town of Geddes (Onondaga County). Lauter is owned by a Penn Yan-based (Yates County) company that specializes in manufacturing screws, fasteners and other steel products.
 
@@ -32,11 +32,11 @@ title: "Lauter Metal Technologies"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-lauter-metal-technologies)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-lauter-metal-technologies)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-lauter-metal-technologies)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-lauter-metal-technologies)
 
 Listed under "Expansions, Openings, Recalls".
 

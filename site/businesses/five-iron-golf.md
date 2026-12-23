@@ -16,7 +16,7 @@ title: "Five Iron Golf"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-five-iron-golf), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-five-iron-golf), the latest.*
 
 > **Five Iron Golf**, a restaurant and golf course simulator company, opened a location in the City Center building in downtown Syracuse (Onondaga County) on February 16, 2026.
 
@@ -32,11 +32,11 @@ title: "Five Iron Golf"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-five-iron-golf)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-five-iron-golf)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-five-iron-golf)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-five-iron-golf)
 
 Listed under "Expansions, Openings, Recalls".
 

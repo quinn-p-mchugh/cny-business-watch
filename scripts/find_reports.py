@@ -1,19 +1,19 @@
-"""Find past editions of the report on DOL's server and in the Wayback Machine.
+"""Find past copies of DOL's report on its server and in the Wayback Machine.
 
 Backfill helper. Run it from the repository root on a machine that can
 reach dol.ny.gov and web.archive.org:
 
-    python scripts/find_editions.py
+    python scripts/find_reports.py
 
 It probes DOL's dated upload folders (documents/YYYY/MM/expcont[_N].pdf),
 asks the Wayback Machine for every archived copy of those files and of the
-report page, downloads each PDF, and copies new, readable editions to inbox/.
+report page, downloads each PDF, and copies new, readable reports to inbox/.
 Files already in archive/ (same bytes or same text), scans, and other PDFs
 are skipped and listed in backfill-manifest.json. Commit the new files in
 inbox/ and the watch workflow archives and processes them.
 
 As of December 2026, DOL answers "Access denied" (403) for every past
-edition and serves only the current one. scripts/dol-locked-editions.txt
+report and serves only the current one. scripts/dol-locked-reports.txt
 lists the 125 locked files found then, from June 2021 on. The Wayback
 Machine refused connections from cloud machines, so run this from a home
 connection.
@@ -154,7 +154,7 @@ def download_all() -> list[tuple[str, bytes | None]]:
 
 
 def keep_if_new(entry: dict, path: Path, body: bytes, root: Path, known_texts: set[str]) -> None:
-    """Copy a new edition to inbox/, unless another download already had the same text.
+    """Copy a new report to inbox/, unless another download already had the same text.
 
     Args:
         entry: The file's manifest entry; updated in place.
@@ -176,7 +176,7 @@ def keep_if_new(entry: dict, path: Path, body: bytes, root: Path, known_texts: s
 
 
 def triage(hits: list[tuple[str, bytes | None]], root: Path) -> list[dict]:
-    """Classify every download and copy new editions to inbox/.
+    """Classify every download and copy new reports to inbox/.
 
     Args:
         hits: (url, body) pairs from `download_all`.
@@ -213,13 +213,13 @@ def triage(hits: list[tuple[str, bytes | None]], root: Path) -> list[dict]:
 
 
 def main() -> None:
-    """Probe, download, classify, and copy new editions to inbox/, then write backfill-manifest.json."""
+    """Probe, download, classify, and copy new reports to inbox/, then write backfill-manifest.json."""
     root = Path(__file__).resolve().parent.parent
     manifest = triage(download_all(), root)
     manifest.sort(key=lambda e: (e.get("update_date") or "9999", e["url"]))
     (root / "backfill-manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
     added = [e for e in manifest if e.get("inbox")]
-    print(f"\n{len(added)} new editions copied to inbox/", flush=True)
+    print(f"\n{len(added)} new reports copied to inbox/", flush=True)
     for e in added:
         print(f"  {e['update_date']}  {e['inbox']}  {e['url']}")
 

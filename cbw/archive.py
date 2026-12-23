@@ -1,4 +1,4 @@
-"""Store edition PDFs under `archive/`, named by their update date."""
+"""Store report PDFs under `archive/`, named by their update date."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from cbw.parse import NotTheReportError, read_update_date
 
 PDF_MAGIC = b"%PDF-"
 MIN_PDF_BYTES = 20_000
-"""Real editions are several hundred KB; anything tiny is a link or an error page."""
+"""Real reports are several hundred KB; anything tiny is a link or an error page."""
 
 
 def sha256(data: bytes) -> str:
@@ -30,12 +30,12 @@ def sha256(data: bytes) -> str:
 
 
 FINGERPRINTS_FILE = "fingerprints.json"
-"""Cache in the archive folder: edition id to its file and text hashes."""
+"""Cache in the archive folder: report id to its file and text hashes."""
 
 _REISSUE = re.compile(r"^(.*?)(?:-(\d+))?$")
 
 
-def edition_sort_key(edition_id: str) -> tuple[str, int]:
+def report_sort_key(report_id: str) -> tuple[str, int]:
     """Sort key that puts same-day reissues after the original.
 
     Plain string order puts "2026-11-23-2" before "2026-11-23", because
@@ -43,7 +43,7 @@ def edition_sort_key(edition_id: str) -> tuple[str, int]:
     reissue number.
 
     Args:
-        edition_id: An archive file stem.
+        report_id: An archive file stem.
 
     Returns:
         (date, reissue number), with 1 for the original.
@@ -52,28 +52,28 @@ def edition_sort_key(edition_id: str) -> tuple[str, int]:
         ValueError: If the id spans more than one line, which no file name does.
 
     Examples:
-        >>> sorted(["2026-11-23-2", "2026-11-23", "2026-12-17"], key=edition_sort_key)
+        >>> sorted(["2026-11-23-2", "2026-11-23", "2026-12-17"], key=report_sort_key)
         ['2026-11-23', '2026-11-23-2', '2026-12-17']
     """
-    match = _REISSUE.match(edition_id)
+    match = _REISSUE.match(report_id)
     if match is None:
-        raise ValueError(f"Not an edition id: {edition_id!r}")
+        raise ValueError(f"Not a report id: {report_id!r}")
     date_part, number = match.group(1), match.group(2)
     if number and len(date_part) == len("2026-11-23"):
         return date_part, int(number)
-    return edition_id, 1
+    return report_id, 1
 
 
 def archived_pdfs(archive_dir: Path) -> list[Path]:
-    """List archived PDFs, oldest edition first.
+    """List archived PDFs, oldest report first.
 
     Args:
         archive_dir: The archive folder.
 
     Returns:
-        PDF paths in edition order.
+        PDF paths in report order.
     """
-    return sorted(archive_dir.glob("*.pdf"), key=lambda p: edition_sort_key(p.stem))
+    return sorted(archive_dir.glob("*.pdf"), key=lambda p: report_sort_key(p.stem))
 
 
 def text_fingerprint(path: Path) -> str:
@@ -100,7 +100,7 @@ def fingerprints(archive_dir: Path) -> dict[str, dict[str, str]]:
         archive_dir: The archive folder.
 
     Returns:
-        Edition id to {"file": ..., "text": ...}.
+        Report id to {"file": ..., "text": ...}.
     """
     cache_path = archive_dir / FINGERPRINTS_FILE
     try:
@@ -132,8 +132,8 @@ def check_pdf_bytes(data: bytes, source: str) -> None:
         raise NotTheReportError(f"{source}: not a valid report PDF ({len(data)} bytes).")
 
 
-def next_edition_id(update_date: str, archive_dir: Path) -> str:
-    """Choose a free archive name for an edition.
+def next_report_id(update_date: str, archive_dir: Path) -> str:
+    """Choose a free archive name for a report.
 
     Same-day reissues with different bytes get "-2", "-3", and so on.
 
@@ -144,10 +144,10 @@ def next_edition_id(update_date: str, archive_dir: Path) -> str:
     Returns:
         An id with no existing file in `archive_dir`.
     """
-    edition_id, n = update_date, 2
-    while (archive_dir / f"{edition_id}.pdf").exists():
-        edition_id, n = f"{update_date}-{n}", n + 1
-    return edition_id
+    report_id, n = update_date, 2
+    while (archive_dir / f"{report_id}.pdf").exists():
+        report_id, n = f"{update_date}-{n}", n + 1
+    return report_id
 
 
 def update_date_of(data: bytes) -> str:
@@ -163,7 +163,7 @@ def update_date_of(data: bytes) -> str:
         NotTheReportError: If the PDF is not the report or cannot be read.
     """
     with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "edition.pdf"
+        path = Path(tmp) / "report.pdf"
         path.write_bytes(data)
         try:
             return read_update_date(path).isoformat()
@@ -182,7 +182,7 @@ def archive_pdf(data: bytes, source: str, archive_dir: Path) -> str | None:
         archive_dir: The archive folder; created if missing.
 
     Returns:
-        The new edition id, or None if the same file, or a file with the
+        The new report id, or None if the same file, or a file with the
         same text, is already archived.
 
     Raises:
@@ -196,12 +196,12 @@ def archive_pdf(data: bytes, source: str, archive_dir: Path) -> str | None:
         path = Path(tmp) / "new.pdf"
         path.write_bytes(data)
         hashes = {"file": sha256(data), "text": text_fingerprint(path)}
-    for edition_id, known_hashes in known.items():
+    for report_id, known_hashes in known.items():
         if known_hashes["file"] == hashes["file"] or known_hashes["text"] == hashes["text"]:
-            print(f"{source}: same as archived edition {edition_id}; nothing new.")
+            print(f"{source}: same as archived report {report_id}; nothing new.")
             return None
-    edition_id = next_edition_id(update_date, archive_dir)
-    (archive_dir / f"{edition_id}.pdf").write_bytes(data)
+    report_id = next_report_id(update_date, archive_dir)
+    (archive_dir / f"{report_id}.pdf").write_bytes(data)
     fingerprints(archive_dir)
-    print(f"{source}: archived as archive/{edition_id}.pdf")
-    return edition_id
+    print(f"{source}: archived as archive/{report_id}.pdf")
+    return report_id

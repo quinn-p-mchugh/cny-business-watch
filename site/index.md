@@ -8,16 +8,16 @@ Every few weeks, the New York State Department of Labor puts out a report on bus
 
 The catch is that it's hard to follow. It's a long PDF that's tough to read on a phone. Each new report replaces the last one, so the older ones disappear. And nothing marks what changed, so you have to compare them line by line yourself.
 
-So I made it easier to keep up with. I save each report here, compare it with the one before, and give every business its own page. The job counts, pay, and dates come straight from the state's report. So far, that's **183** businesses, **102** of them in the [latest report, from December 14, 2026](editions/2026-12-14.html).
+So I made it easier to keep up with. I save each report here, compare it with the one before, and give every business its own page. The job counts, pay, and dates come straight from the state's report. So far, that's **183** businesses, **102** of them in the [latest report, from December 14, 2026](reports/2026-12-14.html).
 
-**[Read the December 14, 2026 report](editions/2026-12-14.html)**
+**[Read the December 14, 2026 report](reports/2026-12-14.html)**
 
 ## Find what you need
 
-- **Looking for work:** [Businesses hiring now](editions/2026-12-14.html#hiring-now) · [Businesses with jobs announced, hiring later](editions/2026-12-14.html#jobs-announced-hiring-later)
+- **Looking for work:** [Businesses hiring now](reports/2026-12-14.html#hiring-now) · [Businesses with jobs announced, hiring later](reports/2026-12-14.html#jobs-announced-hiring-later)
 - **Researching a business:** [A page for every business](businesses/)
-- **Tracking layoffs and closings:** [Layoffs in the latest report](editions/2026-12-14.html#layoffs)
-- **Following the local economy:** [Report of December 14, 2026](editions/2026-12-14.html)
+- **Tracking layoffs and closings:** [Layoffs in the latest report](reports/2026-12-14.html#layoffs)
+- **Following the local economy:** [Report of December 14, 2026](reports/2026-12-14.html)
 - **Using the data:** [Download every business as a spreadsheet (CSV file)](data/entries.csv) · [The code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch)
 
 ## Get each new report
@@ -58,7 +58,7 @@ CNY Business Watch is independent. It is not affiliated with or endorsed by the 
 
 ## Every report
 
-- [Report of December 14, 2026](editions/2026-12-14.html) ([the state's original PDF of December 14, 2026](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-12-14.pdf))
-- [Report of November 23, 2026](editions/2026-11-23.html) ([the state's original PDF of November 23, 2026](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-11-23.pdf))
-- [Report of January 22, 2025](editions/2025-01-22.html) ([the state's original PDF of January 22, 2025](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2025-01-22.pdf))
-- [Report of December 19, 2024](editions/2024-12-19.html) ([the state's original PDF of December 19, 2024](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2024-12-19.pdf))
+- [Report of December 14, 2026](reports/2026-12-14.html) ([the state's original PDF of December 14, 2026](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-12-14.pdf))
+- [Report of November 23, 2026](reports/2026-11-23.html) ([the state's original PDF of November 23, 2026](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-11-23.pdf))
+- [Report of January 22, 2025](reports/2025-01-22.html) ([the state's original PDF of January 22, 2025](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2025-01-22.pdf))
+- [Report of December 19, 2024](reports/2024-12-19.html) ([the state's original PDF of December 19, 2024](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2024-12-19.pdf))

@@ -4,7 +4,7 @@ import json
 from dataclasses import replace
 
 import pytest
-from conftest import ROOT, make_edition, make_entry
+from conftest import ROOT, make_entry, make_report
 
 from cbw.changes import change_text
 from cbw.knowledge import (
@@ -27,27 +27,27 @@ def four_reports():
     return [parse_pdf(ROOT / "archive" / f"{d}.pdf") for d in ("2024-12-19", "2025-01-22", "2026-11-23", "2026-12-14")]
 
 
-def three_editions():
+def three_reports():
     text = "ACME will open a store at 12 Main Street in Cicero (Onondaga County) in March 2027."
     return [
-        make_edition("2026-11-23", [make_entry("ACME", text, county="Onondaga", town="Cicero")]),
-        make_edition("2026-12-17", [make_entry("ACME INC", text.replace("March", "April"), county="Onondaga")]),
-        make_edition("2027-01-20", [make_entry("BETA", "BETA closed.", Section.LAYOFFS)]),
+        make_report("2026-11-23", [make_entry("ACME", text, county="Onondaga", town="Cicero")]),
+        make_report("2026-12-17", [make_entry("ACME INC", text.replace("March", "April"), county="Onondaga")]),
+        make_report("2027-01-20", [make_entry("BETA", "BETA closed.", Section.LAYOFFS)]),
     ]
 
 
 def test_tracks_follow_renamed_entries():
-    tracks = track_businesses(three_editions())
+    tracks = track_businesses(three_reports())
     assert [(t.slug, len(t.appearances), t.first_seen, t.last_seen) for t in tracks] == [
         ("acme", 2, "2026-11-23", "2026-12-17"),
         ("beta", 1, "2027-01-20", "2027-01-20"),
     ]
 
 
-def test_graph_links_businesses_places_and_editions():
-    g = graph(track_businesses(three_editions()))
+def test_graph_links_businesses_places_and_reports():
+    g = graph(track_businesses(three_reports()))
     ids = {n["id"] for n in g["nodes"]}
-    assert {"business:acme", "county:onondaga", "edition:2026-12-17"} <= ids
+    assert {"business:acme", "county:onondaga", "report:2026-12-17"} <= ids
     listed = [e for e in g["edges"] if e["source"] == "business:acme" and e["type"] == "listed_in"]
     assert len(listed) == 2
 
@@ -56,8 +56,8 @@ def test_write_knowledge(tmp_path):
     from cbw.charts import draw_saved_images
 
     (tmp_path / "site").mkdir()
-    editions = three_editions()
-    write_knowledge(tmp_path, SiteInfo("owner/repo"), editions)
+    reports = three_reports()
+    write_knowledge(tmp_path, SiteInfo("owner/repo"), reports)
     profile = (tmp_path / "site" / "businesses" / "acme.md").read_text()
     assert not (tmp_path / "data" / "businesses").exists()  # one copy only
     assert "# Acme Inc" in profile
@@ -71,7 +71,7 @@ def test_write_knowledge(tmp_path):
     assert (charts / "acme.png").read_bytes().startswith(b"\x89PNG")
     assert '<iframe src="../charts/businesses/acme.html"' in profile
     (charts / "gone.html").write_text("old")
-    write_knowledge(tmp_path, SiteInfo("owner/repo"), editions)
+    write_knowledge(tmp_path, SiteInfo("owner/repo"), reports)
     assert not (charts / "gone.html").exists()  # a business no longer in the data loses its chart
     assert json.loads((tmp_path / "data" / "graph.json").read_text())["format"] == "node-link"
     assert "raw.githubusercontent.com/owner/repo/main/data/graph.json" in (tmp_path / "site" / "llms.txt").read_text()
@@ -79,10 +79,10 @@ def test_write_knowledge(tmp_path):
 
 def test_slugify_and_llms_txt():
     assert slugify("LOCKHEED MARTIN’S") == "lockheed-martin-s"
-    assert llms_txt(SiteInfo("o/r"), three_editions()).startswith("# CNY Business Watch\n\n> ")
+    assert llms_txt(SiteInfo("o/r"), three_reports()).startswith("# CNY Business Watch\n\n> ")
 
 
-def test_real_edition_profiles(nov2026):
+def test_real_report_profiles(nov2026):
     tracks = track_businesses([nov2026])
     assert len(tracks) == len(nov2026.entries)
     assert len({t.slug for t in tracks}) == len(tracks)
@@ -92,10 +92,10 @@ def test_profiles_are_published_on_the_site(tmp_path):
     from cbw.knowledge import profile_slugs
 
     (tmp_path / "site").mkdir()
-    tracks = write_knowledge(tmp_path, SiteInfo("owner/repo"), three_editions())
+    tracks = write_knowledge(tmp_path, SiteInfo("owner/repo"), three_reports())
     page = (tmp_path / "site" / "businesses" / "acme.md").read_text()
     assert page.startswith('---\ntitle: "Acme Inc"\n---')
-    assert "### [Report of November 23, 2026](../editions/2026-11-23.html#entry-acme)" in page
+    assert "### [Report of November 23, 2026](../reports/2026-11-23.html#entry-acme)" in page
     # Links to every profile and the plain text sit under the heading, not at the foot of the page.
     top = page.split("\n\n")[2]
     assert top == (
@@ -111,8 +111,8 @@ def test_profiles_are_published_on_the_site(tmp_path):
 def test_shared_names_get_their_town():
     from cbw.knowledge import profile_titles
 
-    editions = [
-        make_edition(
+    reports = [
+        make_report(
             "2026-11-23",
             [
                 make_entry("STARBUCKS", "A STARBUCKS opens in Camillus.", town="Camillus", business="STARBUCKS"),
@@ -121,26 +121,26 @@ def test_shared_names_get_their_town():
             ],
         )
     ]
-    titles = sorted(profile_titles(track_businesses(editions)).values())
+    titles = sorted(profile_titles(track_businesses(reports)).values())
     assert titles == ["Saab", "Starbucks, Camillus", "Starbucks, Manlius"]
 
 
 def test_profile_order_latest_entry_and_history():
     from cbw.knowledge import business_profile
 
-    editions = [*three_editions()[:2], make_edition("2027-01-20", [])]
-    editions[0].entries[0].expected_when = "March 2027"
-    editions[1].entries[0].expected_when = "April 2027"
-    editions[2].entries.append(replace(editions[1].entries[0]))  # the same entry, word for word
-    (track,) = track_businesses(editions)
-    page = business_profile(track, "2027-01-20", lambda ed: f"../editions/{ed.edition_id}.html")
+    reports = [*three_reports()[:2], make_report("2027-01-20", [])]
+    reports[0].entries[0].expected_when = "March 2027"
+    reports[1].entries[0].expected_when = "April 2027"
+    reports[2].entries.append(replace(reports[1].entries[0]))  # the same entry, word for word
+    (track,) = track_businesses(reports)
+    page = business_profile(track, "2027-01-20", lambda ed: f"../reports/{ed.report_id}.html")
     headings = [line for line in page.splitlines() if line.startswith("## ")]
     assert headings == ["## Key facts", "## Latest entry", "## Timeline", "## History"]
     assert "Figures in the latest entry" not in page and "## What changed" not in page
     latest = page[page.index("## Latest entry") : page.index("## Timeline")]
     assert (
         "*From the state Department of Labor's [report of January 20, 2027]"
-        "(../editions/2027-01-20.html#entry-acme-inc), the latest.*"
+        "(../reports/2027-01-20.html#entry-acme-inc), the latest.*"
     ) in latest
     assert "change" not in latest.lower() and "~~" not in latest  # what changed is only in the history
     assert "\n> **Acme Inc**" in latest  # DOL's words in a quote block, as in the newsletter
@@ -150,12 +150,12 @@ def test_profile_order_latest_entry_and_history():
     assert history.index("### [Report of December 17, 2026]") < history.index("### [Report of November 23, 2026]")
     # Each report: what changed in a sentence, then the paragraph word by word, with no lead-in.
     assert (
-        "### [Report of December 17, 2026](../editions/2026-12-17.html#entry-acme-inc)\n\n"
+        "### [Report of December 17, 2026](../reports/2026-12-17.html#entry-acme-inc)\n\n"
         "Expected date moved from ~~March 2027~~ to **April 2027**.\n\n> "
     ) in history
     assert "~~March~~ **April**" in history
     assert "Changed since" not in history and "What changed" not in history
-    assert "### [Report of January 20, 2027](../editions/2027-01-20.html#entry-acme-inc)\n\nNo change.\n" in history
+    assert "### [Report of January 20, 2027](../reports/2027-01-20.html#entry-acme-inc)\n\nNo change.\n" in history
     assert 'Listed under "Expansions, Openings, Recalls".\n\n> Acme will open' in history  # the first report in full
     gone = business_profile(track, "2027-02-20")  # no longer listed: its last entry still shows
     assert "January 20, 2027. Later reports no longer list it.*" in gone
@@ -165,7 +165,7 @@ def test_profile_shows_the_maintainers_description(monkeypatch):
     import cbw.knowledge
     from cbw.knowledge import business_metadata, business_profile
 
-    (track, _) = track_businesses(three_editions())
+    (track, _) = track_businesses(three_reports())
     monkeypatch.setattr(
         cbw.knowledge,
         "business_metadata",
@@ -183,8 +183,8 @@ def test_profile_shows_the_maintainers_description(monkeypatch):
 def test_businesses_table_has_every_business_with_when_it_was_listed():
     from cbw.table import businesses_page
 
-    editions = three_editions()
-    page = businesses_page(track_businesses(editions), editions[-1].edition_id)
+    reports = three_reports()
+    page = businesses_page(track_businesses(reports), reports[-1].report_id)
     assert page.count("<tr data-kind=") == 2
     assert '<th scope="row"><a href="acme.html">Acme Inc</a></th>' in page
     acme = page[page.index('data-business="Acme Inc"') :].split("</tr>")[0]
@@ -209,8 +209,8 @@ def test_site_serves_the_businesses_table_not_the_plain_list(tmp_path):
     from cbw.site import write_config
     from cbw.table import write_businesses_table
 
-    editions = three_editions()
-    path = write_businesses_table(tmp_path, track_businesses(editions), editions[-1].edition_id, "<footer>f</footer>")
+    reports = three_reports()
+    path = write_businesses_table(tmp_path, track_businesses(reports), reports[-1].report_id, "<footer>f</footer>")
     assert path == tmp_path / "businesses" / "index.html"
     assert "<footer>f</footer>\n</main>" in path.read_text()
     write_config(tmp_path)
@@ -299,14 +299,14 @@ def test_unchanged_since_skips_wording_edits_and_resets_on_a_fact():
         make_entry("ACME", text.replace("March", "April"), expected_when="April 2027"),
     ]
     dates = ["2026-09-01", "2026-10-01", "2026-11-01", "2026-12-01"]
-    editions = [make_edition(d, [e]) for d, e in zip(dates, entries, strict=True)]
-    (track,) = track_businesses(editions[:2])
+    reports = [make_report(d, [e]) for d, e in zip(dates, entries, strict=True)]
+    (track,) = track_businesses(reports[:2])
     assert track.unchanged_since == "2026-09-01"
-    (track,) = track_businesses(editions)
+    (track,) = track_businesses(reports)
     assert track.unchanged_since == "2026-11-01"
     assert "Unchanged since" in business_profile(track, "2026-12-01")
-    (track,) = track_businesses(editions[:3])  # changed in the latest report: no date
+    (track,) = track_businesses(reports[:3])  # changed in the latest report: no date
     assert track.unchanged_since == ""
     assert "Unchanged since" not in business_profile(track, "2026-11-01")
-    (track,) = track_businesses(editions[:1])  # first listed in the latest report
+    (track,) = track_businesses(reports[:1])  # first listed in the latest report
     assert track.unchanged_since == ""

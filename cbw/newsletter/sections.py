@@ -33,9 +33,9 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     p = settings.promises
     if not p.enabled:
         return []
-    today = date.fromisoformat(inp.edition.edition_date)
+    today = date.fromisoformat(inp.report.report_date)
     horizon = (today + timedelta(days=p.upcoming_days)).isoformat()
-    dated = [e for e in inp.edition.entries if e.expected_date]
+    dated = [e for e in inp.report.entries if e.expected_date]
     upcoming = sorted(
         (
             e
@@ -125,7 +125,7 @@ def more_line(hidden: int, report_url: str) -> list[str]:
 
 
 def _listed_for(inp: NewsletterInput, entry: Entry) -> str:
-    """How long the archive has listed an entry, when it is more than one edition.
+    """How long the archive has listed an entry, when it is more than one report.
 
     Args:
         inp: Newsletter input, for business histories.
@@ -223,9 +223,9 @@ def events_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     cfg = settings.events
     if not cfg.enabled:
         return []
-    as_of = inp.edition.edition_date
+    as_of = inp.report.report_date
     cutoff = (date.fromisoformat(as_of) - timedelta(days=cfg.past_days)).isoformat()
-    entries = [e for e in inp.edition.entries if not settings.counties or e.county in settings.counties]
+    entries = [e for e in inp.report.entries if not settings.counties or e.county in settings.counties]
     events = find_events(entries)
     upcoming = sorted((e for e in events if e.iso >= as_of), key=lambda e: e.iso)
     held = sorted((e for e in events if cutoff <= e.iso < as_of), key=lambda e: e.iso, reverse=True)

@@ -25,26 +25,26 @@
    "label": "Hotels and tourism"
   },
   {
-   "id": "edition:2024-12-19",
-   "type": "edition",
+   "id": "report:2024-12-19",
+   "type": "report",
    "label": "2024-12-19",
    "month": "December 2024"
   },
   {
-   "id": "edition:2025-01-22",
-   "type": "edition",
+   "id": "report:2025-01-22",
+   "type": "report",
    "label": "2025-01-22",
    "month": "January 2025"
   },
   {
-   "id": "edition:2026-11-23",
-   "type": "edition",
+   "id": "report:2026-11-23",
+   "type": "report",
    "label": "2026-11-23",
    "month": "November 2026"
   },
   {
-   "id": "edition:2026-12-14",
-   "type": "edition",
+   "id": "report:2026-12-14",
+   "type": "report",
    "label": "2026-12-14",
    "month": "December 2026"
   },
@@ -1793,25 +1793,25 @@
   },
   {
    "source": "business:aquarium",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:aquarium",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:aquarium",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:aquarium",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -1832,7 +1832,7 @@
   },
   {
    "source": "business:athleta",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -1848,7 +1848,7 @@
   },
   {
    "source": "business:baghdad-restaurant",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -1864,13 +1864,13 @@
   },
   {
    "source": "business:barnes-noble",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:barnes-noble",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -1886,13 +1886,13 @@
   },
   {
    "source": "business:bash-potato",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:bash-potato",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -1913,14 +1913,14 @@
   },
   {
    "source": "business:bitzer-scroll-inc",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
   },
   {
    "source": "business:bitzer-scroll-inc",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
@@ -1937,13 +1937,13 @@
   },
   {
    "source": "business:brickhouse-kitchen",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:brickhouse-kitchen",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -1964,13 +1964,13 @@
   },
   {
    "source": "business:kubal",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:kubal",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -1991,25 +1991,25 @@
   },
   {
    "source": "business:carmax-auto-superstores-inc",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:carmax-auto-superstores-inc",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:carmax-auto-superstores-inc",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:carmax-auto-superstores-inc",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2030,28 +2030,28 @@
   },
   {
    "source": "business:cayuga-milk-ingredients",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 400.0
   },
   {
    "source": "business:cayuga-milk-ingredients",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 400.0
   },
   {
    "source": "business:cayuga-milk-ingredients",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 74.0
   },
   {
    "source": "business:cayuga-milk-ingredients",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 74.0
@@ -2068,13 +2068,13 @@
   },
   {
    "source": "business:chick-fil-a",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:chick-fil-a",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2095,13 +2095,13 @@
   },
   {
    "source": "business:cliff-local-market",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:cliff-local-market",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2117,28 +2117,28 @@
   },
   {
    "source": "business:clinton-ditch-co-operative-co",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 15.0
   },
   {
    "source": "business:clinton-ditch-co-operative-co",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 15.0
   },
   {
    "source": "business:clinton-ditch-co-operative-co",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 15.0
   },
   {
    "source": "business:clinton-ditch-co-operative-co",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 15.0
@@ -2155,25 +2155,25 @@
   },
   {
    "source": "business:community-bank-n-a",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:community-bank-n-a",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:community-bank-n-a",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:community-bank-n-a",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2194,14 +2194,14 @@
   },
   {
    "source": "business:crouse-health",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 50.0
   },
   {
    "source": "business:crouse-health",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 50.0
@@ -2223,7 +2223,7 @@
   },
   {
    "source": "business:crumbl-cookies",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 35.0
@@ -2240,14 +2240,14 @@
   },
   {
    "source": "business:currier-plastics-inc",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 50.0
   },
   {
    "source": "business:currier-plastics-inc",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 50.0
@@ -2264,14 +2264,14 @@
   },
   {
    "source": "business:cxtec",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 25.0
   },
   {
    "source": "business:cxtec",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 25.0
@@ -2293,28 +2293,28 @@
   },
   {
    "source": "business:daldrop-sbb",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
   },
   {
    "source": "business:daldrop-sbb",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
   },
   {
    "source": "business:daldrop-sbb",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
   },
   {
    "source": "business:daldrop-sbb",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
@@ -2331,13 +2331,13 @@
   },
   {
    "source": "business:dave-hot-chicken",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:dave-hot-chicken",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2353,25 +2353,25 @@
   },
   {
    "source": "business:delta-sonic",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:delta-sonic",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:delta-sonic",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:delta-sonic",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2387,13 +2387,13 @@
   },
   {
    "source": "business:dg-market",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:dg-market",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2409,14 +2409,14 @@
   },
   {
    "source": "business:ohb",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 950.0
   },
   {
    "source": "business:ohb",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 950.0
@@ -2433,13 +2433,13 @@
   },
   {
    "source": "business:d-parker-steak-seafood",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:d-parker-steak-seafood",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2455,14 +2455,14 @@
   },
   {
    "source": "business:drakos-urgent-care",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 10.0
   },
   {
    "source": "business:drakos-urgent-care",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 10.0
@@ -2479,14 +2479,14 @@
   },
   {
    "source": "business:dunn-tire-corp",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 50.0
   },
   {
    "source": "business:dunn-tire-corp",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 50.0
@@ -2508,28 +2508,28 @@
   },
   {
    "source": "business:empire-polymer-solutions",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 30.0
   },
   {
    "source": "business:empire-polymer-solutions",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 30.0
   },
   {
    "source": "business:empire-polymer-solutions",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 30.0
   },
   {
    "source": "business:empire-polymer-solutions",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 30.0
@@ -2546,14 +2546,14 @@
   },
   {
    "source": "business:erie-canal-pickleball-center",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
   },
   {
    "source": "business:erie-canal-pickleball-center",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
@@ -2570,13 +2570,13 @@
   },
   {
    "source": "business:fayette",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:fayette",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2597,28 +2597,28 @@
   },
   {
    "source": "business:felix-schoeller-north-america",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 30.0
   },
   {
    "source": "business:felix-schoeller-north-america",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 30.0
   },
   {
    "source": "business:felix-schoeller-north-america",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 30.0
   },
   {
    "source": "business:felix-schoeller-north-america",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 30.0
@@ -2635,25 +2635,25 @@
   },
   {
    "source": "business:hannaford",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:hannaford",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:hannaford",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:hannaford",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2669,25 +2669,25 @@
   },
   {
    "source": "business:hart-lyman-cos",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:hart-lyman-cos",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:hart-lyman-cos",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:hart-lyman-cos",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2708,14 +2708,14 @@
   },
   {
    "source": "business:hematology-oncology-associates-of-cny",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
   },
   {
    "source": "business:hematology-oncology-associates-of-cny",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
@@ -2737,13 +2737,13 @@
   },
   {
    "source": "business:hidden-fish",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:hidden-fish",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2759,28 +2759,28 @@
   },
   {
    "source": "business:hidden-level-inc",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
   },
   {
    "source": "business:hidden-level-inc",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
   },
   {
    "source": "business:hidden-level-inc",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
   },
   {
    "source": "business:hidden-level-inc",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
@@ -2797,13 +2797,13 @@
   },
   {
    "source": "business:home-2-suites-by-hilton",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:home-2-suites-by-hilton",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2819,25 +2819,25 @@
   },
   {
    "source": "business:impel",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:impel",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:impel",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:impel",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2853,13 +2853,13 @@
   },
   {
    "source": "business:inka",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:inka",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2875,25 +2875,25 @@
   },
   {
    "source": "business:interstate-81",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:interstate-81",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:interstate-81",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:interstate-81",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2914,28 +2914,28 @@
   },
   {
    "source": "business:ispice",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 350.0
   },
   {
    "source": "business:ispice",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 350.0
   },
   {
    "source": "business:ispice",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 350.0
   },
   {
    "source": "business:ispice",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 350.0
@@ -2952,13 +2952,13 @@
   },
   {
    "source": "business:j-crew-factory",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:j-crew-factory",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -2974,28 +2974,28 @@
   },
   {
    "source": "business:jma-wireless",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 40.0
   },
   {
    "source": "business:jma-wireless",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 40.0
   },
   {
    "source": "business:jma-wireless",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 40.0
   },
   {
    "source": "business:jma-wireless",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 40.0
@@ -3017,13 +3017,13 @@
   },
   {
    "source": "business:kid-to-kid",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:kid-to-kid",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3039,13 +3039,13 @@
   },
   {
    "source": "business:lalor-family-dental",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:lalor-family-dental",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3061,13 +3061,13 @@
   },
   {
    "source": "business:livaway-suites",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:livaway-suites",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3083,28 +3083,28 @@
   },
   {
    "source": "business:lockheed-martin",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
   },
   {
    "source": "business:lockheed-martin",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
   },
   {
    "source": "business:lockheed-martin",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 70.0
   },
   {
    "source": "business:lockheed-martin",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 70.0
@@ -3126,28 +3126,28 @@
   },
   {
    "source": "business:lotte-global",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 70.0
   },
   {
    "source": "business:lotte-global",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 70.0
   },
   {
    "source": "business:lotte-global",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 70.0
   },
   {
    "source": "business:lotte-global",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 70.0
@@ -3164,13 +3164,13 @@
   },
   {
    "source": "business:loud-pack-exotics",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:loud-pack-exotics",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3186,13 +3186,13 @@
   },
   {
    "source": "business:mcgraw-box-brewing",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:mcgraw-box-brewing",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3208,28 +3208,28 @@
   },
   {
    "source": "business:micron-technology-inc",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 9000.0
   },
   {
    "source": "business:micron-technology-inc",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 9000.0
   },
   {
    "source": "business:micron-technology-inc",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 9000.0
   },
   {
    "source": "business:micron-technology-inc",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 9000.0
@@ -3246,25 +3246,25 @@
   },
   {
    "source": "business:moochi",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:moochi",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:moochi",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:moochi",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3285,28 +3285,28 @@
   },
   {
    "source": "business:new-york-bus-sales",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 22.0
   },
   {
    "source": "business:new-york-bus-sales",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 22.0
   },
   {
    "source": "business:new-york-bus-sales",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 22.0
   },
   {
    "source": "business:new-york-bus-sales",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 22.0
@@ -3323,13 +3323,13 @@
   },
   {
    "source": "business:old-navy",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:old-navy",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3345,13 +3345,13 @@
   },
   {
    "source": "business:o-reilly-auto-parts",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:o-reilly-auto-parts",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3367,25 +3367,25 @@
   },
   {
    "source": "business:oswego-beer-project",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:oswego-beer-project",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:oswego-beer-project",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:oswego-beer-project",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3401,14 +3401,14 @@
   },
   {
    "source": "business:physical-medicine-and-rehabilitation",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 40.0
   },
   {
    "source": "business:physical-medicine-and-rehabilitation",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 40.0
@@ -3430,25 +3430,25 @@
   },
   {
    "source": "business:point-place-casino",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:point-place-casino",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:point-place-casino",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:point-place-casino",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3464,25 +3464,25 @@
   },
   {
    "source": "business:popeyes",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:popeyes",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:popeyes",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:popeyes",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3498,28 +3498,28 @@
   },
   {
    "source": "business:port-of-oswego",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 19.0
   },
   {
    "source": "business:port-of-oswego",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 19.0
   },
   {
    "source": "business:port-of-oswego",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 19.0
   },
   {
    "source": "business:port-of-oswego",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 19.0
@@ -3536,14 +3536,14 @@
   },
   {
    "source": "business:ppc-broadband",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 200.0
   },
   {
    "source": "business:ppc-broadband",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 200.0
@@ -3560,13 +3560,13 @@
   },
   {
    "source": "business:rally-house",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:rally-house",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3582,14 +3582,14 @@
   },
   {
    "source": "business:skaneateles-lodge",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 49.0
   },
   {
    "source": "business:skaneateles-lodge",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 49.0
@@ -3606,14 +3606,14 @@
   },
   {
    "source": "business:soccer-and-lacrosse-complex",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 400.0
   },
   {
    "source": "business:soccer-and-lacrosse-complex",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 400.0
@@ -3630,13 +3630,13 @@
   },
   {
    "source": "business:starbucks",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:starbucks",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3652,25 +3652,25 @@
   },
   {
    "source": "business:starbucks-2",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:starbucks-2",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:starbucks-2",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:starbucks-2",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3686,14 +3686,14 @@
   },
   {
    "source": "business:st-joseph-hospital-health-center",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 7.0
   },
   {
    "source": "business:st-joseph-hospital-health-center",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 7.0
@@ -3710,14 +3710,14 @@
   },
   {
    "source": "business:syracuse-fire-department",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
   },
   {
    "source": "business:syracuse-fire-department",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
@@ -3734,13 +3734,13 @@
   },
   {
    "source": "business:tai-chi-bubble-tea",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:tai-chi-bubble-tea",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3756,13 +3756,13 @@
   },
   {
    "source": "business:taphouse-on-walton",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:taphouse-on-walton",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3783,25 +3783,25 @@
   },
   {
    "source": "business:tesla-electric-car-service-center",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:tesla-electric-car-service-center",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:tesla-electric-car-service-center",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:tesla-electric-car-service-center",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3817,21 +3817,21 @@
   },
   {
    "source": "business:the-castle",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 29.0
   },
   {
    "source": "business:the-castle",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 29.0
   },
   {
    "source": "business:the-castle",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 29.0
@@ -3848,13 +3848,13 @@
   },
   {
    "source": "business:the-whiskey-coop",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:the-whiskey-coop",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3870,28 +3870,28 @@
   },
   {
    "source": "business:trammell-crow-co",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 1500.0
   },
   {
    "source": "business:trammell-crow-co",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 1500.0
   },
   {
    "source": "business:trammell-crow-co",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 1500.0
   },
   {
    "source": "business:trammell-crow-co",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 1500.0
@@ -3908,13 +3908,13 @@
   },
   {
    "source": "business:tropical-smoothie",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:tropical-smoothie",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3930,28 +3930,28 @@
   },
   {
    "source": "business:ttm-technologies",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 400.0
   },
   {
    "source": "business:ttm-technologies",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 400.0
   },
   {
    "source": "business:ttm-technologies",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 400.0
   },
   {
    "source": "business:ttm-technologies",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 400.0
@@ -3968,13 +3968,13 @@
   },
   {
    "source": "business:warby-parker",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:warby-parker",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -3990,13 +3990,13 @@
   },
   {
    "source": "business:wellnow-urgent-care",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:wellnow-urgent-care",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4012,25 +4012,25 @@
   },
   {
    "source": "business:white-pine-science-technology-park",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:white-pine-science-technology-park",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:white-pine-science-technology-park",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:white-pine-science-technology-park",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4046,13 +4046,13 @@
   },
   {
    "source": "business:whole-me",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:whole-me",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4068,13 +4068,13 @@
   },
   {
    "source": "business:woof-gang-bakery-grooming",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:woof-gang-bakery-grooming",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4090,25 +4090,25 @@
   },
   {
    "source": "business:american-freight-furniture-and-mattress",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:american-freight-furniture-and-mattress",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:american-freight-furniture-and-mattress",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:american-freight-furniture-and-mattress",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4124,13 +4124,13 @@
   },
   {
    "source": "business:at-home",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:at-home",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4146,14 +4146,14 @@
   },
   {
    "source": "business:bimbo-bakeries-usa-inc",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 49
   },
   {
    "source": "business:bimbo-bakeries-usa-inc",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 49
@@ -4170,14 +4170,14 @@
   },
   {
    "source": "business:crowne-plaza-hotel",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 100
   },
   {
    "source": "business:crowne-plaza-hotel",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 100
@@ -4199,14 +4199,14 @@
   },
   {
    "source": "business:crucible-industries-llc",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 158
   },
   {
    "source": "business:crucible-industries-llc",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 158
@@ -4223,13 +4223,13 @@
   },
   {
    "source": "business:forever-21",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:forever-21",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4245,13 +4245,13 @@
   },
   {
    "source": "business:freihofer-bakery",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:freihofer-bakery",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4272,28 +4272,28 @@
   },
   {
    "source": "business:marquardt-switches",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 180
   },
   {
    "source": "business:marquardt-switches",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 180
   },
   {
    "source": "business:marquardt-switches",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 180
   },
   {
    "source": "business:marquardt-switches",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 180
@@ -4310,13 +4310,13 @@
   },
   {
    "source": "business:museum-of-intrigue",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:museum-of-intrigue",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4332,14 +4332,14 @@
   },
   {
    "source": "business:new-york-correct-care-solutions-medical-services-p-c",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 52
   },
   {
    "source": "business:new-york-correct-care-solutions-medical-services-p-c",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 52
@@ -4356,7 +4356,7 @@
   },
   {
    "source": "business:nexgen-power-systems",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4372,14 +4372,14 @@
   },
   {
    "source": "business:nordstrom-rack",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 20
   },
   {
    "source": "business:nordstrom-rack",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 20
@@ -4401,7 +4401,7 @@
   },
   {
    "source": "business:our-family-to-yours",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4417,13 +4417,13 @@
   },
   {
    "source": "business:outback-steakhouse",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:outback-steakhouse",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4439,13 +4439,13 @@
   },
   {
    "source": "business:party-city",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:party-city",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4461,14 +4461,14 @@
   },
   {
    "source": "business:price-chopper",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 103
   },
   {
    "source": "business:price-chopper",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 103
@@ -4490,13 +4490,13 @@
   },
   {
    "source": "business:rite-aid",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:rite-aid",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4512,13 +4512,13 @@
   },
   {
    "source": "business:rite-aid-2",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:rite-aid-2",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4534,13 +4534,13 @@
   },
   {
    "source": "business:rue-21",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:rue-21",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4556,13 +4556,13 @@
   },
   {
    "source": "business:shirt-world",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:shirt-world",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4578,13 +4578,13 @@
   },
   {
    "source": "business:stout-beard-brewing-co",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:stout-beard-brewing-co",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4600,14 +4600,14 @@
   },
   {
    "source": "business:syracuse-orthopedic-specialists-pc",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 66
   },
   {
    "source": "business:syracuse-orthopedic-specialists-pc",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 66
@@ -4624,13 +4624,13 @@
   },
   {
    "source": "business:sweetfrog",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:sweetfrog",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4646,13 +4646,13 @@
   },
   {
    "source": "business:t-g-i-fridays",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:t-g-i-fridays",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4673,13 +4673,13 @@
   },
   {
    "source": "business:walgreens",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:walgreens",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4700,13 +4700,13 @@
   },
   {
    "source": "business:wells-college",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:wells-college",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4722,14 +4722,14 @@
   },
   {
    "source": "business:zebb-deluxe-grill-bar",
-   "target": "edition:2024-12-19",
+   "target": "report:2024-12-19",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 30
   },
   {
    "source": "business:zebb-deluxe-grill-bar",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 30
@@ -4751,21 +4751,21 @@
   },
   {
    "source": "business:byrne-dairy",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 224.0
   },
   {
    "source": "business:byrne-dairy",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 224.0
   },
   {
    "source": "business:byrne-dairy",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 224.0
@@ -4782,19 +4782,19 @@
   },
   {
    "source": "business:graze-craze",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:graze-craze",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:graze-craze",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4810,21 +4810,21 @@
   },
   {
    "source": "business:onsemi",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 80.0
   },
   {
    "source": "business:onsemi",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 80.0
   },
   {
    "source": "business:onsemi",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 80.0
@@ -4841,7 +4841,7 @@
   },
   {
    "source": "business:starbucks-3",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4857,7 +4857,7 @@
   },
   {
    "source": "business:boss-by-hugo-boss",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4873,7 +4873,7 @@
   },
   {
    "source": "business:gamestop",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4889,7 +4889,7 @@
   },
   {
    "source": "business:inn-between-restaurant",
-   "target": "edition:2025-01-22",
+   "target": "report:2025-01-22",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -4905,13 +4905,13 @@
   },
   {
    "source": "business:7-brew",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:7-brew",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4927,13 +4927,13 @@
   },
   {
    "source": "business:amazon",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:amazon",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -4949,14 +4949,14 @@
   },
   {
    "source": "business:american-steel-and-aluminum",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 25.0
   },
   {
    "source": "business:american-steel-and-aluminum",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 25.0
@@ -4978,13 +4978,13 @@
   },
   {
    "source": "business:anheuser-busch",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:anheuser-busch",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5000,13 +5000,13 @@
   },
   {
    "source": "business:burlington-stores-inc",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:burlington-stores-inc",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5022,13 +5022,13 @@
   },
   {
    "source": "business:byrne-dairy-deli",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:byrne-dairy-deli",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5044,13 +5044,13 @@
   },
   {
    "source": "business:canandaigua-national-bank-trust",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:canandaigua-national-bank-trust",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5066,14 +5066,14 @@
   },
   {
    "source": "business:carvana",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 200.0
   },
   {
    "source": "business:carvana",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 200.0
@@ -5090,13 +5090,13 @@
   },
   {
    "source": "business:charcoal-grill-modern-buffet",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:charcoal-grill-modern-buffet",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5117,13 +5117,13 @@
   },
   {
    "source": "business:chick-fil-a-2",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:chick-fil-a-2",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5139,13 +5139,13 @@
   },
   {
    "source": "business:continuum-partners",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:continuum-partners",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5161,13 +5161,13 @@
   },
   {
    "source": "business:erie-boulevard-deli",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:erie-boulevard-deli",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5183,13 +5183,13 @@
   },
   {
    "source": "business:fairfield-inn-suites",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:fairfield-inn-suites",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5205,13 +5205,13 @@
   },
   {
    "source": "business:five-iron-golf",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:five-iron-golf",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5227,14 +5227,14 @@
   },
   {
    "source": "business:golden-sun-bus-service",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 6.0
   },
   {
    "source": "business:golden-sun-bus-service",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 6.0
@@ -5251,14 +5251,14 @@
   },
   {
    "source": "business:gradiant-corp",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 75.0
   },
   {
    "source": "business:gradiant-corp",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 75.0
@@ -5275,13 +5275,13 @@
   },
   {
    "source": "business:holiday-inn-express",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:holiday-inn-express",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5302,13 +5302,13 @@
   },
   {
    "source": "business:lauter-metal-technologies",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:lauter-metal-technologies",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5324,14 +5324,14 @@
   },
   {
    "source": "business:mcfarland-johnson",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 5.0
   },
   {
    "source": "business:mcfarland-johnson",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 5.0
@@ -5353,13 +5353,13 @@
   },
   {
    "source": "business:mi-rancho-alegre",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:mi-rancho-alegre",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5375,13 +5375,13 @@
   },
   {
    "source": "business:onondaga-community-college",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:onondaga-community-college",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5397,14 +5397,14 @@
   },
   {
    "source": "business:onondaga-hotel",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 330.0
   },
   {
    "source": "business:onondaga-hotel",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 330.0
@@ -5421,13 +5421,13 @@
   },
   {
    "source": "business:oswego-health-medical-practice",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:oswego-health-medical-practice",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5448,14 +5448,14 @@
   },
   {
    "source": "business:oxbow-hill-solar",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 330.0
   },
   {
    "source": "business:oxbow-hill-solar",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 330.0
@@ -5472,13 +5472,13 @@
   },
   {
    "source": "business:planet-fitness",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:planet-fitness",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5494,13 +5494,13 @@
   },
   {
    "source": "business:playa-bowls",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:playa-bowls",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5516,13 +5516,13 @@
   },
   {
    "source": "business:pressed-caffe-and-roastery",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:pressed-caffe-and-roastery",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5543,13 +5543,13 @@
   },
   {
    "source": "business:ranalli-super-dc-llc",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:ranalli-super-dc-llc",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5565,14 +5565,14 @@
   },
   {
    "source": "business:rescue-mission",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 10.0
   },
   {
    "source": "business:rescue-mission",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 10.0
@@ -5589,13 +5589,13 @@
   },
   {
    "source": "business:rise-n-shine",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:rise-n-shine",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5611,13 +5611,13 @@
   },
   {
    "source": "business:saab",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:saab",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5638,14 +5638,14 @@
   },
   {
    "source": "business:schneider-packaging-equipment-co",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
   },
   {
    "source": "business:schneider-packaging-equipment-co",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 20.0
@@ -5662,13 +5662,13 @@
   },
   {
    "source": "business:shake-shack",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:shake-shack",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5684,13 +5684,13 @@
   },
   {
    "source": "business:sidney-federal-credit-union",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:sidney-federal-credit-union",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5706,14 +5706,14 @@
   },
   {
    "source": "business:src-inc",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 28.0
   },
   {
    "source": "business:src-inc",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 28.0
@@ -5730,13 +5730,13 @@
   },
   {
    "source": "business:steigs-grillhouse",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:steigs-grillhouse",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5752,13 +5752,13 @@
   },
   {
    "source": "business:stewart-shops",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:stewart-shops",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5774,7 +5774,7 @@
   },
   {
    "source": "business:st-joseph-health-orthopedic-and-spine-care",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5790,14 +5790,14 @@
   },
   {
    "source": "business:super-imperial-market",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 35.0
   },
   {
    "source": "business:super-imperial-market",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 35.0
@@ -5814,13 +5814,13 @@
   },
   {
    "source": "business:tempo-by-hilton",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:tempo-by-hilton",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5836,13 +5836,13 @@
   },
   {
    "source": "business:the-mizpah",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:the-mizpah",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5858,13 +5858,13 @@
   },
   {
    "source": "business:the-pink-telegram",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:the-pink-telegram",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5880,13 +5880,13 @@
   },
   {
    "source": "business:trader-joe",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:trader-joe",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5902,13 +5902,13 @@
   },
   {
    "source": "business:tully-tenders",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:tully-tenders",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5924,14 +5924,14 @@
   },
   {
    "source": "business:united-auto-supply",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
   },
   {
    "source": "business:united-auto-supply",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
@@ -5948,14 +5948,14 @@
   },
   {
    "source": "business:upstate-medical-university",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 25.0
   },
   {
    "source": "business:upstate-medical-university",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 25.0
@@ -5972,13 +5972,13 @@
   },
   {
    "source": "business:village-bagel-co",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:village-bagel-co",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -5994,13 +5994,13 @@
   },
   {
    "source": "business:wendy",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions"
   },
   {
    "source": "business:wendy",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   },
@@ -6016,14 +6016,14 @@
   },
   {
    "source": "business:wonik-materials",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
   },
   {
    "source": "business:wonik-materials",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions",
    "jobs_new_max": 100.0
@@ -6040,14 +6040,14 @@
   },
   {
    "source": "business:cayuga-home-for-children",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 14
   },
   {
    "source": "business:cayuga-home-for-children",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 14
@@ -6059,14 +6059,14 @@
   },
   {
    "source": "business:central-new-york-business-journal",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 12
   },
   {
    "source": "business:central-new-york-business-journal",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 12
@@ -6083,13 +6083,13 @@
   },
   {
    "source": "business:countrymax",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:countrymax",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -6105,13 +6105,13 @@
   },
   {
    "source": "business:crunch-fitness",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:crunch-fitness",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -6127,13 +6127,13 @@
   },
   {
    "source": "business:dick-sporting-goods",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:dick-sporting-goods",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -6149,14 +6149,14 @@
   },
   {
    "source": "business:fedex",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 22
   },
   {
    "source": "business:fedex",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 22
@@ -6173,14 +6173,14 @@
   },
   {
    "source": "business:fulton-thermal-corp",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 32
   },
   {
    "source": "business:fulton-thermal-corp",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 32
@@ -6197,14 +6197,14 @@
   },
   {
    "source": "business:interfaith-works-of-central-new-york",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 19
   },
   {
    "source": "business:interfaith-works-of-central-new-york",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 19
@@ -6221,14 +6221,14 @@
   },
   {
    "source": "business:laboratory-alliance-of-central-new-york-llc",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 45
   },
   {
    "source": "business:laboratory-alliance-of-central-new-york-llc",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 45
@@ -6245,13 +6245,13 @@
   },
   {
    "source": "business:limp-lizard-roadside-cantina",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:limp-lizard-roadside-cantina",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -6267,14 +6267,14 @@
   },
   {
    "source": "business:maurer-funeral-home",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 8
   },
   {
    "source": "business:maurer-funeral-home",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 8
@@ -6291,13 +6291,13 @@
   },
   {
    "source": "business:m-lemp-jewelers",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:m-lemp-jewelers",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -6313,14 +6313,14 @@
   },
   {
    "source": "business:novanta-corporation",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 49
   },
   {
    "source": "business:novanta-corporation",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 49
@@ -6342,14 +6342,14 @@
   },
   {
    "source": "business:oswego-beverage-company",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 59
   },
   {
    "source": "business:oswego-beverage-company",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 59
@@ -6371,14 +6371,14 @@
   },
   {
    "source": "business:piedmont-airlines",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 88
   },
   {
    "source": "business:piedmont-airlines",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 88
@@ -6395,13 +6395,13 @@
   },
   {
    "source": "business:solvay-recreation-alleys",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:solvay-recreation-alleys",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -6417,7 +6417,7 @@
   },
   {
    "source": "business:spaghetti-warehouse",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -6433,13 +6433,13 @@
   },
   {
    "source": "business:styluxe",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs"
   },
   {
    "source": "business:styluxe",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs"
   },
@@ -6455,14 +6455,14 @@
   },
   {
    "source": "business:zerrillo-gardens",
-   "target": "edition:2026-11-23",
+   "target": "report:2026-11-23",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 10
   },
   {
    "source": "business:zerrillo-gardens",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "layoffs",
    "workers_affected": 10
@@ -6479,7 +6479,7 @@
   },
   {
    "source": "business:heidelberg-material-jamesville-quarry",
-   "target": "edition:2026-12-14",
+   "target": "report:2026-12-14",
    "type": "listed_in",
    "section": "expansions"
   }

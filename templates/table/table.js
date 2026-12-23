@@ -46,7 +46,7 @@
   for (const f of filters) {
     if (!given.get(f)) continue;
     // A link can ask for several values at once ("Approved|Planned"), as the
-    // report's sections do. Values this edition doesn't have are dropped, and
+    // report's sections do. Values this report doesn't have are dropped, and
     // the list gets a choice for the rest, such as "Approved or Planned".
     const known = Array.from(form[f].options).map(o => o.value);
     const parts = given.get(f).split("|").filter(p => known.includes(p));

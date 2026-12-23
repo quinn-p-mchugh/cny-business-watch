@@ -15,7 +15,7 @@ title: "Boss by Hugo Boss"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-boss-by-hugo-boss). Later reports no longer list it.*
+*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-boss-by-hugo-boss). Later reports no longer list it.*
 
 > Upscale clothing retailer **Boss by Hugo Boss** closed its outlet store in Destiny USA mall in Syracuse (Onondaga County) in January 2025.
 
@@ -29,4 +29,4 @@ title: "Boss by Hugo Boss"
 
 [Chart image](../charts/businesses/boss-by-hugo-boss.png)
 
-Listed only in [teport of January 22, 2025](../editions/2025-01-22.html#entry-boss-by-hugo-boss).
+Listed only in [teport of January 22, 2025](../reports/2025-01-22.html#entry-boss-by-hugo-boss).

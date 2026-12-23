@@ -16,7 +16,7 @@ title: "Crouse Health"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-crouse-health). Later reports no longer list it.*
+*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-crouse-health). Later reports no longer list it.*
 
 > **Crouse Health** will open a clinic at 5404 South Bay Road in Salina (Onondaga County) in 2024. Bill Pomeroy (founder of CXTec company) donated the building at that site to Crouse after his company moved to a downtown Syracuse location. The new clinic will provide offices for primary care, surgical specialties, and will do routine screenings. It will employ 50 new people, including doctors. The new clinic will be named the POMEROY COMMUNITY & WELLNESS CENTER AT Crouse Health.
 
@@ -32,11 +32,11 @@ title: "Crouse Health"
 
 ## History
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-crouse-health)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-crouse-health)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-crouse-health)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-crouse-health)
 
 Listed under "Expansions, Openings, Recalls".
 

@@ -16,7 +16,7 @@ from functools import cache
 from pathlib import Path
 
 from cbw.extract import NAMES_CONFIG
-from cbw.models import Edition, Entry
+from cbw.models import Entry, Report
 
 SMALL_WORDS = frozenset({"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"})
 """Words kept lower case inside a name ("Laboratory Alliance of Central New York")."""
@@ -168,16 +168,16 @@ WARN_NOTE = (
 """What a WARN notice is, from the Department of Labor's page; said once on each page that mentions one."""
 
 
-def report_name(edition: Edition) -> str:
+def report_name(report: Report) -> str:
     """A report's name, by its date, as readers see it everywhere.
 
     Args:
-        edition: An edition.
+        report: A report.
 
     Returns:
         Such as "Report of November 23, 2026".
     """
-    return f"Report of {long_date(edition.edition_date)}"
+    return f"Report of {long_date(report.report_date)}"
 
 
 def join_words(items: list[str], last: str = "and") -> str:

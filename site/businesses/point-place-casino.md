@@ -17,7 +17,7 @@ title: "Point Place Casino"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-point-place-casino), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-point-place-casino), the latest.*
 
 > The Oneida Indian Nation-owned **Point Place Casino** at 450 State Route 31 in Bridgeport (Madison County) has undergone a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant.
 
@@ -33,21 +33,21 @@ title: "Point Place Casino"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-point-place-casino)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-point-place-casino)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-point-place-casino)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-point-place-casino)
 
 Went from expanding to complete.
 
 > The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion ... gaming floor and a new restaurant.
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-point-place-casino)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-point-place-casino)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-point-place-casino)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-point-place-casino)
 
 Listed under "Expansions, Openings, Recalls".
 

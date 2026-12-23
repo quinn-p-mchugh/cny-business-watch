@@ -15,7 +15,7 @@ title: "Cxtec"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-cxtec). Later reports no longer list it.*
+*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-cxtec). Later reports no longer list it.*
 
 > **Cxtec** Inc. moved its headquarters and 100 jobs from Salina to the City Center building in Downtown Syracuse (Onondaga County) in July 2023. The company's headquarters house it's corporate, accounting, financing, sales, marketing, and information technology operations. The technology hardware company plans to add 25 new jobs with the move to the new headquarters. The company refurbishes used computers and networking equipment and sells them. It also provides maintenance services for the hardware and sells cabling for data centers. Empire State Development has agreed to give the company a grant of up to $1 million and up to $1 million in tax credits under the state's Excelsior Jobs Tax Credit Program.
 
@@ -31,11 +31,11 @@ title: "Cxtec"
 
 ## History
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-cxtec)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-cxtec)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-cxtec)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-cxtec)
 
 Listed under "Expansions, Openings, Recalls".
 

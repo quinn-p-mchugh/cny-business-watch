@@ -17,7 +17,7 @@ title: "CarMax Auto Superstores Inc."
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-carmax-auto-superstores-inc), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-carmax-auto-superstores-inc), the latest.*
 
 > National used-car retailer **CarMax Auto Superstores Inc.** plans to open a location at 7687-7785 Frontage Road in Cicero (Onondaga County).
 
@@ -33,19 +33,19 @@ title: "CarMax Auto Superstores Inc."
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-carmax-auto-superstores-inc)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-carmax-auto-superstores-inc)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-carmax-auto-superstores-inc)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-carmax-auto-superstores-inc)
 
 No change.
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-carmax-auto-superstores-inc)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-carmax-auto-superstores-inc)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-carmax-auto-superstores-inc)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-carmax-auto-superstores-inc)
 
 Listed under "Expansions, Openings, Recalls".
 

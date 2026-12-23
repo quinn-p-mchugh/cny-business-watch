@@ -9,25 +9,25 @@ from __future__ import annotations
 
 import re
 
-from cbw.models import Edition
+from cbw.models import Report
 from cbw.prose import long_date, name_and_place, readable_text
 
 LOW_CONFIDENCE_PREVIEW = 80
 
 
-def section_unclassified(edition: Edition) -> list[str]:
+def section_unclassified(report: Report) -> list[str]:
     """Numbers the parser could not label.
 
     A number here that should have been caught means a word is missing
     from `config/facts.toml`.
 
     Args:
-        edition: The edition.
+        report: The report.
 
     Returns:
         Markdown lines, or none if every number was labeled.
     """
-    rows = [(e, f) for e in edition.entries for f in e.facts_of("other")]
+    rows = [(e, f) for e in report.entries for f in e.facts_of("other")]
     if not rows:
         return []
     lines = [
@@ -61,36 +61,36 @@ def _bold_phrase(sentence: str, phrase: str) -> str:
     return f"{sentence[: found.start()]}**{found.group()}**{sentence[found.end() :]}"
 
 
-def section_warnings(edition: Edition) -> list[str]:
+def section_warnings(report: Report) -> list[str]:
     """Problems the parser noticed.
 
     Args:
-        edition: The edition.
+        report: The report.
 
     Returns:
         Markdown lines, or none if there is nothing to warn about.
     """
-    low = [e for e in edition.entries if e.low_confidence]
-    if not low and not edition.warnings:
+    low = [e for e in report.entries if e.low_confidence]
+    if not low and not report.warnings:
         return []
     lines = ["## Parser warnings", ""]
-    lines += [f"- {w}" for w in edition.warnings]
+    lines += [f"- {w}" for w in report.warnings]
     lines += [f"- No business name found in: {e.text[:LOW_CONFIDENCE_PREVIEW]}..." for e in low]
     return [*lines, ""]
 
 
-def maintainer_notes(edition: Edition) -> str:
+def maintainer_notes(report: Report) -> str:
     """The maintainers' page for one report.
 
     Args:
-        edition: The edition.
+        report: The report.
 
     Returns:
         Markdown with front matter.
     """
-    body = section_unclassified(edition) + section_warnings(edition)
-    title = f"Notes for maintainers: the report of {long_date(edition.edition_date)}"
+    body = section_unclassified(report) + section_warnings(report)
+    title = f"Notes for maintainers: the report of {long_date(report.report_date)}"
     lines = [f'---\ntitle: "{title}"\n---', "", f"# {title}", ""]
     lines += body or ["Every number was labeled, and the parser raised no warnings.", ""]
-    lines += [f"[Back to the report](../editions/{edition.edition_id}.html)", ""]
+    lines += [f"[Back to the report](../reports/{report.report_id}.html)", ""]
     return "\n".join(lines)

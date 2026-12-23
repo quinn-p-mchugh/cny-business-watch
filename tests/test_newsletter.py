@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from conftest import ROOT
 
-from cbw.compare import compare_editions
+from cbw.compare import compare_reports
 from cbw.knowledge import track_businesses
 from cbw.newsletter import openrouter, render
 from cbw.newsletter.config import ConfigError, load_settings
@@ -96,7 +96,7 @@ class FakeClient(Client):
 def newsletter_input(nov2026):
     site = SiteInfo("owner/repo")
     tracks = {t.latest.key: t for t in track_businesses([nov2026])}
-    return NewsletterInput(nov2026, None, compare_editions(None, nov2026), tracks, site, "report", "pdf")
+    return NewsletterInput(nov2026, None, compare_reports(None, nov2026), tracks, site, "report", "pdf")
 
 
 def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
@@ -243,7 +243,7 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     cal = calendar(inp, SETTINGS, find_updates(inp, True))
     assert cal[2] is not None  # the image has its own, windowed chart
     folder = tmp_path / "site" / "charts" / "2026-11-23"
-    charts = write_charts(folder, ChartContext([nov2026], compare_editions(None, nov2026)), [cal])
+    charts = write_charts(folder, ChartContext([nov2026], compare_reports(None, nov2026)), [cal])
     inp = replace(inp, charts=charts)
     text, _ = render_newsletter(inp, SETTINGS)
     assert "## What's happening when: job fairs, hiring, layoffs, and projects" in text
@@ -255,7 +255,7 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     assert gallery.count("Alt text: ") == len(charts) - 1
 
 
-def test_calendar_image_pins_today_to_the_edition_date(nov2026):
+def test_calendar_image_pins_today_to_the_report_date(nov2026):
     """The PNG draws "today" on the report's date, so rebuilding later does not change it."""
     import json
 
@@ -435,28 +435,28 @@ def test_undated_event_sentence_joins_the_one_before():
 def test_what_changed_names_the_change_and_skips_wording_only():
     from conftest import make_entry
 
-    from cbw.models import Edition
+    from cbw.models import Report
     from cbw.newsletter.config import full_report_settings
     from cbw.newsletter.digest import changes_section, find_updates
 
-    def edition(day, entries):
-        return Edition(day, day, "x", 1, entries)
+    def report(day, entries):
+        return Report(day, day, "x", 1, entries)
 
-    old = edition("2024-12-19", [
+    old = report("2024-12-19", [
         make_entry("PICKLE", "PICKLE will open in November 2024.", stage="opening_soon", expected_when="November 2024"),
         make_entry("CAFE", "CAFE opened two more locations.", stage="opened"),
         make_entry("BAGHDAD", "BAGHDAD will open January 30, 2024.", stage="opening_soon",
                    expected_when="January 30, 2024"),
         make_entry("NEXGEN", "NEXGEN closed its plant.", stage="closed"),
     ])  # fmt: skip
-    new = edition("2025-01-22", [
+    new = report("2025-01-22", [
         make_entry("PICKLE", "PICKLE will open on January 9, 2025.", stage="opening_soon",
                    expected_when="January 9, 2025"),
         make_entry("CAFE", "CAFE opened two more stores.", stage="opened"),
         make_entry("ONSEMI", "ONSEMI bought the former NEXGEN plant.", stage="acquired"),
     ])  # fmt: skip
     inp = NewsletterInput(
-        new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf",
+        new, old, compare_reports(old, new), {}, SiteInfo("o/r"), "report", "pdf",
         profiles={"PICKLE": "pickle"}, previous_profiles={"NEXGEN": "nexgen"},
     )  # fmt: skip
     updates = find_updates(inp, redline=True)
@@ -483,15 +483,15 @@ def test_old_news_names_are_cut_at_max_dropped():
 
     from conftest import make_entry
 
-    from cbw.models import Edition
+    from cbw.models import Report
     from cbw.newsletter.config import full_report_settings
     from cbw.newsletter.digest import changes_section, find_updates
 
-    old = Edition("2024-12-19", "2024-12-19", "x", 1, [
+    old = Report("2024-12-19", "2024-12-19", "x", 1, [
         make_entry(name, f"{name} closed its store.", stage="closed") for name in ("ALPHA", "BETA", "GAMMA")
     ])  # fmt: skip
-    new = Edition("2025-01-22", "2025-01-22", "x", 1, [])
-    inp = NewsletterInput(new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf")
+    new = Report("2025-01-22", "2025-01-22", "x", 1, [])
+    inp = NewsletterInput(new, old, compare_reports(old, new), {}, SiteInfo("o/r"), "report", "pdf")
     updates = find_updates(inp, redline=True)
     settings = replace(SETTINGS, changes=replace(SETTINGS.changes, max_dropped=2))
     text = "\n".join(changes_section(inp, settings, updates, set()))
@@ -601,16 +601,16 @@ def test_brief_groups_its_bullets_by_status():
 
 
 def test_successor_matches_whole_names_only():
-    from conftest import make_edition, make_entry
+    from conftest import make_entry, make_report
 
     from cbw.newsletter.digest import _successor
 
-    new = make_edition("2026-12-17", [make_entry("CAFE", "CAFE serves drinkable yogurt."),
+    new = make_report("2026-12-17", [make_entry("CAFE", "CAFE serves drinkable yogurt."),
                                       make_entry("ONSEMI", "ONSEMI bought the former INKA plant.")])  # fmt: skip
-    inp = NewsletterInput(new, None, compare_editions(None, new), {}, SiteInfo("o/r"), "report", "pdf")
+    inp = NewsletterInput(new, None, compare_reports(None, new), {}, SiteInfo("o/r"), "report", "pdf")
     assert _successor(inp, make_entry("INKA", "INKA closed.")) == "Onsemi"
-    lone = make_edition("2026-12-17", [make_entry("CAFE", "CAFE serves drinkable yogurt.")])
-    inp = NewsletterInput(lone, None, compare_editions(None, lone), {}, SiteInfo("o/r"), "report", "pdf")
+    lone = make_report("2026-12-17", [make_entry("CAFE", "CAFE serves drinkable yogurt.")])
+    inp = NewsletterInput(lone, None, compare_reports(None, lone), {}, SiteInfo("o/r"), "report", "pdf")
     assert _successor(inp, make_entry("INKA", "INKA closed.")) == ""  # "drinkable" is not Inka
 
 
@@ -659,13 +659,13 @@ def test_report_order_contents_and_table_views(nov2026, monkeypatch):
 
 
 def test_gap_warning_names_the_dates():
-    from conftest import make_edition, make_entry
+    from conftest import make_entry, make_report
 
     from cbw.newsletter.digest import Updates, counts_sentence
 
-    old = make_edition("2025-01-22", [make_entry("A", "A opened.")])
-    new = make_edition("2026-11-23", [make_entry("A", "A opened.")])
-    inp = NewsletterInput(new, old, compare_editions(old, new), {}, SiteInfo("o/r"), "report", "pdf")
+    old = make_report("2025-01-22", [make_entry("A", "A opened.")])
+    new = make_report("2026-11-23", [make_entry("A", "A opened.")])
+    inp = NewsletterInput(new, old, compare_reports(old, new), {}, SiteInfo("o/r"), "report", "pdf")
     assert "missing the reports between January 22, 2025 and November 23, 2026" in counts_sentence(
         inp, Updates(), SETTINGS
     )
@@ -780,10 +780,10 @@ def moved_aquarium(nov2026):
     old = [replace(e, text=e.text.replace("fall 2026", "summer 2026"), expected_when="summer 2026",
                    expected_date="2026-09-22") if e.key == "AQUARIUM" else e
            for e in nov2026.entries]  # fmt: skip
-    before = replace(nov2026, edition_id="2026-06-01", edition_date="2026-06-01", entries=old)
+    before = replace(nov2026, report_id="2026-06-01", report_date="2026-06-01", entries=old)
     tracks = {t.latest.key: t for t in track_businesses([before, nov2026])}
     site = SiteInfo("owner/repo")
-    return NewsletterInput(nov2026, before, compare_editions(before, nov2026), tracks, site, "report", "pdf")
+    return NewsletterInput(nov2026, before, compare_reports(before, nov2026), tracks, site, "report", "pdf")
 
 
 def test_calendar_shows_where_a_moved_date_was(nov2026):
@@ -810,7 +810,7 @@ def test_calendar_shows_where_a_moved_date_was(nov2026):
 
 
 def test_unchanged_businesses_say_since_when_newest_first():
-    from conftest import make_edition, make_entry
+    from conftest import make_entry, make_report
 
     from cbw.knowledge import track_businesses
     from cbw.newsletter.config import StatusMarks
@@ -819,12 +819,12 @@ def test_unchanged_businesses_say_since_when_newest_first():
 
     old = make_entry("OLD", "OLD will open in Clay.", town="Clay")
     recent = make_entry("RECENT", "RECENT will open in Salina.", town="Salina")
-    editions = [
-        make_edition("2024-12-19", [old]),
-        make_edition("2026-11-23", [old, recent]),
-        make_edition("2026-12-14", [old, recent]),
+    reports = [
+        make_report("2024-12-19", [old]),
+        make_report("2026-11-23", [old, recent]),
+        make_report("2026-12-14", [old, recent]),
     ]
-    tracks = {t.latest.key: t for t in track_businesses(editions)}
+    tracks = {t.latest.key: t for t in track_businesses(reports)}
     items = [Item(e, "listed", tracks[e.key]) for e in (old, recent)]
     items.sort(key=lambda i: i.since_order)  # as `_ordered` and the full report's last list do
     style = LineStyle("2026-12-14", StatusMarks(), Updates())

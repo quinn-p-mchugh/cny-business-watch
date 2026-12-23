@@ -16,7 +16,7 @@ title: "Popeyes"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-popeyes), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-popeyes), the latest.*
 
 > Developer Liberty Restaurants wants to build a **Popeyes** restaurant on Grant Avenue in Auburn (Cayuga County).
 
@@ -32,19 +32,19 @@ title: "Popeyes"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-popeyes)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-popeyes)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-popeyes)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-popeyes)
 
 No change.
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-popeyes)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-popeyes)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-popeyes)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-popeyes)
 
 Listed under "Expansions, Openings, Recalls".
 

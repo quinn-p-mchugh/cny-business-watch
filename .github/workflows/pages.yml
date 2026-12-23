@@ -1,7 +1,7 @@
 # Publishes site/ to GitHub Pages.
 #
 # Pages' own "Deploy from a branch" mode does not rebuild when a workflow
-# pushes with GITHUB_TOKEN, so the site would miss every edition the watch
+# pushes with GITHUB_TOKEN, so the site would miss every report the watch
 # workflow commits. This workflow runs after each watch run instead, and
 # on pushes to site/ by people. In Settings > Pages, set Source to
 # "GitHub Actions".

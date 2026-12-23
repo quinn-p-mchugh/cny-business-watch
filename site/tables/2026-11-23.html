@@ -41,8 +41,8 @@ td.what { min-width: 22rem; }
 </head>
 <body>
 <main>
-<p><a href="../editions/2026-11-23.html#charts">Back to the charts</a> ·
-<a href="../editions/2026-11-23.html">Report of November 23, 2026</a> ·
+<p><a href="../reports/2026-11-23.html#charts">Back to the charts</a> ·
+<a href="../reports/2026-11-23.html">Report of November 23, 2026</a> ·
 <a href="../businesses/">All business profiles</a></p>
 <h1>Every business in the report of November 23, 2026</h1>
 <p>Every opening and closing in the New York State Department of Labor's report of
@@ -227,7 +227,7 @@ Use the column buttons to sort.</caption>
   for (const f of filters) {
     if (!given.get(f)) continue;
     // A link can ask for several values at once ("Approved|Planned"), as the
-    // report's sections do. Values this edition doesn't have are dropped, and
+    // report's sections do. Values this report doesn't have are dropped, and
     // the list gets a choice for the rest, such as "Approved or Planned".
     const known = Array.from(form[f].options).map(o => o.value);
     const parts = given.get(f).split("|").filter(p => known.includes(p));

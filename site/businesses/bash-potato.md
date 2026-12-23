@@ -15,7 +15,7 @@ title: "Bash Potato"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-bash-potato). Later reports no longer list it.*
+*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-bash-potato). Later reports no longer list it.*
 
 > **Bash Potato** restaurant opened on April 1, 2024, at Destiny USA mall in Syracuse (Onondaga County). It specializes in baked potatoes with a variety of toppings. The restaurant employs four people.
 
@@ -31,11 +31,11 @@ title: "Bash Potato"
 
 ## History
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-bash-potato)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-bash-potato)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-bash-potato)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-bash-potato)
 
 Listed under "Expansions, Openings, Recalls".
 

@@ -1,4 +1,4 @@
-"""Turn an edition into a newsletter draft.
+"""Turn a report into a newsletter draft.
 
 `config` reads `newsletter.toml`; `select` picks and formats each
 audience's entries; `openrouter` talks to free AI models; `writer` asks

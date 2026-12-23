@@ -1,4 +1,4 @@
-"""Regression tests against the November 2026 edition (archive/2026-11-23.pdf).
+"""Regression tests against the November 2026 report (archive/2026-11-23.pdf).
 
 Expected values were counted by hand from the PDF on 2026-11-28.
 Workers affected rose from 528 to 538 when number classification moved to
@@ -10,26 +10,26 @@ import json
 import pytest
 from conftest import ROOT
 
-from cbw.models import Edition, Section
-from cbw.stats import edition_stats
+from cbw.models import Report, Section
+from cbw.stats import report_stats
 
 
 def test_header(nov2026):
-    assert nov2026.edition_date == "2026-11-23"
-    assert nov2026.edition_month == "November 2026"
+    assert nov2026.report_date == "2026-11-23"
+    assert nov2026.report_month == "November 2026"
     assert nov2026.pages == 12
     assert nov2026.warnings == []
 
 
 def test_section_counts(nov2026):
-    stats = edition_stats(nov2026)
+    stats = report_stats(nov2026)
     assert stats.count(Section.EXPANSIONS) == 83
     assert stats.count(Section.LAYOFFS) == 21
     assert nov2026.labor_disputes_note == "None to report."
 
 
 def test_layoff_totals(nov2026):
-    stats = edition_stats(nov2026)
+    stats = report_stats(nov2026)
     assert stats.layoff_workers_stated == 538
     assert stats.layoff_entries_with_number == 12
     assert stats.warn_notices == 6
@@ -122,13 +122,13 @@ def test_job_count_reaches_its_noun(nov2026):
     assert [f.phrase for f in entry.shown_facts("jobs_new")] == ["13 full-time and 29 part-time workers"]
 
 
-@pytest.mark.parametrize("path", sorted((ROOT / "data" / "editions").glob("*.json")), ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", sorted((ROOT / "data" / "reports").glob("*.json")), ids=lambda p: p.stem)
 def test_every_figure_and_date_is_in_the_reports_words(path):
-    # Holds for every archived edition, so a new report's edge cases are caught without a rule per case.
+    # Holds for every archived report, so a new report's edge cases are caught without a rule per case.
     from cbw.checks import ungrounded
 
-    edition = Edition.from_dict(json.loads(path.read_text(encoding="utf-8")))
-    assert {e.key: ungrounded(e) for e in edition.entries if ungrounded(e)} == {}
+    report = Report.from_dict(json.loads(path.read_text(encoding="utf-8")))
+    assert {e.key: ungrounded(e) for e in report.entries if ungrounded(e)} == {}
 
 
 def test_review_notes_name_what_was_picked(nov2026):
@@ -139,7 +139,7 @@ def test_review_notes_name_what_was_picked(nov2026):
 
 
 def test_unrecognized_numbers_are_bold_in_the_quote(nov2026):
-    from cbw.report import section_unclassified
+    from cbw.maintainers import section_unclassified
 
     text = "\n".join(section_unclassified(nov2026))
     assert "- **Onondaga Community College (Syracuse)**\n\n  > The college is recruiting" in text

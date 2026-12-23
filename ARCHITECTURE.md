@@ -4,7 +4,7 @@ How CNY Business Watch works under the hood, from the outside in. The [README](R
 
 - **Level 3, components:** the Python modules inside the pipeline and what each does.
 - **Level 4, code:** the data types every stage passes along.
-- **A run, step by step:** what happens when DOL posts a new edition.
+- **A run, step by step:** what happens when DOL posts a new report.
 
 The levels follow the [C4 model](https://c4model.com/). Each diagram has a text explanation under it, so nothing here depends on seeing the picture.
 
@@ -15,7 +15,7 @@ The levels follow the [C4 model](https://c4model.com/). Each diagram has a text 
 ```mermaid
 flowchart TB
     accTitle: Level 3, components of the pipeline
-    accDescr: The modules of the cbw package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into an Edition of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares editions and follows businesses. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing, publishing, and the newsletter, and templates hold the wording and layout of the website and the newsletter. Publishing also uses the newsletter's wording code.
+    accDescr: The modules of the cbw package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into a Report of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares reports and follows businesses. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing, publishing, and the newsletter, and templates hold the wording and layout of the website and the newsletter. Publishing also uses the newsletter's wording code.
 
     subgraph ingest["1 · Ingest"]
         direction LR
@@ -40,7 +40,7 @@ flowchart TB
     end
 
     subgraph publish["5 · Publish"]
-        outputs["writes site/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, About, RSS<br/>knowledge.py · profiles, graph, llms.txt<br/>templates.py · fills in templates/<br/>prose.py · plain-English names, dates, pay"]
+        outputs["writes site/ and data/:<br/>maintainers.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, About, RSS<br/>knowledge.py · profiles, graph, llms.txt<br/>templates.py · fills in templates/<br/>prose.py · plain-English names, dates, pay"]
     end
 
     subgraph letter["6 · Newsletter"]
@@ -65,11 +65,11 @@ flowchart TB
 
 In words:
 
-1. **Ingest.** `fetch.py` downloads the PDF from DOL's page. `archive.py` checks it is the report, compares its file and its text with every archived edition (fingerprints are cached in `archive/fingerprints.json`), and stores it only if it is new.
+1. **Ingest.** `fetch.py` downloads the PDF from DOL's page. `archive.py` checks it is the report, compares its file and its text with every archived report (fingerprints are cached in `archive/fingerprints.json`), and stores it only if it is new.
 2. **Parse.** `parse.py` drives the rest. `layout.py` reads the two-column PDF by word position into paragraphs. `entries.py` groups paragraphs into entries, joins entries split across columns, and fills in each one using `extract.py`, `facts.py` (spaCy finds the noun each number counts and the verb governing it), `events.py`, `categories.py`, and `dates.py`.
-3. **Check.** `checks.py` holds back an edition that parsed badly, including one with any figure or date not word for word in its paragraph, so it never reaches a report, the site, or the newsletter.
-4. **Analyze.** `compare.py` matches entries to the previous edition by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each business's history. `changes.py` says, fact by fact, what changed in a business between two reports.
-5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, business profiles, knowledge graph, and `llms.txt`. `config/newsletter.toml` sets the charts' windows and the site's links, so `build` reads it too. `table.py` borrows wording from `newsletter/select.py`, so the table and the newsletter describe an entry the same way.
+3. **Check.** `checks.py` holds back a report that parsed badly, including one with any figure or date not word for word in its paragraph, so it never reaches a report, the site, or the newsletter.
+4. **Analyze.** `compare.py` matches entries to the previous report by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each business's history. `changes.py` says, fact by fact, what changed in a business between two reports.
+5. **Publish.** The full report page, charts, searchable table, `entries.csv`, home page, RSS feed, business profiles, knowledge graph, and `llms.txt`. `config/newsletter.toml` sets the charts' windows and the site's links, so `build` reads it too. `table.py` borrows wording from `newsletter/select.py`, so the table and the newsletter describe an entry the same way.
 6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries; `timeline.py` builds the calendar's rows and `plain.py` the line under each heading. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft.
 
 Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `config/newsletter.toml`, the templates in `templates/` (the wording and layout of the website and the newsletter), and `config/prompts/`.
@@ -78,7 +78,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 
 | Module | Job |
 |---|---|
-| `cbw/models.py` | The data types every stage passes along (`Edition`, `Entry`, `Fact`, `Section`) and their JSON layout |
+| `cbw/models.py` | The data types every stage passes along (`Report`, `Entry`, `Fact`, `Section`) and their JSON layout |
 | `cbw/fetch.py` | Download the PDF from DOL, with retries |
 | `cbw/archive.py` | Validate it and store it as `archive/<update-date>.pdf`, unless the same file or text is already archived |
 | `cbw/layout.py` | PDF word positions to paragraphs in reading order |
@@ -89,18 +89,18 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/categories.py` | Industry category |
 | `cbw/events.py` | Stage and stated reason |
 | `cbw/dates.py` | Promised dates (the next one ahead of the report), event dates, and overdue promises |
-| `cbw/parse.py` | One PDF to an `Edition` |
+| `cbw/parse.py` | One PDF to a `Report` |
 | `cbw/checks.py` | Sanity checks that hold back a bad parse, including any figure not in the report's words; figures picked from several, for the draft's notes |
 | `cbw/compare.py` | Added, removed, changed, renamed, and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |
 | `cbw/stats.py` | Counts for tables and the feed |
 | `cbw/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |
-| `cbw/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
+| `cbw/maintainers.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
 | `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
-| `cbw/history.py` | `site/data/entries.csv` across all editions, one row per business from `track_businesses` |
+| `cbw/history.py` | `site/data/entries.csv` across all reports, one row per business from `track_businesses` |
 | `cbw/site.py` | GitHub Pages home page (`write_home`), About page (`about_markdown`), and RSS feed |
 | `cbw/templates.py` | Fills in the templates in `templates/` (`render`), and gives the newsletter its fixed sentences (`say`, from `templates/newsletter/sentences.md`); the wording and layout of every page and of the newsletter live there |
 | `cbw/charts.py` | Accessible charts (the calendar and `businesses`) with drill-down links: PNG and interactive HTML |
-| `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the business profiles' index) |
+| `cbw/table.py` | Searchable, sortable table of every entry per report, and of every business across reports (the business profiles' index) |
 | `cbw/knowledge.py` | Business histories, profile pages (description, key facts, latest entry, timeline, history), graph, and `llms.txt` |
 | `cbw/newsletter/config.py` | Reads and checks `config/newsletter.toml` |
 | `cbw/newsletter/select.py` | Picks, ranks (`Ranker`), and formats each audience's entries |
@@ -148,17 +148,17 @@ Every file or folder a module opens, and during which `pipeline.py` command. `te
 
 ## Level 4: the data every stage passes along
 
-Stages hand each other typed objects, defined mostly in `cbw/models.py`. Only `to_dict` and `from_dict` know the JSON layout in `data/editions/*.json`.
+Stages hand each other typed objects, defined mostly in `cbw/models.py`. Only `to_dict` and `from_dict` know the JSON layout in `data/reports/*.json`.
 
 ```mermaid
 classDiagram
     accTitle: Level 4, the main data types
-    accDescr: An Edition holds many Entries; each Entry holds many Facts and belongs to one Section. A Comparison relates two Editions. A Track follows one business through many Appearances, each pairing an Edition with an Entry. ChartContext builds ChartInfo objects. Settings holds Audiences and chart settings.
+    accDescr: A Report holds many Entries; each Entry holds many Facts and belongs to one Section. A Comparison relates two Reports. A Track follows one business through many Appearances, each pairing a Report with an Entry. ChartContext builds ChartInfo objects. Settings holds Audiences and chart settings.
 
-    class Edition {
-        edition_id: str
-        edition_date: str
-        edition_month: str
+    class Report {
+        report_id: str
+        report_date: str
+        report_month: str
         entries: list~Entry~
         warnings: list~str~
         in_section(section)
@@ -202,11 +202,11 @@ classDiagram
         first_seen, last_seen
     }
     class Appearance {
-        edition: Edition
+        report: Report
         entry: Entry
     }
     class ChartContext {
-        editions: list~Edition~
+        reports: list~Report~
         comparison: Comparison
         profiles: dict
         table_url()
@@ -225,12 +225,12 @@ classDiagram
         order: list~str~
     }
 
-    Edition "1" *-- "many" Entry
+    Report "1" *-- "many" Entry
     Entry "1" *-- "many" Fact
     Entry --> Section
-    Comparison ..> Edition : compares two
+    Comparison ..> Report : compares two
     Track "1" *-- "many" Appearance
-    Appearance --> Edition
+    Appearance --> Report
     Appearance --> Entry
     ChartContext ..> ChartInfo : builds
     Settings ..> ChartContext : chart filters
@@ -238,11 +238,11 @@ classDiagram
 
 In words:
 
-- An **Edition** is one parsed PDF. It holds **Entries**, one per business paragraph, each in a **Section** (expansions, layoffs, or labor disputes).
+- An **Report** is one parsed PDF. It holds **Entries**, one per business paragraph, each in a **Section** (expansions, layoffs, or labor disputes).
 - An **Entry** keeps its text and everything pulled from it. `business` is the name to show; `name_as_printed` is exactly what DOL printed, and the `key` comes from it, so name corrections never break matching or move a profile page.
 - A **Fact** is one number with what it counts: a kind (new jobs, jobs lost, money, pay, square feet, ...), its value or range, and the phrase and sentence it came from.
-- A **Comparison** says how an edition differs from the one before it. `updated` lists entries where a fact changed and `reworded` those where only the wording did; `updated` is the one source for every "updated" count. `matches` pairs current keys with previous ones, including renames.
-- A **Track** follows one business across editions; each **Appearance** pairs an edition with that business's entry. Tracks become profile pages and the graph.
+- A **Comparison** says how a report differs from the one before it. `updated` lists entries where a fact changed and `reworded` those where only the wording did; `updated` is the one source for every "updated" count. `matches` pairs current keys with previous ones, including renames.
+- A **Track** follows one business across reports; each **Appearance** pairs a report with that business's entry. Tracks become profile pages and the graph.
 - **ChartContext** holds what charts are built from, including the links for drill-down; each chart comes back as a **ChartInfo** with its words (title, alt text, numbers as sentences) and files.
 - **Settings** is `config/newsletter.toml`, read and checked: audiences, chart choices, AI model settings, and the order of the newsletter's parts.
 
@@ -250,12 +250,12 @@ Field definitions for the published JSON and CSV are in [site/DATA.md](site/DATA
 
 ## A run, step by step
 
-What happens when DOL posts a new edition:
+What happens when DOL posts a new report:
 
 ```mermaid
 sequenceDiagram
-    accTitle: A scheduled run that finds a new edition
-    accDescr: The Watch workflow downloads the PDF from DOL, archives it, runs the tests, rebuilds every edition, writes the newsletter draft (with paragraphs from OpenRouter only when AI paragraphs are on), commits everything, and opens an issue with the draft. The Publish site workflow then builds and deploys the site. The maintainer gets the issue by email, pastes the draft into Substack, and publishes it.
+    accTitle: A scheduled run that finds a new report
+    accDescr: The Watch workflow downloads the PDF from DOL, archives it, runs the tests, rebuilds every report, writes the newsletter draft (with paragraphs from OpenRouter only when AI paragraphs are on), commits everything, and opens an issue with the draft. The Publish site workflow then builds and deploys the site. The maintainer gets the issue by email, pastes the draft into Substack, and publishes it.
 
     autonumber
     participant Cron as GitHub schedule
@@ -273,7 +273,7 @@ sequenceDiagram
     DOL-->>Watch: current PDF
     Watch->>Watch: archive it if its file and text are new
     Watch->>Watch: pytest, all but tests/test_pipeline.py (stop if the parser is broken)
-    Watch->>Watch: pipeline.py build: parse every edition, check, compare, publish
+    Watch->>Watch: pipeline.py build: parse every report, check, compare, publish
     opt AI paragraphs on ([llm] enabled, off by default)
         Watch->>OR: pipeline.py newsletter: list free models, ask for paragraphs
         OR-->>Watch: paragraphs (any with unknown numbers or names are rejected)
@@ -293,10 +293,10 @@ In words:
 1. The **Watch DOL report** workflow runs twice each weekday afternoon. It first archives any PDF uploaded by hand to `inbox/`, then downloads the current PDF.
 2. If the PDF's file and text are both new, it is archived. Otherwise the run ends, quietly.
 3. The tests run. If they fail, the run stops before publishing anything, and GitHub marks it as failed (by default, GitHub emails you about failed scheduled runs).
-4. `pipeline.py build` re-parses every archived edition from scratch, holds back any that fail the checks, compares each with the one before, and rewrites `data/` and `site/`. A correction to a config file therefore reaches every past edition at once. Files are written only when they change.
+4. `pipeline.py build` re-parses every archived report from scratch, holds back any that fail the checks, compares each with the one before, and rewrites `data/` and `site/`. A correction to a config file therefore reaches every past report at once. Files are written only when they change.
 5. `pipeline.py newsletter` writes the draft. Lists and figures come straight from the data. Free models write the short paragraphs, and each paragraph is checked; without a working model the draft still goes out, without them.
 6. The workflow commits, then opens a **"Newsletter draft"** issue, which GitHub emails to you.
 7. The **Publish site** workflow starts when the watch run finishes. `pipeline.py images` draws each business's timeline image from the spec `build` saved beside its page (`site/charts/businesses/<slug>.image.json`); these images are never committed, since every report would add a new copy of all of them. Then it deploys `site/` to GitHub Pages.
 8. You paste the draft into Substack, review it, and publish.
 
-If anything needs a person (a failed download, a rejected upload, an edition that failed the checks, or no new edition for 45 days), the workflow opens an issue saying what and why. See [What needs you, and when](README.md#what-needs-you-and-when).
+If anything needs a person (a failed download, a rejected upload, a report that failed the checks, or no new report for 45 days), the workflow opens an issue saying what and why. See [What needs you, and when](README.md#what-needs-you-and-when).

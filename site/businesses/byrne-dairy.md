@@ -16,7 +16,7 @@ title: "Byrne Dairy"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-byrne-dairy), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-byrne-dairy), the latest.*
 
 > **Byrne Dairy** is planning a $120 million expansion at its plant in Cortlandville (Cortland County). The expansion would be done in phases over several months. The company wants to add more than 252,000 feet to its facility and the expansion could add 224 new jobs to the plant. The company's plans have been submitted to the Cortlandville Planning Board.
 
@@ -32,15 +32,15 @@ title: "Byrne Dairy"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-byrne-dairy)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-byrne-dairy)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-byrne-dairy)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-byrne-dairy)
 
 No change.
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-byrne-dairy)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-byrne-dairy)
 
 Listed under "Expansions, Openings, Recalls".
 

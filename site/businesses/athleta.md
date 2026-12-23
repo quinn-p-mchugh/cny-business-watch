@@ -15,7 +15,7 @@ title: "Athleta"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 19, 2024](../editions/2024-12-19.html#entry-athleta). Later reports no longer list it.*
+*From the state Department of Labor's [report of December 19, 2024](../reports/2024-12-19.html#entry-athleta). Later reports no longer list it.*
 
 > **Athleta**, a national fitness clothing chain, opened a new store in the Towne Center at Fayetteville (Onondaga County).
 
@@ -29,4 +29,4 @@ title: "Athleta"
 
 [Chart image](../charts/businesses/athleta.png)
 
-Listed only in [teport of December 19, 2024](../editions/2024-12-19.html#entry-athleta).
+Listed only in [teport of December 19, 2024](../reports/2024-12-19.html#entry-athleta).

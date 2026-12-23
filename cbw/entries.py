@@ -94,7 +94,7 @@ def continues_previous(previous: Entry | None, paragraph: str, section: Section)
 
 
 def unique_key(key: str, seen: dict[str, int]) -> str:
-    """Make a key unique within one edition by adding " #2", " #3", and so on.
+    """Make a key unique within one report by adding " #2", " #3", and so on.
 
     Args:
         key: The company key.
@@ -124,7 +124,7 @@ def new_entry(paragraph: str, section: Section, seen: dict[str, int]) -> Entry:
         printed = paragraph[:FALLBACK_NAME_LENGTH]
     # The key comes from the name as printed, so adding a correction to
     # config/names.toml later changes only how the name is shown: matching
-    # across editions and profile page addresses stay the same.
+    # across reports and profile page addresses stay the same.
     key = unique_key(extract.business_key(printed), seen)
     return Entry(
         key=key,
@@ -180,7 +180,7 @@ def enrich(entry: Entry, as_of: date) -> None:
 
     Args:
         entry: An entry with `text` set.
-        as_of: The edition's update date, for stale-date checks and the next promised date.
+        as_of: The report's update date, for stale-date checks and the next promised date.
     """
     entry.text = extract.normalize(entry.text)
     entry.county = extract.find_county(entry.text)

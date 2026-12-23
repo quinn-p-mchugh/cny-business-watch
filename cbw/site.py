@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from cbw.checks import MAX_LOW_CONFIDENCE_SHARE, MIN_ENTRIES
-from cbw.models import Edition
+from cbw.models import Report
 from cbw.prose import WARN_URL, long_date, report_name
 from cbw.templates import raw, render
 
@@ -52,16 +52,16 @@ class SiteInfo:
         """
         return f"https://raw.githubusercontent.com/{self.repo}/main/{path}"
 
-    def pdf_url(self, edition_id: str) -> str:
+    def pdf_url(self, report_id: str) -> str:
         """Raw download link for an archived PDF.
 
         Args:
-            edition_id: The edition id.
+            report_id: The report id.
 
         Returns:
             The URL.
         """
-        return f"https://github.com/{self.repo}/raw/main/archive/{edition_id}.pdf"
+        return f"https://github.com/{self.repo}/raw/main/archive/{report_id}.pdf"
 
 
 def write_config(site_dir: Path) -> None:
@@ -81,25 +81,23 @@ def write_config(site_dir: Path) -> None:
     )
 
 
-def write_edition_pages(
-    site_dir: Path, editions: list[Edition], reports: dict[str, str], extras: dict[str, str] | None = None
+def write_report_pages(
+    site_dir: Path, reports: list[Report], pages: dict[str, str], extras: dict[str, str] | None = None
 ) -> None:
-    """Write one page per edition from its report.
+    """Write one page per report from its full report Markdown.
 
     Args:
         site_dir: The `site/` folder.
-        editions: All editions.
-        reports: Report Markdown by edition id.
-        extras: Markdown to add after the report, by edition id (charts).
+        reports: All reports.
+        pages: The full report's Markdown by report id.
+        extras: Markdown to add after the report, by report id (charts).
     """
     extras = extras or {}
-    folder = site_dir / "editions"
+    folder = site_dir / "reports"
     folder.mkdir(parents=True, exist_ok=True)
-    for ed in editions:
-        page = render(
-            "edition.md", title=report_name(ed), report=reports[ed.edition_id], extras=extras.get(ed.edition_id, "")
-        )
-        (folder / f"{ed.edition_id}.md").write_text(page, encoding="utf-8")
+    for ed in reports:
+        page = render("report.md", title=report_name(ed), body=pages[ed.report_id], extras=extras.get(ed.report_id, ""))
+        (folder / f"{ed.report_id}.md").write_text(page, encoding="utf-8")
 
 
 @dataclass(frozen=True)
@@ -130,29 +128,29 @@ def _sections(home: Home, page: str) -> dict[str, str]:
     return {title: f"{page}#{anchor}" for title, anchor in home.anchors}
 
 
-def index_markdown(site: SiteInfo, editions: list[Edition], home: Home | None = None) -> str:
+def index_markdown(site: SiteInfo, reports: list[Report], home: Home | None = None) -> str:
     """Build the home page from `templates/home.md`.
 
     Args:
         site: Site locations.
-        editions: All editions, oldest first.
+        reports: All reports, oldest first.
         home: Counts and the report's section anchors; None leaves out the
             counts and the links to sections.
 
     Returns:
         Markdown for `index.md`.
     """
-    latest = editions[-1]
+    latest = reports[-1]
     home = home or Home()
-    page = f"editions/{latest.edition_id}.html"
-    reports = [
+    page = f"reports/{latest.report_id}.html"
+    listed = [
         {
             "name": report_name(ed),
-            "page": f"editions/{ed.edition_id}.html",
-            "date": long_date(ed.edition_date),
-            "pdf": site.pdf_url(ed.edition_id),
+            "page": f"reports/{ed.report_id}.html",
+            "date": long_date(ed.report_date),
+            "pdf": site.pdf_url(ed.report_id),
         }
-        for ed in reversed(editions)
+        for ed in reversed(reports)
     ]
     return render(
         "home.md",
@@ -160,11 +158,11 @@ def index_markdown(site: SiteInfo, editions: list[Edition], home: Home | None = 
         repo=site.repo,
         subscribe_url=site.subscribe_url,
         latest_page=page,
-        latest_date=long_date(latest.edition_date),
+        latest_date=long_date(latest.report_date),
         tracked=home.tracked,
         listed=home.listed,
         sections=_sections(home, page),
-        reports=reports,
+        reports=listed,
     )
 
 
@@ -187,15 +185,15 @@ def about_markdown(site: SiteInfo) -> str:
     )
 
 
-def feed_xml(site: SiteInfo, editions: list[Edition], summaries: dict[str, str], now: datetime) -> str:
-    """Build the RSS 2.0 feed, newest edition first.
+def feed_xml(site: SiteInfo, reports: list[Report], summaries: dict[str, str], now: datetime) -> str:
+    """Build the RSS 2.0 feed, newest report first.
 
     Args:
         site: Site locations.
-        editions: All editions, oldest first.
-        summaries: One-line summary by edition id.
+        reports: All reports, oldest first.
+        summaries: One-line summary by report id.
         now: Time for `lastBuildDate`. `write_site` passes the latest
-            edition's date, so rebuilding without a new edition changes nothing.
+            report's date, so rebuilding without a new report changes nothing.
 
     Returns:
         The feed XML.
@@ -203,10 +201,10 @@ def feed_xml(site: SiteInfo, editions: list[Edition], summaries: dict[str, str],
     items = [
         {
             "title": report_name(ed),
-            "link": f"{site.url}/editions/{ed.edition_id}.html",
-            "summary": summaries.get(ed.edition_id, ""),
+            "link": f"{site.url}/reports/{ed.report_id}.html",
+            "summary": summaries.get(ed.report_id, ""),
         }
-        for ed in reversed(editions[-FEED_ITEM_LIMIT:])
+        for ed in reversed(reports[-FEED_ITEM_LIMIT:])
     ]
     return render(
         "feed.xml",
@@ -272,23 +270,23 @@ def write_layout(site_dir: Path, pitch: str) -> None:
     (site_dir / "_includes" / "pitch.html").write_text(footer_html(pitch) + "\n", encoding="utf-8")
 
 
-def write_home(site_dir: Path, site: SiteInfo, editions: list[Edition], home: Home | None = None) -> None:
+def write_home(site_dir: Path, site: SiteInfo, reports: list[Report], home: Home | None = None) -> None:
     """Write the home page, `site/index.md`.
 
     Args:
         site_dir: The `site/` folder.
         site: Site locations.
-        editions: All editions, oldest first.
+        reports: All reports, oldest first.
         home: What to say about the latest report.
     """
-    (site_dir / "index.md").write_text(index_markdown(site, editions, home), encoding="utf-8")
+    (site_dir / "index.md").write_text(index_markdown(site, reports, home), encoding="utf-8")
 
 
 def write_site(
     root: Path,
     site: SiteInfo,
-    editions: list[Edition],
-    reports: dict[str, str],
+    reports: list[Report],
+    pages: dict[str, str],
     summaries: dict[str, str],
     extras: dict[str, str] | None = None,
 ) -> None:
@@ -297,15 +295,15 @@ def write_site(
     Args:
         root: Repository root.
         site: Site locations.
-        editions: All editions, oldest first.
-        reports: Report Markdown by edition id.
-        summaries: One-line summary by edition id.
-        extras: Markdown to add to each edition's page, by edition id.
+        reports: All reports, oldest first.
+        pages: The full report's Markdown by report id.
+        summaries: One-line summary by report id.
+        extras: Markdown to add to each report's page, by report id.
     """
     site_dir = root / "site"
     (site_dir / "data").mkdir(parents=True, exist_ok=True)
     write_config(site_dir)
-    write_edition_pages(site_dir, editions, reports, extras)
+    write_report_pages(site_dir, reports, pages, extras)
     (site_dir / "about.md").write_text(about_markdown(site), encoding="utf-8")
-    latest = datetime.fromisoformat(editions[-1].edition_date).replace(tzinfo=UTC)
-    (site_dir / "feed.xml").write_text(feed_xml(site, editions, summaries, latest), encoding="utf-8")
+    latest = datetime.fromisoformat(reports[-1].report_date).replace(tzinfo=UTC)
+    (site_dir / "feed.xml").write_text(feed_xml(site, reports, summaries, latest), encoding="utf-8")

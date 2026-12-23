@@ -25,7 +25,7 @@ from cbw.charts import is_recent
 from cbw.compare import same_text
 from cbw.dates import OVERDUE_GRACE_DAYS, is_overdue, split_sentences
 from cbw.events import stage_label
-from cbw.models import Edition, Entry
+from cbw.models import Entry, Report
 from cbw.newsletter.config import StatusMarks
 from cbw.newsletter.sections import find_events, more_line
 from cbw.newsletter.select import (
@@ -144,7 +144,7 @@ def find_updates(inp: NewsletterInput, redline: bool) -> Updates:
         return updates
     before = inp.previous.by_key()
     updated = set(inp.comparison.updated)
-    for entry in inp.edition.entries:
+    for entry in inp.report.entries:
         old = before.get(inp.comparison.matches.get(entry.key, ""))
         if old is None:
             continue
@@ -516,16 +516,16 @@ def candidates(inp: NewsletterInput, audience: Audience, settings: Settings, upd
     Returns:
         Items in report order.
     """
-    edition: Edition = inp.edition
-    year = int(edition.edition_date[:4])
+    report: Report = inp.report
+    year = int(report.report_date[:4])
     items = [
         Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key))
-        for e in edition.entries
+        for e in report.entries
         if matches(as_placed(e, updates), audience, settings)
     ]
     if audience.recent_only:
         items = [i for i in items if is_recent(i.entry, year, settings.charts.recent_years, i.since)]
-    return [i for i in items if in_window(i, audience, edition.edition_date)]
+    return [i for i in items if in_window(i, audience, report.report_date)]
 
 
 def as_placed(entry: Entry, updates: Updates) -> Entry:
@@ -693,7 +693,7 @@ def brief_bullet(
     return _with_quote(f"- **{label}:** {_head(item, marks, show_status)}", parts, sentence)
 
 
-def report_gap(previous: Edition | None, current: Edition, gap_days: int) -> int:
+def report_gap(previous: Report | None, current: Report, gap_days: int) -> int:
     """Days between the previous report in the archive and this one, when more than `gap_days`, else 0.
 
     Args:
@@ -706,7 +706,7 @@ def report_gap(previous: Edition | None, current: Edition, gap_days: int) -> int
     """
     if previous is None:
         return 0
-    days = (date.fromisoformat(current.edition_date) - date.fromisoformat(previous.edition_date)).days
+    days = (date.fromisoformat(current.report_date) - date.fromisoformat(previous.report_date)).days
     return days if days > gap_days else 0
 
 
@@ -735,11 +735,11 @@ def counts_sentence(inp: NewsletterInput, updates: Updates, settings: Settings) 
         The sentence.
     """
     c, m = inp.comparison, settings.marks
-    since = long_date(inp.previous.edition_date) if inp.previous else ""
+    since = long_date(inp.previous.report_date) if inp.previous else ""
     tags = {status: m.tag(status) for status in ("new", "updated", "dropped")}
     text = say("counts", since=since, new=len(c.added), updated=len(updates.text), dropped=len(c.removed), tags=tags)
-    if report_gap(inp.previous, inp.edition, settings.changes.gap_days):
-        text += " " + missing_reports_note(since, long_date(inp.edition.edition_date))
+    if report_gap(inp.previous, inp.report, settings.changes.gap_days):
+        text += " " + missing_reports_note(since, long_date(inp.report.report_date))
     return text
 
 
@@ -756,7 +756,7 @@ def table_views_line(views: tuple[TableView, ...], inp: NewsletterInput, setting
     """
     if not settings.full or not views:
         return []
-    table = f"../tables/{inp.edition.edition_id}.html"
+    table = f"../tables/{inp.report.report_id}.html"
     links = [f"[{v.label}]({table}?{urlencode(v.query)})" for v in views]
     return [f"**{settings.table_views_label}** " + " | ".join(links), ""]
 
@@ -816,7 +816,7 @@ def _section_picks(
     compare = not inp.comparison.baseline
     for audience in settings.audiences:
         found = blocks(
-            candidates(inp, audience, settings, updates), audience, settings, inp.edition.edition_date, updates
+            candidates(inp, audience, settings, updates), audience, settings, inp.report.report_date, updates
         )
         choices = [i for i in found[0].items if i.entry.key not in used] if found else []
         if choices:
@@ -863,7 +863,7 @@ def _biggest_update(inp: NewsletterInput, updates: Updates, used: set[str], rank
     Returns:
         The item, or None when nothing else was updated.
     """
-    by_key = inp.edition.by_key()
+    by_key = inp.report.by_key()
     items = [Item(by_key[k], "updated", url=inp.profile_url(k)) for k in updates.text if k not in used]
     return min(items, key=lambda i: ranker.key(i, "jobs"), default=None)
 
@@ -880,7 +880,7 @@ def _successor(inp: NewsletterInput, gone: Entry) -> str:
     """
     names = {gone.business, display_name(gone.business), gone.name_as_printed or ""} - {""}
     patterns = [re.compile(rf"\b{re.escape(n)}\b", re.IGNORECASE) for n in names]
-    for e in inp.edition.entries:
+    for e in inp.report.entries:
         if e.key != gone.key and any(p.search(e.text) for p in patterns):
             return display_name(e.business)
     return ""
@@ -924,7 +924,7 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
     if not cfg.enabled or inp.previous is None or inp.comparison.baseline:
         return []
     style = line_style(inp, settings, updates)
-    by_key, before = inp.edition.by_key(), inp.previous.by_key()
+    by_key, before = inp.report.by_key(), inp.previous.by_key()
     ranker = Ranker(settings.ranking, updates.previous)
     rest = sorted(
         (k for k in updates.text if k not in listed), key=lambda k: ranker.key(Item(by_key[k], "updated"), "jobs")
@@ -932,7 +932,7 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
     gone = [before[k] for k in inp.comparison.removed if k in before]
     if not rest and not gone and not updates.wording_only:
         return []
-    lines = [f"## {fill(cfg.title, since=long_date(inp.previous.edition_date))}", ""]
+    lines = [f"## {fill(cfg.title, since=long_date(inp.previous.report_date))}", ""]
     if rest:
         lines += [f"### {settings.marks.tag('updated')}", ""]
         fields = ("jobs_new", "wage", "jobs_lost", "money", "expected")
@@ -957,7 +957,7 @@ def line_style(inp: NewsletterInput, settings: Settings, updates: Updates) -> Li
     Returns:
         The line style.
     """
-    return LineStyle(inp.edition.edition_date, settings.marks, updates, settings.full, settings.promises.grace_days)
+    return LineStyle(inp.report.report_date, settings.marks, updates, settings.full, settings.promises.grace_days)
 
 
 def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
@@ -974,7 +974,7 @@ def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, lis
     """
     if not settings.full:
         return []
-    rest = [e for e in inp.edition.entries if e.key not in listed]
+    rest = [e for e in inp.report.entries if e.key not in listed]
     if not rest:
         return []
     items = [Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key)) for e in rest]

@@ -3,12 +3,12 @@
 import urllib.error
 
 import pytest
-from conftest import ROOT, make_edition, make_entry
+from conftest import ROOT, make_entry, make_report
 
 import pipeline
 from cbw import fetch
-from cbw.checks import MIN_ENTRIES, edition_problems
-from cbw.compare import compare_editions
+from cbw.checks import MIN_ENTRIES, report_problems
+from cbw.compare import compare_reports
 from cbw.extract import find_business
 from cbw.models import Section
 
@@ -55,17 +55,17 @@ def test_inbox_archives_the_report(tmp_path):
 
 
 def test_sanity_checks(nov2026):
-    assert edition_problems(nov2026) == []
-    tiny = make_edition("2026-12-01", [make_entry("A", "a")])
-    problems = edition_problems(tiny)
+    assert report_problems(nov2026) == []
+    tiny = make_report("2026-12-01", [make_entry("A", "a")])
+    problems = report_problems(tiny)
     assert any(f"at least {MIN_ENTRIES}" in p for p in problems)
     assert any("Layoffs" in p for p in problems)
 
 
-def test_a_figure_not_in_the_reports_words_holds_the_edition_back(nov2026):
-    """A garbled date must keep the whole edition off the site, not just get a review note."""
+def test_a_figure_not_in_the_reports_words_holds_the_report_back(nov2026):
+    """A garbled date must keep the whole report off the site, not just get a review note."""
     garbled = make_entry("ACME", "ACME will open in June 2027.", expected_when="June 5, 2027")
-    problems = edition_problems(make_edition("2026-12-01", [*nov2026.entries, garbled]))
+    problems = report_problems(make_report("2026-12-01", [*nov2026.entries, garbled]))
     assert problems == ["Acme: 'June 5, 2027' is not in the report's words."]
 
 
@@ -85,9 +85,9 @@ def test_sentence_initial_article_is_dropped_only_there(text, name):
 
 def test_renamed_entry_counts_as_changed():
     text = "The store at 12 Main Street in Cicero (Onondaga County) will open in March 2027 with 40 workers."
-    old = make_edition("1", [make_entry("ACME STORES", text)])
-    new = make_edition("2", [make_entry("ACME STORES INC", text.replace("March", "April"))])
-    cmp = compare_editions(old, new)
+    old = make_report("1", [make_entry("ACME STORES", text)])
+    new = make_report("2", [make_entry("ACME STORES INC", text.replace("March", "April"))])
+    cmp = compare_reports(old, new)
     assert (cmp.added, cmp.removed, cmp.changed, cmp.renamed) == ([], [], ["ACME STORES INC"], ["ACME STORES INC"])
     assert cmp.matches == {"ACME STORES INC": "ACME STORES"}
 
@@ -95,26 +95,26 @@ def test_renamed_entry_counts_as_changed():
 def test_reordered_duplicates_match_by_text():
     a = "DUNKIN opened at 1 Elm Street in Clay."
     b = "DUNKIN will open at 9 Oak Road in Salina next spring."
-    old = make_edition("1", [make_entry("DUNKIN", a), make_entry("DUNKIN #2", b)])
-    new = make_edition("2", [make_entry("DUNKIN", b), make_entry("DUNKIN #2", a)])
-    cmp = compare_editions(old, new)
+    old = make_report("1", [make_entry("DUNKIN", a), make_entry("DUNKIN #2", b)])
+    new = make_report("2", [make_entry("DUNKIN", b), make_entry("DUNKIN #2", a)])
+    cmp = compare_reports(old, new)
     assert cmp.changed == [] and cmp.matches == {"DUNKIN": "DUNKIN #2", "DUNKIN #2": "DUNKIN"}
 
 
 def test_unrelated_entries_are_not_matched():
-    old = make_edition("1", [make_entry("A", "A closed its bakery.", Section.LAYOFFS)])
-    new = make_edition("2", [make_entry("B", "B will build a 200-unit apartment complex.")])
-    cmp = compare_editions(old, new)
+    old = make_report("1", [make_entry("A", "A closed its bakery.", Section.LAYOFFS)])
+    new = make_report("2", [make_entry("B", "B will build a 200-unit apartment complex.")])
+    cmp = compare_reports(old, new)
     assert (cmp.added, cmp.removed) == (["B"], ["A"])
 
 
-def test_build_removes_files_of_editions_no_longer_archived(tmp_path):
+def test_build_removes_files_of_reports_no_longer_archived(tmp_path):
     paths = pipeline.Paths(tmp_path)
     tables = paths.root / "site" / "tables"
-    for folder, name in ((paths.data / "editions", "gone.json"), (tables, "gone.html")):
+    for folder, name in ((paths.data / "reports", "gone.json"), (tables, "gone.html")):
         folder.mkdir(parents=True)
         (folder / name).write_text("x")
     paths.archive.mkdir()
     pipeline.remove_orphans(paths)
-    assert not (paths.data / "editions" / "gone.json").exists()
+    assert not (paths.data / "reports" / "gone.json").exists()
     assert not (tables / "gone.html").exists()

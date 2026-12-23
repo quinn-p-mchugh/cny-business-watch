@@ -17,7 +17,7 @@ title: "Rescue Mission"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-rescue-mission), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-rescue-mission), the latest.*
 
 > The **Rescue Mission** will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County). It will contain retail shops, storage space and offices. The project will create 10 to 14 new jobs. The new building should be completed by December 2026. The Rescue Mission provides emergency shelter, meals, housing, job training and mental health services. It also runs thrift shops across the Central New York region.
 
@@ -33,11 +33,11 @@ title: "Rescue Mission"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-rescue-mission)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-rescue-mission)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-rescue-mission)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-rescue-mission)
 
 Listed under "Expansions, Openings, Recalls".
 

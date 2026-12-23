@@ -35,9 +35,9 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 - `cbw/`: the pipeline, one module per job. [ARCHITECTURE.md](ARCHITECTURE.md) lists every module and the data passed between them.
 - `cbw/newsletter/`: the newsletter and the full report, drawn by the same code.
 - `templates/`: the wording and layout of the website and the newsletter, as Jinja templates that `cbw/templates.py` fills in. Edit a page's words there, not in Python. [templates/README.md](templates/README.md) says which file is which page.
-- `config/*.toml`: words and places the parser uses. `config/newsletter.toml`: limits, labels, section order, and windows. [CONTRIBUTING.md](CONTRIBUTING.md) says which file fixes which symptom.
-- `archive/`: DOL's PDFs, one per edition. `inbox/`: new PDFs waiting to be processed.
-- `site/` and `newsletter/`: written by the pipeline. Do not edit them by hand; change the code or config and rebuild.
+- `config/*.toml`: words and places the parser uses. `config/newsletter.toml`: limits, labels, section order, and windows. `config/prompts/`: what the AI is asked to write. [CONTRIBUTING.md](CONTRIBUTING.md) says which file fixes which symptom.
+- `archive/`: DOL's PDFs, one per report. `inbox/`: new PDFs waiting to be processed.
+- `site/` (the website) and `newsletter/`: written by the pipeline. Do not edit them by hand; change the code or config and rebuild. The one exception is `site/DATA.md`, which is written by hand.
 - `tests/golden/`: the expected full report. `tests/test_docstrings.py`: fails on a function or class without a docstring.
 
 ## Boundaries
@@ -101,7 +101,7 @@ This covers the newsletter, the report, business pages, and chart text.
 
 - **Start from what the reader needs. House rule.** Treat the maintainer's notes as background, not as copy to repeat. This is a free public service, so do not write like a business selling software.
 - **Use plain words. House rule.** No jargon or idioms, such as "bet on businesses" or "sizing up a business".
-- **Keep the words already agreed. House rule.** Write "business", not "company" or "employer", everywhere: text readers see, names in code, data fields, and file and web addresses, such as `site/businesses/`. The only exceptions are DOL's quotes and proper names, such as "Oswego Beverage Company".
+- **Keep the words already agreed. House rule.** Write "business", not "company" or "employer", and "report", not "edition", everywhere: text readers see, names in code, data fields, and file and web addresses, such as `site/businesses/`. The only exceptions are DOL's quotes and proper names, such as "Oswego Beverage Company".
 - **Publish only claims you have checked. House rule.** This matters most for claims about accuracy, coverage, and how AI is used.
 - **Labels say exactly what they mean.** Headings and labels describe their topic or purpose ([WCAG 2.4.6](https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html)).
   - Name the report by its date: "compared with the report of January 22, 2025", not "the report" or "last time".
@@ -138,7 +138,7 @@ This covers the newsletter, the report, business pages, and chart text.
 - **Fix the cause, then apply the fix everywhere it belongs. House rule.** Change the shared function or style, not one copy of it.
 - **Match the method to the number of cases. House rule.** A few exceptions go in a short list, as business names do in `config/names.toml`. A general method is for cases that keep growing. A fix must not change past reports by accident, so rebuild and read what moved.
 - **No duplicated logic** ([Beck's design rules](https://martinfowler.com/bliki/BeckDesignRules.html)). Before writing a helper, search `cbw/` for one that already does the job.
-- **Grounded or flagged. House rule.** Each extracted figure and date must appear in its paragraph (`ungrounded`, `cbw/checks.py`, tested on every edition). Our labels around them aren't checked. `review_notes` flags a date or dollar figure picked from several. Fix wrong figures in the parsing code; use `config/*.toml` only for what parsing can't infer, like capitalization.
+- **Grounded or flagged. House rule.** Each extracted figure and date must appear in its paragraph (`ungrounded`, `cbw/checks.py`, tested on every report). Our labels around them aren't checked. `review_notes` flags a date or dollar figure picked from several. Fix wrong figures in the parsing code; use `config/*.toml` only for what parsing can't infer, like capitalization.
 - **Pin a fix with a test** that fails before the fix and passes after it. For a parser or data fix, add a regression test with counts checked by hand against the PDF (CONTRIBUTING.md, "When the parser breaks").
 
 ## More sources

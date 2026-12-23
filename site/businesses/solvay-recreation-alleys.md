@@ -17,7 +17,7 @@ title: "Solvay Recreation Alleys"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-solvay-recreation-alleys), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-solvay-recreation-alleys), the latest.*
 
 > **Solvay Recreation Alleys** bowling alley has closed indefinitely. It is located at 1737 Milton Avenue in Solvay (Onondaga County).
 
@@ -33,11 +33,11 @@ title: "Solvay Recreation Alleys"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-solvay-recreation-alleys)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-solvay-recreation-alleys)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-solvay-recreation-alleys)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-solvay-recreation-alleys)
 
 Listed under "Layoffs, Closings".
 

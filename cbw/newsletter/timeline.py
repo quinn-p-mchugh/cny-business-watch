@@ -119,7 +119,7 @@ def window(inp: NewsletterInput, settings: Settings) -> tuple[str, str]:
     Returns:
         (first, last), ISO dates.
     """
-    as_of = date.fromisoformat(inp.edition.edition_date)
+    as_of = date.fromisoformat(inp.report.report_date)
     back = timedelta(days=settings.charts.calendar_days_back)
     ahead = timedelta(days=settings.charts.calendar_days_ahead)
     return (as_of - back).isoformat(), (as_of + ahead).isoformat()
@@ -138,7 +138,7 @@ def event_items(inp: NewsletterInput, settings: Settings) -> list[tuple[Item, tu
     if not settings.events.enabled:
         return []
     found = []
-    for event in find_events(inp.edition.entries):
+    for event in find_events(inp.report.entries):
         if event.iso:
             item = Item(event.entry, entry_status(event.entry, inp.comparison), url=inp.profile_url(event.entry.key))
             found.append((item, (event.iso, event.iso, event.when[:1].upper() + event.when[1:])))
@@ -159,7 +159,7 @@ def section_items(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     pairs = []
     for audience in settings.audiences:
         items = candidates(inp, audience, settings, updates)
-        found = blocks(items, audience, settings, inp.edition.edition_date, updates)
+        found = blocks(items, audience, settings, inp.report.report_date, updates)
         pairs += [(audience.calendar_label or audience.title, i) for b in found for i in b.items]
     return pairs
 
@@ -207,7 +207,7 @@ def other_items(inp: NewsletterInput, shown: set[str], groups: dict[str, tuple[s
     order = [*groups, OTHER_LANE]
     pairs = [
         (other_lane(e.stage, groups), Item(e, entry_status(e, inp.comparison), url=inp.profile_url(e.key)))
-        for e in inp.edition.entries
+        for e in inp.report.entries
         if e.key not in shown
     ]
     return sorted(pairs, key=lambda pair: order.index(pair[0]))
@@ -337,7 +337,7 @@ def all_pairs(inp: NewsletterInput, settings: Settings, updates: Updates, comple
         (lane, item, span, what) tuples; "what" is the item's stage in
         words, or "" for events.
     """
-    as_of = inp.edition.edition_date
+    as_of = inp.report.report_date
     pairs = [(settings.events.title, item, span, "") for item, span in event_items(inp, settings)]
     sections = section_items(inp, settings, updates)
     if complete:
@@ -438,7 +438,7 @@ def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> lis
     first, _ = window(inp, settings)
     rows = dated_rows(all_pairs(inp, full_report_settings(settings), updates, True))
     if inp.previous is not None:
-        current, before = inp.edition.by_key(), inp.previous.edition_date
+        current, before = inp.report.by_key(), inp.previous.report_date
         rows = [with_move(r, current[r["key"]], updates.previous.get(r["key"]), before) for r in rows]
     return label_rows([r for r in rows if r["end"] >= first])
 
@@ -478,7 +478,7 @@ def later_notes(rows: list[dict], last: str) -> list[str]:
 def calendar(
     inp: NewsletterInput, settings: Settings, updates: Updates
 ) -> tuple[alt.TopLevelMixin, ChartInfo, alt.TopLevelMixin | None] | None:
-    """The calendar for an edition: the website's interactive chart, its words, and the newsletter's image.
+    """The calendar for a report: the website's interactive chart, its words, and the newsletter's image.
 
     Args:
         inp: Newsletter input.
@@ -519,11 +519,11 @@ def business_row(appearance: Appearance) -> dict:
         appearance: The report entry where the change shows.
 
     Returns:
-        A row from `make_row`, with "report" (the edition id). A row with
+        A row from `make_row`, with "report" (the report id). A row with
         no date of its own gets "reported", and its date reads "Reported
         December 19, 2024".
     """
-    e, as_of = appearance.entry, appearance.edition.edition_date
+    e, as_of = appearance.entry, appearance.report.report_date
     item = Item(e, "")
     span = item_span(item, as_of)
     if span[1]:
@@ -532,7 +532,7 @@ def business_row(appearance: Appearance) -> dict:
         row = make_row("", item, (as_of, as_of, f"Reported {long_date(as_of)}"), stage_label(e.stage) or "Listed")
         row["reported"] = True
     # The row's label already says what the date marks, so the label beside the mark gives only the date.
-    return {**row, "when": row["date"], "report": appearance.edition.edition_id}
+    return {**row, "when": row["date"], "report": appearance.report.report_id}
 
 
 def business_rows(track: Track) -> list[dict]:
@@ -560,7 +560,7 @@ def business_rows(track: Track) -> list[dict]:
         row = business_row(appearance)
         if before is not None:
             # The label beside the mark keeps to the date, so it fits; the outline, key, and list say it moved.
-            row = {**with_move(row, appearance.entry, before.entry, before.edition.edition_date), "status": ""}
+            row = {**with_move(row, appearance.entry, before.entry, before.report.report_date), "status": ""}
         if row.get("ghost"):
             _join_move(stories, row)
         elif not any(s[0]["what"] == row["what"] and s[0]["end"] == row["end"] for s in stories):

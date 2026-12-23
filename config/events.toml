@@ -3,7 +3,7 @@
 # Stages are checked in the order listed. The first stage with a phrase in
 # the entry's first sentence wins; if none matches there, the whole entry is
 # checked the same way. Phrases match whole words, any case. Edit freely;
-# the next build re-reads every edition.
+# the next build re-reads every report.
 #
 # `pipeline` stages form the development pipeline shown to real estate and
 # construction readers, in this order: proposed, planned, approved,

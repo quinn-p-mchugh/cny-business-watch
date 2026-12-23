@@ -6,15 +6,15 @@ title: Data fields
 
 Every value is pulled from the wording of NYS DOL's *Central New York Expansions, Contractions and Labor Disputes* report. None are official statistics. Check the original PDF before relying on one.
 
-## `data/editions/<edition>.json`
+## `data/reports/<report>.json`
 
-One file per edition. The edition id is the "Latest update on" date, with `-2`, `-3`, and so on for same-day reissues.
+One file per report. The report id is the "Latest update on" date, with `-2`, `-3`, and so on for same-day reissues.
 
 | Field | Meaning |
 |---|---|
-| `edition_id` | File name, usually the update date, such as `2026-11-23` |
-| `edition_date` | The "Latest update on" date (ISO) |
-| `edition_month` | Edition label, such as `November 2026` |
+| `report_id` | File name, usually the update date, such as `2026-11-23` |
+| `report_date` | The "Latest update on" date (ISO) |
+| `report_month` | Report label, such as `November 2026` |
 | `pages` | Pages in the PDF |
 | `labor_disputes_note` | Text under Labor Disputes that names no business, such as `None to report.` |
 | `warnings` | Parser warnings |
@@ -45,7 +45,7 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 | `job_mentions`, `money_mentions`, `wage_mentions` | Phrases of the jobs, money, and pay facts |
 | `warn_notice` | `true` if the entry mentions a WARN notice (New York's advance notice of large layoffs and closings) |
 | `union` | Union named, such as `Teamsters Local 1149` |
-| `stale_flags` | Sentences that promise something by a date before the edition's date |
+| `stale_flags` | Sentences that promise something by a date before the report's date |
 | `low_confidence` | `true` when no business name was found |
 
 ### Fact fields
@@ -84,15 +84,15 @@ Street numbers, years, days of the month, times, route and union-local numbers, 
 
 ## `site/data/entries.csv`
 
-One row per business ever listed, built from every edition. Values come from the latest edition the business appears in.
+One row per business ever listed, built from every report. Values come from the latest report the business appears in.
 
 | Column | Meaning |
 |---|---|
 | `key`, `business`, `section`, `stage`, `category`, `town`, `county` | As above |
 | `addresses` | Addresses separated by `; ` |
-| `first_seen`, `last_seen` | First and last edition ids with the entry |
-| `in_latest` | Whether the newest edition lists it |
-| `editions` | How many editions list it |
+| `first_seen`, `last_seen` | First and last report ids with the entry |
+| `in_latest` | Whether the newest report lists it |
+| `reports` | How many reports list it |
 | `workers_affected` | As above |
 | `jobs_new` | Largest new-jobs figure stated (largest, not total, since entries often restate totals) |
 | `expected_date`, `reason` | As above |
@@ -100,7 +100,7 @@ One row per business ever listed, built from every edition. Values come from the
 
 ## `site/businesses/<slug>.md`
 
-One profile per business: its latest details and figures, then a timeline of every edition it appeared in, with word-level changes. Entries whose business name changed between editions keep one profile. `index.md` in that folder lists them all.
+One profile per business: its latest details and figures, then a timeline of every report it appeared in, with word-level changes. Entries whose business name changed between reports keep one profile. `index.md` in that folder lists them all.
 
 ## `data/graph.json`
 
@@ -115,7 +115,7 @@ One profile per business: its latest details and figures, then a timeline of eve
 | `county` | `county:onondaga` | `label` |
 | `category` | `category:manufacturing` | `label` |
 | `union` | `union:teamsters-local-1149` | `label` |
-| `edition` | `edition:2026-11-23` | `label`, `month` |
+| `report` | `report:2026-11-23` | `label`, `month` |
 
 | Edge `type` | From, to | Extra fields |
 |---|---|---|
@@ -123,4 +123,4 @@ One profile per business: its latest details and figures, then a timeline of eve
 | `in_county` | town to county | |
 | `in_category` | business to category | |
 | `represented_by` | business to union | |
-| `listed_in` | business to edition | `section`, `workers_affected`, `jobs_new_max` |
+| `listed_in` | business to report | `section`, `workers_affected`, `jobs_new_max` |

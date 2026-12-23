@@ -15,7 +15,7 @@ title: "Barnes & Noble"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-barnes-noble). Later reports no longer list it.*
+*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-barnes-noble). Later reports no longer list it.*
 
 > A **Barnes & Noble** bookstore opened on August 28, 2024, at Destiny USA mall in Syracuse (Onondaga County).
 
@@ -31,11 +31,11 @@ title: "Barnes & Noble"
 
 ## History
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-barnes-noble)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-barnes-noble)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-barnes-noble)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-barnes-noble)
 
 Listed under "Expansions, Openings, Recalls".
 

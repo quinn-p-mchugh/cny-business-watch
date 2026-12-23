@@ -17,7 +17,7 @@ title: "Delta Sonic"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-delta-sonic), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-delta-sonic), the latest.*
 
 > **Delta Sonic** has proposed building a large car wash, gas station and convenience store at 3809 Route 31 in Clay (Onondaga County).
 
@@ -33,19 +33,19 @@ title: "Delta Sonic"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-delta-sonic)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-delta-sonic)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-delta-sonic)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-delta-sonic)
 
 No change.
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-delta-sonic)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-delta-sonic)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-delta-sonic)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-delta-sonic)
 
 Listed under "Expansions, Openings, Recalls".
 

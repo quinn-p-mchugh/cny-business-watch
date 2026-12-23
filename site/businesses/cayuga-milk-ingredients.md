@@ -16,7 +16,7 @@ title: "Cayuga Milk Ingredients"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-cayuga-milk-ingredients), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-cayuga-milk-ingredients), the latest.*
 
 > **Cayuga Milk Ingredients** milk plant in Aurelius (Cayuga County) completed a $150 million expansion project that will create 74 new jobs paying an average of $70,000 a year. CMI is a farmer-owned dairy processing company currently employing 91 people. The company added aseptic beverages to its product line that use sterilization equipment to provide increased shelf life.
 
@@ -32,21 +32,21 @@ title: "Cayuga Milk Ingredients"
 
 ## History
 
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-cayuga-milk-ingredients)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-cayuga-milk-ingredients)
 
 No change.
 
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-cayuga-milk-ingredients)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-cayuga-milk-ingredients)
 
 Went from planned (expected spring 2023) to complete; jobs changed from ~~more than 400 construction jobs~~ to **74 new jobs**.
 
 > Cayuga Milk Ingredients milk plant in Aurelius (Cayuga County) ~~is planning~~ **completed** a $150 million expansion project that ... currently employing 91 people. The company ~~plans to add~~ **added** aseptic beverages to its product line that use sterilization equipment to provide increased shelf life. ~~It plans to break ground on the project in spring 2023. The project would also support more than 400 construction jobs.~~
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-cayuga-milk-ingredients)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-cayuga-milk-ingredients)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-cayuga-milk-ingredients)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-cayuga-milk-ingredients)
 
 Listed under "Expansions, Openings, Recalls".
 

@@ -1,7 +1,7 @@
 {
- "edition_id": "2026-11-23",
- "edition_date": "2026-11-23",
- "edition_month": "November 2026",
+ "report_id": "2026-12-14",
+ "report_date": "2026-12-14",
+ "report_month": "December 2026",
  "pages": 12,
  "entries": [
   {
@@ -193,13 +193,13 @@
    "key": "AQUARIUM",
    "business": "AQUARIUM",
    "section": "expansions",
-   "text": "Onondaga County Executive Ryan McMahon proposed building an $85 million AQUARIUM at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Work on the foundation began in May 2024 and the aquarium is slated to open in fall 2026. The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs. ZoOceanarium is the company that will run the aquarium for the county.",
+   "text": "Onondaga County Executive Ryan McMahon proposed building an $85 million AQUARIUM at Syracuse's Inner Harbor. On August 2, 2022, the proposal was approved by the county legislature. Work on the foundation began in May 2024 and the aquarium is slated to open on December 18, 2026. The 80,000-square-foot aquarium will create hundreds of construction jobs and permanent jobs. ZoOceanarium is the company that will run the aquarium for the county.",
    "county": "Onondaga",
    "town": "Syracuse",
    "addresses": [],
    "category": "Hotels and tourism",
-   "expected_date": "2026-12-20",
-   "expected_when": "fall 2026",
+   "expected_date": "2026-12-18",
+   "expected_when": "December 18, 2026",
    "event_date": "2022-08-02",
    "event_when": "August 2, 2022",
    "facts": [
@@ -1265,6 +1265,44 @@
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "HART-LYMAN COS."
+  },
+  {
+   "key": "HEIDELBERG MATERIAL JAMESVILLE QUARRY",
+   "business": "HEIDELBERG MATERIAL’S JAMESVILLE QUARRY",
+   "section": "expansions",
+   "text": "HEIDELBERG MATERIAL'S JAMESVILLE QUARRY (Onondaga County) has doubled employment to 80 this year as it supplies crushed limestone to Micron Technology's semiconductor fabrication site and to other local Syracuse area projects like the I-81 road construction project and the aquarium.",
+   "county": "Onondaga",
+   "town": "",
+   "addresses": [],
+   "category": "Semiconductors and technology",
+   "expected_date": "",
+   "expected_when": "",
+   "event_date": "",
+   "event_when": "",
+   "facts": [
+    {
+     "kind": "other",
+     "value": 80.0,
+     "value_max": null,
+     "qualifier": "",
+     "unit": "",
+     "verb": "double",
+     "phrase": "80",
+     "sentence": "HEIDELBERG MATERIAL'S JAMESVILLE QUARRY (Onondaga County) has doubled employment to 80 this year as it supplies crushed limestone to Micron Technology's semiconductor fabrication site and to other local Syracuse area projects like the I-81 road construction project and the aquarium."
+    }
+   ],
+   "stage": "",
+   "reason": "",
+   "reason_theme": "",
+   "workers_affected": null,
+   "job_mentions": [],
+   "money_mentions": [],
+   "wage_mentions": [],
+   "warn_notice": false,
+   "union": "",
+   "stale_flags": [],
+   "low_confidence": false,
+   "name_as_printed": "HEIDELBERG MATERIAL’S JAMESVILLE QUARRY"
   },
   {
    "key": "HIDDEN LEVEL INC",
@@ -2517,19 +2555,19 @@
    "key": "PLANET FITNESS",
    "business": "PLANET FITNESS",
    "section": "expansions",
-   "text": "PLANET FITNESS plans to open a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) at the end of October 2026.",
+   "text": "PLANET FITNESS opened a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) on November 23, 2026.",
    "county": "Onondaga",
    "town": "Camillus",
    "addresses": [
     "5301 W. Genesee Street"
    ],
    "category": "Fitness and recreation",
-   "expected_date": "2026-10-31",
-   "expected_when": "October 2026",
-   "event_date": "2026-10-31",
-   "event_when": "October 2026",
+   "expected_date": "",
+   "expected_when": "",
+   "event_date": "2026-11-23",
+   "event_when": "November 23, 2026",
    "facts": [],
-   "stage": "opening_soon",
+   "stage": "opened",
    "reason": "",
    "reason_theme": "",
    "workers_affected": null,
@@ -2538,9 +2576,7 @@
    "wage_mentions": [],
    "warn_notice": false,
    "union": "",
-   "stale_flags": [
-    "PLANET FITNESS plans to open a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) at the end of October 2026."
-   ],
+   "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "PLANET FITNESS"
   },
@@ -3256,37 +3292,6 @@
    "name_as_printed": "STEWART’S SHOPS"
   },
   {
-   "key": "ST JOSEPH HEALTH ORTHOPEDIC AND SPINE CARE",
-   "business": "ST. JOSEPH’S HEALTH ORTHOPEDIC AND SPINE CARE",
-   "section": "expansions",
-   "text": "ST. JOSEPH'S HEALTH ORTHOPEDIC AND SPINE CARE practice will open on December 1, 2025, at the Northeast Medical Center, suite 115, 4000 Medical Center Drive in Fayetteville (Onondaga County).",
-   "county": "Onondaga",
-   "town": "Fayetteville",
-   "addresses": [
-    "4000 Medical Center Drive"
-   ],
-   "category": "Health care",
-   "expected_date": "2025-12-01",
-   "expected_when": "December 1, 2025",
-   "event_date": "2025-12-01",
-   "event_when": "December 1, 2025",
-   "facts": [],
-   "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
-   "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
-   "warn_notice": false,
-   "union": "",
-   "stale_flags": [
-    "ST. JOSEPH'S HEALTH ORTHOPEDIC AND SPINE CARE practice will open on December 1, 2025, at the Northeast Medical Center, suite 115, 4000 Medical Center Drive in Fayetteville (Onondaga County)."
-   ],
-   "low_confidence": false,
-   "name_as_printed": "ST. JOSEPH’S HEALTH ORTHOPEDIC AND SPINE CARE"
-  },
-  {
    "key": "SUPER IMPERIAL MARKET",
    "business": "SUPER IMPERIAL MARKET",
    "section": "expansions",
@@ -3407,93 +3412,6 @@
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "TESLA ELECTRIC CAR SERVICE CENTER"
-  },
-  {
-   "key": "THE CASTLE",
-   "business": "THE CASTLE",
-   "section": "expansions",
-   "text": "Developers Chino and Evelyn Ingram of Simply Ingram LLC plan to turn a vacant church on the corner of South Salina and West Colvin streets in Syracuse (Onondaga County) into an $8 million event venue called THE CASTLE featuring elegant event space, an upscale lounge, and a training center. The facility will employ 13 full-time and 29 part-time workers. The project is receiving a $1.2 million state grant from Empire State Development. The state has also awarded the developer a $1 million grant from its Restore New York Communities Initiative. The developer hopes to begin renovations in 2024.",
-   "county": "Onondaga",
-   "town": "Syracuse",
-   "addresses": [],
-   "category": "Construction and development",
-   "expected_date": "2024-12-31",
-   "expected_when": "in 2024",
-   "event_date": "",
-   "event_when": "",
-   "facts": [
-    {
-     "kind": "money",
-     "value": 8000000.0,
-     "value_max": null,
-     "qualifier": "",
-     "unit": "USD",
-     "verb": "",
-     "phrase": "$8 million event venue",
-     "sentence": "Developers Chino and Evelyn Ingram of Simply Ingram LLC plan to turn a vacant church on the corner of South Salina and West Colvin streets in Syracuse (Onondaga County) into an $8 million event venue called THE CASTLE featuring elegant event space, an upscale lounge, and a training center."
-    },
-    {
-     "kind": "jobs_new",
-     "value": 13.0,
-     "value_max": null,
-     "qualifier": "",
-     "unit": "worker",
-     "verb": "employ",
-     "phrase": "13 full-time and 29 part-time workers",
-     "sentence": "The facility will employ 13 full-time and 29 part-time workers."
-    },
-    {
-     "kind": "jobs_new",
-     "value": 29.0,
-     "value_max": null,
-     "qualifier": "",
-     "unit": "worker",
-     "verb": "employ",
-     "phrase": "29 part-time workers",
-     "sentence": "The facility will employ 13 full-time and 29 part-time workers."
-    },
-    {
-     "kind": "money",
-     "value": 1200000.0,
-     "value_max": null,
-     "qualifier": "",
-     "unit": "USD",
-     "verb": "",
-     "phrase": "$1.2 million state grant",
-     "sentence": "The project is receiving a $1.2 million state grant from Empire State Development."
-    },
-    {
-     "kind": "money",
-     "value": 1000000.0,
-     "value_max": null,
-     "qualifier": "",
-     "unit": "USD",
-     "verb": "",
-     "phrase": "$1 million grant",
-     "sentence": "The state has also awarded the developer a $1 million grant from its Restore New York Communities Initiative."
-    }
-   ],
-   "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
-   "workers_affected": null,
-   "job_mentions": [
-    "13 full-time and 29 part-time workers",
-    "29 part-time workers"
-   ],
-   "money_mentions": [
-    "$8 million event venue",
-    "$1.2 million state grant",
-    "$1 million grant"
-   ],
-   "wage_mentions": [],
-   "warn_notice": false,
-   "union": "",
-   "stale_flags": [
-    "The developer hopes to begin renovations in 2024."
-   ],
-   "low_confidence": false,
-   "name_as_printed": "THE CASTLE"
   },
   {
    "key": "THE MIZPAH",
@@ -3712,17 +3630,17 @@
    "key": "TRADER JOE",
    "business": "TRADER JOE’S",
    "section": "expansions",
-   "text": "A new TRADER JOE'S grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) by the end of 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays.",
+   "text": "A new TRADER JOE'S grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) on December 8, 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays.",
    "county": "Onondaga",
    "town": "Camillus",
    "addresses": [
     "3515 W. Genesee Street"
    ],
    "category": "Retail",
-   "expected_date": "2026-12-31",
-   "expected_when": "by the end of 2026",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": "2026-12-08",
+   "expected_when": "December 8, 2026",
+   "event_date": "2026-12-08",
+   "event_when": "December 8, 2026",
    "facts": [
     {
      "kind": "wage",
@@ -3757,7 +3675,9 @@
    ],
    "warn_notice": false,
    "union": "",
-   "stale_flags": [],
+   "stale_flags": [
+    "A new TRADER JOE'S grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) on December 8, 2026."
+   ],
    "low_confidence": false,
    "name_as_printed": "TRADER JOE’S"
   },
@@ -4893,35 +4813,6 @@
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "SOLVAY RECREATION ALLEYS"
-  },
-  {
-   "key": "SPAGHETTI WAREHOUSE",
-   "business": "SPAGHETTI WAREHOUSE",
-   "section": "layoffs",
-   "text": "SPAGHETTI WAREHOUSE restaurant at 689 N. Clinton Street in Syracuse (Onondaga County) closed on December 31, 2025, due to rising costs and economic challenges.",
-   "county": "Onondaga",
-   "town": "Syracuse",
-   "addresses": [
-    "689 N. Clinton Street"
-   ],
-   "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "2025-12-31",
-   "event_when": "December 31, 2025",
-   "facts": [],
-   "stage": "closed",
-   "reason": "due to rising costs and economic challenges",
-   "reason_theme": "Costs and the economy",
-   "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
-   "warn_notice": false,
-   "union": "",
-   "stale_flags": [],
-   "low_confidence": false,
-   "name_as_printed": "SPAGHETTI WAREHOUSE"
   },
   {
    "key": "STYLUXE",

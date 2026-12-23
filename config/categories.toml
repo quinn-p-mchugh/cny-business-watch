@@ -3,7 +3,7 @@
 # An entry gets the category whose keywords appear most often in its text
 # (whole words or phrases, any case). Ties go to the category listed first.
 # Entries that match nothing get "Other". Edit freely; the next build
-# re-categorizes every edition.
+# re-categorizes every report.
 
 [categories]
 "Food and drink" = [

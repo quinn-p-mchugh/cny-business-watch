@@ -15,7 +15,7 @@ title: "Freihofer's Bakery"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-freihofer-bakery). Later reports no longer list it.*
+*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-freihofer-bakery). Later reports no longer list it.*
 
 > A **Freihofer's Bakery** outlet store in the Lyncourt Plaza at Teall and Court streets just outside of Syracuse (Onondaga County) closed in March 2024.
 
@@ -31,11 +31,11 @@ title: "Freihofer's Bakery"
 
 ## History
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-freihofer-bakery)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-freihofer-bakery)
 
 No change.
 
-### [Report of December 19, 2024](../editions/2024-12-19.html#entry-freihofer-bakery)
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-freihofer-bakery)
 
 Listed under "Layoffs, Closings".
 

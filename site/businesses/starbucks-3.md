@@ -16,7 +16,7 @@ title: "Starbucks, Manlius"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-starbucks). Later reports no longer list it.*
+*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-starbucks). Later reports no longer list it.*
 
 > A **Starbucks** coffee shop opened on December 27, 2024, at 406 Fayette Street in the village of Manlius (Onondaga County).
 
@@ -30,4 +30,4 @@ title: "Starbucks, Manlius"
 
 [Chart image](../charts/businesses/starbucks-3.png)
 
-Listed only in [teport of January 22, 2025](../editions/2025-01-22.html#entry-starbucks).
+Listed only in [teport of January 22, 2025](../reports/2025-01-22.html#entry-starbucks).

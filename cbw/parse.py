@@ -1,4 +1,4 @@
-"""Parse one edition PDF into an `Edition`."""
+"""Parse one report PDF into a `Report`."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import pdfplumber
 
 from cbw.entries import enrich, split_entries
 from cbw.layout import Word, read_paragraphs
-from cbw.models import Edition
+from cbw.models import Report
 
 UPDATE_DATE_RE = re.compile(r"Latest update on:\s*(\d{1,2})/(\d{1,2})/(\d{4})")
 """The "Latest update on: MM/DD/YYYY" line on page 1."""
@@ -73,8 +73,8 @@ def parse_update_date(page_text: str) -> date:
     return date(year, month, day)
 
 
-def find_edition_month(header_words: list[Word], update: date) -> tuple[str, bool]:
-    """Find the edition label, such as "November 2026", in the title block.
+def find_report_month(header_words: list[Word], update: date) -> tuple[str, bool]:
+    """Find the report label, such as "November 2026", in the title block.
 
     The title block often has stray text boxes printed over the month
     ("NovemberMcMahon"), so this takes the first word that starts with a
@@ -82,7 +82,7 @@ def find_edition_month(header_words: list[Word], update: date) -> tuple[str, boo
 
     Args:
         header_words: Page-1 words in the title block.
-        update: The edition's update date.
+        update: The report's update date.
 
     Returns:
         The label, and False if no month was found and the update month
@@ -116,14 +116,14 @@ def read_update_date(path: Path) -> date:
     return parse_update_date(text)
 
 
-def parse_pdf(path: Path) -> Edition:
-    """Parse one edition PDF.
+def parse_pdf(path: Path) -> Report:
+    """Parse one report PDF.
 
     Args:
-        path: Path to the PDF. Its file stem becomes the edition id.
+        path: Path to the PDF. Its file stem becomes the report id.
 
     Returns:
-        The parsed edition, with every entry's facts filled in.
+        The parsed report, with every entry's facts filled in.
 
     Raises:
         ScannedPdfError: If page 1 has no text.
@@ -134,7 +134,7 @@ def parse_pdf(path: Path) -> Edition:
         first = pdf.pages[0]
         update = parse_update_date(page_one_text(pdf))
         header_words = [w for w in first.extract_words() if w["top"] < HEADER_MAX_TOP]
-        month_label, month_found = find_edition_month(header_words, update)
+        month_label, month_found = find_report_month(header_words, update)
         paragraphs = read_paragraphs(pdf)
         pages = len(pdf.pages)
 
@@ -143,11 +143,11 @@ def parse_pdf(path: Path) -> Edition:
         enrich(entry, update)
     warnings = list(split.warnings)
     if not month_found:
-        warnings.insert(0, "Edition month not found in header; using the update month.")
-    return Edition(
-        edition_id=path.stem,
-        edition_date=update.isoformat(),
-        edition_month=month_label,
+        warnings.insert(0, "Report month not found in header; using the update month.")
+    return Report(
+        report_id=path.stem,
+        report_date=update.isoformat(),
+        report_month=month_label,
         pages=pages,
         entries=split.entries,
         labor_disputes_note=split.labor_disputes_note,
