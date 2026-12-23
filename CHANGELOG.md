@@ -99,6 +99,7 @@
 
 ### Fixed
 
+- The labor disputes section's title is now "Labor Disputes/Union Activity", as DOL prints it, without spaces around the slash. A test checks that every section title matches DOL's heading.
 - A change line for a business that moved between sections read "Moved in the report moved from ...". It now reads "Moved in the report from ...".
 - A chart frame's title on a business page or report page now escapes `&` ("Barnes &amp; Noble" in the HTML), as HTML requires. It was written as it was.
 - CI no longer fails on CVE-2026-137940. It is in Pillow's `ImageMath`, which nothing here uses, and has no fixed release yet. The ignore and when to remove it are in CONTRIBUTING.md, "Known vulnerabilities".

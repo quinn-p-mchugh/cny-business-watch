@@ -39,7 +39,7 @@ class Section(str, Enum):
 SECTION_TITLES: dict[Section, str] = {
     Section.EXPANSIONS: "Expansions, Openings, Recalls",
     Section.LAYOFFS: "Layoffs, Closings",
-    Section.LABOR_DISPUTES: "Labor Disputes / Union Activity",
+    Section.LABOR_DISPUTES: "Labor Disputes/Union Activity",
 }
 
 

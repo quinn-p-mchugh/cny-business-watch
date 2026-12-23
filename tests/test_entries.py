@@ -2,7 +2,7 @@ from datetime import date
 
 from conftest import make_entry
 
-from cbw.entries import continues_previous, enrich, section_heading, split_entries, unique_key
+from cbw.entries import SECTION_HEADINGS, continues_previous, enrich, section_heading, split_entries, unique_key
 from cbw.models import Section
 
 
@@ -72,3 +72,9 @@ def test_adding_a_correction_later_keeps_keys_and_profile_addresses(monkeypatch)
     assert (before.company, after.company) == ("ACME CO", "ACME CORPORATION")
     assert before.key == after.key == "ACME CO"
     assert slugify(before.key) == slugify(after.key)
+
+
+def test_section_titles_match_dol_headings_word_for_word():
+    """Pages quote a section's title, so it must be DOL's heading with only its capitals changed."""
+    for heading, section in SECTION_HEADINGS.items():
+        assert section.title.upper() == heading
