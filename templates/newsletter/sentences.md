@@ -19,8 +19,11 @@
 {% macro missing_reports(since, until) %}We're missing the reports between {{ since }} and {{ until }}, so these changes may have built up over several reports.{% endmacro %}
 
 {# ---- A business's line (cbw/newsletter/digest.py) ---- #}
-{# For a business with no change: the report where a fact last changed, or that first listed it. #}
-{% macro unchanged_since(date) %}Unchanged since the report of {{ date }}.{% endmacro %}
+{#
+  For a business with no change: the report where a fact last changed, or that first listed it.
+  Shown on its own line right under the business's line.
+#}
+{% macro unchanged_since(date) %}*(Unchanged since the report of {{ date }})*{% endmacro %}
 {#
   After a name in a line of names: its town, and for a business with no change the date it has been
   unchanged since, as " (Clay, since December 19, 2024)". Either may be "". Starts with a space.
