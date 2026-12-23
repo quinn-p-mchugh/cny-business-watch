@@ -49,8 +49,8 @@ def _when(entry: Entry) -> tuple[str, str]:
         (ISO date, date as printed); ("", "") when it gives none.
     """
     if entry.expected_date:
-        return entry.expected_date, entry.expected_when
-    return entry.event_date, entry.event_when
+        return entry.expected_date, entry.expected_when or ""
+    return entry.event_date or "", entry.event_when or ""
 
 
 def _jobs(entry: Entry) -> tuple[int, str]:
@@ -122,7 +122,7 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
         "kind": kind,
         "what": readable_text(context_sentence(entry), entry),
         "roles": "; ".join(named_roles(entry)),
-        "reason": entry.reason[:1].upper() + entry.reason[1:],
+        "reason": (entry.reason or "")[:1].upper() + (entry.reason or "")[1:],
         "stage": stage_label(entry.stage),
         "category": entry.category,
         "place": where(entry),

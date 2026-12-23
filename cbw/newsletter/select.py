@@ -102,7 +102,7 @@ def _months_moved(old: Entry, new: Entry) -> float | None:
         The months, or None when either date can't be read.
     """
     try:
-        was, now = date.fromisoformat(previous_promise(old, new)[0]), date.fromisoformat(new.expected_date)
+        was, now = date.fromisoformat(previous_promise(old, new)[0]), date.fromisoformat(new.expected_date or "")
     except ValueError:
         return None
     return abs((now - was).days) / (365.25 / 12)
@@ -332,7 +332,7 @@ def model_data(item: Item) -> dict:
         A JSON-ready dict.
     """
     e = item.entry
-    data = {
+    data: dict[str, object] = {
         "business": e.business,
         "status": item.status,
         "section": e.section.title,

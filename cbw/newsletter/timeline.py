@@ -180,11 +180,11 @@ def lane_order(settings: Settings) -> list[str]:
     return list(dict.fromkeys([settings.events.title, *sections, *settings.charts.calendar_groups, OTHER_LANE]))
 
 
-def other_lane(stage: str, groups: dict[str, tuple[str, ...]]) -> str:
+def other_lane(stage: str | None, groups: dict[str, tuple[str, ...]]) -> str:
     """The row group for an entry no section shows, by its stage.
 
     Args:
-        stage: The entry's stage id, or "".
+        stage: The entry's stage id, or None.
         groups: `[charts] calendar_groups`: group title to stage ids.
 
     Returns:

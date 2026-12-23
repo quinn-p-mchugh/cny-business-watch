@@ -320,7 +320,7 @@ def _status(track: Track, latest_report: str) -> dict:
     """
     last = track.appearances[-1]
     e = last.entry
-    ahead = e.expected_when and e.stage not in DONE_STAGES and e.expected_date >= last.report.report_date
+    ahead = e.expected_when and e.stage not in DONE_STAGES and (e.expected_date or "") >= last.report.report_date
     return {
         "listed": track.last_seen == latest_report,
         "last_report": report_name(last.report),
