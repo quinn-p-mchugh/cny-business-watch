@@ -13,6 +13,7 @@ title: "United Auto Supply"
 - **Where:** Geddes, Onondaga County
 - **Address:** 1200 State Fair Blvd.
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

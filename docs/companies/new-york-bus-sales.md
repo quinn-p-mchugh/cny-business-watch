@@ -13,6 +13,7 @@ title: "New York Bus Sales"
 - **Where:** Chittenango, Madison County
 - **Address:** 801 Hiawatha Boulevard East
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of December 19, 2024
 
 ## Latest entry
 

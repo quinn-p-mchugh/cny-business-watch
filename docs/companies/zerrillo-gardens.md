@@ -13,6 +13,7 @@ title: "Zerrillo Gardens"
 - **Where:** East Syracuse, Onondaga County
 - **Address:** 7581 East Taft Road
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

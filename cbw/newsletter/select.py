@@ -36,6 +36,19 @@ class Item:
     track: Track | None = None
     url: str = ""
 
+    @property
+    def since(self) -> str:
+        """For an unchanged business, the date (ISO) of the report it has been unchanged since; else "".
+
+        See `Track.unchanged_since`.
+        """
+        return self.track.unchanged_since if self.status == "listed" and self.track else ""
+
+    @property
+    def since_order(self) -> int:
+        """A sort key that puts the most recently changed of the unchanged businesses first; 0 for others."""
+        return -int(self.since.replace("-", "")) if self.since else 0
+
 
 def entry_status(entry: Entry, comparison: Comparison) -> str:
     """Say whether an entry is new, changed, or unchanged since the last edition.

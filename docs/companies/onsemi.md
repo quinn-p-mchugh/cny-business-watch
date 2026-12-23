@@ -12,6 +12,7 @@ title: "onsemi"
 - **Industry:** Manufacturing
 - **Where:** DeWitt, Onondaga County
 - **Listed in:** 3 reports, January 22, 2025 to December 14, 2026
+- **Unchanged since:** the report of January 22, 2025
 
 ## Latest entry
 

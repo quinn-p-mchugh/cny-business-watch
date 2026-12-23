@@ -13,6 +13,7 @@ title: "Stewart's Shops"
 - **Where:** Clay, Onondaga County
 - **Address:** 3566 Route 31
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

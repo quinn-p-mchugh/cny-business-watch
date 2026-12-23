@@ -13,6 +13,7 @@ title: "Community Bank, N.A."
 - **Where:** Syracuse, Onondaga County
 - **Address:** 109 South Warren Street; 7379 Oswego Road
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of December 19, 2024
 
 ## Latest entry
 

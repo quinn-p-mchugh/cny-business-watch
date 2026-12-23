@@ -13,6 +13,7 @@ title: "Canandaigua National Bank & Trust"
 - **Where:** DeWitt, Onondaga County
 - **Address:** 6805 E. Genesee Street; 7507 Oswego Road; 333 W. Washington St.; 8065 Brewerton Road
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

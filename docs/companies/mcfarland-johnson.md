@@ -12,6 +12,7 @@ title: "McFarland Johnson"
 - **Industry:** Construction and development
 - **Where:** Salina, Onondaga County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

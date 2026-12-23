@@ -363,6 +363,7 @@ class LineStyle:
             quote += full_entry_link(item, quote)
         update = self.updates.text.get(e.key, "") if item.status == "updated" else ""
         parts = [update] if update else []
+        parts += _since_sentence(item)
         figs = figures(e, fields)
         if figs:
             text = "; ".join(figs)
@@ -384,6 +385,19 @@ def line(item: Item, fields: tuple[str, ...], as_of: str) -> str:
         The Markdown list item.
     """
     return LineStyle(as_of).line(item, fields)
+
+
+def _since_sentence(item: Item) -> list[str]:
+    """For an unchanged business, the sentence naming the report it has been unchanged since.
+
+    Args:
+        item: The item.
+
+    Returns:
+        ["Unchanged since the report of December 19, 2024."], or [] when the
+        business is not unchanged or its history is not known.
+    """
+    return [say("unchanged_since", date=long_date(item.since))] if item.since else []
 
 
 def _with_quote(head: str, parts: list[str], sentence: str) -> str:
@@ -445,7 +459,7 @@ def status_lines(items: list[Item], fields: tuple[str, ...], style: LineStyle, c
         if not group:
             continue
         if status == "listed" and not style.full:
-            text = f"**{marks.tag('listed')}:** {_names(group)}."
+            text = f"**{marks.tag('listed')}:** {_names(group, since=True)}."
             lines += [f"- {text}"] if marks.style == "bullets" else ([""] if lines else []) + [text]
             continue
         body = [style.line(i, fields, show_status=False) for i in group]
@@ -457,17 +471,21 @@ def status_lines(items: list[Item], fields: tuple[str, ...], style: LineStyle, c
     return lines
 
 
-def _names(items: list[Item]) -> str:
+def _names(items: list[Item], since: bool = False) -> str:
     """Names (linked to their pages) and towns, joined: "Micron Technology Inc. (Clay), Rite Aid (Liverpool)".
 
     Args:
         items: Items to name.
+        since: Add the date each unchanged business has been unchanged
+            since: "Micron Technology Inc. (Clay, since November 23, 2026)".
 
     Returns:
         The names, comma-separated.
     """
     return ", ".join(
-        linked(display_name(i.entry.company), i.url) + (f" ({where(i.entry)})" if where(i.entry) else "") for i in items
+        linked(display_name(i.entry.company), i.url)
+        + say("place_and_since", place=where(i.entry), since=long_date(i.since) if since and i.since else "")
+        for i in items
     )
 
 
@@ -547,7 +565,7 @@ def _ordered(items: list[Item], group: Group | None, audience: Audience, as_of: 
     if group and group.when == "past":
         dated = sorted((i for i in items if item_date(i.entry)), key=lambda i: item_date(i.entry), reverse=True)
         return dated + [i for i in items if not item_date(i.entry)]
-    return sorted(items, key=lambda i: (STATUS_ORDER[i.status], -rank_value(i.entry, audience.rank_by)))
+    return sorted(items, key=lambda i: (STATUS_ORDER[i.status], i.since_order, -rank_value(i.entry, audience.rank_by)))
 
 
 def _caps(group: Group | None, audience: Audience, settings: Settings) -> dict[str, int]:
@@ -664,6 +682,7 @@ def brief_bullet(
     """
     figs = figures(item.entry, fields, 1)[:2]
     parts = [update] if update else []
+    parts += _since_sentence(item)
     if figs:
         text = "; ".join(figs)
         parts.append(text[:1].upper() + text[1:] + ".")
@@ -936,6 +955,7 @@ def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, lis
     if not rest:
         return []
     items = [Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key)) for e in rest]
+    items.sort(key=lambda i: i.since_order)
     fields = ("wage", "jobs_new", "jobs_existing", "jobs_lost", "warn", "money", "reason", "expected")
     lines = [
         say("rest_heading"),

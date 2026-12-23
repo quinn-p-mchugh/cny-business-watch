@@ -8,7 +8,9 @@
     top           a line of links under the heading, or ""
     description   what the maintainer wrote about the business (config/business_metadata.toml): .text, .source; or none
     facts         .status (see "status" below), .industry, .where, .address, .reports (.count, .first, .last),
-                  .warn (true when a WARN notice was filed), .warn_note
+                  .warn (true when a WARN notice was filed), .warn_note,
+                  .unchanged_since (the date of the report where a fact last changed, while the latest
+                  report lists it unchanged; otherwise "")
     latest        .report, .url, .still_listed, .quote
     timeline      the chart, as HTML ("" when there is none), and .groups: year -> sentences, newest first
     history       each report that lists it, newest first: .heading, .url, .first (its first report),
@@ -56,6 +58,9 @@ title: "{{ page_title }}"
 - **Address:** {{ facts.address }}
 {% endif %}
 - **Listed in:** {% if facts.reports.count > 1 %}{{ facts.reports.count }} reports, {{ facts.reports.first }} to {{ facts.reports.last }}{% else %}1 report, {{ facts.reports.first }}{% endif +%}
+{% if facts.unchanged_since %}
+- **Unchanged since:** the report of {{ facts.unchanged_since }}
+{% endif %}
 {% if facts.warn %}
 - **WARN notice filed:** yes ({{ facts.warn_note }})
 {% endif %}

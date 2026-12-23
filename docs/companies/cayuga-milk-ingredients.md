@@ -12,6 +12,7 @@ title: "Cayuga Milk Ingredients"
 - **Industry:** Agriculture
 - **Where:** Aurelius, Cayuga County
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

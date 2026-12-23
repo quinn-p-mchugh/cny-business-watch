@@ -13,6 +13,7 @@ title: "CarMax Auto Superstores Inc."
 - **Where:** Cicero, Onondaga County
 - **Address:** 7687-7785 Frontage Road
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of December 19, 2024
 
 ## Latest entry
 

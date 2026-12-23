@@ -12,6 +12,7 @@ title: "Port of Oswego"
 - **Industry:** Construction and development
 - **Where:** Oswego County
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of December 19, 2024
 
 ## Latest entry
 
