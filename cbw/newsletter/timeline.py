@@ -138,7 +138,7 @@ def event_items(inp: NewsletterInput, settings: Settings) -> list[tuple[Item, tu
     if not settings.events.enabled:
         return []
     found = []
-    for event in find_events(inp.edition.entries, settings.events.keywords):
+    for event in find_events(inp.edition.entries):
         if event.iso:
             item = Item(event.entry, entry_status(event.entry, inp.comparison), url=inp.profile_url(event.entry.key))
             found.append((item, (event.iso, event.iso, event.when[:1].upper() + event.when[1:])))

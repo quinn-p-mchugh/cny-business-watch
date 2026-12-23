@@ -11,7 +11,7 @@ title: "Interstate 81"
 - **Status:** Funding or contract
 - **Industry:** Construction and development
 - **Where:** Syracuse, Onondaga County
-- **Address:** 515 Oakwood Avenue; 217 Montgomery Street; 960 James Street
+- **Address:** 515 Oakwood Avenue; 217 Montgomery Street
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
 - **Unchanged since:** the report of December 19, 2024
 

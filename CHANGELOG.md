@@ -39,6 +39,7 @@
 
 ### Changed
 
+- Lists put the biggest changes first. An updated business is ranked by its size times how much of it the change touches: opening, closing, finishing, a WARN notice, or a date pushed back a year or more counts fully; a shorter date move counts in proportion, and a jobs change by its percentage. Size counts on a tenfold scale, so a giant business can't top the list with a small edit. One rule (`Ranker` in `cbw/newsletter/select.py`) now orders each section, the "In 60 seconds" bullets, "Biggest change", and "Also changed"; before, sections ranked updates by business size and "Biggest change" had its own rule. The weights are in `[ranking]` in `newsletter.toml`. Ties go to the larger jobs figure, then dollars, instead of the report's order. On December 14, 2026, Planet Fitness opening now leads "In 60 seconds" ahead of Trader Joe's date firming up; on November 23, 2026, "Biggest change" is Micron's production start moving from 2027 to 2030.
 - Businesses with no change are now called "Unchanged" everywhere: "🟰 Unchanged" in the newsletter and on report pages, where the label was "Still listed, no change" with no emoji, and "Unchanged" in the report tables' "Since the report of" filter, where it was "Listed". New and updated businesses are listed too, so "Listed" did not say what set the group apart. The emoji goes only on the newsletter and report labels, next to 🆕 New, 🔄 Updated, and ➖ Off the list. The all-businesses table keeps "Still listed", since there it means a business is in the latest report, changed or not.
 - Business pages no longer end with a "Source:" line naming the Department of Labor's report. The line has been there since the first profiles. Since then, the latest entry has come to say which report it is from, with a link, and each report in the history links to its report, so the line repeated them.
 - Business pages name the report's section in quotes, in DOL's own heading words: 'Listed under "Layoffs, Closings".' instead of "Listed under layoffs and closings." A business that moves between sections reads 'Moved to "Layoffs, Closings".', and the newsletter's change line quotes both headings.
@@ -102,6 +103,8 @@
 
 ### Fixed
 
+- Business pages no longer give an event's place as the business's address. Micron's page showed Embassy Suites, where Bechtel held a job fair, and I-81's showed the CNY Works Career Center, where its job fair was held. An address in a sentence about a job fair or other event is now left out of the business's addresses. The words that mark an event (`[events] keywords`) moved from `newsletter.toml` to `config/events.toml`, so the parser and the newsletter's "Job fairs and other events" share one list.
+- A street name no longer stops at its first street word: Burlington's address was "5671 Circle" and is now "5671 Circle Drive East".
 - The labor disputes section's title is now "Labor Disputes/Union Activity", as DOL prints it, without spaces around the slash. A test checks that every section title matches DOL's heading.
 - A change line for a business that moved between sections read "Moved in the report moved from ...". It now reads "Moved in the report from ...".
 - A chart frame's title on a business page or report page now escapes `&` ("Barnes &amp; Noble" in the HTML), as HTML requires. It was written as it was.

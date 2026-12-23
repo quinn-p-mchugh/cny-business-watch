@@ -103,7 +103,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
 | `cbw/knowledge.py` | Company histories, profile pages (description, key facts, latest entry, timeline, history), graph, and `llms.txt` |
 | `cbw/newsletter/config.py` | Reads and checks `newsletter.toml` |
-| `cbw/newsletter/select.py` | Picks and formats each audience's entries |
+| `cbw/newsletter/select.py` | Picks, ranks (`Ranker`), and formats each audience's entries |
 | `cbw/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "What changed", and the full report's links to the filtered table |
 | `cbw/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items, with each moved date's old span (`with_move`, using `cbw.changes.date_moved`); also each business page's timeline rows and chart (`business_rows`, `business_chart`), from the same functions |
 | `cbw/newsletter/sections.py` | Events and coming up, and what a future date marks (`future_mark`, shared with the calendar) |

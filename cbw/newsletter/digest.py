@@ -20,7 +20,7 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING
 from urllib.parse import urlencode
 
-from cbw.changes import DONE_STAGES, change_text, deltas, is_pending, largest_phrase, word_diff
+from cbw.changes import DONE_STAGES, change_text, is_pending, largest_phrase, word_diff
 from cbw.charts import is_recent
 from cbw.compare import same_text
 from cbw.dates import OVERDUE_GRACE_DAYS, is_overdue, split_sentences
@@ -31,12 +31,12 @@ from cbw.newsletter.sections import find_events, more_line
 from cbw.newsletter.select import (
     STATUS_ORDER,
     Item,
+    Ranker,
     entry_status,
     in_window,
     item_date,
     matches,
     named_roles,
-    rank_value,
 )
 from cbw.newsletter.writer import fill
 from cbw.prose import (
@@ -548,14 +548,14 @@ def as_placed(entry: Entry, updates: Updates) -> Entry:
     return entry
 
 
-def _ordered(items: list[Item], group: Group | None, audience: Audience, as_of: str) -> list[Item]:
-    """Dated groups soonest (or latest) first; others new, updated, then the rest, largest first.
+def _ordered(items: list[Item], group: Group | None, audience: Audience, ranker: Ranker) -> list[Item]:
+    """Dated groups soonest (or latest) first; others new, updated, then the rest, most important first.
 
     Args:
         items: A group's items.
         group: The group, or None for an audience without groups.
-        audience: The audience, for its ranking.
-        as_of: The report's date, ISO.
+        audience: The audience, for the figure that sizes its items.
+        ranker: Orders items by importance.
 
     Returns:
         The items in display order.
@@ -565,7 +565,7 @@ def _ordered(items: list[Item], group: Group | None, audience: Audience, as_of: 
     if group and group.when == "past":
         dated = sorted((i for i in items if item_date(i.entry)), key=lambda i: item_date(i.entry), reverse=True)
         return dated + [i for i in items if not item_date(i.entry)]
-    return sorted(items, key=lambda i: (STATUS_ORDER[i.status], i.since_order, -rank_value(i.entry, audience.rank_by)))
+    return sorted(items, key=lambda i: ranker.key(i, audience.rank_by))
 
 
 def _caps(group: Group | None, audience: Audience, settings: Settings) -> dict[str, int]:
@@ -636,8 +636,9 @@ def blocks(
         One block per group with items (one untitled block when the audience has no groups).
     """
     updates = updates or Updates()
+    ranker = Ranker(settings.ranking, updates.previous)
     if not audience.groups:
-        kept, hidden = _limited(_ordered(items, None, audience, as_of), _caps(None, audience, settings), settings)
+        kept, hidden = _limited(_ordered(items, None, audience, ranker), _caps(None, audience, settings), settings)
         return [Block("", kept, hidden)] if kept else []
     placed: dict[int, list[Item]] = {}
     for item in items:
@@ -653,7 +654,7 @@ def blocks(
     for n, group in enumerate(audience.groups):
         if n in placed:
             caps = _caps(group, audience, settings)
-            kept, hidden = _limited(_ordered(placed[n], group, audience, as_of), caps, settings)
+            kept, hidden = _limited(_ordered(placed[n], group, audience, ranker), caps, settings)
             out.append(Block(fill(group.title, days=audience.past_days), kept, hidden))
     return out
 
@@ -775,25 +776,16 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     Returns:
         Markdown lines.
     """
-    picks: list[tuple[str, str]] = []  # (status, bullet)
-    as_of = inp.edition.edition_date
-    used: set[str] = set()
     compare = not inp.comparison.baseline
-    for audience in settings.audiences:
-        found = blocks(candidates(inp, audience, settings, updates), audience, settings, as_of, updates)
-        choices = [i for i in found[0].items if i.entry.key not in used] if found else []
-        if choices:
-            label = audience.brief_label or audience.title
-            top = min(choices, key=lambda i: (STATUS_ORDER[i.status], -rank_value(i.entry, audience.rank_by)))
-            used.add(top.entry.key)
-            update = updates.text.get(top.entry.key, "")
-            picks.append((top.status, brief_bullet(label, top, audience.fields, settings.marks, update, not compare)))
-    best = _biggest_update(inp, updates, used)
+    ranker = Ranker(settings.ranking, updates.previous)
+    picks = _section_picks(inp, settings, updates, ranker)
+    best = _biggest_update(inp, updates, {item.entry.key for item, _ in picks}, ranker)
     if best:
-        item = Item(best, "updated", url=inp.profile_url(best.key))
         fields = ("jobs_new", "wage", "jobs_lost", "money")
-        label = say("biggest_change")
-        picks.append(("updated", brief_bullet(label, item, fields, settings.marks, updates.text[best.key])))
+        bullet = brief_bullet(say("biggest_change"), best, fields, settings.marks, updates.text[best.entry.key])
+        picks.append((best, bullet))
+    # Updates go biggest change first, measured in jobs so sections compare; the rest keep section order.
+    picks.sort(key=lambda p: (STATUS_ORDER[p[0].status], -ranker.importance(p[0], "jobs") * (p[0].status == "updated")))
     counts = [say("what_changed", counts=counts_sentence(inp, updates, settings))] if compare else []
     picks = picks[: max(0, settings.brief_items - len(counts))]
     if not picks and not counts:
@@ -801,7 +793,38 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     lines = [say("brief_heading"), "", *counts]
     if not compare:
         return [*lines, *[b for _, b in picks], ""]
-    return [*lines, *_by_status(picks, settings.marks), ""]
+    return [*lines, *_by_status([(item.status, b) for item, b in picks], settings.marks), ""]
+
+
+def _section_picks(
+    inp: NewsletterInput, settings: Settings, updates: Updates, ranker: Ranker
+) -> list[tuple[Item, str]]:
+    """The top item of each section for "In 60 seconds", each business once, with its bullet.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+        updates: Field-level changes.
+        ranker: Orders items by importance.
+
+    Returns:
+        (item, bullet) pairs, in section order.
+    """
+    picks: list[tuple[Item, str]] = []
+    used: set[str] = set()
+    compare = not inp.comparison.baseline
+    for audience in settings.audiences:
+        found = blocks(
+            candidates(inp, audience, settings, updates), audience, settings, inp.edition.edition_date, updates
+        )
+        choices = [i for i in found[0].items if i.entry.key not in used] if found else []
+        if choices:
+            top = min(choices, key=lambda i: ranker.key(i, audience.rank_by))
+            used.add(top.entry.key)
+            update = updates.text.get(top.entry.key, "")
+            label = audience.brief_label or audience.title
+            picks.append((top, brief_bullet(label, top, audience.fields, settings.marks, update, not compare)))
+    return picks
 
 
 def _by_status(picks: list[tuple[str, str]], marks: StatusMarks) -> list[str]:
@@ -827,25 +850,21 @@ def _by_status(picks: list[tuple[str, str]], marks: StatusMarks) -> list[str]:
     return lines
 
 
-def _biggest_update(inp: NewsletterInput, updates: Updates, used: set[str]) -> Entry | None:
-    """The update that matters most, not already in a bullet: a stage change, then a date, then the largest.
+def _biggest_update(inp: NewsletterInput, updates: Updates, used: set[str], ranker: Ranker) -> Item | None:
+    """The most important update not already in a bullet, measured in jobs (see `Ranker`).
 
     Args:
         inp: Newsletter input.
         updates: Field-level changes.
         used: Keys already in a bullet.
+        ranker: Orders items by importance.
 
     Returns:
-        The entry, or None when nothing else was updated.
+        The item, or None when nothing else was updated.
     """
     by_key = inp.edition.by_key()
-    ranked = []
-    for key in (k for k in updates.text if k not in used):
-        e, old = by_key[key], updates.previous[key]
-        kinds = {d.field for d in deltas(old, e)}
-        order = 0 if "stage" in kinds or "warn" in kinds else 1 if "date" in kinds else 2
-        ranked.append((order, -rank_value(e, "jobs"), e))
-    return min(ranked, key=lambda r: r[:2])[2] if ranked else None
+    items = [Item(by_key[k], "updated", url=inp.profile_url(k)) for k in updates.text if k not in used]
+    return min(items, key=lambda i: ranker.key(i, "jobs"), default=None)
 
 
 def _successor(inp: NewsletterInput, gone: Entry) -> str:
@@ -905,7 +924,10 @@ def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, 
         return []
     style = line_style(inp, settings, updates)
     by_key, before = inp.edition.by_key(), inp.previous.by_key()
-    rest = [k for k in updates.text if k not in listed]
+    ranker = Ranker(settings.ranking, updates.previous)
+    rest = sorted(
+        (k for k in updates.text if k not in listed), key=lambda k: ranker.key(Item(by_key[k], "updated"), "jobs")
+    )
     gone = [before[k] for k in inp.comparison.removed if k in before]
     if not rest and not gone and not updates.wording_only:
         return []
