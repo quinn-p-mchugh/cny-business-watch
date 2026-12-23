@@ -11,10 +11,13 @@ Markdown templates (`.md`) don't escape: Jekyll turns them into HTML.
 
 from __future__ import annotations
 
+import html
+import re
 from pathlib import Path
 from typing import Any
 
-from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, nodes, select_autoescape
+from markupsafe import Markup
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 """The folder holding every page template."""
@@ -28,6 +31,32 @@ _ENV = Environment(
     keep_trailing_newline=True,
 )
 """One environment for every template. A missing value is an error, not a blank."""
+
+LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+"""A Markdown link to a web address: "[words](https://...)"."""
+
+
+def markdown_links(text: str) -> Markup:
+    """Escape text and turn its Markdown links into HTML links.
+
+    Templates use it as the `markdown_links` filter, so words typed into an
+    HTML template can carry links written the Markdown way.
+
+    Args:
+        text: Plain text with "[words](https://...)" links.
+
+    Returns:
+        HTML.
+
+    Examples:
+        >>> str(markdown_links("Hi & [book a time](https://cal.com/x)."))
+        'Hi &amp; <a href="https://cal.com/x">book a time</a>.'
+    """
+    escaped = html.escape(str(text), quote=False)
+    return Markup(LINK.sub(lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>', escaped))
+
+
+_ENV.filters["markdown_links"] = markdown_links
 
 
 def render(template: str, /, **context: Any) -> str:
@@ -83,3 +112,30 @@ def raw(name: str) -> str:
         The file's text.
     """
     return (TEMPLATES / name).read_text(encoding="utf-8")
+
+
+def parts(template: str, function: str = "part") -> tuple[str, ...]:
+    """The names a template passes to one function, in the order they appear.
+
+    The newsletter's layout places each part the code builds with a line
+    like `{{ part("brief") }}`. Reading the names without filling the
+    template in tells the code which parts there are, and in what order,
+    before it builds them.
+
+    Args:
+        template: The template's path under `templates/`.
+        function: The function's name in the template.
+
+    Returns:
+        Each name given as the function's first argument, in order.
+    """
+    source = (TEMPLATES / template).read_text(encoding="utf-8")
+    calls = _ENV.parse(source).find_all(nodes.Call)
+    return tuple(
+        str(call.args[0].value)
+        for call in calls
+        if isinstance(call.node, nodes.Name)
+        and call.node.name == function
+        and call.args
+        and isinstance(call.args[0], nodes.Const)
+    )

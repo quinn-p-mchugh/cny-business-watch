@@ -1,7 +1,13 @@
 {#
-  The footer at the end of every page, from `[pitch] site` in newsletter.toml.
-
-  Values filled in by cbw/site.py:
-    text   the footer's words, as HTML (its Markdown links already turned into links, the rest escaped)
+  The footer at the end of every page of the website. Type its words between {% filter %} and
+  {% endfilter %}. Links can be written the Markdown way, [words](https://...); the rest is
+  escaped, so "&" is fine. Leave the words out for no footer.
 #}
-<footer class="site-pitch" style="border-top:1px solid #d0d7de;margin-top:3em;padding-top:1em;font-size:0.9em;color:#57606a"><p>{{ text | safe }}</p></footer>
+{% set words %}
+{% filter markdown_links %}
+CNY Business Watch is built and maintained for free by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more about Quinn's work](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm).
+{% endfilter %}
+{% endset %}
+{% if words | trim %}
+<footer class="site-pitch" style="border-top:1px solid #d0d7de;margin-top:3em;padding-top:1em;font-size:0.9em;color:#57606a"><p>{{ words | trim }}</p></footer>
+{% endif %}

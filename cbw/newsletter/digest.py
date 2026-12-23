@@ -40,7 +40,6 @@ from cbw.newsletter.select import (
 )
 from cbw.newsletter.writer import fill
 from cbw.prose import (
-    WARN_NOTE,
     display_name,
     entry_anchor,
     linked,
@@ -1023,8 +1022,9 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
         return []
     cfg = settings.changes
     lines = [f"### {settings.marks.tag('dropped')}", ""]
-    if cfg.dropped_note:
-        lines += [cfg.dropped_note, ""]
+    note = say("dropped_note")
+    if note:
+        lines += [note, ""]
     for title, pending in ((say("never_confirmed"), True), (say("happened"), False)):
         group = [e for e in gone if is_pending(e) == pending]
         if group and not pending and not settings.full:
@@ -1041,40 +1041,3 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
             lines += more_line(len(group) - cfg.max_dropped, inp.report_url)
             lines.append("")
     return lines
-
-
-def about_section(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """A short note under the title: what this is, and what each status means.
-
-    Args:
-        inp: Newsletter input.
-        settings: Newsletter settings.
-
-    Returns:
-        Markdown lines, or none when `[about] text` is empty.
-    """
-    if not settings.about:
-        return []
-    m = settings.marks
-    text = fill(
-        settings.about.strip(),
-        new=f"**{m.tag('new')}**",
-        updated=f"**{m.tag('updated')}**",
-        dropped=f"**{m.tag('dropped')}**",
-        site_url=inp.site.url,
-        warn=WARN_NOTE[:1].upper() + WARN_NOTE[1:] + ".",
-    )
-    return [text, ""]
-
-
-def survey_line(text: str, url: str) -> list[str]:
-    """A survey line, or none when no survey address is set.
-
-    Args:
-        text: The line, with "{url}" for the address.
-        url: The survey's address.
-
-    Returns:
-        Markdown lines.
-    """
-    return [fill(text, url=url), ""] if url and text else []

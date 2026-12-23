@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from cbw.dates import OVERDUE_GRACE_DAYS
+from cbw.templates import parts
 
 if TYPE_CHECKING:
     from cbw.models import Entry
@@ -125,30 +126,13 @@ class Group:
 class SurveySettings:
     """A link to a reader survey, near the top and at the end of each issue.
 
+    The lines that link to it are in `templates/newsletter/layout.md`.
+
     Attributes:
         url: The survey's address; leave empty for no survey lines.
-        top: Line under the title; "{url}" becomes the address.
-        bottom: Line at the end; "{url}" becomes the address.
     """
 
     url: str = ""
-    top: str = ""
-    bottom: str = ""
-
-
-@dataclass(frozen=True)
-class PitchSettings:
-    """A note on who makes the newsletter and how to work with them.
-
-    Attributes:
-        top: Line under the newsletter's title; "" for none.
-        bottom: Paragraph at the end of the newsletter; "" for none.
-        site: Footer on every page of the website; "" for none.
-    """
-
-    top: str = ""
-    bottom: str = ""
-    site: str = ""
 
 
 @dataclass(frozen=True)
@@ -204,7 +188,6 @@ class ChangeSettings:
         gap_days: When the previous report in the archive is more than this
             many days older, the heading says reports are missing in between.
         max_dropped: Most items listed under each kind of dropped item.
-        dropped_note: A line under the "Off the list" heading.
     """
 
     enabled: bool = True
@@ -212,7 +195,6 @@ class ChangeSettings:
     redline: bool = True
     gap_days: int = 45
     max_dropped: int = 10
-    dropped_note: str = ""
 
 
 @dataclass(frozen=True)
@@ -239,14 +221,12 @@ class Audience:
         recent_only: Leave out entries whose latest mentioned year (or, with
             no year, the report they have been unchanged since) is older
             than `[charts] recent_years` allows (old news DOL still carries).
-        useful_for: Who the section helps most, shown in italics under its heading.
         stages: Only entries at these stages (see `config/events.toml`); empty for any.
         past_days: When above 0, leave out items dated more than this many
             days before the report. Undated items are kept only when new or
             updated since the last report.
         groups: Subsections, in order. Each item goes under the first group
             it fits; items that fit none are left out. Empty for no subsections.
-        note: A line under the heading, such as where to get help.
         brief_label: Label of this section's bullet in "In 60 seconds";
             empty uses the title.
         calendar_label: This section's row title on the calendar; empty
@@ -270,11 +250,9 @@ class Audience:
     max_updated: int = 0
     max_listed: int = 0
     recent_only: bool = False
-    useful_for: str = ""
     stages: tuple[str, ...] = ()
     past_days: int = 0
     groups: tuple[Group, ...] = ()
-    note: str = ""
     brief_label: str = ""
     calendar_label: str = ""
     table_views: tuple[TableView, ...] = ()
@@ -370,14 +348,12 @@ class EventSettings:
         past_days: Events held up to this many days before the report are
             listed as recently held; older ones are left out.
         max_items: Most events listed.
-        note: A line under the heading.
     """
 
     enabled: bool = True
     title: str = "Job fairs and other events"
     past_days: int = 60
     max_items: int = 8
-    note: str = ""
 
 
 CALENDAR_CHART = "calendar"
@@ -435,9 +411,12 @@ def _charts(raw: dict) -> ChartSettings:
 
 
 SECTION_NAMES = (
-    "about", "brief", "events", "charts", "changes", "promises",
+    "brief", "events", "charts", "changes", "rest", "promises",
 )  # fmt: skip
-"""Parts of the newsletter, for `[layout] order`."""
+"""Parts of the newsletter the layout can place, besides the audiences' sections."""
+
+LAYOUT = "newsletter/layout.md"
+"""The template that lays out the newsletter and the report page, and places each part."""
 
 
 @dataclass(frozen=True)
@@ -447,14 +426,11 @@ class Settings:
     Attributes:
         folder: The folder holding `newsletter.toml`, for resolving prompt files.
         name: Newsletter name.
-        tagline: One-line description.
         counties: Counties to include; empty for all.
         max_new: Most new businesses per subsection.
         max_updated: Most updated businesses per subsection.
         max_listed: Most unchanged businesses per subsection.
         repeat_businesses: Whether a business may be listed under several audiences.
-        footer: Closing text; "{site_url}" is filled in.
-        subscribe_line: Optional line after the footer.
         subscribe_url: Where readers sign up by email; the website links to it. "" for none.
         tone: Tone description for the model.
         banned_phrases: Phrases that make a paragraph be rejected.
@@ -467,12 +443,8 @@ class Settings:
         brief_items: Most bullets in "In 60 seconds".
         table_views_label: The words before each line of table links.
         marks: Emoji for each status.
-        pitch: Who makes the newsletter, at its top and end and in the site footer.
-        about: A short note under the title on what the newsletter is and
-            how to read the statuses; "{new}", "{updated}", "{dropped}",
-            "{warn}" (what a WARN notice is), and "{site_url}" are filled in.
-        order: Section order, from `SECTION_NAMES`, plus "audience:<id>" to
-            place one section.
+        order: The parts `templates/newsletter/layout.md` places, in its
+            order: names from `SECTION_NAMES` and audience ids.
         charts: Chart settings.
         llm: Model settings.
         ranking: How much each kind of change counts when ordering updates.
@@ -484,14 +456,11 @@ class Settings:
 
     folder: Path
     name: str
-    tagline: str
     counties: tuple[str, ...]
     max_new: int
     max_updated: int
     max_listed: int
     repeat_businesses: bool
-    footer: str
-    subscribe_line: str
     subscribe_url: str
     tone: str
     banned_phrases: tuple[str, ...]
@@ -503,8 +472,6 @@ class Settings:
     brief_items: int
     table_views_label: str
     marks: StatusMarks
-    pitch: PitchSettings
-    about: str
     order: tuple[str, ...]
     charts: ChartSettings
     llm: LlmSettings
@@ -633,11 +600,7 @@ def load_settings(path: Path) -> Settings:
     """
     raw = tomllib.loads(path.read_text(encoding="utf-8"))
     news, style, layout = raw["newsletter"], raw.get("style", {}), raw.get("layout", {})
-    order = tuple(layout.get("order", SECTION_NAMES))
-    audience_ids = {f"audience:{a['id']}" for a in raw.get("audience", [])}
-    unknown = set(order) - set(SECTION_NAMES) - audience_ids
-    if unknown:
-        raise ConfigError(f"[layout] order: unknown sections {sorted(unknown)}; choose from {list(SECTION_NAMES)}.")
+    order = layout_parts({a["id"] for a in raw.get("audience", [])})
     llm_raw = raw.get("llm", {})
     llm_fields: dict[str, Any] = {k: tuple(v) if isinstance(v, list) else v for k, v in llm_raw.items()}
     llm = LlmSettings(**llm_fields)
@@ -645,14 +608,11 @@ def load_settings(path: Path) -> Settings:
     return Settings(
         folder=path.parent,
         name=news["name"],
-        tagline=news.get("tagline", ""),
         counties=tuple(news.get("counties", [])),
         max_new=news.get("max_new", 10),
         max_updated=news.get("max_updated", 5),
         max_listed=news.get("max_listed", 8),
         repeat_businesses=news.get("repeat_businesses", False),
-        footer=news.get("footer", ""),
-        subscribe_line=news.get("subscribe_line", ""),
         subscribe_url=news.get("subscribe_url", ""),
         tone=style.get("tone", "plain"),
         banned_phrases=tuple(style.get("banned_phrases", ["—"])),
@@ -664,11 +624,29 @@ def load_settings(path: Path) -> Settings:
         brief_items=raw.get("brief", {}).get("max_items", 5),
         table_views_label=layout.get("table_views_label", "Search and sort these in a table:"),
         marks=_marks(raw.get("status_marks", {})),
-        pitch=PitchSettings(**raw.get("pitch", {})),
-        about=raw.get("about", {}).get("text", ""),
         order=order,
         charts=_charts(raw.get("charts", {})),
         llm=llm,
         ranking=RankingSettings(**raw.get("ranking", {})),
         audiences=audiences,
     )
+
+
+def layout_parts(audience_ids: set[str]) -> tuple[str, ...]:
+    """The parts `templates/newsletter/layout.md` places, in order.
+
+    Args:
+        audience_ids: Every `[[audience]]` id, turned on or off.
+
+    Returns:
+        Part names.
+
+    Raises:
+        ConfigError: If the layout names a part that doesn't exist.
+    """
+    order = parts(LAYOUT)
+    unknown = set(order) - set(SECTION_NAMES) - audience_ids
+    if unknown:
+        choices = [*SECTION_NAMES, *sorted(audience_ids)]
+        raise ConfigError(f"templates/newsletter/layout.md: unknown parts {sorted(unknown)}; choose from {choices}.")
+    return order

@@ -1,7 +1,9 @@
 # Newsletter settings
 #
-# This file controls what the newsletter says, in what order, and for whom.
-# Edit it on GitHub; the next draft follows it. No code changes are needed.
+# This file controls which businesses the newsletter lists, how many, and
+# for whom. Edit it on GitHub; the next draft follows it. No code changes
+# are needed. The newsletter's own words, and the order of its sections,
+# are in templates/newsletter/layout.md.
 #
 # How the newsletter is written: every fact, name, and figure comes from the
 # state's report. The pipeline turns each item into plain sentences on its
@@ -12,7 +14,6 @@
 
 [newsletter]
 name = "CNY Business Watch"
-tagline = "Who's hiring, expanding, laying off, or closing in Central New York, and what changed since the state's last report."
 # Counties to cover. Leave the list empty for all five.
 counties = []
 # The most businesses per subsection, by status. New and updated ones get a
@@ -24,54 +25,15 @@ max_listed = 8
 # false: a business appears only once, in the first part it fits, so readers
 # don't see it repeated. true: it can appear in several sections.
 repeat_businesses = false
-# Closing line of every issue. {site_url} becomes the website address.
-footer = """\
-Every item comes from the New York State Department of Labor's report on Central New York \
-businesses. Past reports, every chart, and a searchable list of every business are at {site_url}."""
-# Optional: added at the very end, for example your Substack subscribe link.
-subscribe_line = ""
 # Where readers sign up for the newsletter by email. The website links to it.
 # Leave empty to show no signup link.
 subscribe_url = "https://cnybusinesswatch.substack.com"
 
 [survey]
 # A reader survey (for example a Google Form), linked under the title and
-# at the end of every issue. Leave url empty for no survey lines.
-# {url} becomes the address.
+# at the end of every issue. Leave url empty for no survey lines. The
+# lines' words are in templates/newsletter/layout.md.
 url = ""
-top = "*Two minutes to help: [tell us what would make this more useful to you]({url}).*"
-bottom = "What would make this more useful to you? [Tell us in one question]({url})."
-
-[pitch]
-# Who makes this, and how to work with them. top goes under the newsletter's
-# title, bottom at its end, site in the footer of every website page.
-# Markdown links work in all three. Leave one empty ("") to leave it out.
-top = "*CNY Business Watch is free, built, and maintained by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more about Quinn's work](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm).*"
-bottom = """\
-**About this newsletter.** CNY Business Watch is built and maintained for free by Quinn McHugh, an \
-engineer in Syracuse. Quinn works hands-on with manufacturers and small businesses to find the \
-bottlenecks slowing them down, connect systems that don't talk to each other, automate routine work, \
-and build dashboards that show capacity and throughput as it happens, without hiring a VP of \
-Operations. If your team is hiring, growing, or stretched thin, or you recruit for one that is, \
-[learn more about Quinn's work](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm)."""
-site = "CNY Business Watch is built and maintained for free by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more about Quinn's work](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm)."
-
-[about]
-# A short note under the title for new and returning readers: what this
-# is, and what each status means. {new}, {updated}, and {dropped} become the
-# status names with their marks; {warn} says what a WARN notice is; {site_url}
-# the website address.
-text = """\
-**How this works.** The New York State Department of Labor keeps a running list of Central New York \
-businesses that are opening, growing, closing, or laying people off. We compare each report with the one \
-before it, so you don't have to.
-
-- {new}: not in the previous report.
-- {updated}: a fact changed, such as a date, a job count, or a project's stage. The old value is crossed out.
-- {dropped}: the state stopped listing it. That usually means it's old news, not that plans fell through.
-- Everything else was in the previous report too and hasn't changed.
-
-{warn} CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor."""
 
 [status_marks]
 # Emoji shown before the words "New", "Updated", "Off the list", and
@@ -97,7 +59,8 @@ max_items = 5
 # "Also changed": the changes the sections above don't show. That is
 # updates no section takes (or that its limits cut), businesses that left
 # the report, and a count of wording-only edits. {since} becomes the last
-# report's date.
+# report's date. The line under its "Off the list" heading is the
+# dropped_note sentence in templates/newsletter/sentences.md.
 enabled = true
 title = "Also changed since {since}"
 # Show changed values as "moved from ~~May 2026~~ to **June 2026**". The
@@ -106,7 +69,6 @@ redline = true
 # Warn that reports are missing when the last archived one is older than this.
 gap_days = 45
 max_dropped = 10
-dropped_note = "Businesses the report no longer lists. That usually means the state considers the item old news, not that plans changed. \"Never confirmed\" means the last report still listed it as not yet done."
 
 [llm]
 # Set to false to send drafts without AI-written paragraphs.
@@ -148,17 +110,10 @@ allowed_names = [
 ]
 
 [layout]
-# The parts of the newsletter, in order. Remove a name to leave a part out.
-#   about      how this works: what the newsletter is and what each status means
-#   brief      in 60 seconds: what changed, and the top item of each section
-#   events     job fairs, public hearings, and other dated events (see [events])
-#   audience:<id>  one section below, such as "audience:hiring"
-#   changes    also changed: other updates, and businesses that left the report
-#   promises   coming up: dates in the next few months
-#   charts     the chart(s) chosen below
+# The order of the sections is set in templates/newsletter/layout.md: move
+# a section's line there to move it.
 # The words before each line of links to the searchable table (table_views).
 table_views_label = "Search and sort these in a table:"
-order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutting", "audience:building", "changes", "promises"]
 
 [charts]
 # Charts in the newsletter, in order. Every chart is made for every report
@@ -206,8 +161,6 @@ title = "Job fairs and other events"
 # Above 0 to also list events held up to this many days before the report.
 past_days = 0
 max_items = 8
-# A line under the heading. {days} becomes past_days.
-note = "Dates and places are as the report gives them. Check with the business or organizer before you go. The state also keeps a [Central New York career fair directory](https://dol.ny.gov/central-ny-regional-career-fair-directory)."
 
 [ranking]
 # How lists put the biggest updates first. An item's importance is its size
@@ -237,12 +190,11 @@ max_overdue = 0
 # the report has not caught up with yet is not called a broken promise.
 grace_days = 14
 
-# The sections, one block each. Place them with "audience:<id>" in
-# [layout] order.
+# The sections, one block each. Place each with a line like
+# {% call part("hiring") %} in templates/newsletter/layout.md, where the
+# words under its heading are too.
 #
 #   title       the section's heading
-#   useful_for  who it helps most, shown in italics under the heading
-#   note        a line under the heading, such as where to get help
 #   brief_label the label of this section's bullet in "In 60 seconds"
 #   calendar_label  this section's row title on the calendar chart
 #   sections    which part of the report to draw from: "expansions", "layoffs"
@@ -293,8 +245,6 @@ id = "hiring"
 title = "Hiring now"
 brief_label = "Hiring"
 calendar_label = "Hiring, openings, and expansions"
-useful_for = "job seekers, recruiters, and career centers"
-# The home page's line for this section, under "What you can do here".
 enabled = true
 words = 0
 focus = "which businesses are adding jobs, in what kinds of work, how many, the pay when it's given, and when hiring starts"
@@ -328,8 +278,6 @@ id = "cutting"
 title = "Layoffs"
 brief_label = "Layoff"
 calendar_label = "Layoffs and closings"
-useful_for = "people affected, recruiters looking for experienced workers, and career centers"
-note = "Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/rapid-response-help-workers-facing-layoffs) helps with unemployment, retraining, and finding work, and [Central New York's career centers](https://dol.ny.gov/nys-career-centers-central-new-york-p13cny-english), including CNY Works in Syracuse, are free. Larger layoffs show up first on the state's [WARN dashboard](https://dol.ny.gov/warn-dashboard)."
 enabled = true
 words = 0
 focus = "which businesses are closing or laying people off, how many workers are affected, why, and when"
@@ -354,7 +302,6 @@ id = "building"
 title = "Projects and construction"
 brief_label = "Project"
 calendar_label = "Projects"
-useful_for = "contractors, real estate professionals, and businesses looking for new customers"
 enabled = true
 words = 0
 focus = "which projects are proposed, approved, under construction, or about to open, where, how big, and when"

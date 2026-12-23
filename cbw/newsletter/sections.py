@@ -11,7 +11,6 @@ from cbw.dates import DATE_PATTERN, earliest_date, is_overdue, period_end, split
 from cbw.events import is_event, stage_label
 from cbw.models import Entry
 from cbw.newsletter.select import entry_status
-from cbw.newsletter.writer import fill
 from cbw.prose import bold_name, display_name, long_date, name_and_place, readable_text
 from cbw.templates import say
 
@@ -234,7 +233,5 @@ def events_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     if not chosen:
         return []
     lines = [f"## {cfg.title}", ""]
-    if cfg.note:
-        lines += [fill(cfg.note, days=cfg.past_days), ""]
     lines += [_event_line(e, e in held) for e in chosen]
     return [*lines, ""]

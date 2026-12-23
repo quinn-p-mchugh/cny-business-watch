@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -12,11 +13,10 @@ from cbw.compare import Comparison
 from cbw.knowledge import Track
 from cbw.models import Report
 from cbw.newsletter import openrouter
-from cbw.newsletter.config import Audience, Settings, full_report_settings
+from cbw.newsletter.config import LAYOUT, SECTION_NAMES, Audience, Settings, full_report_settings
 from cbw.newsletter.digest import (
     Block,
     Updates,
-    about_section,
     blocks,
     brief_section,
     candidates,
@@ -26,14 +26,12 @@ from cbw.newsletter.digest import (
     more_line,
     rest_section,
     status_lines,
-    survey_line,
     table_views_line,
 )
-from cbw.newsletter.plain import section_lead
 from cbw.newsletter.sections import events_section, promises_section
 from cbw.newsletter.select import model_data
 from cbw.newsletter.writer import Writer, fill
-from cbw.prose import long_date, report_name
+from cbw.prose import WARN_NOTE, long_date, report_name
 from cbw.site import SiteInfo
 from cbw.templates import macro, render
 
@@ -131,7 +129,7 @@ def audience_section(
     listed: set[str],
     updates: Updates | None = None,
 ) -> list[str]:
-    """One audience's heading, note, optional paragraph, and lines.
+    """One audience's heading, table links, optional paragraph, and lines.
 
     Args:
         inp: Newsletter input.
@@ -154,11 +152,6 @@ def audience_section(
     if not found:
         return []
     lines = [f"## {audience.title}", ""]
-    lead = section_lead(audience)
-    if lead:
-        lines += [lead, ""]
-    if audience.note:
-        lines += [fill(audience.note, days=audience.past_days), ""]
     lines += table_views_line(audience.table_views, inp, settings)
     lines += _paragraph(inp, audience, settings, writer, [i for b in found for i in b.items])
     for block in found:
@@ -215,47 +208,47 @@ def _block_lines(
     return [*lines, *([""] if more and lines and not lines[-1].lstrip().startswith("- ") else []), *more, ""]
 
 
-def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str]:
-    """Sources, method note, and the AI disclosure.
+CONTENTS_MARK = "\x00on this page\x00"
+"""Stands in for "On this page" until every heading below it is known."""
 
-    Args:
-        inp: Newsletter input.
-        settings: Newsletter settings.
-        writer: Model writer, for which models were used.
 
-    Returns:
-        Markdown lines.
+@dataclass(frozen=True)
+class _ModelNames:
+    """The AI models that wrote paragraphs, read when the template reaches them.
+
+    The layout asks for them near its end, after every part has been
+    built, so the list is complete by then.
+
+    Attributes:
+        writer: The model writer.
     """
-    survey = survey_line(settings.survey.bottom, settings.survey.url)
-    return render_lines(
-        "newsletter/bottom.md",
-        full=settings.full,
-        pitch=settings.pitch.bottom.strip(),
-        footer=fill(settings.footer, site_url=inp.site.url),
-        table=f"{inp.site.url}/tables/{inp.report.report_id}.html",
-        report_url=inp.report_url,
-        pdf_url=inp.pdf_url,
-        models=", ".join(sorted(writer.used_models)),
-        survey=survey[0] if survey else "",
-        subscribe=settings.subscribe_line,
-    )
 
+    writer: Writer
 
-def render_lines(template: str, **values: object) -> list[str]:
-    """Fill in a template and split it into lines, as the draft is built.
+    def __bool__(self) -> bool:
+        """Whether any model wrote a paragraph.
 
-    Args:
-        template: The template's path under `templates/`.
-        **values: The values it uses.
+        Returns:
+            True if one did.
+        """
+        return bool(self.writer.used_models)
 
-    Returns:
-        Its lines; the last is "" when the text ends with a line break.
-    """
-    return render(template, **values).split("\n")
+    def __str__(self) -> str:
+        """The models' names.
+
+        Returns:
+            The names, sorted and joined by commas.
+        """
+        return ", ".join(sorted(self.writer.used_models))
 
 
 def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, list[str]]:
-    """Build the draft.
+    """Build the draft from `templates/newsletter/layout.md`.
+
+    The template places each part with `part("name")`. Jinja fills the
+    template in from top to bottom, so each part is built in the order the
+    template gives, and a business listed by one part is skipped by the
+    parts after it.
 
     Args:
         inp: Newsletter input.
@@ -265,48 +258,50 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         The Markdown draft and notes on what the AI step did.
     """
     writer = make_writer(settings, inp.site)
-    survey = survey_line(settings.survey.top, settings.survey.url)
-    lines = render_lines(
-        "newsletter/top.md",
+    if not settings.survey.url:
+        writer.notes.append("No survey link: set `[survey] url` in newsletter.toml to add one at the top and end.")
+    listed: set[str] = set()
+    updates = find_updates(inp, settings.changes.redline)
+
+    def part(name: str, caller: Callable[[], str] | None = None) -> str:
+        """One part, with the template's words for it under its heading.
+
+        Args:
+            name: The part's name.
+            caller: The words between `{% call part(...) %}` and `{% endcall %}`, if any.
+
+        Returns:
+            The part's Markdown, or "" when it has nothing to show.
+        """
+        lines = _part(name, inp, settings, writer, listed, updates)
+        note = caller().strip() if caller else ""
+        if lines and note:
+            lines = [*lines[:2], note, "", *lines[2:]]
+        return "\n".join([*lines, ""]) if lines else ""  # ends in a blank line, so the next part starts apart
+
+    text = render(
+        LAYOUT,
         full=settings.full,
         name=settings.name,
         month=inp.report.report_month,
         report=report_name(inp.report),
         previous=_report_link(inp.previous),
         next=_report_link(inp.next_report),
-        tagline=settings.tagline,
         date=long_date(inp.report.report_date),
-        survey=survey[0] if survey else "",
-        pitch=settings.pitch.top.strip(),
+        tags={s: settings.marks.tag(s) for s in ("new", "updated", "dropped")},
+        warn_note=WARN_NOTE[:1].upper() + WARN_NOTE[1:] + ".",
+        survey_url=settings.survey.url,
+        site_url=inp.site.url,
+        table=f"{inp.site.url}/tables/{inp.report.report_id}.html",
+        report_url=inp.report_url,
+        pdf_url=inp.pdf_url,
+        models=_ModelNames(writer),
+        on_this_page=CONTENTS_MARK,
+        part=part,
     )
-    if not settings.survey.url:
-        writer.notes.append("No survey link: set `[survey] url` in newsletter.toml to add one at the top and end.")
-    listed: set[str] = set()
-    updates = find_updates(inp, settings.changes.redline)
-    for part in report_order(settings):
-        lines += _part(part, inp, settings, writer, listed, updates)
-    lines += footer(inp, settings, writer)
-    if settings.full:
-        lines = with_contents(lines)
     if writer.client:
         writer.notes.append(f"{writer.client.requests_made} model requests used.")
-    return "\n".join(lines), writer.notes
-
-
-def report_order(settings: Settings) -> tuple[str, ...]:
-    """The parts in order: the newsletter's, plus the full report's list of every other entry after "changes".
-
-    Args:
-        settings: Newsletter settings.
-
-    Returns:
-        Part names in order.
-    """
-    if not settings.full:
-        return settings.order
-    order = list(settings.order)
-    order.insert(order.index("changes") + 1 if "changes" in order else len(order), "rest")
-    return tuple(order)
+    return with_contents(text, settings.full), writer.notes
 
 
 def _report_link(report: Report | None) -> dict[str, str] | None:
@@ -338,21 +333,27 @@ def heading_id(heading: str) -> str:
     return re.sub(r"^[^a-z]+", "", text) or "section"
 
 
-def with_contents(lines: list[str]) -> list[str]:
-    """Add "On this page", a list of links to the second-level headings, before the first one.
+def with_contents(text: str, full: bool) -> str:
+    """Put "On this page", a line of links to the second-level headings below it, where the layout places it.
+
+    The newsletter has no such line, and nor does a page with fewer than
+    three headings. Blank lines left by parts with nothing to show are
+    taken out, so paragraphs stay one blank line apart.
 
     Args:
-        lines: The page's Markdown lines.
+        text: The filled-in layout, with `CONTENTS_MARK` where the line goes.
+        full: True for the website's report page.
 
     Returns:
-        The lines with the contents list added.
+        The page's Markdown.
     """
-    headings = [x[3:] for x in lines if x.startswith("## ")]
-    if len(headings) < 3:
-        return lines
-    first = next(n for n, x in enumerate(lines) if x.startswith("## "))
-    contents = ["**On this page:** " + " | ".join(f"[{h}](#{heading_id(h)})" for h in headings), ""]
-    return [*lines[:first], *contents, *lines[first:]]
+    before, mark, after = text.partition(CONTENTS_MARK)
+    headings = [x[3:] for x in after.split("\n") if x.startswith("## ")]
+    if mark and full and len(headings) >= 3:
+        mark = "**On this page:** " + " | ".join(f"[{h}](#{heading_id(h)})" for h in headings) + "\n"
+    else:
+        mark = ""
+    return re.sub(r"\n{3,}", "\n\n", before + mark + after)
 
 
 def render_report(inp: NewsletterInput, settings: Settings) -> str:
@@ -473,10 +474,10 @@ def chart_gallery(inp: NewsletterInput, settings: Settings) -> str:
 def _part(
     name: str, inp: NewsletterInput, settings: Settings, writer: Writer, listed: set[str], updates: Updates
 ) -> list[str]:
-    """Render one part named in `[layout] order`.
+    """Build one part the layout names.
 
     Args:
-        name: A part name, or "audience:<id>".
+        name: A part's name: one of `SECTION_NAMES`, or an audience's id.
         inp: Newsletter input.
         settings: Newsletter settings.
         writer: Model writer.
@@ -486,11 +487,10 @@ def _part(
     Returns:
         The part's Markdown lines.
     """
-    if name.startswith("audience:"):
-        chosen = [a for a in settings.audiences if a.id == name.removeprefix("audience:")]
+    if name not in SECTION_NAMES:
+        chosen = [a for a in settings.audiences if a.id == name]  # none when the audience is turned off
         return [text for a in chosen for text in audience_section(inp, a, settings, writer, listed, updates)]
     parts = {
-        "about": lambda: about_section(inp, settings),
         "brief": lambda: brief_section(inp, settings, updates),
         "changes": lambda: changes_section(inp, settings, updates, listed),
         "rest": lambda: rest_section(inp, settings, updates, listed),

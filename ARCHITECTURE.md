@@ -45,7 +45,7 @@ flowchart TB
 
     subgraph letter["6 · Newsletter"]
         direction LR
-        select["newsletter/select.py, digest.py,<br/>sections.py, timeline.py, plain.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked<br/>(off by default)"] --> render["render.py<br/>the draft"]
+        select["newsletter/select.py, digest.py,<br/>sections.py, timeline.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked<br/>(off by default)"] --> render["render.py<br/>the draft"]
     end
 
     settings[("Plain-text settings<br/>config/ (TOML files and prompts/) · templates/")]
@@ -70,7 +70,7 @@ In words:
 3. **Check.** `checks.py` holds back a report that parsed badly, including one with any figure or date not word for word in its paragraph, so it never reaches a report, the site, or the newsletter.
 4. **Analyze.** `compare.py` matches entries to the previous report by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each business's history. `changes.py` says, fact by fact, what changed in a business between two reports.
 5. **Publish.** The full report page, charts, searchable table, `entries.csv`, home page, RSS feed, business profiles, knowledge graph, and `llms.txt`. `config/newsletter.toml` sets the charts' windows and the site's links, so `build` reads it too. `table.py` borrows wording from `newsletter/select.py`, so the table and the newsletter describe an entry the same way.
-6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries; `timeline.py` builds the calendar's rows and `plain.py` the line under each heading. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft.
+6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries; `timeline.py` builds the calendar's rows. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft from `templates/newsletter/layout.md`, which holds the newsletter's own words and places each part.
 
 Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `config/newsletter.toml`, the templates in `templates/` (the wording and layout of the website and the newsletter), and `config/prompts/`.
 
@@ -98,7 +98,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
 | `cbw/history.py` | `site/data/entries.csv` across all reports, one row per business from `track_businesses` |
 | `cbw/site.py` | GitHub Pages home page (`write_home`), About page (`about_markdown`), and RSS feed |
-| `cbw/templates.py` | Fills in the templates in `templates/` (`render`), and gives the newsletter its fixed sentences (`say`, from `templates/newsletter/sentences.md`); the wording and layout of every page and of the newsletter live there |
+| `cbw/templates.py` | Fills in the templates in `templates/` (`render`), and gives the newsletter its fixed sentences (`say`, from `templates/newsletter/sentences.md`), and reads which parts a template places (`parts`); the wording and layout of every page and of the newsletter live there |
 | `cbw/charts.py` | Accessible charts (the calendar and `businesses`) with drill-down links: PNG and interactive HTML |
 | `cbw/table.py` | Searchable, sortable table of every entry per report, of every business across reports (the business profiles' index), and of all reports (`write_reports_table`) |
 | `cbw/knowledge.py` | Business histories, profile pages (description, key facts, latest entry, timeline, history), graph, and `llms.txt` |
@@ -109,8 +109,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/newsletter/sections.py` | Events and coming up, and what a future date marks (`future_mark`, shared with the calendar) |
 | `cbw/newsletter/openrouter.py` | Lists free models and calls them |
 | `cbw/newsletter/writer.py` | Asks for paragraphs and rejects ones that break the rules |
-| `cbw/newsletter/plain.py` | The line under each section heading saying who it is for |
-| `cbw/newsletter/render.py` | Assembles the draft and the chart gallery |
+| `cbw/newsletter/render.py` | Assembles the draft from `templates/newsletter/layout.md`, building each part it places in its order, and the chart gallery |
 | `pipeline.py` | Command line that wires them together |
 
 ### Files each module opens
@@ -244,7 +243,7 @@ In words:
 - A **Comparison** says how a report differs from the one before it. `updated` lists entries where a fact changed and `reworded` those where only the wording did; `updated` is the one source for every "updated" count. `matches` pairs current keys with previous ones, including renames.
 - A **Track** follows one business across reports; each **Appearance** pairs a report with that business's entry. Tracks become profile pages and the graph.
 - **ChartContext** holds what charts are built from, including the links for drill-down; each chart comes back as a **ChartInfo** with its words (title, alt text, numbers as sentences) and files.
-- **Settings** is `config/newsletter.toml`, read and checked: audiences, chart choices, AI model settings, and the order of the newsletter's parts.
+- **Settings** is `config/newsletter.toml`, read and checked: audiences, chart choices, and AI model settings, plus the order of the newsletter's parts, read from `templates/newsletter/layout.md`.
 
 Field definitions for the published JSON and CSV are in [site/DATA.md](site/DATA.md).
 

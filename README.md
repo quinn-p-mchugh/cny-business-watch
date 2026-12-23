@@ -106,9 +106,9 @@ In words:
 
 ## What the newsletter contains
 
-A scannable guide built around what changed since the last report, in this order by default; `[layout] order` in `config/newsletter.toml` changes it. Each business starts with its name and town in bold, "**Carvana (Cicero)**", then what changed, the figures a reader acts on (pay, jobs, workers affected, dollars), and a date or next step. DOL's own first sentence is quoted directly under it, inside the same bullet; when that is not the whole paragraph, the quote ends with a link to the business's page, "Read DOL's full entry on Carvana".
+A scannable guide built around what changed since the last report, in this order by default; `templates/newsletter/layout.md` sets the order, and holds the newsletter's own words. Each business starts with its name and town in bold, "**Carvana (Cicero)**", then what changed, the figures a reader acts on (pay, jobs, workers affected, dollars), and a date or next step. DOL's own first sentence is quoted directly under it, inside the same bullet; when that is not the whole paragraph, the quote ends with a link to the business's page, "Read DOL's full entry on Carvana".
 
-1. **How this works:** a short note for new and returning readers on where the list comes from, a list of what New, Updated, and Off the list mean, and that the newsletter is independent of the Department of Labor (`[about]`).
+1. **How this works:** a short note for new and returning readers on where the list comes from, a list of what New, Updated, and Off the list mean, and that the newsletter is independent of the Department of Labor.
 2. **In 60 seconds:** how many businesses are new, updated, and off the list since the last report, then the top hiring, layoff, and project item and the biggest change, grouped under "🆕 New" and "🔄 Updated" like the sections, each with its figures and a sentence on what it is.
 3. **What's happening when:** a calendar of every dated entry, with a today line. Rows are grouped like the sections (job fairs; hiring, openings, and expansions; layoffs and closings; projects); entries no section shows are grouped by stage (`[charts.calendar_groups]`). Openings and expansions join the hiring group, earlier layoffs and closings join the layoffs group, and other projects join the projects group, sorted by date, because a calendar group with a section's title joins that section's group. The rest go under contracts and sales, or other news with a date. Each group keeps its color from report to report. Each row says what its date marks ("Opened: September 14, 2026", "Proposed: Fall 2026"). Each row is labeled with the business's name in bold and its town in parentheses. Vague dates (a season, a month, a year, "by the end of 2026") are bars over every day they could mean; exact days are dots. A date that moved since the previous report keeps a gray dashed outline where it was, with an arrow to where it is now, and its label says so ("moved, was summer 2026"); the newsletter's image leaves the outline off when the old date is outside its window. It opens on a window, 90 days back to a year ahead (`[charts] calendar_days_back` and `calendar_days_ahead`). Each group has its own date axis; items that have passed are filled in a faded tint of their color, as calendars dim past events, and items still ahead in full color. Entries dated before the window are left out, so no row opens empty. On the website it fills the window and is interactive: drag the dates forward or scroll to zoom to later dates, and each name, bar, dot, and date label links to its business page (hover for the full sentence). A future date on a business whose stage already happened ("opened", but "spring 2027") reads "Expected". The newsletter's image shows every entry in the window, and items later than the window are listed as text under it.
 4. **Hiring now:** businesses the report says are hiring, recruiting, or holding a job fair within the last 90 days, pay first. Then **Jobs announced, hiring later**, with construction-only jobs marked as temporary.
@@ -129,7 +129,7 @@ A scannable guide built around what changed since the last report, in this order
 
 **Gaps in the archive.** When the previous archived report is more than 45 days older (`gap_days`), the counts say reports in between are missing, since the changes then add up several reports.
 
-AI paragraphs are off (`[llm] enabled = false`, and `words = 0` in each section). `[layout] order` in `config/newsletter.toml` lists the parts and their order.
+AI paragraphs are off (`[llm] enabled = false`, and `words = 0` in each section). `templates/newsletter/layout.md` places each part with a line such as `{{ part("brief") }}`: move the line to move the part, or delete it to leave the part out.
 
 ## Who the newsletter is for
 
@@ -230,16 +230,16 @@ Everything below is plain text. Edit it on GitHub and the next run uses it.
 
 | File | Controls |
 |---|---|
-| `config/newsletter.toml` | Name, tagline, footer, the note on who makes it (`[pitch]`, also the site footer), survey link, counties, items per section, subsections, which parts and charts appear and in what order, what each line shows, strikethrough for changes, AI settings, tone, banned phrases, allowed names |
+| `config/newsletter.toml` | Name, survey link, counties, items per section, section titles, subsections, which charts appear and in what order, what each line shows, strikethrough for changes, AI settings, tone, banned phrases, allowed names |
 | `config/prompts/*.md` | What the AI is asked to write. `system.md` holds the rules for every paragraph. |
-| `templates/` | The wording and layout of the website and the newsletter: the home and About pages, business pages, the searchable tables, chart pages, the feed, `llms.txt`, and the newsletter's fixed sentences. [templates/README.md](templates/README.md) says which file is which page. |
+| `templates/` | The wording and layout of the website and the newsletter: the home and About pages, business pages, the searchable tables, chart pages, the feed, `llms.txt`, the site footer, and the newsletter: its intro, the note on who makes it, the notes under each section's heading, the order of its sections (`newsletter/layout.md`), and its fixed sentences. [templates/README.md](templates/README.md) says which file is which page. |
 | `config/facts.toml` | Which nouns and verbs make a number a jobs figure, money, pay, square feet, and so on |
 | `config/categories.toml` | Industry categories and their keywords |
 | `config/events.toml` | Stages (proposed, opened, closing, and so on), the words that start a stated reason, reason themes, and the words that mark a sentence as a job fair or other event (`[events] keywords`) |
 | `config/places.toml` | Words that mean a name is a building or office, not a town; the region's towns and their counties; named sites and their towns |
 | `config/names.toml` | Business name corrections, such as "LOCKHEED MARTIN'S" to "LOCKHEED MARTIN". Names not listed are used as printed. |
 
-To make a section for a new audience, copy an `[[audience]]` block in `config/newsletter.toml` and change its title, focus, and filters.
+To make a section for a new audience, copy an `[[audience]]` block in `config/newsletter.toml` and change its id, title, focus, and filters. Then place it with a line such as `{{ part("retail") }}` in `templates/newsletter/layout.md`.
 
 ### About the AI step
 

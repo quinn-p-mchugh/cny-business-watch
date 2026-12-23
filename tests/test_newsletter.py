@@ -21,7 +21,7 @@ BANNED = SETTINGS.banned_phrases
 
 def test_settings_load_every_audience():
     assert [a.id for a in SETTINGS.audiences] == ["hiring", "cutting", "building"]
-    assert all(a.useful_for for a in SETTINGS.audiences)
+    assert {a.id for a in SETTINGS.audiences} <= set(SETTINGS.order)  # templates/newsletter/layout.md places each
     for audience in SETTINGS.audiences:
         assert (SETTINGS.folder / audience.prompt).exists()
 
@@ -575,13 +575,14 @@ def test_pitch_at_top_and_end(nov2026, monkeypatch):
 
 def test_site_footer_on_every_page(tmp_path):
     from cbw.site import write_layout
+    from cbw.templates import markdown_links
 
-    write_layout(tmp_path, "Made by Q & co. [Book a time](https://cal.com/quinnm).")
+    write_layout(tmp_path)
     assert "{% include pitch.html %}" in (tmp_path / "_layouts" / "default.html").read_text()
     footer = (tmp_path / "_includes" / "pitch.html").read_text()
-    assert 'Made by Q &amp; co. <a href="https://cal.com/quinnm">Book a time</a>.' in footer
-    write_layout(tmp_path, "")
-    assert (tmp_path / "_includes" / "pitch.html").read_text() == "\n"
+    assert footer.startswith('<footer class="site-pitch"') and '<a href="https://cal.com/quinnm">' in footer
+    made = 'Made by Q &amp; co. <a href="https://cal.com/quinnm">Book a time</a>.'
+    assert markdown_links("Made by Q & co. [Book a time](https://cal.com/quinnm).") == made
 
 
 def test_brief_groups_its_bullets_by_status():
@@ -630,18 +631,18 @@ def test_cut_updates_are_not_counted_when_also_changed_lists_them():
 
 
 def test_report_order_contents_and_table_views(nov2026, monkeypatch):
-    from dataclasses import replace
-
-    from cbw.newsletter.config import full_report_settings
+    from cbw.newsletter.config import ConfigError, full_report_settings, layout_parts
     from cbw.newsletter.digest import table_views_line
-    from cbw.newsletter.render import render_report, report_order, with_contents
+    from cbw.newsletter.render import CONTENTS_MARK, render_report, with_contents
 
     full = full_report_settings(SETTINGS)
-    order = report_order(full)
-    assert order[order.index("changes") + 1] == "rest" and "rest" not in report_order(SETTINGS)
-    assert report_order(replace(full, order=("brief", "promises")))[-1] == "rest"
-    lines = ["intro", "## One", "## Two, too", "## Three"]
-    assert with_contents(lines)[1] == "**On this page:** [One](#one) | [Two, too](#two-too) | [Three](#three)"
+    assert full.order[full.order.index("changes") + 1] == "rest"  # in the layout; the newsletter's is empty
+    with pytest.raises(ConfigError, match="unknown parts"):
+        layout_parts({"hiring"})  # the layout places sections this list doesn't have
+    page = f"intro\n\n{CONTENTS_MARK}\n## One\n\n\n\n## Two, too\n## Three\n"
+    contents = "**On this page:** [One](#one) | [Two, too](#two-too) | [Three](#three)"
+    assert with_contents(page, True) == f"intro\n\n{contents}\n\n## One\n\n## Two, too\n## Three\n"
+    assert with_contents(page, False) == "intro\n\n## One\n\n## Two, too\n## Three\n"
     inp = newsletter_input(nov2026)
     hiring, building = (next(a for a in full.audiences if a.id == i) for i in ("hiring", "building"))
     assert table_views_line(hiring.table_views, inp, SETTINGS) == []  # the newsletter has no table links
@@ -836,3 +837,16 @@ def test_unchanged_businesses_say_since_when_newest_first():
     note = "**Old (Clay)**  \n  *(Unchanged since the report of December 19, 2024)*\n\n  > Old will open in Clay."
     assert note in full[-1]
     assert Item(old, "new", tracks["OLD"]).since == ""  # only unchanged businesses get a date
+
+
+def test_layout_notes_show_under_their_section_only_when_it_shows(nov2026, monkeypatch):
+    from dataclasses import replace
+
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
+    layoffs = text[text.index("## Layoffs") :]
+    assert layoffs.startswith("## Layoffs\n\n*Most useful for people affected,")
+    assert "\n\nLaid off or about to be?" in layoffs[: layoffs.index("###")]
+    no_layoffs = replace(SETTINGS, audiences=tuple(a for a in SETTINGS.audiences if a.id != "cutting"))
+    text, _ = render_newsletter(newsletter_input(nov2026), no_layoffs)
+    assert "## Layoffs" not in text and "Laid off or about to be?" not in text and "\n\n\n" not in text

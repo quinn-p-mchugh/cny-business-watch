@@ -35,7 +35,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 - `cbw/`: the pipeline, one module per job. [ARCHITECTURE.md](ARCHITECTURE.md) lists every module and the data passed between them.
 - `cbw/newsletter/`: the newsletter and the full report, drawn by the same code.
 - `templates/`: the wording and layout of the website and the newsletter, as Jinja templates that `cbw/templates.py` fills in. Edit a page's words there, not in Python. [templates/README.md](templates/README.md) says which file is which page.
-- `config/*.toml`: words and places the parser uses. `config/newsletter.toml`: limits, labels, section order, and windows. `config/prompts/`: what the AI is asked to write. [CONTRIBUTING.md](CONTRIBUTING.md) says which file fixes which symptom.
+- `config/*.toml`: words and places the parser uses. `config/newsletter.toml`: limits, labels, and windows. `templates/newsletter/layout.md`: the newsletter's own words and the order of its sections. `config/prompts/`: what the AI is asked to write. [CONTRIBUTING.md](CONTRIBUTING.md) says which file fixes which symptom.
 - `archive/`: DOL's PDFs, one per report. `inbox/`: new PDFs waiting to be processed.
 - `site/` (the website) and `newsletter/`: written by the pipeline. Do not edit them by hand; change the code or config and rebuild. The one exception is `site/DATA.md`, which is written by hand.
 - `tests/golden/`: the expected full report. `tests/test_docstrings.py`: fails on a function or class without a docstring.
@@ -93,7 +93,7 @@ The first version restated DOL's report as one long list. Readers already have t
   - Call a date passed only after `[promises] grace_days`.
   - Treat the same name in a different town as a different business.
 - **One source for every number.** The newsletter, the full report, and the charts must never disagree. Each number comes from one function: "updated" from `Comparison.updated` in `cbw/compare.py`, field changes from `cbw/changes.py`. Kent Beck's design rules include "no duplicated logic" ([Martin Fowler](https://martinfowler.com/bliki/BeckDesignRules.html)). The full report is the newsletter with `full_report_settings` (`cbw/newsletter/config.py`). Apart from navigation, it differs only in showing every entry, full quotes, and extra charts.
-- **Settings, not code, for editorial choices.** Limits (per status: `max_new`, `max_updated`, `max_listed`), windows, labels, and section order live in `config/newsletter.toml`. **House rule.**
+- **Settings, not code, for editorial choices.** Limits (per status: `max_new`, `max_updated`, `max_listed`), windows, and labels live in `config/newsletter.toml`; section order and the newsletter's own words live in `templates/newsletter/layout.md`. **House rule.**
 
 ## Writing that gets published
 
@@ -118,7 +118,7 @@ This covers the newsletter, the report, business pages, and chart text.
 - **Dates:**
   - Write dates in full in text: "October 1, 2026".
   - Charts use short months, "Oct 1, 2026", through `short_months` in `cbw/prose.py`. The GOV.UK style guide allows truncated months "when space is an issue" ([GOV.UK A to Z](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)). Alt text keeps full months.
-- **Outreach copy stays factual and in the third person.** This is the line about the maintainer's work in `[pitch]`. The exceptions are the home page and the About page (`templates/home.md` and `templates/about.md`), which the maintainer signs and writes in the first person: the intro, "How it's made", "Why I built this", and the whole About page. **House rule.**
+- **Outreach copy stays factual and in the third person.** This is the note about the maintainer's work at the top and end of `templates/newsletter/layout.md` and in `templates/footer.html`. The exceptions are the home page and the About page (`templates/home.md` and `templates/about.md`), which the maintainer signs and writes in the first person: the intro, "How it's made", "Why I built this", and the whole About page. **House rule.**
 
 ## Charts
 

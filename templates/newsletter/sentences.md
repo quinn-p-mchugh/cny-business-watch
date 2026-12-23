@@ -2,7 +2,8 @@
   The newsletter's fixed sentences and headings, one macro each. The newsletter and each report page
   (site/reports/) use them; cbw/newsletter/ fills in the values. Each macro is one line of output:
   keep the text between {% macro %} and {% endmacro %} on one line, or the output gains line breaks.
-  Many more labels live in newsletter.toml (section titles, notes, the "How this works" text).
+  Section titles live in newsletter.toml. The intro, the end, and the notes under each section's heading are
+  in layout.md.
 #}
 
 {# ---- "In 60 seconds" (cbw/newsletter/digest.py, brief_section) ---- #}
@@ -35,8 +36,6 @@
 {% macro next_step(step) %}Next step: {{ step }}{% endmacro %}
 {# After a quote that isn't DOL's whole paragraph. Starts with a space. #}
 {% macro full_entry_link(name, url) %} [Read the full entry on {{ name }}]({{ url }}){% endmacro %}
-{# Under a section heading: who the section is most useful for (useful_for in newsletter.toml). #}
-{% macro section_lead(useful_for) %}*Most useful for {{ useful_for }}.*{% endmacro %}
 {# When a list was cut: how many more the full report has. #}
 {% macro more_line(hidden, url) %}- And {{ hidden }} more in [the full report]({{ url }}).{% endmacro %}
 
@@ -46,6 +45,8 @@
   mark the changed words; report_url links the newsletter to that page.
 #}
 {% macro wording_only(n, full, report_url) %}*{{ n }} more {{ "business" if n == 1 else "businesses" }} had wording changes only. {% if full %}Their quotes in this report mark every word that changed.{% else %}[The full report]({{ report_url }}) marks every word that changed.{% endif %}*{% endmacro %}
+{# Under the "Off the list" heading. Leave the macro empty for no line. #}
+{% macro dropped_note() %}Businesses the report no longer lists. That usually means the state considers the item old news, not that plans changed. "Never confirmed" means the last report still listed it as not yet done.{% endmacro %}
 {# Businesses that left the report, in two groups. #}
 {% macro never_confirmed() %}Never confirmed{% endmacro %}
 {% macro happened() %}Happened, or old news{% endmacro %}

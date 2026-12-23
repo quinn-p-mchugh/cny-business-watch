@@ -377,7 +377,7 @@ def build_report(
     """
     ed = reports[index]
     inp = report_input(paths, site, settings, reports, index, slugs)
-    footer = footer_html(settings.pitch.site)
+    footer = footer_html()
     since = inp.previous.report_date if inp.previous else ""
     write_table(paths.root / "site", ed, inp.comparison, slugs.get(ed.report_id, {}), footer, since)
     c = inp.comparison
@@ -435,7 +435,7 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     settings = load_settings(paths.root / "config" / "newsletter.toml")
     site = replace(site, subscribe_url=settings.subscribe_url)
     tracks = write_knowledge(paths.root, site, reports)
-    write_businesses_table(paths.root / "site", tracks, reports[-1].report_id, footer_html(settings.pitch.site))
+    write_businesses_table(paths.root / "site", tracks, reports[-1].report_id, footer_html())
     slugs = profile_slugs(tracks)
     pages, summaries, extras, rows = {}, {}, {}, []
     for i, ed in enumerate(reports):
@@ -444,9 +444,9 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         )
         rows.append(row)
     write_site(paths.root, site, reports, pages, summaries, extras)
-    write_reports_table(paths.root / "site", site, rows, footer_html(settings.pitch.site))
+    write_reports_table(paths.root / "site", site, rows, footer_html())
     write_home(paths.root / "site", site, reports, home_info(settings, site, reports))
-    write_layout(paths.root / "site", settings.pitch.site)
+    write_layout(paths.root / "site")
     print(f"Built {len(reports)} report(s); latest {reports[-1].report_id}.")
 
 

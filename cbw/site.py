@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import html
-import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -206,45 +204,20 @@ def feed_xml(site: SiteInfo, reports: list[Report], summaries: dict[str, str], n
     )
 
 
-LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
-
-
-def markdown_links_to_html(text: str) -> str:
-    """Escape text and turn its Markdown links into HTML links.
-
-    Args:
-        text: Plain text with "[words](https://...)" links.
+def footer_html() -> str:
+    """The site footer as HTML, from `templates/footer.html`, or "" when it has no words.
 
     Returns:
-        HTML.
-
-    Examples:
-        >>> markdown_links_to_html("Hi & [book a time](https://cal.com/x).")
-        'Hi &amp; <a href="https://cal.com/x">book a time</a>.'
+        A `<footer>` element, or "".
     """
-    escaped = html.escape(text, quote=False)
-    return LINK.sub(lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>', escaped)
+    return render("footer.html").strip()
 
 
-def footer_html(text: str) -> str:
-    """The site footer as HTML, or "" when there is no text.
-
-    Args:
-        text: The `[pitch] site` text, with Markdown links.
-
-    Returns:
-        A `<footer>` element.
-    """
-    if not text.strip():
-        return ""
-    return render("footer.html", text=markdown_links_to_html(text.strip())).rstrip("\n")
-
-
-def write_layout(site_dir: Path, pitch: str) -> None:
+def write_layout(site_dir: Path) -> None:
     """Write the page layout and its footer include.
 
     The layout, `templates/jekyll/default.html`, is the Primer theme's page
-    layout with the site footer from `[pitch] site` added, so the footer
+    layout with the site footer from `templates/footer.html` added, so the footer
     appears on every Markdown page. The theme's GitHub "Improve this page"
     footer and its heading-link script (loaded from an outside server) are
     left out. It is written in Jekyll's own template language, so it is
@@ -252,12 +225,11 @@ def write_layout(site_dir: Path, pitch: str) -> None:
 
     Args:
         site_dir: The `site/` folder.
-        pitch: The `[pitch] site` text.
     """
     (site_dir / "_layouts").mkdir(parents=True, exist_ok=True)
     (site_dir / "_includes").mkdir(parents=True, exist_ok=True)
     (site_dir / "_layouts" / "default.html").write_text(raw("jekyll/default.html"), encoding="utf-8")
-    (site_dir / "_includes" / "pitch.html").write_text(footer_html(pitch) + "\n", encoding="utf-8")
+    (site_dir / "_includes" / "pitch.html").write_text(footer_html() + "\n", encoding="utf-8")
 
 
 def write_home(site_dir: Path, site: SiteInfo, reports: list[Report], home: Home | None = None) -> None:
