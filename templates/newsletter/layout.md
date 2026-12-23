@@ -103,7 +103,7 @@ Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/ra
 {% endif %}
 ## How this works
 
-The New York State Department of Labor keeps a running list of Central New York businesses that are opening, growing, closing, or laying people off. We compare each report with the one before it, so you don't have to.
+We compare each of the state's reports with the one before it, so you don't have to.
 
 - **{{ tags.new }}**: not in the previous report.
 - **{{ tags.updated }}**: a fact changed, such as a date, a job count, or a project's stage. The old value is crossed out.
