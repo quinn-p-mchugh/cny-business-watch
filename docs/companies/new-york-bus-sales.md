@@ -18,8 +18,6 @@ title: "New York Bus Sales"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-new-york-bus-sales), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-new-york-bus-sales).
-
 > **New York Bus Sales** will move from Chittenango (Madison County) to a building at 801 Hiawatha Boulevard East in Syracuse (Onondaga County). The company sells and services electric school buses. The new location will provide the company with a larger supply of electricity. The firm is also receiving $820,000 in tax breaks. Renovation and construction of the building in Syracuse will begin by August 2024. The company plans on moving into the Syracuse building by September 2025. The move will retain 80 employees and create 22 new jobs.
 
 ## Timeline

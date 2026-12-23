@@ -17,8 +17,6 @@ title: "The Castle"
 
 *From the state Department of Labor's [report of November 23, 2026](../editions/2026-11-23.html#entry-the-castle). Later reports no longer list it.*
 
-No change from the [report of January 22, 2025](../editions/2025-01-22.html#entry-the-castle).
-
 > Developers Chino and Evelyn Ingram of Simply Ingram LLC plan to turn a vacant church on the corner of South Salina and West Colvin streets in Syracuse (Onondaga County) into an $8 million event venue called **The Castle** featuring elegant event space, an upscale lounge, and a training center. The facility will employ 13 full-time and 29 part-time workers. The project is receiving a $1.2 million state grant from Empire State Development. The state has also awarded the developer a $1 million grant from its Restore New York Communities Initiative. The developer hopes to begin renovations in 2024.
 
 ## Timeline

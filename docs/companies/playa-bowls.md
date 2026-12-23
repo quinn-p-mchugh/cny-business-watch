@@ -17,8 +17,6 @@ title: "Playa Bowls"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-playa-bowls), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-playa-bowls).
-
 > **Playa Bowls** opened at the Marshall's Plaza in DeWitt (Onondaga County) on June 20, 2026. The fast-casual restaurant specializes in superfruit bowls, smoothies, juices and cold brew.
 
 ## Timeline

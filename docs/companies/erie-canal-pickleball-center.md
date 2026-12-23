@@ -17,8 +17,6 @@ title: "Erie Canal Pickleball Center"
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-erie-canal-pickleball-center). Later reports no longer list it.*
 
-**Changed since the [report of December 19, 2024](../editions/2024-12-19.html#entry-erie-canal-pickleball-center):** Expected date moved from ~~November 2024~~ to **January 9, 2025**.
-
 > The new **Erie Canal Pickleball Center** in DeWitt (Onondaga County) will open on January 9, 2025, in the DeWitt Town Center. The facility will include nine indoor pickleball courts, a full-service restaurant and bar. Twenty people will be hired for full- and part-time jobs.
 
 ## Timeline

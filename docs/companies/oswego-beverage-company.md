@@ -18,8 +18,6 @@ title: "Oswego Beverage Company"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-oswego-beverage-company), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-oswego-beverage-company).
-
 > Wholesaler **Oswego Beverage Company** has filed a WARN notice with the state for the sale of their business on August 28, 2026. The company is located at 1043 County Route 25 in Oswego (Oswego County). A total of 59 workers will be impacted at the site. Workers are part of the Teamsters Local 1149 union.
 
 ## Timeline

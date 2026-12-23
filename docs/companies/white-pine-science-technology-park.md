@@ -17,8 +17,6 @@ title: "White Pine Science & Technology Park"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-white-pine-science-technology-park), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-white-pine-science-technology-park).
-
 > The Onondaga County Industrial Development Agency (OCIDA) is planning the development of an industrial park called **White Pine Science & Technology Park** on Route 31 in Clay (Onondaga County). The 105-acre industrial park will be for spinoff development connected to Micron Technology's planned semiconductor plant nearby. OCIDA has awarded a $15,000 contract to the Barton and Loguidice engineering firm for planning, environmental and engineering services related to the industrial park.
 
 ## Timeline

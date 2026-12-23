@@ -17,8 +17,6 @@ title: "Lockheed Martin"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-lockheed-martin), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-lockheed-martin).
-
 > It was reported on February 7, 2025, that the U.S. Navy has awarded **Lockheed Martin**'s plant in Salina (Onondaga County) a contract worth up to $1.36 billion to produce an electronic warfare system for most of the nation's fleet of submarines. The new defense contract helps to preserve 200 jobs. The company is seeking to fill at least 70 jobs this year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs. The local plant currently employs 2,670 people.
 
 ## Timeline

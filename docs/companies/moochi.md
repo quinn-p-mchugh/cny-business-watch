@@ -17,8 +17,6 @@ title: "Moochi"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-moochi), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-moochi).
-
 > **Moochi**, a new mochi donut shop, has opened in Destiny USA's food court in Syracuse (Onondaga County). A second store is now under construction at Township 5 in Camillus (Onondaga County). A mochi donut is a blend of an American doughnut and a Japanese mochi, or rice cake. It is soft and pillowy with various fillings and coated with a crispy, sugary exterior.
 
 ## Timeline

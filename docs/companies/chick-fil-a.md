@@ -17,8 +17,6 @@ title: "Chick-fil-A, DeWitt"
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-chick-fil-a). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-chick-fil-a).
-
 > A **Chick-fil-A** drive-thru restaurant has been approved by the town of DeWitt planning board. It will be located at the corner of Erie Boulevard East and Bridge Street in DeWitt (Onondaga County). It is now under construction.
 
 ## Timeline
