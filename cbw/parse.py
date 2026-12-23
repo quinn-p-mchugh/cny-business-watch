@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import calendar
+import copy
+import functools
+import io
 import re
 from datetime import date
 from pathlib import Path
@@ -119,8 +122,28 @@ def read_update_date(path: Path) -> date:
 def parse_pdf(path: Path) -> Report:
     """Parse one report PDF.
 
+    A PDF read before in the same process, with the same name and bytes, is
+    not parsed again: `build` and `newsletter` in one run, and the tests,
+    share the work. Each call gets its own copy, so changing it changes no
+    other. Errors are those of `parse_pdf_bytes`.
+
     Args:
         path: Path to the PDF. Its file stem becomes the report id.
+
+    Returns:
+        The parsed report, with every entry's facts filled in.
+    """
+    path = Path(path)
+    return copy.deepcopy(parse_pdf_bytes(path.read_bytes(), path.stem))
+
+
+@functools.cache
+def parse_pdf_bytes(data: bytes, report_id: str) -> Report:
+    """Parse one report PDF's bytes; `parse_pdf` keeps the result.
+
+    Args:
+        data: The PDF.
+        report_id: The report id, the PDF's file stem.
 
     Returns:
         The parsed report, with every entry's facts filled in.
@@ -129,8 +152,7 @@ def parse_pdf(path: Path) -> Report:
         ScannedPdfError: If page 1 has no text.
         NotTheReportError: If the PDF has no "Latest update on" line.
     """
-    path = Path(path)
-    with pdfplumber.open(path) as pdf:
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
         first = pdf.pages[0]
         update = parse_update_date(page_one_text(pdf))
         header_words = [w for w in first.extract_words() if w["top"] < HEADER_MAX_TOP]
@@ -145,7 +167,7 @@ def parse_pdf(path: Path) -> Report:
     if not month_found:
         warnings.insert(0, "Report month not found in header; using the update month.")
     return Report(
-        report_id=path.stem,
+        report_id=report_id,
         report_date=update.isoformat(),
         report_month=month_label,
         pages=pages,

@@ -270,6 +270,18 @@ def test_timeline_chart_draws_the_whole_chain_of_moves(four_reports):
     assert "Rings: no date given; placed on the date of the report that gave the news." in key
 
 
+def test_timeline_charts_pass_the_vega_lite_schema_check(four_reports):
+    """`write_timelines` skips the schema check for speed, so check both charts of a few businesses here."""
+    from cbw.knowledge import timeline_charts
+
+    tracks = [t for t in track_businesses(four_reports) if t.latest.key in {"AQUARIUM", "TTM TECHNOLOGIES"}]
+    assert len(tracks) == 2
+    for _, chart, info, image in timeline_charts(tracks, "2026-12-14"):
+        chart.to_dict(validate=True)
+        image.to_dict(validate=True)
+        assert info.lines
+
+
 def test_section_names_are_quoted_as_dol_prints_them():
     """A move between sections names both in quotes, in DOL's own heading words."""
     before = make_entry("acme", "Acme will open a store.")

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import functools
 import hashlib
+import io
 import json
 import re
 import tempfile
@@ -82,13 +84,29 @@ def text_fingerprint(path: Path) -> str:
     DOL's server can return different bytes for the same document, so
     files are compared by their text as well as their bytes.
 
+    A file with the same bytes as one read before in the same process is
+    not read again.
+
     Args:
         path: A PDF.
 
     Returns:
         The hex SHA-256 of the whitespace-normalized text of every page.
     """
-    with pdfplumber.open(path) as pdf:
+    return text_fingerprint_of(path.read_bytes())
+
+
+@functools.cache
+def text_fingerprint_of(data: bytes) -> str:
+    """Hash a PDF's text, given its bytes; `text_fingerprint` keeps the result.
+
+    Args:
+        data: The PDF.
+
+    Returns:
+        The hex SHA-256 of the whitespace-normalized text of every page.
+    """
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
         text = " ".join(page.extract_text() or "" for page in pdf.pages)
     return sha256(" ".join(text.split()).encode("utf-8"))
 
