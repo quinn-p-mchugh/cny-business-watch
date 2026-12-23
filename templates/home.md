@@ -1,0 +1,84 @@
+{#
+  The home page, docs/index.md. Written in the maintainer's voice (AGENTS.md allows first person here).
+
+  Values filled in by cbw/site.py:
+    site_title      the site's name
+    repo            GitHub "owner/name"
+    subscribe_url   where to sign up by email, or ""
+    latest_page     link to the latest report's page
+    latest_date     the latest report's date, written out ("December 14, 2026")
+    tracked         businesses in any report (0 leaves out the counts)
+    listed          businesses in the latest report
+    sections        report section heading -> link to it on the latest report's page
+    reports         every report, newest first: .name, .page, .date, .pdf
+#}
+{% import "links.md" as links %}
+{% set latest_report = "[Report of " ~ latest_date ~ "](" ~ latest_page ~ ")" %}
+{% macro section(title, text) %}{% if title in sections %}[{{ text }}]({{ sections[title] }}){% endif %}{% endmacro %}
+# {{ site_title }}
+
+**See which Central New York businesses are hiring, expanding, cutting jobs, or closing.**
+
+Free and independent. No sign-up needed.
+
+Every few weeks, the New York State Department of Labor puts out a report on businesses in Cayuga, Cortland, Madison, Onondaga, and Oswego counties that are opening, expanding, laying people off, or closing. It's one of the best early looks at where local jobs are headed.
+
+The catch is that it's hard to follow. It's a long PDF that's tough to read on a phone. Each new report replaces the last one, so the older ones disappear. And nothing marks what changed, so you have to compare them line by line yourself.
+
+So I made it easier to keep up with. I save each report here, compare it with the one before, and give every business its own page. The job counts, pay, and dates come straight from the state's report.{% if tracked %} So far, that's **{{ tracked }}** businesses, **{{ listed }}** of them in the [latest report, from {{ latest_date }}]({{ latest_page }}).{% endif +%}
+
+**[Read the {{ latest_date }} report]({{ latest_page }})**
+
+## Find what you need
+
+{% set jobs = [section("Hiring now", "Businesses hiring now"), section("Jobs announced, hiring later", "Businesses with jobs announced, hiring later")] | select | join(" · ") %}
+- **Looking for work:** {{ jobs or latest_report }}
+- **Researching a business:** [A page for every business](companies/)
+- **Tracking layoffs and closings:** {{ section("Layoffs", "Layoffs in the latest report") or latest_report }}
+- **Following the local economy:** {{ latest_report }}
+- **Using the data:** [Download every business as a spreadsheet (CSV file)](data/entries.csv) · [The code on GitHub](https://github.com/{{ repo }})
+
+## Get each new report
+
+{% if subscribe_url %}
+- **By email:** [Subscribe by email on Substack]({{ subscribe_url }}). It's free.
+{% endif %}
+- **In a feed reader app:** [RSS feed of new reports](feed.xml). [What is a feed?]({{ links.feeds }})
+
+## How it's made
+
+**It all starts with the state's report.** Every business listing comes from the Department of Labor's report, and every report page here links to the original PDF.
+
+**The numbers are theirs, not mine.** Job counts, pay, dollar amounts, and dates are taken word for word from the report. Before a new report goes up, the site checks that each one appears in the state's entry for that business. It can still put a correct number under the wrong label, so check the original before you make a big decision.
+
+**This site was built with the help of AI but does not run on AI.** I made it with [Claude, an AI model made by Anthropic]({{ links.claude }}). But when a new report comes in, no AI chatbot reads it, summarizes it, or writes about it. Fixed rules, plus a grammar tool locked to one version, pull each listing from the report, so the same report always gives the same result. I keep it running myself: I fix what breaks, make the upgrades, and review each newsletter before it goes out.
+
+**Why AI?** This site has a page for every business, a calendar, charts described in text for screen readers, and more than 170 automatic checks. That's usually a job for a small team. I'm one person doing this in my spare time. AI let me build it to that standard in about two weeks, and it's why I can keep it free.
+
+[How it works and how it's checked](about.html)
+
+**Why I built this.** When I moved to Syracuse, this report was the best guide I found to which local businesses were growing, and which to steer clear of. I used it to choose businesses to reach out to before they posted jobs. Keeping up with it by hand was hard, so I built this, and I made it free so others could use it too.
+
+*Quinn McHugh*
+
+## Acknowledgements
+
+This site exists because of the people at the New York State Department of Labor who research and keep this record. Every business listing here starts with their work.
+
+{# The two spaces at the end of the next five lines are line breaks. Keep them. #}
+**Report prepared by:**  
+New York State Dept. of Labor  
+Division of Policy, Strategy & Research  
+450 South Salina Street, Room 300  
+Syracuse, NY 13202  
+(315) 479-3391
+
+[Find the state's latest report and other Central New York job data]({{ links.dol_region }})
+
+CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor. Please send questions about this site to me, not to them. [How to report a mistake on this site](about.html#found-a-mistake)
+
+## Every report
+
+{% for report in reports %}
+- [{{ report.name }}]({{ report.page }}) ([the state's original PDF of {{ report.date }}]({{ report.pdf }}))
+{% endfor %}

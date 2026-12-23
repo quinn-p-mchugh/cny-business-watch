@@ -1,0 +1,25 @@
+{#
+  One chart on a report page or business page: the interactive chart in a frame, then its numbers in a
+  collapsed list (its long text version), then a link to the image.
+
+  Values filled in by cbw/charts.py:
+    title    the chart's title, for the frame
+    src      path to the chart's files, without extension
+    height   the frame's height in pixels
+    width    CSS for the frame's width, or ""
+    lines    the numbers, one sentence each
+    groups   the numbers grouped under headings such as years, or none to list lines instead
+#}
+<iframe src="{{ src }}.html" title="{{ title }}" width="100%" height="{{ height }}" style="border:0;{{ width }}" loading="lazy"></iframe>
+
+<details><summary>Show the numbers in this chart</summary>
+<ul>
+{%- if groups is not none -%}
+{% for heading, found in groups.items() %}<li><strong>{{ heading }}</strong><ul>{% for line in found %}<li>{{ line }}</li>{% endfor %}</ul></li>{% endfor %}
+{%- else -%}
+{% for line in lines %}<li>{{ line }}</li>{% endfor %}
+{%- endif -%}
+</ul>
+</details>
+
+[Chart image]({{ src }}.png)

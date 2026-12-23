@@ -21,7 +21,7 @@ title: "Heidelberg Material's Jamesville Quarry"
 
 ## Timeline
 
-<iframe src="../charts/companies/heidelberg-material-jamesville-quarry.html" title="Heidelberg Material's Jamesville Quarry: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/heidelberg-material-jamesville-quarry.html" title="Heidelberg Material&#39;s Jamesville Quarry: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2026</strong><ul><li>Reported December 14, 2026: Listed.</li></ul></li></ul>

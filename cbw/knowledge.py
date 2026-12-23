@@ -37,13 +37,13 @@ from cbw.prose import (
     bold_name,
     display_name,
     entry_anchor,
-    linked,
     long_date,
     pay_phrase,
     readable_text,
     report_name,
 )
 from cbw.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
+from cbw.templates import render
 
 if TYPE_CHECKING:
     import altair as alt
@@ -195,10 +195,10 @@ def _entry_link(link: Link, appearance: Appearance) -> str:
     return f"{url}#{entry_anchor(appearance.entry)}" if url else ""
 
 
-def change_line(before: Appearance, now: Appearance, link: Link) -> str:
-    """One sentence on what changed in a report, compared with the report before it, naming that report.
+def change(before: Appearance, now: Appearance, link: Link) -> dict:
+    """What changed in a report, compared with the report before it, for `templates/business/page.md`.
 
-    The latest entry and each heading in the history use it, so the two
+    The latest entry and each report in the history use it, so the two
     always agree.
 
     Args:
@@ -207,13 +207,15 @@ def change_line(before: Appearance, now: Appearance, link: Link) -> str:
         link: Address of each edition's page.
 
     Returns:
-        The sentence, such as "Changed since the report of January 22, 2025:
-        stage changed from planned to opened."
+        The report before (its date and link), whether the wording is the
+        same, and what changed (`change_summary`).
     """
-    report = linked(f"report of {long_date(before.edition.edition_date)}", _entry_link(link, before))
-    if same_text(before.entry.text, now.entry.text):
-        return f"No change from the {report}."
-    return f"**Changed since the {report}:** {change_summary(before.entry, now.entry)}"
+    return {
+        "report": long_date(before.edition.edition_date),
+        "url": _entry_link(link, before),
+        "same": same_text(before.entry.text, now.entry.text),
+        "summary": change_summary(before.entry, now.entry),
+    }
 
 
 def change_summary(before: Entry, now: Entry) -> str:
@@ -232,7 +234,7 @@ def change_summary(before: Entry, now: Entry) -> str:
     return moved + (change_text(before, now) or "Only the wording changed. No dates, figures, or stages changed.")
 
 
-def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
+def latest_entry(track: Track, latest_edition: str, link: Link) -> dict:
     """The company's latest entry, word for word, with which report it is from and what changed in it.
 
     Args:
@@ -241,20 +243,19 @@ def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
         link: Address of each edition's page.
 
     Returns:
-        Markdown lines.
+        The values for the page's "Latest entry".
     """
     last = track.appearances[-1]
-    report = linked(f"report of {long_date(last.edition.edition_date)}", _entry_link(link, last))
-    if track.last_seen == latest_edition:
-        source = f"*From the state Department of Labor's {report}, the latest.*"
-    else:
-        source = f"*From the state Department of Labor's {report}. Later reports no longer list it.*"
-    change = [change_line(track.appearances[-2], last, link), ""] if len(track.appearances) > 1 else []
-    quote = bold_name(readable_text(last.entry.text, last.entry), last.entry)
-    return ["## Latest entry", "", source, "", *change, f"> {quote}", ""]
+    return {
+        "report": long_date(last.edition.edition_date),
+        "url": _entry_link(link, last),
+        "still_listed": track.last_seen == latest_edition,
+        "change": change(track.appearances[-2], last, link) if len(track.appearances) > 1 else None,
+        "quote": bold_name(readable_text(last.entry.text, last.entry), last.entry),
+    }
 
 
-def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> list[str]:
+def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> dict:
     """One report in a business's history: its full text, or what changed in a sentence and then word by word.
 
     Args:
@@ -263,22 +264,24 @@ def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> li
         link: Address of each edition's page.
 
     Returns:
-        Markdown lines, under the report's heading.
+        The values for the report's part of the page's "History".
     """
     e = now.entry
-    url = _entry_link(link, now)
-    heading = edition_heading(now.edition)
-    lines = [f"### [{heading}]({url})" if url else f"### {heading}", ""]
     text = readable_text(e.text, e)
-    if before is None:
-        return [*lines, f"Listed under {SECTION_PLAIN[e.section]}.", "", f"> {text}", ""]
-    lines += [change_summary(before.entry, e), ""]
-    if same_text(before.entry.text, e.text):
-        return lines
-    return [*lines, f"> {word_diff(readable_text(before.entry.text, before.entry), text)}", ""]
+    found: dict[str, Any] = {
+        "heading": edition_heading(now.edition),
+        "url": _entry_link(link, now),
+        "first": before is None,
+        "section": SECTION_PLAIN[e.section],
+        "text": text,
+    }
+    if before is not None:
+        found["change"] = change(before, now, link)
+        found["diff"] = word_diff(readable_text(before.entry.text, before.entry), text)
+    return found
 
 
-def history(track: Track, link: Link) -> list[str]:
+def history(track: Track, link: Link) -> list[dict]:
     """Each report that lists the company, newest first, with its text or what changed.
 
     Args:
@@ -286,27 +289,10 @@ def history(track: Track, link: Link) -> list[str]:
         link: Address of each edition's page.
 
     Returns:
-        Markdown lines, one heading and paragraph per report.
+        One item per report.
     """
     found = track.appearances
-    lines: list[str] = []
-    for i in reversed(range(len(found))):
-        lines += _history_entry(found[i - 1] if i else None, found[i], link)
-    return lines
-
-
-def _listed(track: Track) -> str:
-    """Which reports list the company: how many, and the first and last.
-
-    Args:
-        track: The company's entries.
-
-    Returns:
-        A phrase, such as "4 reports, December 19, 2024 to December 14, 2026".
-    """
-    first, last = long_date(track.first_seen[:10]), long_date(track.last_seen[:10])
-    count = len(track.appearances)
-    return f"{count} reports, {first} to {last}" if count > 1 else f"1 report, {first}"
+    return [_history_entry(found[i - 1] if i else None, found[i], link) for i in reversed(range(len(found)))]
 
 
 def _figures(entry: Entry) -> str:
@@ -323,7 +309,7 @@ def _figures(entry: Entry) -> str:
     return ", ".join(p for p in parts if p)
 
 
-def _now(track: Track, latest_edition: str) -> str:
+def _status(track: Track, latest_edition: str) -> dict:
     """Where a business stands: its stage, and its next date while that date is still ahead.
 
     Args:
@@ -331,17 +317,17 @@ def _now(track: Track, latest_edition: str) -> str:
         latest_edition: Id of the newest edition.
 
     Returns:
-        A phrase, such as "Opening soon, expected in 2030".
+        Whether the latest report lists it, the last report that did, its stage, and its expected date or "".
     """
     last = track.appearances[-1]
-    if track.last_seen != latest_edition:
-        name = report_name(last.edition)
-        return f"No longer on the state's list. Last listed in the {name[0].lower()}{name[1:]}"
     e = last.entry
-    now = stage_label(e.stage) or "Listed"
-    if e.expected_when and e.stage not in DONE_STAGES and e.expected_date >= last.edition.edition_date:
-        now += f", expected {e.expected_when}"
-    return now
+    ahead = e.expected_when and e.stage not in DONE_STAGES and e.expected_date >= last.edition.edition_date
+    return {
+        "listed": track.last_seen == latest_edition,
+        "last_report": report_name(last.edition),
+        "stage": stage_label(e.stage),
+        "expected": e.expected_when if ahead else "",
+    }
 
 
 SECTION_LANES = {section: words.capitalize() for section, words in SECTION_PLAIN.items()}
@@ -399,25 +385,22 @@ def timeline_groups(track: Track, rows: list[dict]) -> dict[str, list[str]]:
     return groups
 
 
-def timeline(track: Track, chart: ChartInfo | None) -> list[str]:
-    """The timeline section: the chart, with its list folded under it, or the list alone when there is no chart.
+def timeline(track: Track, chart: ChartInfo | None) -> dict:
+    """The timeline: the chart, with its list folded under it, or the list alone when there is no chart.
 
     Args:
         track: The business's entries.
         chart: Its chart, or None.
 
     Returns:
-        Markdown lines.
+        The chart's HTML ("" without one) and the list, as year to sentences.
     """
     groups = timeline_groups(track, timeline_rows(track))
-    if chart is not None:
-        from cbw.charts import chart_embed
+    if chart is None:
+        return {"chart": "", "groups": groups}
+    from cbw.charts import chart_embed
 
-        return ["## Timeline", "", *chart_embed(chart, BUSINESS_CHARTS, groups)]
-    lines = ["## Timeline", ""]
-    for year, found in groups.items():
-        lines += [f"- **{year}**", *(f"  - {line}" for line in found)]
-    return [*lines, ""]
+    return {"chart": "\n".join(chart_embed(chart, BUSINESS_CHARTS, groups)).rstrip("\n"), "groups": groups}
 
 
 BUSINESS_CHARTS = "companies"
@@ -437,20 +420,19 @@ def business_metadata(path: Path = METADATA_PATH) -> dict[str, dict[str, str]]:
     return tomllib.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def description(slug: str) -> list[str]:
-    """The business's description line, with a link to where it comes from, if the maintainer wrote one.
+def description(slug: str) -> dict | None:
+    """What the maintainer wrote about the business, and where it comes from, if anything.
 
     Args:
         slug: The profile's slug.
 
     Returns:
-        Markdown lines, or none.
+        The description's text and source, or None.
     """
     found = business_metadata().get(slug, {})
     if not found.get("description"):
-        return []
-    source = f" ([source]({found['source']}))" if found.get("source") else ""
-    return [f"**Description:** {found['description']}{source}", ""]
+        return None
+    return {"text": found["description"], "source": found.get("source", "")}
 
 
 def profile_titles(tracks: list[Track]) -> dict[str, str]:
@@ -494,7 +476,7 @@ def profile_titles(tracks: list[Track]) -> dict[str, str]:
     return titles
 
 
-def key_facts(track: Track, latest_edition: str) -> list[str]:
+def key_facts(track: Track, latest_edition: str) -> dict:
     """Where the business stands, what it is, where it is, and which reports list it.
 
     Args:
@@ -502,65 +484,73 @@ def key_facts(track: Track, latest_edition: str) -> list[str]:
         latest_edition: Id of the newest edition.
 
     Returns:
-        Markdown lines.
+        The values for the page's "Key facts".
     """
     e = track.latest
-    where = ", ".join(x for x in (e.town, f"{e.county} County" if e.county else "") if x)
-    details = [
-        ("Status", _now(track, latest_edition)),
-        ("Industry", e.category),
-        ("Where", where),
-        ("Address", "; ".join(e.addresses)),
-        ("Listed in", _listed(track)),
-        ("WARN notice filed", f"yes ({WARN_NOTE})" if e.warn_notice else ""),
-    ]
-    return ["## Key facts", "", *[f"- **{name}:** {value}" for name, value in details if value], ""]
+    return {
+        "status": _status(track, latest_edition),
+        "industry": e.category,
+        "where": ", ".join(x for x in (e.town, f"{e.county} County" if e.county else "") if x),
+        "address": "; ".join(e.addresses),
+        "reports": {
+            "count": len(track.appearances),
+            "first": long_date(track.first_seen[:10]),
+            "last": long_date(track.last_seen[:10]),
+        },
+        "warn": bool(e.warn_notice),
+        "warn_note": WARN_NOTE,
+    }
+
+
+@dataclass(frozen=True)
+class PageOptions:
+    """How a business page is shown, beyond its facts.
+
+    Attributes:
+        title: The page heading; the company's name when empty.
+        chart: The timeline chart; without one, the timeline is a list.
+        top: A line of links to print under the heading, or "".
+        page_title: The title for the site's front matter, or "" for none.
+    """
+
+    title: str = ""
+    chart: ChartInfo | None = None
+    top: str = ""
+    page_title: str = ""
 
 
 def company_profile(
     track: Track,
     latest_edition: str,
     link: Link = lambda _: "",
-    title: str = "",
-    chart: ChartInfo | None = None,
-    top: str = "",
+    options: PageOptions | None = None,
 ) -> str:
-    """Write one company's profile in plain words.
-
-    The order: description, key facts, the latest entry (what is true now),
-    the timeline, then every report's entry, newest first.
+    """Write one company's profile in plain words, from `templates/business/page.md`.
 
     Args:
         track: The company's entries.
         latest_edition: Id of the newest edition, to say whether the
             company is still listed.
         link: Address of each edition's page, for the history headings.
-        title: The page heading; the company's name when empty.
-        chart: The timeline chart; without one, the timeline is a list.
-        top: A line of links to print under the heading, or "".
+        options: Heading, chart, links, and front matter.
 
     Returns:
         Markdown.
     """
-    e = track.latest
-    lines = [f"# {title or display_name(e.company)}", "", *([top, ""] if top else [])]
-    lines += description(track.slug)
-    lines += key_facts(track, latest_edition)
-    lines += latest_entry(track, latest_edition, link)
-    lines += timeline(track, chart)
-    if len(track.appearances) > 1:
-        lines += ["## History", "", *history(track, link)]
-    else:
-        url = _entry_link(link, track.appearances[0])
-        heading = edition_heading(track.appearances[0].edition)
-        name = "t" + heading[1:]  # "the November 2026 report (...)", keeping the month's capital
-        lines += [f"Listed only in [{name}]({url})." if url else f"Listed only in {name}.", ""]
-    lines += [
-        "Source: the New York State Department of Labor's report on Central New York employers "
-        "(Expansions, Contractions and Labor Disputes).",
-        "",
-    ]
-    return "\n".join(lines)
+    options = options or PageOptions()
+    first = track.appearances[0]
+    return render(
+        "business/page.md",
+        page_title=options.page_title,
+        title=options.title or display_name(track.latest.company),
+        top=options.top,
+        description=description(track.slug),
+        facts=key_facts(track, latest_edition),
+        latest=latest_entry(track, latest_edition, link),
+        timeline=timeline(track, options.chart),
+        history=history(track, link) if len(track.appearances) > 1 else [],
+        only={"heading": edition_heading(first.edition), "url": _entry_link(link, first)},
+    )
 
 
 def _node(nodes: dict[str, dict], kind: str, label: str, **attrs: object) -> str:
@@ -650,32 +640,14 @@ def llms_txt(site: SiteInfo, editions: list[Edition]) -> str:
     Returns:
         The file's text.
     """
-    raw = f"https://raw.githubusercontent.com/{site.repo}/main"
-    latest = editions[-1].edition_id
-    lines = [
-        f"# {SITE_TITLE}",
-        "",
-        f"> {SITE_DESCRIPTION} Figures are pulled from DOL's wording by pattern matching; "
-        "check the original PDF before relying on one.",
-        "",
-        "## Data",
-        "",
-        f"- [Latest edition, parsed]({raw}/data/editions/{latest}.json): every entry with company, section, "
-        "town, county, addresses, category, and classified figures (jobs, money, wages, area).",
-        f"- [Latest report]({raw}/docs/editions/{latest}.md): what changed since the previous edition.",
-        f"- [Company profiles]({raw}/docs/companies/index.md): one Markdown file per company with its history "
-        "across editions.",
-        f"- [Knowledge graph]({raw}/data/graph.json): companies, towns, counties, categories, unions, and "
-        "editions as nodes and edges.",
-        f"- [All entries]({raw}/docs/data/entries.csv): one row per company ever listed.",
-        "",
-        "## Optional",
-        "",
-        f"- [Field definitions]({raw}/docs/DATA.md)",
-        f"- [Source code](https://github.com/{site.repo})",
-        "",
-    ]
-    return "\n".join(lines)
+    return render(
+        "llms.txt",
+        site_title=SITE_TITLE,
+        site_description=SITE_DESCRIPTION,
+        repo=site.repo,
+        raw=f"https://raw.githubusercontent.com/{site.repo}/main",
+        latest=editions[-1].edition_id,
+    )
 
 
 def profile_slugs(tracks: list[Track]) -> dict[str, dict[str, str]]:
@@ -712,9 +684,8 @@ def site_profile(track: Track, latest_edition: str, repo: str, title: str = "", 
         "[All business profiles](./)",
         f"[This page as plain text](https://github.com/{repo}/blob/main/docs/companies/{track.slug}.md)",
     ])  # fmt: skip
-    body = company_profile(track, latest_edition, lambda ed: f"../editions/{ed.edition_id}.html", title, chart, top)
-    title = title.replace('"', "'")
-    return f'---\ntitle: "{title}"\n---\n\n{body}'
+    options = PageOptions(title=title, chart=chart, top=top, page_title=title.replace('"', "'"))
+    return company_profile(track, latest_edition, lambda ed: f"../editions/{ed.edition_id}.html", options)
 
 
 def site_index(tracks: list[Track], latest_edition: str) -> str:
@@ -727,16 +698,16 @@ def site_index(tracks: list[Track], latest_edition: str) -> str:
     Returns:
         Markdown with front matter.
     """
-    lines = ["---", 'title: "Company profiles"', "---", "", "# Company profiles", "",
-             f"Every business the reports have listed, {len(tracks)} in all. Each page tells what the reports "
-             "say about it and how that changed from one report to the next. Businesses no longer in the "
-             f"latest report ({long_date(latest_edition[:10])}) show when they were last listed.",
-             ""]  # fmt: skip
     titles = profile_titles(tracks)
-    for track in sorted(tracks, key=lambda t: titles[t.slug].lower()):
-        marker = "" if track.last_seen == latest_edition else f" (last listed {long_date(track.last_seen[:10])})"
-        lines.append(f"- [{titles[track.slug]}]({track.slug}.html){marker}")
-    return "\n".join([*lines, "", "[Back to the home page](../)", ""])
+    businesses = [
+        {
+            "title": titles[t.slug],
+            "slug": t.slug,
+            "last_listed": "" if t.last_seen == latest_edition else long_date(t.last_seen[:10]),
+        }
+        for t in sorted(tracks, key=lambda t: titles[t.slug].lower())
+    ]
+    return render("business/index.md", count=len(tracks), latest=long_date(latest_edition[:10]), businesses=businesses)
 
 
 def timeline_charts(

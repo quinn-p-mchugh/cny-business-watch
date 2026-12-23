@@ -49,6 +49,7 @@ from cbw.compare import Comparison
 from cbw.dates import latest_year
 from cbw.models import Edition, Entry, Section
 from cbw.prose import display_name, long_date, short_months
+from cbw.templates import render
 
 OPENINGS_COLOR = "#257de0"
 """Blue, categorical slot 1. 3.9:1 on white."""
@@ -903,136 +904,42 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str, as_of:
     Returns:
         A complete HTML document.
     """
-    e = html.escape
-    numbers = "".join(f"<li>{e(line)}</li>" for line in info.lines)
-    links = "".join(f'<li><a href="{e(url)}" target="_top">{e(text)}</a></li>' for text, url in drill_links(spec))
-    link_list = (
-        f"<details><summary>Show the businesses behind each bar or point</summary><ul>{links}</ul></details>"
-        if links
-        else ""
+    image = f'<img src="{html.escape(info.name)}.png" alt="{html.escape(info.alt)}">'
+    script = {
+        "spec": _script_json(spec),
+        "labels": _script_json(label_links(spec)),
+        "town": json.dumps(TOWN_IN_LABEL.pattern),
+        "source": json.dumps(f"Data from the report of {short_months(long_date(as_of))}"),
+        "saved_as": json.dumps(info.name),
+        "image": json.dumps(image),
+        "fluid": info.fluid,
+        "room": 2 * FLUID_MARGIN + FLUID_LABEL_ROOM,
+    }
+    return render(
+        "chart/page.html",
+        title=info.title,
+        name=info.name,
+        alt=info.alt,
+        lines=info.lines,
+        links=drill_links(spec),
+        library=library,
+        table_url=table_url,
+        margin=FLUID_MARGIN if info.fluid else 0,
+        font=FONT,
+        script=script,
     )
-    spec_json = json.dumps(spec, ensure_ascii=False).replace("</", "<\\/")
-    labels_json = json.dumps(label_links(spec), ensure_ascii=False).replace("</", "<\\/")
-    town_json = json.dumps(TOWN_IN_LABEL.pattern)
-    embed = _fluid_embed(spec_json, info) if info.fluid else f"draw(stamp({spec_json}));"
-    hint = (
-        f'<p class="hint">Select a bar or point to see those businesses.\n'
-        f'<a href="{e(table_url)}" target="_top">Open the full table</a>.</p>'
-        if table_url
-        else ""
-    )
-    image = f'<img src="{e(info.name)}.png" alt="{e(info.alt)}">'
-    source = json.dumps(f"Data from the report of {short_months(long_date(as_of))}")
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(info.title)}</title>
-<style>
-body {{ margin: 0 {FLUID_MARGIN if info.fluid else 0}px; background: #ffffff; color: #191919; font: 16px/1.5 {FONT}; }}
-.hint {{ margin: 4px 12px 8px; color: #555555; font-size: 14px; }}
-details {{ margin: 0 12px 12px; font-size: 14px; }}
-summary {{ cursor: pointer; color: #1b64be; min-height: 24px; }}
-details li {{ margin: 4px 0; }}
-:focus-visible {{ outline: 3px solid #1b64be; outline-offset: 2px; }}
-.sr-only {{ position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap; }}
-a {{ color: #1b64be; }}
-svg a:focus-visible path, svg a:focus-visible rect {{ stroke: #191919; stroke-width: 3px; }}
-img {{ max-width: 100%; height: auto; }}
-.role-axis-label text {{ pointer-events: auto; cursor: pointer; }}
-#chart, #chart.vega-embed {{ display: block; overflow-x: auto; }}
-</style>
-</head>
-<body>
-<div id="chart" role="figure" aria-label="{e(info.title)}"></div>
-{hint}
-{link_list}
-<div class="sr-only"><p>{e(info.title)}. In numbers:</p><ul>{numbers}</ul></div>
-<noscript>{image}</noscript>
-<script src="{e(library)}"></script>
-<script>
-// Axis labels that name a business open its page too, like its bar or point.
-const LABEL_LINKS = {labels_json};
-// A drag that starts on a linked mark moves the chart; it should not also open the link.
-let pressed = null;
-const box = document.getElementById("chart");
-box.addEventListener("pointerdown", e => {{ pressed = [e.clientX, e.clientY]; }}, true);
-box.addEventListener("click", e => {{
-  const from = pressed;
-  pressed = null;
-  // e.detail is 0 for a keyboard activation, which has no pointer position.
-  if (e.detail !== 0 && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) {{
-    e.stopPropagation(); e.preventDefault(); return;
-  }}
-  const label = e.target.closest(".role-axis-label text");  // its text includes a town split off below
-  const href = label && LABEL_LINKS[label.textContent];
-  if (href) window.top.location.href = href;
-}}, true);
-// Names are drawn bold; set each town in parentheses back to normal weight, as plain_towns does for the image.
-// Vega redraws labels when the chart moves, so this runs after every change.
-const TOWN_IN_LABEL = new RegExp({town_json});
-function plainTowns() {{
-  for (const label of box.querySelectorAll('.role-axis-label text[font-weight="bold"]')) {{
-    const found = label.querySelector("tspan") ? null : TOWN_IN_LABEL.exec(label.textContent);
-    if (!found) continue;
-    const town = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-    town.setAttribute("font-weight", "normal");
-    town.textContent = " " + found[2];
-    label.textContent = found[1];
-    label.appendChild(town);
-  }}
-}}
-new MutationObserver(plainTowns).observe(box, {{childList: true, subtree: true, characterData: true}});
-// Name the report and the day viewed under the subtitle, so a saved copy says when it was made.
-const VIEWED = new Date();
-function stamp(spec) {{
-  const day = VIEWED.toLocaleDateString("en-US", {{month: "short", day: "numeric", year: "numeric"}});
-  const title = typeof spec.title === "object" ? spec.title : {{text: spec.title || ""}};
-  title.subtitle = [].concat(title.subtitle || [], {source} + ". Viewed " + day + ".");
-  spec.title = title;
-  return spec;
-}}
-// The file name ends with the reader's own date, as YYYY-MM-DD.
-const SAVED_AS = {json.dumps(info.name)} + "-" + VIEWED.toLocaleDateString("en-CA");
-function draw(spec) {{
-  return vegaEmbed("#chart", spec, {{renderer: "svg", loader: {{target: "_top"}}, downloadFileName: SAVED_AS,
-      actions: {{export: true, source: false, compiled: false, editor: false}}}})
-    .catch(err => {{ document.getElementById("chart").innerHTML = {json.dumps(image)}; console.error(err); }});
-}}
-{embed}
-</script>
-</body>
-</html>
-"""
 
 
-def _fluid_embed(spec_json: str, info: ChartInfo) -> str:
-    """Script that draws a chart as wide as the window, and redraws it when the window is resized.
-
-    Faceted charts cannot use Vega-Lite's own "container" width, so the
-    plot's width is set from the window before drawing.
+def _script_json(value: object) -> str:
+    """A value as JSON that is safe inside a <script> element.
 
     Args:
-        spec_json: The Vega-Lite spec as JSON.
-        info: The chart's words, for its name.
+        value: A JSON-ready value.
 
     Returns:
-        JavaScript.
+        The JSON, with "</" written so it can't close the element.
     """
-    room = 2 * FLUID_MARGIN + FLUID_LABEL_ROOM
-    return f"""const spec = stamp({spec_json});
-let shown = null;
-function fit() {{
-  const view = spec.spec || spec;
-  view.width = Math.max(240, document.documentElement.clientWidth - {room});
-  if (shown) shown.finalize();  // release the previous drawing's listeners and timers
-  return draw(spec).then(result => {{ shown = result || null; }});
-}}
-let resizing;
-window.addEventListener("resize", () => {{ clearTimeout(resizing); resizing = setTimeout(fit, 200); }});
-fit(); // {info.name} fills the window"""
+    return json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
 
 
 def fixed_today(spec: dict, edition_date: str) -> dict:
@@ -1287,27 +1194,6 @@ def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
     return "\n".join(lines)
 
 
-NUMBERS_SUMMARY_HTML = "<details><summary>Show the numbers in this chart</summary>"
-"""Opens the collapsed list of a chart's numbers under it on a site page.
-
-The list is the chart's long text alternative (W3C, complex images). It
-is collapsed so the page stays easy to scan; a details element keeps it
-available to everyone (DAISY Knowledge Base, details element).
-"""
-
-
-def _list_items(lines: list[str]) -> str:
-    """Lines as HTML list items.
-
-    Args:
-        lines: Plain text lines.
-
-    Returns:
-        The `<li>` elements, escaped.
-    """
-    return "".join(f"<li>{html.escape(line)}</li>" for line in lines)
-
-
 def chart_embed(chart: ChartInfo, edition_id: str, groups: dict[str, list[str]] | None = None) -> list[str]:
     """One chart on a site page: interactive, then its numbers in a collapsed list and a link to the image.
 
@@ -1321,22 +1207,13 @@ def chart_embed(chart: ChartInfo, edition_id: str, groups: dict[str, list[str]] 
     Returns:
         Markdown lines with embedded HTML.
     """
-    height = max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT
-    prefix = f"../charts/{edition_id}/{chart.name}"
-    width = "" if chart.fluid else "max-width:720px"
-    items = _list_items(chart.lines)
-    if groups is not None:
-        items = "".join(
-            f"<li><strong>{html.escape(h)}</strong><ul>{_list_items(g)}</ul></li>" for h, g in groups.items()
-        )
-    return [
-        f'<iframe src="{prefix}.html" title="{chart.title}" width="100%" height="{height}" '
-        f'style="border:0;{width}" loading="lazy"></iframe>',
-        "",
-        NUMBERS_SUMMARY_HTML,
-        f"<ul>{items}</ul>",
-        "</details>",
-        "",
-        f"[Chart image]({prefix}.png)",
-        "",
-    ]
+    page = render(
+        "chart/embed.html",
+        title=chart.title,
+        src=f"../charts/{edition_id}/{chart.name}",
+        height=max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT,
+        width="" if chart.fluid else "max-width:720px",
+        lines=chart.lines,
+        groups=groups,
+    )
+    return [*page.rstrip("\n").split("\n"), ""]

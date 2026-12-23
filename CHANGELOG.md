@@ -38,6 +38,7 @@
 
 ### Changed
 
+- The website's wording and layout moved out of the Python code into Jinja templates in `templates/`: the home and About pages, each report page's frame, business pages, the plain list of business pages, the searchable tables, chart pages, chart frames, the feed, the footer, the page layout, and `llms.txt`. A new `cbw/templates.py` fills them in. Python still works out every number, date, link, and sentence built from the report's facts. The pages say the same thing as before; `templates/README.md` says which file is which page. `jinja2`, already installed for Altair, is now a direct dependency.
 - "All reports" on a report page now goes to the "Every report" list on the home page (`../#every-report`), not the top of the home page.
 - The calendar is now called "What's happening when", and its group titles are larger and bold (18px, up from 15px) so they stand out. The chart's title goes from 18px to 20px to stay above them.
 - Promised dates say "expected" instead of "due": "Expected: Spring 2027" on the calendar, "Expected in the next 6 months" under Coming up, "Went from opening soon (expected October 2026)", "last listed as planned, expected in 2024", and "was expected September 2025" for dates that passed. The report already said "Expected date moved", so one word now means one thing. It is plainer than "anticipated": plain-language word lists swap "anticipate" for "expect" ([PRISM Readability Toolkit](https://ovpr.uconn.edu/wp-content/uploads/sites/2557/2014/04/PRISMToolkit_WordList_112607.pdf)).
@@ -95,6 +96,7 @@
 
 ### Fixed
 
+- A chart frame's title on a business page or report page now escapes `&` ("Barnes &amp; Noble" in the HTML), as HTML requires. It was written as it was.
 - CI no longer fails on CVE-2026-137940. It is in Pillow's `ImageMath`, which nothing here uses, and has no fixed release yet. The ignore and when to remove it are in CONTRIBUTING.md, "Known vulnerabilities".
 - ARCHITECTURE.md had drifted from the code: it left out `cbw/models.py`, the `updated` and `reworded` fields of a comparison, `newsletter.toml` feeding `build`, `table.py` using the newsletter's wording code, and `inbox/` in what a run commits. The Level 3 diagram now also names `changes.py`, `prose.py`, `timeline.py`, and `plain.py`.
 - Links on the site, in the feed, and in the newsletter point to https://quinn-p-mchugh.github.io/cny-business-watch/, where the site is. They pointed to `cnybusinesswatch`, which does not exist, so every absolute link returned 404. The same mismatch made the scheduled watch fail, because GitHub Actions builds with the repository's real name.

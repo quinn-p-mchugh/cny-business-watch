@@ -23,7 +23,7 @@ No change from the [report of November 23, 2026](../editions/2026-11-23.html#ent
 
 ## Timeline
 
-<iframe src="../charts/companies/fairfield-inn-suites.html" title="Fairfield Inn & Suites: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/fairfield-inn-suites.html" title="Fairfield Inn &amp; Suites: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2026</strong><ul><li>Reported November 23, 2026: Planned, $24.1 million project.</li></ul></li></ul>

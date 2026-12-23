@@ -1,0 +1,65 @@
+{#
+  The layout both searchable tables share: docs/tables/<date>.html (edition.html) and
+  docs/companies/index.html (companies.html). Each fills in the blocks below.
+  The page is self-contained: its style (table.css) and script (table.js) are written into it.
+
+  Values filled in by cbw/table.py:
+    noun       what a row is, plural, for the result count ("entries")
+    count      how many rows
+    filters    choices for each filter, drawn from the rows: .kinds, .categories, .counties, .towns, .stages, .themes
+    pay_filter whether to offer the "Pay stated" filter
+    rows       the rows: see edition.html and companies.html
+    footer     the site footer's HTML, or "" (written as it is, not escaped)
+#}
+{% from "table/macros.html" import options %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ self.title() }}</title>
+<style>
+{% include "table/table.css" %}</style>
+</head>
+<body>
+<main>
+<p>{% block nav %}{% endblock %}</p>
+<h1>{{ self.title() }}</h1>
+<p>{% block intro %}{% endblock +%}
+Industry is our best guess from the report's wording; the Department of Labor does not give one.</p>
+<form id="filters" role="search" aria-label="Filter {{ noun }}">
+<label>Search<input type="search" name="q" placeholder="Name, town, words in the entry"></label>
+<label>Type<select name="kind">{{ options(filters.kinds) }}</select></label>
+<label>Industry<select name="category">{{ options(filters.categories) }}</select></label>
+<label>County<select name="county">{{ options(filters.counties) }}</select></label>
+<label>Town<select name="town">{{ options(filters.towns) }}</select></label>
+<label>Stage<select name="stage">{{ options(filters.stages) }}</select></label>
+<label>Reason given<select name="theme">{{ options(filters.themes) }}</select></label>
+{% block status_filter %}{% endblock %}
+{% if pay_filter %}
+<label class="check"><input type="checkbox" name="pay"> Pay stated</label>
+{% endif %}
+<button type="reset">Clear filters</button>
+</form>
+<p id="count" role="status" aria-live="polite" data-noun="{{ noun }}">{{ count }} {{ noun }}</p>
+<div class="wrap" role="region" aria-labelledby="caption" tabindex="0">
+<table>
+<caption id="caption">{% block caption %}{% endblock +%}
+Use the column buttons to sort.</caption>
+<thead><tr>{% block headers %}{% endblock %}</tr></thead>
+<tbody>
+{% for row in rows %}
+{% block row scoped %}{% endblock %}
+
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% if footer %}
+{{ footer | safe }}
+{% endif %}
+</main>
+<script>
+{% include "table/table.js" %}</script>
+</body>
+</html>

@@ -23,7 +23,7 @@ No change from the [report of December 19, 2024](../editions/2024-12-19.html#ent
 
 ## Timeline
 
-<iframe src="../charts/companies/freihofer-bakery.html" title="Freihofer's Bakery: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/freihofer-bakery.html" title="Freihofer&#39;s Bakery: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2024</strong><ul><li>March 2024: Closed.</li></ul></li></ul>

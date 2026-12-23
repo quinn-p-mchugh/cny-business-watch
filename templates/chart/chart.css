@@ -1,0 +1,12 @@
+.hint { margin: 4px 12px 8px; color: #555555; font-size: 14px; }
+details { margin: 0 12px 12px; font-size: 14px; }
+summary { cursor: pointer; color: #1b64be; min-height: 24px; }
+details li { margin: 4px 0; }
+:focus-visible { outline: 3px solid #1b64be; outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }
+a { color: #1b64be; }
+svg a:focus-visible path, svg a:focus-visible rect { stroke: #191919; stroke-width: 3px; }
+img { max-width: 100%; height: auto; }
+.role-axis-label text { pointer-events: auto; cursor: pointer; }
+#chart, #chart.vega-embed { display: block; overflow-x: auto; }

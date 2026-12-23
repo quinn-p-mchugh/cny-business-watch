@@ -23,7 +23,7 @@ No change from the [report of December 19, 2024](../editions/2024-12-19.html#ent
 
 ## Timeline
 
-<iframe src="../charts/companies/barnes-noble.html" title="Barnes & Noble: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/barnes-noble.html" title="Barnes &amp; Noble: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2024</strong><ul><li>August 28, 2024: Opened.</li></ul></li></ul>
