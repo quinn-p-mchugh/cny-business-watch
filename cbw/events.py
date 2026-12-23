@@ -54,12 +54,14 @@ class EventRules:
         reason_start: Pattern for the words that start a reason.
         reason_words: Most words kept from a reason.
         themes: Theme name to a pattern of its words, in order.
+        event_keywords: Phrases that mark a sentence as an event, case ignored.
     """
 
     stages: tuple[Stage, ...]
     reason_start: re.Pattern[str]
     reason_words: int
     themes: dict[str, re.Pattern[str]]
+    event_keywords: tuple[str, ...]
 
 
 def _phrases(words: list[str]) -> re.Pattern[str]:
@@ -101,7 +103,37 @@ def load_rules(path: Path = CONFIG_PATH) -> EventRules:
         reason_start=_phrases(reasons["starters"]),
         reason_words=reasons.get("max_words", 14),
         themes={name: _phrases(words) for name, words in reasons.get("themes", {}).items()},
+        event_keywords=tuple(raw["events"]["keywords"]),
     )
+
+
+def is_event(sentence: str, keywords: tuple[str, ...] = ()) -> bool:
+    """Check whether a sentence is about a job fair, hearing, or other event.
+
+    Args:
+        sentence: One sentence.
+        keywords: Phrases that mark an event; by default `[events] keywords`.
+
+    Returns:
+        True if it contains an event keyword, case ignored.
+
+    Examples:
+        >>> is_event("Bechtel Corp. will hold a job fair at Embassy Suites.")
+        True
+    """
+    return any(k.lower() in sentence.lower() for k in keywords or load_rules().event_keywords)
+
+
+def without_events(text: str) -> str:
+    """An entry's text without its sentences about events, whose places are not the business's.
+
+    Args:
+        text: Entry text.
+
+    Returns:
+        The other sentences, joined by spaces.
+    """
+    return " ".join(s for s in split_sentences(text) if not is_event(s))
 
 
 def stage_of(text: str, section: Section) -> str:

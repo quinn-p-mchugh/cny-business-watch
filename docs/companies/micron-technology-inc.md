@@ -11,7 +11,6 @@ title: "Micron Technology Inc."
 - **Status:** Opening soon, expected in 2030
 - **Industry:** Manufacturing
 - **Where:** Clay, Onondaga County
-- **Address:** 6646 Old Collamer Road
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
 
 ## Latest entry

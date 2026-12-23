@@ -334,7 +334,6 @@ class EventSettings:
     Attributes:
         enabled: Whether to include the block.
         title: Its heading.
-        keywords: Phrases that mark a sentence as an event, case ignored.
         past_days: Events held up to this many days before the report are
             listed as recently held; older ones are left out.
         max_items: Most events listed.
@@ -343,7 +342,6 @@ class EventSettings:
 
     enabled: bool = True
     title: str = "Job fairs and other events"
-    keywords: tuple[str, ...] = ("job fair", "career fair", "hiring event", "public hearing")
     past_days: int = 60
     max_items: int = 8
     note: str = ""

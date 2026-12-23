@@ -119,3 +119,15 @@ max_words = 14
 "Site problems" = ["access", "parking", "deliveries", "lease", "rent"]
 "Demand" = ["demand", "growth", "customers"]
 "Costs and the economy" = ["cost", "costs", "inflation", "economic", "macroeconomic", "prices"]
+
+[events]
+# Job fairs, public hearings, and other events. A sentence counts as an
+# event when it contains one of these keywords (case ignored). The
+# newsletter lists those sentences under "Job fairs and other events", and
+# an address in one is the event's place, not the business's, so it is left
+# out of the business's addresses.
+keywords = [
+    "job fair", "career fair", "hiring event", "hiring fair", "open interview", "open house",
+    "information session", "info session", "recruiting event", "recruitment event",
+    "public hearing", "public meeting",
+]
