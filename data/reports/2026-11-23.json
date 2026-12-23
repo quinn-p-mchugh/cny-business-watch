@@ -2024,7 +2024,7 @@
      "sentence": "The second fabrication facility could be completed in 2033."
     },
     {
-     "kind": "stated",
+     "kind": "promise",
      "when": "in 2041",
      "date": "2041-12-31",
      "start": "2041-12-31",
@@ -2066,7 +2066,7 @@
      "sentence": "Bechtel Corp. will hold a job fair from 4:00 p.m. to 7:30 p.m. at Embassy Suites, 6646 Old Collamer Road S. in East Syracuse (Onondaga County) on October 21, 2026."
     },
     {
-     "kind": "stated",
+     "kind": "promise",
      "when": "June 2027",
      "date": "2027-06-30",
      "start": "2027-06-01",
@@ -2579,8 +2579,8 @@
     "3448 State Route 31"
    ],
    "category": "Health care",
-   "expected_date": "2026-03-02",
-   "expected_when": "March 2, 2026",
+   "expected_date": "2026-09-22",
+   "expected_when": "Summer 2026",
    "event_date": "2026-03-02",
    "event_when": "March 2, 2026",
    "dates": [
@@ -2592,7 +2592,7 @@
      "sentence": "OSWEGO HEALTH MEDICAL PRACTICE will open a primary care clinic on March 2, 2026, at 3448 State Route 31 in Baldwinsville in the Belgium Meadows Office Park (Onondaga County)."
     },
     {
-     "kind": "stated",
+     "kind": "promise",
      "when": "Summer 2026",
      "date": "2026-09-22",
      "start": "2026-06-21",
@@ -2618,7 +2618,8 @@
    "warn_notice": false,
    "union": null,
    "stale_flags": [
-    "OSWEGO HEALTH MEDICAL PRACTICE will open a primary care clinic on March 2, 2026, at 3448 State Route 31 in Baldwinsville in the Belgium Meadows Office Park (Onondaga County)."
+    "OSWEGO HEALTH MEDICAL PRACTICE will open a primary care clinic on March 2, 2026, at 3448 State Route 31 in Baldwinsville in the Belgium Meadows Office Park (Onondaga County).",
+    "In Summer 2026, the facility plans to add rotating specialty care hours with board-certified clinicians in orthopedics, general surgery and gastroenterology."
    ],
    "low_confidence": false,
    "name_as_printed": "OSWEGO HEALTH MEDICAL PRACTICE"
@@ -4602,13 +4603,13 @@
     "3179 Erie Boulevard"
    ],
    "category": "Fitness and recreation",
-   "expected_date": null,
-   "expected_when": null,
+   "expected_date": "2026-09-18",
+   "expected_when": "September 18, 2026",
    "event_date": "2026-09-18",
    "event_when": "September 18, 2026",
    "dates": [
     {
-     "kind": "stated",
+     "kind": "promise",
      "when": "September 18, 2026",
      "date": "2026-09-18",
      "start": "2026-09-18",
@@ -4622,7 +4623,9 @@
    "workers_affected": null,
    "warn_notice": false,
    "union": null,
-   "stale_flags": [],
+   "stale_flags": [
+    "On September 18, 2026, CRUNCH FITNESS will close its gym location in the DeWitt Town Center at 3179 Erie Boulevard (Onondaga County)."
+   ],
    "low_confidence": false,
    "name_as_printed": "CRUNCH FITNESS"
   },

@@ -646,7 +646,7 @@ def calendar_chart(
     Args:
         rows: One dict per item: "lane", "label" (unique), "start" and
             "end" (ISO), "exact" (a single known day), "when" (the date in
-            words), "status" ("" or words such as "new"), "href" (a link,
+            words; "" draws the mark with no label), "status" ("" or words such as "new"), "href" (a link,
             or ""), and "description" (a sentence); a moved date adds
             "ghost", "was_start", "was_end", "was_exact", and "was_report"
             (see `cbw.newsletter.timeline.with_move`). A row with
@@ -670,8 +670,8 @@ def calendar_chart(
     start, end = window
     present = list(dict.fromkeys(r["lane"] for r in rows))
     colored = list(dict.fromkeys([*(lanes or []), *present]))
-    data = [{**r, "order": n, "text": short_months(r["when"]) + (f" · {r['status']}" if r["status"] else "")}
-            for n, r in enumerate(rows)]  # fmt: skip
+    data = [{**r, "order": n, "text": (short_months(r["when"]) + (f" · {r['status']}" if r["status"] else ""))
+             if r["when"] else ""} for n, r in enumerate(rows)]  # fmt: skip
     layers = _calendar_layers(colored, start, end, interactive)
     if interactive:
         layers = layers.add_params(alt.selection_interval(bind="scales", encodings=["x"], name="move"))

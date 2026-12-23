@@ -21,13 +21,16 @@ SEASON_STARTS = {"spring": (3, 20), "summer": (6, 21), "fall": (9, 22), "autumn"
 
 FUTURE_CUES = re.compile(
     r"\b(will|plans? to|plans? on|planning to|is planning|expects? to|is expected to|slated to|"
-    r"should|could|hopes to|targeted for|is closing|is looking to|by the end of)\b",
+    r"should|could|would|hopes to|targeted for|is closing|is looking to|by the end of)\b",
     re.IGNORECASE,
 )
 """Wording that promises something in the future."""
 
 REPORTED_SPEECH = re.compile(r"\b(was reported|was announced|had been|were reported)\b", re.IGNORECASE)
 """Sentences that recount old news, whose future tense is not a promise."""
+
+LEADING_DATE = re.compile(r"(?:(?:by|in|on|starting|beginning)\s+)?", re.IGNORECASE)
+"""Words that may come before a date that opens a sentence ("By June 2027, ...")."""
 
 DATE_PATTERN = re.compile(
     r"\b(?:(?P<month>" + "|".join(MONTHS) + r")\s+(?:(?P<day>\d{1,2}),\s+)?(?P<month_year>20\d\d)"
@@ -121,9 +124,7 @@ def split_sentences(text: str) -> list[str]:
 def is_stale(sentence: str, as_of: date) -> bool:
     """Check whether a sentence promises something by a date already past.
 
-    The sentence must contain future wording, and a past date must appear
-    after that wording. Reported speech ("It was reported ... will hire")
-    is ignored.
+    The sentence must promise a date (see `is_promise`) that has passed.
 
     Args:
         sentence: One sentence.
@@ -136,16 +137,7 @@ def is_stale(sentence: str, as_of: date) -> bool:
         >>> is_stale("The bank will open four branches by 2025.", date(2026, 11, 23))
         True
     """
-    if REPORTED_SPEECH.search(sentence):
-        return False
-    cue = FUTURE_CUES.search(sentence)
-    if not cue:
-        return False
-    for match in DATE_PATTERN.finditer(sentence, cue.start()):
-        end = period_end(match)
-        if end and end < as_of:
-            return True
-    return False
+    return any(m.kind == "promise" and m.date < as_of.isoformat() for m in date_mentions(sentence))
 
 
 _YEAR_ONLY = re.compile(r"\b(19[89]\d|20\d\d)\b")
@@ -245,8 +237,7 @@ def promises(text: str) -> Iterator[tuple[str, str]]:
 def date_mentions(text: str) -> list[DateMention]:
     """Every date in an entry, in the order written, each marked as a promise or not.
 
-    A date is a promise when its sentence has future wording before it
-    and is not reported speech, the same rule `is_stale` uses.
+    A date is a promise by the rules of `is_promise`.
 
     Args:
         text: Entry text.
@@ -261,14 +252,52 @@ def date_mentions(text: str) -> list[DateMention]:
     """
     found = []
     for sentence in split_sentences(text):
-        cue = None if REPORTED_SPEECH.search(sentence) else FUTURE_CUES.search(sentence)
         for match in DATE_PATTERN.finditer(sentence):
             end = period_end(match)
             if end:
-                kind = "promise" if cue and match.start() >= cue.start() else "stated"
+                kind = "promise" if is_promise(sentence, match) else "stated"
                 when, iso = match.group(0), end.isoformat()
                 found.append(DateMention(kind, when, iso, earliest_date(when, iso), sentence))
     return found
+
+
+def is_promise(sentence: str, match: re.Match[str]) -> bool:
+    """Whether a sentence promises something by the date it names at `match`.
+
+    Future wording ("will", "plans to", "would") must come before the date,
+    or the date must open the sentence and the future wording follow in the
+    same clause ("By June 2027, about 3,000 workers will be on site").
+    Reported speech ("It was reported ... will hire") promises nothing.
+
+    Args:
+        sentence: One sentence.
+        match: A `DATE_PATTERN` match in it.
+
+    Returns:
+        True for a promise.
+
+    Examples:
+        >>> def check(sentence):
+        ...     return [is_promise(sentence, m) for m in DATE_PATTERN.finditer(sentence)]
+        >>> check("The last facility would be completed in 2041.")
+        [True]
+        >>> check("By June 2027, about 3,000 construction workers will be on site.")
+        [True]
+        >>> check("In 2025, Micron hired Gilbane Co., and they will hire subcontractors.")
+        [False]
+        >>> check("Employment stood at 350 in 2021 and will reach 550 by the end of 2024.")
+        [False, True]
+    """
+    if REPORTED_SPEECH.search(sentence):
+        return False
+    cue = FUTURE_CUES.search(sentence)
+    if not cue:
+        return False
+    if match.start() >= cue.start():
+        return True
+    opens = LEADING_DATE.fullmatch(sentence[: match.start()]) is not None
+    rest = sentence[match.end() : cue.start()]
+    return opens and rest.startswith(",") and " and " not in rest
 
 
 def stale_sentences(text: str, as_of: date) -> list[str]:

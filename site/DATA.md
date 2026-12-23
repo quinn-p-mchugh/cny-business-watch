@@ -54,7 +54,7 @@ Types are JSON types. A missing value is always `null`, never `""` or `0`; a lis
 
 | Field | Type | Meaning |
 |---|---|---|
-| `kind` | string | `promise` when the sentence says something will happen by then (future wording such as "will" or "plans to" comes before the date, and the sentence is not reported speech such as "was announced"), else `stated` |
+| `kind` | string | `promise` when the sentence says something will happen by then, else `stated`. Future wording such as "will", "plans to", or "would" must come before the date, or the date must open the sentence with that wording later in the same clause ("By June 2027, about 3,000 construction workers will be on site"). Reported speech such as "was announced" promises nothing. |
 | `when` | string | The date as printed, such as `spring 2027` or `May 8, 2025` |
 | `date` | string | Last day of the period (ISO): "spring 2027" is `2027-06-20`, "March 2025" is `2025-03-31`, "in 2030" is `2030-12-31` |
 | `start` | string | First day the period could arrive (ISO): "spring 2027" is `2027-03-20`, "March 2025" is `2025-03-01`. The same as `date` for a full date or a year. |
