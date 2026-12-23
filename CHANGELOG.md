@@ -38,6 +38,8 @@
 
 ### Changed
 
+- Two calendar groups are renamed so they no longer read like the same thing. "Hiring and openings" is now "Hiring and new jobs": it holds the businesses from "Hiring now". "Openings and expansions" is now "Other openings and expansions": dated openings and expansions that no section shows, often because the report gives no job numbers.
+
 - Businesses with no change are now called "Unchanged" everywhere: "🟰 Unchanged" in the newsletter and on report pages, where the label was "Still listed, no change" with no emoji, and "Unchanged" in the report tables' "Since the report of" filter, where it was "Listed". New and updated businesses are listed too, so "Listed" did not say what set the group apart. The emoji goes only on the newsletter and report labels, next to 🆕 New, 🔄 Updated, and ➖ Off the list. The all-businesses table keeps "Still listed", since there it means a business is in the latest report, changed or not.
 - Business pages no longer end with a "Source:" line naming the Department of Labor's report. The line has been there since the first profiles. Since then, the latest entry has come to say which report it is from, with a link, and each report in the history links to its report, so the line repeated them.
 - Business pages name the report's section in quotes, in DOL's own heading words: 'Listed under "Layoffs, Closings".' instead of "Listed under layoffs and closings." A business that moves between sections reads 'Moved to "Layoffs, Closings".', and the newsletter's change line quotes both headings.

@@ -279,9 +279,9 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     keys = {r["description"] for r in rows}
     assert len(keys) == len(rows) and len({r["label"] for r in rows}) == len(rows)  # each business once
     lanes = {r["lane"] for r in rows}
-    assert "Openings and expansions" in lanes  # entries no section shows
+    assert "Other openings and expansions" in lanes  # entries no section shows
     seven = next(r for r in rows if r["label"] == "7 Brew (Oswego)")  # the town goes with the name
-    assert (seven["lane"], seven["when"]) == ("Openings and expansions", "Opened: September 14, 2026")
+    assert (seven["lane"], seven["when"]) == ("Other openings and expansions", "Opened: September 14, 2026")
     assert min(r["end"] for r in rows) >= first  # rows ending before the window would show no mark
     assert max(r["end"] for r in rows) > last  # later dates stay, for dragging forward
     shown = image_rows(rows, first, last)
@@ -780,4 +780,4 @@ def test_calendar_shows_where_a_moved_date_was(nov2026):
     spec = str(chart.to_dict())
     assert "Gray dashed outline and arrow: the date in the report of Jun 1, 2026, and where it moved." in spec
     assert "'strokeDash': [4, 3]" in spec and "triangle-right" in spec
-    assert "Hiring and openings: Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026." in info.lines
+    assert "Hiring and new jobs: Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026." in info.lines

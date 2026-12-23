@@ -187,7 +187,7 @@ recent_years = 1
 # Row groups on the calendar for dated entries that no section shows, by
 # stage (see config/events.toml), in this order. Entries with no stage, or
 # a stage not listed, go under "Other news with a date".
-"Openings and expansions" = ["opened", "opening_soon", "expanding", "hiring"]
+"Other openings and expansions" = ["opened", "opening_soon", "expanding", "hiring"]
 "Earlier layoffs and closings" = ["closed", "closing", "laid_off"]
 "Other projects" = ["proposed", "planned", "approved", "under_construction", "completed"]
 "Contracts, funding, and sales" = ["funded", "acquired"]
@@ -271,7 +271,7 @@ grace_days = 14
 id = "hiring"
 title = "Hiring now"
 brief_label = "Hiring"
-calendar_label = "Hiring and openings"
+calendar_label = "Hiring and new jobs"
 useful_for = "job seekers, recruiters, and career centers"
 # The home page's line for this section, under "What you can do here".
 enabled = true
