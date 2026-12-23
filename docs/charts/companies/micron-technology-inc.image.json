@@ -48,7 +48,7 @@
   "values": [
    {
     "key": "MICRON TECHNOLOGY INC",
-    "lane": "Openings and expansions",
+    "lane": "",
     "name": "Micron Technology Inc.",
     "place": "Clay",
     "start": "2025-01-01",
@@ -68,7 +68,7 @@
    },
    {
     "key": "MICRON TECHNOLOGY INC",
-    "lane": "Openings and expansions",
+    "lane": "",
     "name": "Micron Technology Inc.",
     "place": "Clay",
     "start": "2030-01-01",
@@ -103,17 +103,9 @@
  "facet": {
   "row": {
    "field": "lane",
-   "header": {
-    "labelAnchor": "start",
-    "labelAngle": 0,
-    "labelFontSize": 18,
-    "labelFontWeight": 700,
-    "labelOrient": "top",
-    "labelPadding": 6,
-    "title": null
-   },
+   "header": null,
    "sort": [
-    "Openings and expansions"
+    ""
    ],
    "type": "nominal"
   }
@@ -454,8 +446,8 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions",
-        "Openings and expansions (past)"
+        "",
+        " (past)"
        ],
        "range": [
         "#6f42c1",
@@ -473,7 +465,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -556,8 +548,8 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions",
-        "Openings and expansions (past)"
+        "",
+        " (past)"
        ],
        "range": [
         "#6f42c1",
@@ -575,7 +567,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -662,7 +654,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -798,7 +790,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2025 to 2030. Openings and expansions: Micron Technology Inc. (Clay), Opening soon: In 2025. Openings and expansions: Micron Technology Inc. (Clay), Opening soon: In 2030, moved, was in 2027.",
+ "description": "Calendar: each change in the state's reports, 2025 to 2030. Micron Technology Inc. (Clay), Opening soon: In 2025. Micron Technology Inc. (Clay), Opening soon: In 2030, moved, was in 2027.",
  "resolve": {
   "axis": {
    "x": "independent"
@@ -810,7 +802,7 @@
  "spacing": 36,
  "title": {
   "text": "Micron Technology Inc.: what happened when",
-  "offset": 39,
+  "offset": 12,
   "subtitle": [
    "Each change in the state's reports, 2025 to 2030",
    "Dashed line: today. Faded marks have passed. Bars are seasons, months, years, or deadlines; dots are exact days.",

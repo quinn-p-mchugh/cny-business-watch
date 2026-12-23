@@ -48,7 +48,7 @@
   "values": [
    {
     "key": "ERIE CANAL PICKLEBALL CENTER",
-    "lane": "Openings and expansions",
+    "lane": "",
     "name": "Erie Canal Pickleball Center",
     "place": "DeWitt",
     "start": "2025-01-09",
@@ -83,17 +83,9 @@
  "facet": {
   "row": {
    "field": "lane",
-   "header": {
-    "labelAnchor": "start",
-    "labelAngle": 0,
-    "labelFontSize": 18,
-    "labelFontWeight": 700,
-    "labelOrient": "top",
-    "labelPadding": 6,
-    "title": null
-   },
+   "header": null,
    "sort": [
-    "Openings and expansions"
+    ""
    ],
    "type": "nominal"
   }
@@ -434,8 +426,8 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions",
-        "Openings and expansions (past)"
+        "",
+        " (past)"
        ],
        "range": [
         "#6f42c1",
@@ -453,7 +445,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -536,8 +528,8 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions",
-        "Openings and expansions (past)"
+        "",
+        " (past)"
        ],
        "range": [
         "#6f42c1",
@@ -555,7 +547,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -642,7 +634,7 @@
       "legend": null,
       "scale": {
        "domain": [
-        "Openings and expansions"
+        ""
        ],
        "range": [
         "#6f42c1"
@@ -778,7 +770,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2024 to 2025. Openings and expansions: Erie Canal Pickleball Center (DeWitt), Opening soon: January 9, 2025, moved, was November 2024.",
+ "description": "Calendar: each change in the state's reports, 2024 to 2025. Erie Canal Pickleball Center (DeWitt), Opening soon: January 9, 2025, moved, was November 2024.",
  "resolve": {
   "axis": {
    "x": "independent"
@@ -790,7 +782,7 @@
  "spacing": 36,
  "title": {
   "text": "Erie Canal Pickleball Center: what happened when",
-  "offset": 39,
+  "offset": 12,
   "subtitle": [
    "Each change in the state's reports, 2024 to 2025",
    "Dashed line: today. Faded marks have passed. Bars are seasons, months, years, or deadlines; dots are exact days.",

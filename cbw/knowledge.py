@@ -322,10 +322,6 @@ def _status(track: Track, latest_edition: str) -> dict:
     }
 
 
-SECTION_LANES = {section: words.capitalize() for section, words in SECTION_PLAIN.items()}
-"""Row group titles on a business timeline: the report's section."""
-
-
 def timeline_rows(track: Track) -> list[dict]:
     """A business's timeline rows, as its chart draws them (`cbw.newsletter.timeline.business_rows`).
 
@@ -337,7 +333,7 @@ def timeline_rows(track: Track) -> list[dict]:
     """
     from cbw.newsletter.timeline import business_rows  # it imports this module, and Altair, which is slow to load
 
-    return business_rows(track, SECTION_LANES)
+    return business_rows(track)
 
 
 def _timeline_line(row: dict, entry: Entry) -> str:
