@@ -195,27 +195,6 @@ def _entry_link(link: Link, appearance: Appearance) -> str:
     return f"{url}#{entry_anchor(appearance.entry)}" if url else ""
 
 
-def change_line(before: Appearance, now: Appearance, link: Link) -> str:
-    """One sentence on what changed in a report, compared with the report before it, naming that report.
-
-    The latest entry and each heading in the history use it, so the two
-    always agree.
-
-    Args:
-        before: The business in the previous report that listed it.
-        now: The business in the report described.
-        link: Address of each edition's page.
-
-    Returns:
-        The sentence, such as "Changed since the report of January 22, 2025:
-        stage changed from planned to opened."
-    """
-    report = linked(f"report of {long_date(before.edition.edition_date)}", _entry_link(link, before))
-    if same_text(before.entry.text, now.entry.text):
-        return f"No change from the {report}."
-    return f"**Changed since the {report}:** {change_summary(before.entry, now.entry)}"
-
-
 def change_summary(before: Entry, now: Entry) -> str:
     """What changed between two entries for the same business, in plain words, or that nothing did.
 
@@ -233,7 +212,7 @@ def change_summary(before: Entry, now: Entry) -> str:
 
 
 def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
-    """The company's latest entry, word for word, with which report it is from and what changed in it.
+    """The company's latest entry, word for word, with which report it is from. What changed is in the history.
 
     Args:
         track: The company's entries.
@@ -249,9 +228,8 @@ def latest_entry(track: Track, latest_edition: str, link: Link) -> list[str]:
         source = f"*From the state Department of Labor's {report}, the latest.*"
     else:
         source = f"*From the state Department of Labor's {report}. Later reports no longer list it.*"
-    change = [change_line(track.appearances[-2], last, link), ""] if len(track.appearances) > 1 else []
     quote = bold_name(readable_text(last.entry.text, last.entry), last.entry)
-    return ["## Latest entry", "", source, "", *change, f"> {quote}", ""]
+    return ["## Latest entry", "", source, "", f"> {quote}", ""]
 
 
 def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> list[str]:

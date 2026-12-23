@@ -18,8 +18,6 @@ title: "Kubal"
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-kubal). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-kubal).
-
 > CAFÉ **Kubal** will open a coffee shop at 27 E. Genesee Street in Auburn (Cayuga County) on November 23, 2024.
 
 ## Timeline

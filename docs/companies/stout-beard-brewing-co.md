@@ -18,8 +18,6 @@ title: "Stout Beard Brewing Co."
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-stout-beard-brewing-co). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-stout-beard-brewing-co).
-
 > Small craft brewery **Stout Beard Brewing Co.** at 715 Old Liverpool Road in Liverpool (Onondaga County) will close on November 24, 2024.
 
 ## Timeline

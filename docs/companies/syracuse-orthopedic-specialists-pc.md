@@ -19,8 +19,6 @@ title: "Syracuse Orthopedic Specialists, PC"
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-syracuse-orthopedic-specialists-pc). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-syracuse-orthopedic-specialists-pc).
-
 > **Syracuse Orthopedic Specialists, PC** filed a WARN notice with the state informing them of the layoff of 66 workers due to economic reasons. The layoffs will occur between March 9 and 23, 2025. Impacted workers are located at two of their Onondaga County locations at 5719 and 5786 Widewaters Parkway in East Syracuse.
 
 ## Timeline

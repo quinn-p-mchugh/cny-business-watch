@@ -18,8 +18,6 @@ title: "Old Navy"
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-old-navy). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-old-navy).
-
 > An **Old Navy** clothing and accessories store will open on May 18, 2024, at 3597 W. Genesee Street in Fairmount Fair in Camillus (Onondaga County).
 
 ## Timeline

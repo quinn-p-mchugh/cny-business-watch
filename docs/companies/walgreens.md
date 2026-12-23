@@ -18,8 +18,6 @@ title: "Walgreens"
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-walgreens). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-walgreens).
-
 > **Walgreens** drugstore at 2616 Brewerton Road in Mattydale (Onondaga County) will close on April 3, 2024.
 
 ## Timeline

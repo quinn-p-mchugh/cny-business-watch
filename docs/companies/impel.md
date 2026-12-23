@@ -17,8 +17,6 @@ title: "Impel"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-impel), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-impel).
-
 > **Impel**, a company that creates digital engagement software for car dealers, expects to double its workforce by 2025. The company employs 200 people with 80 of those employees at its headquarters in Icon Tower in downtown Syracuse (Onondaga County).
 
 ## Timeline

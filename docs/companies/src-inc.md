@@ -18,8 +18,6 @@ title: "SRC, Inc."
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-src-inc), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-src-inc).
-
 > **SRC, Inc.** has been awarded a $24 million contract from the Air Force Research Laboratory to develop next-generation, embedded artificial intelligence and machine-learning capabilities across ground, air and space domains. SRC is a nonprofit defense research and development company located at 7502 Round Pond Road in the town of Cicero (Onondaga County). SRC has also landed an up to $500 million contract over the next three years from the Pentagon to defend against drone attacks. The company employs around 950 people in Central New York. SRC is hiring to fill 28 open jobs in the Syracuse area.
 
 ## Timeline

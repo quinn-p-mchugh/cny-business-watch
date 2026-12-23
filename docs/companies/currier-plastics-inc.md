@@ -17,8 +17,6 @@ title: "Currier Plastics Inc."
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-currier-plastics-inc). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-currier-plastics-inc).
-
 > Plastics products maker **Currier Plastics Inc.** has purchased another building in Cayuga County on Crane Brook Drive in Aurelius. The company will add 50 jobs at the location over the next two to three years. Construction work on the site should be completed in the first quarter of 2023. Currier currently employs 260 workers.
 
 ## Timeline

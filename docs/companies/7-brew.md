@@ -18,8 +18,6 @@ title: "7 Brew"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-7-brew), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-7-brew).
-
 > **7 Brew** drive-thru coffee shop officially opened on September 14, 2026, at 240 Route 104 East in Oswego (Oswego County). The coffee shop employs 50 workers. In addition to coffee, the shop also offers energy drinks, flavored sparking waters, smoothies, lemonades and teas.
 
 ## Timeline

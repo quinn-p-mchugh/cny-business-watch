@@ -19,8 +19,6 @@ title: "Piedmont Airlines"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-piedmont-airlines), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-piedmont-airlines).
-
 > **Piedmont Airlines** filed a WARN notice with the state regarding its closure on September 10, 2026, due to a contract loss. The company operates at 1000 Col. Eileen Collins Blvd. in Syracuse (Onondaga County). Eighty-eight workers will be impacted. Workers are represented by the Communications Workers of America (CWA) union.
 
 ## Timeline

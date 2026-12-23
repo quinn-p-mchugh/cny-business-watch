@@ -17,8 +17,6 @@ title: "Forever 21"
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-forever-21). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-forever-21).
-
 > The **Forever 21** clothing and accessories store at Destiny USA mall in Syracuse (Onondaga County) closed on March 31, 2024.
 
 ## Timeline

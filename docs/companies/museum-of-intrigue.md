@@ -17,8 +17,6 @@ title: "Museum of Intrigue"
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-museum-of-intrigue). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-museum-of-intrigue).
-
 > The **Museum of Intrigue**, an interactive mystery-solving escape room-like attraction, at Destiny USA mall in Syracuse (Onondaga County) will close on April 20, 2024.
 
 ## Timeline

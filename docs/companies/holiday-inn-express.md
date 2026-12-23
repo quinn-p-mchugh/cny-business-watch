@@ -18,8 +18,6 @@ title: "Holiday Inn Express"
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-holiday-inn-express), the latest.*
 
-No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-holiday-inn-express).
-
 > A new 92-room **Holiday Inn Express** hotel is being proposed at 3705 Brewerton Road (Route 11) in the town of Salina (Onondaga County). The hotel would have four floors and plans for the hotel will be presented to the town soon.
 
 ## Timeline
