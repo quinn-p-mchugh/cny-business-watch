@@ -41,5 +41,3 @@ No change.
 Listed under layoffs and closings.
 
 > Walgreens drugstore at 2616 Brewerton Road in Mattydale (Onondaga County) will close on April 3, 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

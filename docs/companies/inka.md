@@ -43,5 +43,3 @@ Went from opening soon (expected October 14, 2024) to open in November 2024.
 Listed under openings and expansions.
 
 > Inka's, a Peruvian-fusion restaurant, will open at 201 South Salina Street in Syracuse (Onondaga County) during the week of October 14, 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

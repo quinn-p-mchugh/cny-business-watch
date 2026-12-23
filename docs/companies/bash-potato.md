@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > Bash Potato restaurant opened on April 1, 2024, at Destiny USA mall in Syracuse (Onondaga County). It specializes in baked potatoes with a variety of toppings. The restaurant employs four people.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

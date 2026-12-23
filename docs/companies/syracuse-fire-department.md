@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > On September 5, 2024, it was announced that the Federal Emergency Management Agency has awarded the Syracuse Fire Department (Onondaga County) a nearly $7.6 million grant to hire up to 20 new firefighters.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

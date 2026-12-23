@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > An Old Navy clothing and accessories store will open on May 18, 2024, at 3597 W. Genesee Street in Fairmount Fair in Camillus (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

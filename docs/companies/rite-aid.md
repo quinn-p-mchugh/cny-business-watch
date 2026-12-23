@@ -41,5 +41,3 @@ No change.
 Listed under layoffs and closings.
 
 > Rite Aid will close its Liverpool (Onondaga County) distribution center by July 2025 and move its operations to Perryman, Maryland to increase efficiency. The distribution center is located at 7245 Henry Clay Blvd.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

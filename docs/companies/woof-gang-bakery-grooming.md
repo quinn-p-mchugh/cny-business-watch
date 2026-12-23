@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > Woof Gang Bakery & Grooming, a specialty national pet retailer of grooming services, pet foods, and supplies will open in the Towne Center at Fayetteville (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > Playa Bowls opened at the Marshall's Plaza in DeWitt (Onondaga County) on June 20, 2026. The fast-casual restaurant specializes in superfruit bowls, smoothies, juices and cold brew.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

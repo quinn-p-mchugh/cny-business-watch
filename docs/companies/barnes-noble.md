@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > A Barnes & Noble bookstore opened on August 28, 2024, at Destiny USA mall in Syracuse (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

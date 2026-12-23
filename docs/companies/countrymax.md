@@ -41,5 +41,3 @@ No change.
 Listed under layoffs and closings.
 
 > CountryMax is closing its store at 5808 Crabtree Lane in Cicero (Onondaga County) on September 30, 2026. The store sells pet supplies, bird feed and lawn and garden products. All employees of the store have been offered jobs at other locations of the business. The closing is due to challenges the location is experiencing regarding customer access, parking and product deliveries.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -40,5 +40,3 @@ No change.
 Listed under layoffs and closings.
 
 > On August 24, 2026, Maurer Funeral Home closed its two locations in Onondaga County (Baldwinsville and Liverpool). The company had been in business for almost 100 years. The owner of the business is retiring and there is no one else to take over the business. The company employed eight people.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

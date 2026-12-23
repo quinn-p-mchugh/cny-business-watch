@@ -43,5 +43,3 @@ Went from opening soon (expected October 2026) to open on November 23, 2026.
 Listed under openings and expansions.
 
 > Planet Fitness plans to open a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) at the end of October 2026.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

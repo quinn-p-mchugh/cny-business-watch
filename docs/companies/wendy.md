@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > A Wendy's fast-food restaurant opened in the Destiny USA mall in Syracuse (Onondaga County) on the second level.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

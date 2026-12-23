@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > Crouse Health will open a clinic at 5404 South Bay Road in Salina (Onondaga County) in 2024. Bill Pomeroy (founder of CXTec company) donated the building at that site to Crouse after his company moved to a downtown Syracuse location. The new clinic will provide offices for primary care, surgical specialties, and will do routine screenings. It will employ 50 new people, including doctors. The new clinic will be named the POMEROY COMMUNITY & WELLNESS CENTER AT Crouse Health.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

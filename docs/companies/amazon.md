@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > Amazon is proposing to build another warehouse in Onondaga County at 7526 and 7546 Morgan Road in Clay. It would be about 234,000 square feet. The company would use the new building to ship household goods items using independently contracted delivery vans instead of Amazon trucks. The town of Clay planning board is currently reviewing the application.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

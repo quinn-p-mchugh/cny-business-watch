@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > WellNow Urgent Care opened a new healthcare facility at 1092 NY Route 222 in Cortland (Cortland County) on July 22, 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

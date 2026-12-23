@@ -49,5 +49,3 @@ No change.
 Listed under openings and expansions.
 
 > National used-car retailer CarMax Auto Superstores Inc. plans to open a location at 7687-7785 Frontage Road in Cicero (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

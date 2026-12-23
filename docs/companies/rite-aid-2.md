@@ -41,5 +41,3 @@ No change.
 Listed under layoffs and closings.
 
 > Rite Aid drugstore at 153 Grant Avenue in Auburn (Cayuga County) will close in 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

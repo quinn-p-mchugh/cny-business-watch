@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > PPC Broadband at 6176 E. Molloy Road in DeWitt (Onondaga County) is adding 200 jobs by the end of 2024 as the company grows and brings back manufacturing jobs from overseas. The company makes components for broadband connections. Employment at the company stood at 350 in 2021 and will reach 550 by the end of 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

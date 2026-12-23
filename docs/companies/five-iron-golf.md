@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > Five Iron Golf, a restaurant and golf course simulator company, opened a location in the City Center building in downtown Syracuse (Onondaga County) on February 16, 2026.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

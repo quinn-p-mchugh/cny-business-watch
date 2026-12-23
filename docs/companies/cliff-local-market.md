@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > Cliff's Local Market convenience store opened on August 13, 2024, at 260 NY 104 in Oswego (Oswego County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

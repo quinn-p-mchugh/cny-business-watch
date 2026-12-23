@@ -30,5 +30,3 @@ title: "Our Family to Yours"
 [Chart image](../charts/companies/our-family-to-yours.png)
 
 Listed only in [teport of December 19, 2024](../editions/2024-12-19.html#entry-our-family-to-yours).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

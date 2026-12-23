@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > A Stewart's Shops gas station and convenience store is being proposed at 3566 Route 31 in Clay (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -51,5 +51,3 @@ No change.
 Listed under openings and expansions.
 
 > Community Bank, N.A. will open four new bank branches in the Syracuse metro area by the end of 2025, including one in downtown Syracuse (Onondaga County). The first new branch opened at 109 South Warren Street in Hanover Square in downtown Syracuse (Onondaga County) on October 16, 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

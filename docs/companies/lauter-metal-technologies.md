@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > New signs show that Lauter Metal Technologies is hiring. The company was founded in 2025 and has acquired the real estate of the now-bankrupt Crucible Steel plant in the Town of Geddes (Onondaga County). Lauter is owned by a Penn Yan-based (Yates County) company that specializes in manufacturing screws, fasteners and other steel products.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

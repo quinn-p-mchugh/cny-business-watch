@@ -51,5 +51,3 @@ No change.
 Listed under openings and expansions.
 
 > The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) is undergoing a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -40,5 +40,3 @@ No change.
 Listed under layoffs and closings.
 
 > Limp Lizard Roadside Cantina closed its North Main Street barbeque restaurant in North Syracuse (Onondaga County) on May 21, 2026, due to constant staffing shortages.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -40,5 +40,3 @@ No change.
 Listed under layoffs and closings.
 
 > Interfaith Works of Central New York has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation. The nonprofit agency helps refugees start a new life in Syracuse.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

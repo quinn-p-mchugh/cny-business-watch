@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > A Chick-fil-A drive-thru restaurant has been approved by the town of DeWitt planning board. It will be located at the corner of Erie Boulevard East and Bridge Street in DeWitt (Onondaga County). It is now under construction.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

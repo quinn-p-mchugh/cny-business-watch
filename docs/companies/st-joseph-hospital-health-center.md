@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > St. Joseph's Hospital Health Center in Syracuse (Onondaga County) is opening a comprehensive cancer center in its physicians' building and partnering with Roswell Park cancer institute. St. Joseph's is expanding its limited infusion program into a larger space with a new full-time medical director and seven additional new hires, including nurses and medical assistants. The center opened temporarily in December 2023 inside the hospital but in a year, it will move to a new space in the hospital's physicians' building.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

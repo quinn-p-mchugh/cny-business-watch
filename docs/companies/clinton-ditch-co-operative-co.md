@@ -48,5 +48,3 @@ No change.
 Listed under openings and expansions.
 
 > Clinton's Ditch Co-op on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

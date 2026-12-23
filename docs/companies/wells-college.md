@@ -40,5 +40,3 @@ No change.
 Listed under layoffs and closings.
 
 > Wells College in Aurora (Cayuga County) closed at the end of the spring 2024 semester due to financial issues and declining enrollment.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

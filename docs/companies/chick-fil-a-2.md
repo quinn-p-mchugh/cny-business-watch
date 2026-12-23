@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > A Chick-fil-A restaurant location is being proposed on West Genesee Street in Fairmount in the Camillus Commons Plaza (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -40,5 +40,3 @@ No change.
 Listed under layoffs and closings.
 
 > Dick's Sporting Goods closed its store at the Fingerlakes Crossing Shopping Center in Aurelius (Cayuga County) in early January 2026.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

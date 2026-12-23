@@ -40,5 +40,3 @@ No change.
 Listed under layoffs and closings.
 
 > The Crowne Plaza Hotel in Syracuse (Onondaga County) has closed abruptly, displacing over 100 workers. There are plans to convert the hotel into apartments.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

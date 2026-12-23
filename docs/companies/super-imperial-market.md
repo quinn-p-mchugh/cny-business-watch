@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > Super Imperial Market grocery store will open in spring 2027 in the Valley Plaza on South Salina Street in Syracuse (Onondaga County) with around 35 employees.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

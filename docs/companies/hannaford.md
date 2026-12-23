@@ -49,5 +49,3 @@ No change.
 Listed under openings and expansions.
 
 > A 56,000 square-foot Hannaford supermarket is being proposed at 547 E. Genesee Street in Fayetteville (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

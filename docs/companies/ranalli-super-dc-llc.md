@@ -40,5 +40,3 @@ No change.
 Listed under openings and expansions.
 
 > Ranalli Super DC, LLC has requested a connection to the electric transmission network that would allow it to draw up to 300 megawatts for a data center. The data center would be built on 120 acres of vacant land at the corner of Hencle Boulevard and Oswego Road in Lysander (Onondaga County). The company is projected to connect to the grid in 2028.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

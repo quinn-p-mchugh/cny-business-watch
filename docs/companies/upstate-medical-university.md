@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > Upstate Medical University has broken ground on a new UPSTATE PATHOLOGY INSTITUTE at 6624 Fly Road in the town of DeWitt (Onondaga County). The new clinical pathology laboratory facility will add 25 new jobs in its first year of operation. Another 10 new jobs will be added in each of the following two years.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

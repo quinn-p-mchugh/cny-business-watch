@@ -48,5 +48,3 @@ No change.
 Listed under openings and expansions.
 
 > Developer Liberty Restaurants wants to build a Popeyes restaurant on Grant Avenue in Auburn (Cayuga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -50,5 +50,3 @@ No change.
 Listed under openings and expansions.
 
 > The Onondaga County Industrial Development Agency (OCIDA) is planning the development of an industrial park called White Pine Science & Technology Park on Route 31 in Clay (Onondaga County). The industrial park will be for spinoff development connected to Micron Technology's planned semiconductor plant nearby. OCIDA has awarded a $15,000 contract to the Barton and Loguidice engineering firm for planning, environmental and engineering services related to the industrial park.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -41,5 +41,3 @@ No change.
 Listed under layoffs and closings.
 
 > New York Correct Care Solutions Medical Services, P.C. (WELLPATH, LLC) filed a WARN notice with the state giving notice that they will lay off 52 workers on August 30, 2024, due to a contract loss. The workers provided healthcare services at three Onondaga County Correctional Facility locations.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

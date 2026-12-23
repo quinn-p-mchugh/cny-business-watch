@@ -40,5 +40,3 @@ No change.
 Listed under layoffs and closings.
 
 > Styluxe, a women's clothing store selling second-hand designer clothing and shoes, is closing its store at Destiny USA mall in Syracuse (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

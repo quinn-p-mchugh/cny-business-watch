@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > Bagel shop Village Bagel Co. will open at 24 E. Genesee Street in Baldwinsville (Onondaga County) in spring 2027.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

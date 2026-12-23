@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > CAFÉ Kubal will open a coffee shop at 27 E. Genesee Street in Auburn (Cayuga County) on November 23, 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

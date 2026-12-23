@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > National auto parts retailer O'Reilly Auto Parts opened a new store in the Empire Plaza at 3160 Erie Blvd. East in DeWitt (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

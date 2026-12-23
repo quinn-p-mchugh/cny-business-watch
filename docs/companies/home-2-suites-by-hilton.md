@@ -41,5 +41,3 @@ No change.
 Listed under openings and expansions.
 
 > Construction has started on a Home2 Suites by Hilton hotel at 241 Elwood Davis Road in Salina (Onondaga County). The 110-room extended stay hotel is expected to open in early 2025.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
