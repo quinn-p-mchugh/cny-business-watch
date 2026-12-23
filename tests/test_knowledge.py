@@ -133,7 +133,7 @@ def test_profile_order_latest_entry_and_history():
         "*From the state Department of Labor's [report of January 20, 2027]"
         "(../editions/2027-01-20.html#entry-acme-inc), the latest.*"
     ) in latest
-    assert "No change from the [report of December 17, 2026](../editions/2026-12-17.html#entry-acme-inc)." in latest
+    assert "change" not in latest.lower() and "~~" not in latest  # what changed is only in the history
     assert "\n> **Acme Inc**" in latest  # DOL's words in a quote block, as in the newsletter
     history = page[page.index("## History") :]
     # Newest first; the latest report is listed even with no change, so readers see how long nothing changed.

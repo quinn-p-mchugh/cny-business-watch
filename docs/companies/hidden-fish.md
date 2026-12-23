@@ -18,8 +18,6 @@ title: "Hidden Fish"
 
 *From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-hidden-fish). Later reports no longer list it.*
 
-No change from the [report of December 19, 2024](../editions/2024-12-19.html#entry-hidden-fish).
-
 > **Hidden Fish** sushi restaurant opened on March 19, 2024, at 7 Fennell Street in Skaneateles (Onondaga County).
 
 ## Timeline

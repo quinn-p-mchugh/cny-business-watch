@@ -195,29 +195,6 @@ def _entry_link(link: Link, appearance: Appearance) -> str:
     return f"{url}#{entry_anchor(appearance.entry)}" if url else ""
 
 
-def change(before: Appearance, now: Appearance, link: Link) -> dict:
-    """What changed in a report, compared with the report before it, for `templates/business/page.md`.
-
-    The latest entry and each report in the history use it, so the two
-    always agree.
-
-    Args:
-        before: The business in the previous report that listed it.
-        now: The business in the report described.
-        link: Address of each edition's page.
-
-    Returns:
-        The report before (its date and link), whether the wording is the
-        same, and what changed (`change_summary`).
-    """
-    return {
-        "report": long_date(before.edition.edition_date),
-        "url": _entry_link(link, before),
-        "same": same_text(before.entry.text, now.entry.text),
-        "summary": change_summary(before.entry, now.entry),
-    }
-
-
 def change_summary(before: Entry, now: Entry) -> str:
     """What changed between two entries for the same business, in plain words, or that nothing did.
 
@@ -235,7 +212,7 @@ def change_summary(before: Entry, now: Entry) -> str:
 
 
 def latest_entry(track: Track, latest_edition: str, link: Link) -> dict:
-    """The company's latest entry, word for word, with which report it is from and what changed in it.
+    """The company's latest entry, word for word, with which report it is from. What changed is in the history.
 
     Args:
         track: The company's entries.
@@ -250,7 +227,6 @@ def latest_entry(track: Track, latest_edition: str, link: Link) -> dict:
         "report": long_date(last.edition.edition_date),
         "url": _entry_link(link, last),
         "still_listed": track.last_seen == latest_edition,
-        "change": change(track.appearances[-2], last, link) if len(track.appearances) > 1 else None,
         "quote": bold_name(readable_text(last.entry.text, last.entry), last.entry),
     }
 
@@ -276,7 +252,8 @@ def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> di
         "text": text,
     }
     if before is not None:
-        found["change"] = change(before, now, link)
+        found["same"] = same_text(before.entry.text, e.text)
+        found["summary"] = change_summary(before.entry, e)
         found["diff"] = word_diff(readable_text(before.entry.text, before.entry), text)
     return found
 

@@ -9,26 +9,14 @@
     description   what the maintainer wrote about the business (config/business_metadata.toml): .text, .source; or none
     facts         .status (see "status" below), .industry, .where, .address, .reports (.count, .first, .last),
                   .warn (true when a WARN notice was filed), .warn_note
-    latest        .report, .url, .still_listed, .change (see "change" below, or none), .quote
+    latest        .report, .url, .still_listed, .quote
     timeline      the chart, as HTML ("" when there is none), and .groups: year -> sentences, newest first
     history       each report that lists it, newest first: .heading, .url, .first (its first report),
-                  .section, .text, .change, .diff (the paragraph with changed words marked)
+                  .section, .text, .same (the wording didn't change), .summary (what changed, in one sentence,
+                  from change_summary), .diff (the paragraph with changed words marked)
     only          when one report lists it: .heading, .url; otherwise none
 #}
 {% macro link(text, url) %}{% if url %}[{{ text }}]({{ url }}){% else %}{{ text }}{% endif %}{% endmacro %}
-{#
-  What changed in a report, compared with the report before it, naming that report.
-  change.report and change.url name the report before; change.same is true when the wording is the same;
-  change.summary says what changed in one sentence (cbw/knowledge.py, change_summary).
-#}
-{% macro change_line(change) -%}
-{% set report = link("report of " ~ change.report, change.url) %}
-{% if change.same %}
-No change from the {{ report }}.
-{%- else %}
-**Changed since the {{ report }}:** {{ change.summary }}
-{%- endif %}
-{%- endmacro %}
 {#
   Where a business stands: its stage, and its next date while that date is still ahead.
   status.listed is false once later reports no longer list it; status.last_report then names the last one.
@@ -77,10 +65,6 @@ title: "{{ page_title }}"
 
 *From the state Department of Labor's {{ link("report of " ~ latest.report, latest.url) }}{% if latest.still_listed %}, the latest.*{% else %}. Later reports no longer list it.*{% endif +%}
 
-{% if latest.change %}
-{{ change_line(latest.change) }}
-
-{% endif %}
 > {{ latest.quote }}
 
 ## Timeline
@@ -109,9 +93,9 @@ Listed under {{ report.section }}.
 > {{ report.text }}
 
 {% else %}
-{{ report.change.summary }}
+{{ report.summary }}
 
-{% if not report.change.same %}
+{% if not report.same %}
 > {{ report.diff }}
 
 {% endif %}
