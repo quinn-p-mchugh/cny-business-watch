@@ -422,6 +422,39 @@ def filter_jobs(ctx: ChartContext, entries: list[Entry]) -> JobsFilter:
     return JobsFilter(counted, big, old)
 
 
+@dataclass(frozen=True)
+class NewJobs:
+    """Jobs figures of the entries new in a report, counted by the jobs chart's rules (`filter_jobs`).
+
+    Attributes:
+        added: New jobs announced, added up.
+        lost: Workers affected by new layoffs and closings, added up.
+        note: What was left out, as `JobsFilter.note` words it, or "".
+    """
+
+    added: int
+    lost: int
+    note: str
+
+
+def new_jobs(ctx: ChartContext) -> NewJobs:
+    """Add up the jobs figures of the entries new in the charted report.
+
+    Args:
+        ctx: Chart context.
+
+    Returns:
+        The totals.
+    """
+    added = set(ctx.comparison.added)
+    jobs = filter_jobs(ctx, [e for e in _business(ctx.report.entries) if e.key in added])
+    return NewJobs(
+        added=sum(jobs_added(e) for e in jobs.counted),
+        lost=sum(jobs_lost(e) for e in jobs.counted if e.section is Section.LAYOFFS),
+        note=jobs.note(ctx.megaproject_jobs),
+    )
+
+
 def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str, form: str) -> ChartInfo:
     """Build a chart's words: alt text from its form, subtitle, and lines.
 

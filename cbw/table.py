@@ -1,4 +1,4 @@
-"""A searchable, sortable table of every entry in a report, for the site.
+"""Searchable, sortable tables for the site: of every entry in a report, every business, and every report.
 
 One self-contained HTML page per report (`site/tables/<report>.html`),
 with no external scripts or styles. It is built for screen readers and
@@ -12,13 +12,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from cbw.charts import jobs_added, jobs_lost
+from cbw.charts import NewJobs, jobs_added, jobs_lost
 from cbw.compare import Comparison
 from cbw.events import stage_label
 from cbw.knowledge import Track
 from cbw.models import Entry, Report, Section
 from cbw.newsletter.select import context_sentence, named_roles
 from cbw.prose import display_name, long_date, readable_text, report_name, where
+from cbw.site import SiteInfo
 from cbw.templates import render
 
 STILL_LISTED, OFF_THE_LIST = "Still listed", "Off the list"
@@ -296,4 +297,103 @@ def write_table(
     path = folder / f"{report.report_id}.html"
     page = table_page(report, f"../reports/{report.report_id}.html", comparison, profiles, since, footer)
     path.write_text(page, encoding="utf-8")
+    return path
+
+
+@dataclass(frozen=True)
+class ReportRow:
+    """One report's row in the table of all reports.
+
+    Attributes:
+        report: The report.
+        listed: Businesses in the report, counted as on the home page.
+        comparison: The report compared with the one before it.
+        jobs: Jobs figures of the businesses new in it.
+    """
+
+    report: Report
+    listed: int
+    comparison: Comparison
+    jobs: NewJobs
+
+
+def report_row_data(site: SiteInfo, row: ReportRow) -> dict:
+    """One report's values, for `templates/table/reports.html`.
+
+    Args:
+        site: Site locations.
+        row: The report's row.
+
+    Returns:
+        The row's values: data attributes for filtering and sorting, and its cells.
+    """
+    ed, c = row.report, row.comparison
+    numbers = (
+        {}
+        if c.baseline
+        else {
+            "new": len(c.added),
+            "updated": len(c.updated),
+            "removed": len(c.removed),
+            "added": row.jobs.added,
+            "lost": row.jobs.lost,
+        }
+    )
+    attrs = {"data-date": ed.report_id, "data-year": ed.report_date[:4], "data-listed": str(row.listed)}
+    attrs |= {f"data-{k}": str(v) for k, v in numbers.items()}
+    return {
+        "attrs": attrs,
+        "name": report_name(ed),
+        "profile": f"{ed.report_id}.html",
+        "date": long_date(ed.report_date),
+        "table": f"../tables/{ed.report_id}.html",
+        "pdf": site.pdf_url(ed.report_id),
+        "listed": f"{row.listed:,}",
+        "counts": [f"{n:,}" for n in numbers.values()],
+        "left_out": "" if c.baseline else row.jobs.note,
+    }
+
+
+def reports_page(site: SiteInfo, rows: list[ReportRow], footer: str = "") -> str:
+    """Build the table of all reports, newest first.
+
+    Args:
+        site: Site locations.
+        rows: One per report, in any order.
+        footer: HTML for the end of the page, such as the site footer, or "".
+
+    Returns:
+        A complete HTML document.
+    """
+    data = [report_row_data(site, r) for r in sorted(rows, key=lambda r: r.report.report_id, reverse=True)]
+    return render(
+        "table/reports.html",
+        noun="reports",
+        count=len(data),
+        filters={},
+        pay_filter=False,
+        rows=data,
+        footer=footer,
+        years=sorted({r["attrs"]["data-year"] for r in data}, reverse=True),
+        first=min((r.report.report_date for r in rows), default=""),
+        last=max((r.report.report_date for r in rows), default=""),
+        notes=[r for r in data if r["left_out"]],
+    )
+
+
+def write_reports_table(site_dir: Path, site: SiteInfo, rows: list[ReportRow], footer: str = "") -> Path:
+    """Write the table of all reports, `site/reports/index.html`.
+
+    Args:
+        site_dir: The `site/` folder.
+        site: Site locations.
+        rows: One per report.
+        footer: HTML added at the end of the page, such as the site footer.
+
+    Returns:
+        The page's path.
+    """
+    path = site_dir / "reports" / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(reports_page(site, rows, footer), encoding="utf-8")
     return path

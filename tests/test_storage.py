@@ -69,7 +69,8 @@ def test_site_index_and_feed():
     site = SiteInfo("owner/repo")
     eds = [make_report("2026-11-23", []), make_report("2026-12-17", [])]
     index = index_markdown(site, eds)
-    assert index.index("[Report of December 17, 2026]") < index.index("[Report of November 23, 2026]")
+    assert "[All reports, with what changed in each](reports/)" in index
+    assert "## Every report" not in index  # moved to the page of all reports
     assert "By email" not in index  # no signup link without a Substack address
     signup = index_markdown(SiteInfo("owner/repo", subscribe_url="https://x.substack.com"), eds)
     assert "**By email:** [Subscribe by email on Substack](https://x.substack.com)" in signup
@@ -77,6 +78,40 @@ def test_site_index_and_feed():
     assert "https://owner.github.io/repo/reports/2026-12-17.html" in feed
     assert "summary &amp; more" in feed
     assert "<title>Report of December 17, 2026</title>" in feed
+
+
+def test_all_reports_table_lists_newest_first_with_what_changed():
+    from cbw.charts import NewJobs
+    from cbw.compare import Comparison
+    from cbw.table import ReportRow, reports_page
+
+    first, second = make_report("2024-11-23", []), make_report("2026-12-17", [])
+    rows = [
+        ReportRow(first, 104, Comparison(baseline=True), NewJobs(0, 0, "3 older items left out")),
+        ReportRow(
+            second,
+            1250,
+            Comparison(baseline=False, added=["a", "b"], updated=["c"], removed=["d", "e", "f"]),
+            NewJobs(1318, 358, "Projects over 5,000 jobs (Micron) left out"),
+        ),
+    ]
+    page = reports_page(SiteInfo("owner/repo"), rows)
+    newest = '<a href="2026-12-17.html">Report of December 17, 2026</a>'
+    assert page.index(newest) < page.index('<a href="2024-11-23.html">Report of November 23, 2024</a>')
+    assert (
+        '<tr data-date="2026-12-17" data-year="2026" data-listed="1250" data-new="2" data-updated="1" '
+        'data-removed="3" data-added="1318" data-lost="358">' in page
+    )
+    assert '<td class="num">1,250</td><td class="num">2</td>' in page
+    assert '<tr data-date="2024-11-23" data-year="2024" data-listed="104"><th' in page  # first report sorts last
+    assert page.count("<td>No earlier report</td>") == 5
+    assert '<option value="2026">2026</option><option value="2024">2024</option>' in page
+    assert '<input type="date" name="from" min="2024-11-23" max="2026-12-17">' in page
+    assert '<button type="button" data-key="added" data-numeric>New jobs announced</button>' in page
+    assert "<li>Report of December 17, 2026: Projects over 5,000 jobs (Micron) left out.</li>" in page
+    assert "older items" not in page  # the first report's columns aren't counted, so nothing is left out of them
+    assert "https://github.com/owner/repo/raw/main/archive/2026-12-17.pdf" in page
+    assert 'name="q"' not in page and 'name="kind"' not in page  # no business filters on a table of reports
 
 
 def test_same_text_with_different_bytes_is_not_a_new_report(tmp_path):
@@ -141,7 +176,6 @@ def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
         "## How it's made",
         "**Why I built this.**",
         "## Acknowledgements",
-        "## Every report",
     ]
     assert [index.index(x) for x in order] == sorted(index.index(x) for x in order)
     assert (
@@ -157,6 +191,7 @@ def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
         "Researching a business",
         "Tracking layoffs and closings",
         "Following the local economy",
+        "Reading past reports",
         "Using the data",
     ):
         assert f"- **{task}:** [" in index

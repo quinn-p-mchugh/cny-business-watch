@@ -67,7 +67,7 @@ Industry is our best guess from the report's wording; the Department of Labor do
 <table>
 <caption id="caption">Entries in the report of January 22, 2025.
 Use the column buttons to sort.</caption>
-<thead><tr><th scope="col"><button type="button" data-key="business">Business</button></th><th scope="col"><button type="button" data-key="kind">Type</button></th><th scope="col">What is happening</th><th scope="col"><button type="button" data-key="stage">Stage</button></th><th scope="col"><button type="button" data-key="category">Industry</button></th><th scope="col">Place</th><th scope="col"><button type="button" data-key="jobs">Jobs (as stated)</button></th><th scope="col">Pay</th><th scope="col"><button type="button" data-key="date">Date</button></th></tr></thead>
+<thead><tr><th scope="col"><button type="button" data-key="business">Business</button></th><th scope="col"><button type="button" data-key="kind">Type</button></th><th scope="col">What is happening</th><th scope="col"><button type="button" data-key="stage">Stage</button></th><th scope="col"><button type="button" data-key="category">Industry</button></th><th scope="col">Place</th><th scope="col"><button type="button" data-key="jobs" data-numeric>Jobs (as stated)</button></th><th scope="col">Pay</th><th scope="col"><button type="button" data-key="date">Date</button></th></tr></thead>
 <tbody>
 <tr data-kind="Opening" data-category="Hotels and tourism" data-county="Onondaga" data-stage="Proposed" data-pay="no" data-date="2026-09-22" data-jobs="0" data-business="Aquarium" data-town="Syracuse" data-theme="" data-status="Unchanged"><th scope="row"><a href="../businesses/aquarium.html">Aquarium</a></th><td>Opening</td><td class="what">Onondaga County Executive Ryan McMahon has proposed building an $85 million Aquarium at Syracuse&#39;s Inner Harbor.</td><td>Proposed</td><td>Hotels and tourism</td><td>Syracuse</td><td class="num"></td><td></td><td>summer 2026</td></tr>
 <tr data-kind="Opening" data-category="Retail" data-county="Onondaga" data-stage="Opened" data-pay="no" data-date="2024-08-28" data-jobs="0" data-business="Barnes &amp; Noble" data-town="Syracuse" data-theme="" data-status="Unchanged"><th scope="row"><a href="../businesses/barnes-noble.html">Barnes &amp; Noble</a></th><td>Opening</td><td class="what">A Barnes &amp; Noble bookstore opened on August 28, 2024, at Destiny USA mall in Syracuse (Onondaga County).</td><td>Opened</td><td>Retail</td><td>Syracuse</td><td class="num"></td><td></td><td>August 28, 2024</td></tr>
@@ -189,24 +189,28 @@ Use the column buttons to sort.</caption>
   const rows = Array.from(document.querySelectorAll("tbody tr"));
   const count = document.getElementById("count");
   const body = document.querySelector("tbody");
-  const filters = ["kind", "category", "county", "town", "stage", "theme", "status"]
+  const filters = ["kind", "category", "county", "town", "stage", "theme", "status", "year"]
     .filter(f => form[f]);
+  // A date range, where the page has one: ISO dates compare as text.
+  const ranges = [["from", (d, v) => d >= v], ["to", (d, v) => d <= v]].filter(([f]) => form[f]);
   let sort = "";
   function apply() {
-    const q = form.q.value.trim().toLowerCase();
+    const q = form.q ? form.q.value.trim().toLowerCase() : "";
     let shown = 0;
     for (const row of rows) {
       const ok = (!q || (row.textContent + " " + (row.dataset.text || "")).toLowerCase().includes(q))
         && filters.every(f => !form[f].value || form[f].value.split("|").includes(row.dataset[f]))
-        && (!form.pay || !form.pay.checked || row.dataset.pay === "yes");
+        && (!form.pay || !form.pay.checked || row.dataset.pay === "yes")
+        && ranges.every(([f, inside]) => !form[f].value || inside(row.dataset.date, form[f].value));
       row.hidden = !ok;
       if (ok) shown++;
     }
     count.textContent = shown + " of " + rows.length + " " + count.dataset.noun + " shown";
     const params = new URLSearchParams();
-    if (form.q.value.trim()) params.set("q", form.q.value.trim());
+    if (q) params.set("q", form.q.value.trim());
     for (const f of filters) if (form[f].value) params.set(f, form[f].value);
     if (form.pay && form.pay.checked) params.set("pay", "yes");
+    for (const [f] of ranges) if (form[f].value) params.set(f, form[f].value);
     if (sort) params.set("sort", sort);
     const query = params.toString();
     history.replaceState(null, "", query ? "?" + query : location.pathname);
@@ -215,7 +219,7 @@ Use the column buttons to sort.</caption>
     const th = document.querySelector('thead button[data-key="' + key + '"]').closest("th");
     document.querySelectorAll("thead th").forEach(h => h.removeAttribute("aria-sort"));
     th.setAttribute("aria-sort", asc ? "ascending" : "descending");
-    const numeric = key === "jobs";
+    const numeric = "numeric" in th.querySelector("button").dataset;
     rows.sort((a, b) => {
       const x = a.dataset[key] || "", y = b.dataset[key] || "";
       if (!x && y) return 1;
@@ -228,7 +232,7 @@ Use the column buttons to sort.</caption>
   }
   // Filters and sort can come from the link, so charts can open a filtered view.
   const given = new URLSearchParams(location.search);
-  if (given.get("q")) form.q.value = given.get("q");
+  if (form.q && given.get("q")) form.q.value = given.get("q");
   for (const f of filters) {
     if (!given.get(f)) continue;
     // A link can ask for several values at once ("Approved|Planned"), as the
@@ -244,7 +248,8 @@ Use the column buttons to sort.</caption>
     if (v) form[f].value = v;
   }
   if (form.pay) form.pay.checked = given.get("pay") === "yes";
-  const wanted = /^(business|kind|stage|category|jobs|date|first|last)-(asc|desc)$/.exec(given.get("sort") || "");
+  for (const [f] of ranges) if (/^\d{4}-\d{2}-\d{2}$/.test(given.get(f) || "")) form[f].value = given.get(f);
+  const wanted = /^(business|kind|stage|category|jobs|date|first|last|listed|new|updated|removed|added|lost)-(asc|desc)$/.exec(given.get("sort") || "");
   if (wanted) sortBy(wanted[1], wanted[2] === "asc");
   form.addEventListener("input", apply);
   form.addEventListener("submit", e => e.preventDefault());

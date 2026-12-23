@@ -19,7 +19,7 @@ They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/
 | `newsletter/charts.md` | Chart images in the newsletter, and the list of extra charts written beside each draft (`newsletter/<date>-charts.md`) |
 | `business/page.md` | Each business's page, `site/businesses/<slug>.md` |
 | `business/index.md` | The plain list of business pages that `llms.txt` points to |
-| `table/report.html`, `table/businesses.html` | The searchable tables of one report and of every business; both share `table/base.html`, `table/macros.html`, `table/table.css`, and `table/table.js` |
+| `table/report.html`, `table/businesses.html`, `table/reports.html` | The searchable tables of one report, of every business, and of all reports (`site/reports/index.html`); all share `table/base.html`, `table/macros.html`, `table/table.css`, and `table/table.js` |
 | `chart/page.html` | Each interactive chart, with `chart/chart.css` and `chart/chart.js` |
 | `chart/embed.html` | A chart in a page: the frame, its numbers, and the image link |
 | `feed.xml` | The RSS feed |

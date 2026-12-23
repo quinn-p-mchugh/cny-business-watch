@@ -21,7 +21,7 @@
 # {{ report }}
 
 {# Links between reports. Joined with " · ", not "|", which the website reads as a table. #}
-{% if previous %}[Previous report: {{ previous.date }}]({{ previous.page }}) · {% endif %}[All reports](../#every-report){% if next %} · [Next report: {{ next.date }}]({{ next.page }}){% endif +%}
+{% if previous %}[Previous report: {{ previous.date }}]({{ previous.page }}) · {% endif %}[All reports](./){% if next %} · [Next report: {{ next.date }}]({{ next.page }}){% endif +%}
 {% endif %}
 
 *{{ tagline }} This covers the state's report of {{ date }}.*
