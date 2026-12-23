@@ -46,13 +46,13 @@ class NewsletterInput:
         edition: The edition.
         previous: The edition before it, or None.
         comparison: How they differ.
-        tracks: Company history by current entry key.
+        tracks: Business history by current entry key.
         site: Site locations, for links.
         report_url: Link to the full report for this edition.
         pdf_url: Link to the original PDF.
         charts: Charts written for this edition.
         next_edition: The edition after this one, for the full report's links.
-        profiles: Company page slug by entry key, for this edition.
+        profiles: Business page slug by entry key, for this edition.
         previous_profiles: The same for the previous edition, for
             businesses that left the report.
     """
@@ -80,7 +80,7 @@ class NewsletterInput:
             An absolute address on the site.
         """
         slug = (self.previous_profiles if previous else self.profiles).get(key)
-        return f"{self.site.url}/companies/{slug}.html" if slug else ""
+        return f"{self.site.url}/businesses/{slug}.html" if slug else ""
 
 
 def make_writer(settings: Settings, site: SiteInfo) -> Writer:
@@ -139,7 +139,7 @@ def audience_section(
         settings: Newsletter settings.
         writer: Model writer, for the optional paragraph (`words` above 0).
         listed: Keys listed in earlier parts; skipped unless
-            `repeat_companies`, and updated in place.
+            `repeat_businesses`, and updated in place.
         updates: Field-level changes since the last report.
 
     Returns:
@@ -147,7 +147,7 @@ def audience_section(
     """
     updates = updates if updates is not None else find_updates(inp, settings.changes.redline)
     items = candidates(inp, audience, settings, updates)
-    if not settings.repeat_companies:
+    if not settings.repeat_businesses:
         items = [i for i in items if i.entry.key not in listed]
     as_of = inp.edition.edition_date
     found = blocks(items, audience, settings, as_of, updates)

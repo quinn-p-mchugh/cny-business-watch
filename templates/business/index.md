@@ -1,6 +1,6 @@
 {#
-  The plain-text list of every business page, site/companies/index.md. llms.txt links to it on GitHub;
-  the site shows the searchable table (templates/table/companies.html) at this address instead.
+  The plain-text list of every business page, site/businesses/index.md. llms.txt links to it on GitHub;
+  the site shows the searchable table (templates/table/businesses.html) at this address instead.
 
   Values filled in by cbw/knowledge.py:
     count       how many businesses
@@ -8,10 +8,10 @@
     businesses  each one, by title: .title, .slug, .last_listed (written out, or "" when still listed)
 #}
 ---
-title: "Company profiles"
+title: "Business profiles"
 ---
 
-# Company profiles
+# Business profiles
 
 Every business the reports have listed, {{ count }} in all. Each page tells what the reports say about it and how that changed from one report to the next. Businesses no longer in the latest report ({{ latest }}) show when they were last listed.
 

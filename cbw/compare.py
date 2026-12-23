@@ -1,12 +1,12 @@
 """Compare two editions entry by entry.
 
-Entries are matched in three passes, so a reworded company name or a
+Entries are matched in three passes, so a reworded business name or a
 reordered pair of same-name entries is reported as "changed" rather than
 as one removal plus one addition:
 
 1. Same key and same text.
-2. Same company (key without its " #2" suffix), most similar text first.
-3. Different company name but nearly the same text (a rename).
+2. Same business (key without its " #2" suffix), most similar text first.
+3. Different business name but nearly the same text (a rename).
 """
 
 from __future__ import annotations
@@ -173,10 +173,10 @@ def match_entries(old: list[Entry], new: list[Entry]) -> dict[str, str]:
         return [e for e in new if e.key not in matches], [e for e in old if e.key not in used]
 
     rest_new, rest_old = unmatched()
-    same_company = [
+    same_business = [
         (n, o) for n in rest_new for o in rest_old if base_key(n.key) == base_key(o.key) and not other_site(n, o)
     ]
-    _greedy_pairs([(similarity(n.text, o.text), n.key, o.key) for n, o in same_company], matches)
+    _greedy_pairs([(similarity(n.text, o.text), n.key, o.key) for n, o in same_business], matches)
     rest_new, rest_old = unmatched()
     scored = [(similarity(n.text, o.text), n.key, o.key) for n in rest_new for o in rest_old if not other_site(n, o)]
     _greedy_pairs([c for c in scored if c[0] >= RENAME_MIN_SIMILARITY], matches)

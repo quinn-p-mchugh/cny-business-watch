@@ -67,16 +67,16 @@ class SiteInfo:
 def write_config(site_dir: Path) -> None:
     """Write Jekyll's `_config.yml`.
 
-    `companies/index.md` is the plain-text list of company profiles that
-    `llms.txt` links to on GitHub; the site serves the companies table,
-    `companies/index.html`, at that address instead, so Jekyll skips it.
+    `businesses/index.md` is the plain-text list of business profiles that
+    `llms.txt` links to on GitHub; the site serves the businesses table,
+    `businesses/index.html`, at that address instead, so Jekyll skips it.
 
     Args:
         site_dir: The `site/` folder.
     """
     (site_dir / "_config.yml").write_text(
         f"title: {SITE_TITLE}\ndescription: >-\n  {SITE_DESCRIPTION}\ntheme: {JEKYLL_THEME}\n"
-        "exclude:\n  - companies/index.md\n",
+        "exclude:\n  - businesses/index.md\n",
         encoding="utf-8",
     )
 

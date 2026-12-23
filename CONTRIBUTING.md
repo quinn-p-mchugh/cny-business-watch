@@ -44,7 +44,7 @@ The sanity limits live in `cbw/checks.py`. Change them only if DOL's report real
 
 ## Scanned PDFs
 
-Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not supported. The parser reads text, so it refuses them with "Page 1 has no text, so this looks like a scanned image." OCR was tried and misread enough company names to break matching across editions. Use a PDF with text instead, such as the one DOL publishes.
+Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not supported. The parser reads text, so it refuses them with "Page 1 has no text, so this looks like a scanned image." OCR was tried and misread enough business names to break matching across editions. Use a PDF with text instead, such as the one DOL publishes.
 
 ## Fixing a field without code
 
@@ -55,7 +55,7 @@ Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not
 | A building or office shows up as a town | `config/places.toml` | Add the word to `not_place_words` |
 | An entry has no town, though the text names one | `config/places.toml` | Add the place to its county in `[known_places]`, or a named site to `[landmarks]` |
 | A job fair or other event is missing from "Job fairs and other events", or its place shows as the business's address | `config/events.toml` | Add the event's word to `[events] keywords` |
-| An acronym is read as a company name | `cbw/extract.py` | Add it to `NOT_COMPANY_NAMES` |
+| An acronym is read as a business name | `cbw/extract.py` | Add it to `NOT_BUSINESS_NAMES` |
 | A page's wording or layout is wrong (home, About, business pages, tables, chart pages, feed), or a fixed sentence in the newsletter | `templates/` | Edit the page's template. [templates/README.md](templates/README.md) says which file is which page. |
 
 Words in `config/facts.toml` are dictionary forms: `worker`, not `workers`; `hire`, not `hired`. To see the forms spaCy uses for a sentence:

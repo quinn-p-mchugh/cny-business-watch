@@ -230,7 +230,7 @@ def make_row(lane: str, item: Item, span: tuple[str, str, str], what: str) -> di
     start, end, when = span
     e = item.entry
     status = item.status if item.status in ("new", "updated") else ""
-    name, place = display_name(e.company), where(e)
+    name, place = display_name(e.business), where(e)
     dated = f"{what}: {when}" if what else when
     return {
         "key": e.key, "lane": lane, "name": name, "place": place, "start": start, "end": end,

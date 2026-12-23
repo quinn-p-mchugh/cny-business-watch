@@ -19,7 +19,7 @@ def nov2026() -> Edition:
 
 def make_entry(key: str, text: str, section: Section = Section.EXPANSIONS, **kw) -> Entry:
     """Build a small entry for unit tests."""
-    return Entry(key=key, company=kw.pop("company", key), section=section, text=text, **kw)
+    return Entry(key=key, business=kw.pop("business", key), section=section, text=text, **kw)
 
 
 def make_edition(edition_id: str, entries: list[Entry]) -> Edition:

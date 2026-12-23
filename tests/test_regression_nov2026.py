@@ -109,7 +109,7 @@ def test_money_says_what_kind_it_is(nov2026):
     assert largest_phrase(by_key["NEW YORK BUS SALES"], "money") == "$820,000 in tax breaks"
     assert largest_phrase(by_key["SAAB"], "money") == "$51 million U.S. Navy radar contract"
     assert largest_phrase(by_key["ANHEUSER BUSCH"], "money") == "$13 million investment"
-    assert largest_phrase(by_key["AQUARIUM"], "money") == "$85 million"  # not the company's own name in capitals
+    assert largest_phrase(by_key["AQUARIUM"], "money") == "$85 million"  # not the business's own name in capitals
 
 
 def test_job_count_reaches_its_noun(nov2026):

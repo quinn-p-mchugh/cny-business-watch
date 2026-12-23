@@ -5,7 +5,7 @@ from conftest import make_edition, make_entry
 
 from cbw.changes import word_diff
 from cbw.compare import compare_editions, same_text
-from cbw.knowledge import track_companies
+from cbw.knowledge import track_businesses
 from cbw.models import Section
 from cbw.newsletter.config import load_settings
 from cbw.newsletter.render import NewsletterInput, render_newsletter, render_report
@@ -58,7 +58,7 @@ def test_word_diff():
 
 
 def report_input(new, old=None):
-    tracks = {t.latest.key: t for t in track_companies([e for e in (old, new) if e])}
+    tracks = {t.latest.key: t for t in track_businesses([e for e in (old, new) if e])}
     return NewsletterInput(new, old, compare_editions(old, new), tracks, SITE, "report", "pdf")
 
 

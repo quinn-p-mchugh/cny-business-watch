@@ -80,12 +80,12 @@ class Fact:
 
 @dataclass
 class Entry:
-    """One company paragraph from the report.
+    """One business paragraph from the report.
 
     Attributes:
         key: Stable identifier used to match the entry across editions,
-            derived from the company name (for example "TRADER JOE").
-        company: Company name to show: as printed (for example "TRADER JOE'S"),
+            derived from the business name (for example "TRADER JOE").
+        business: Business name to show: as printed (for example "TRADER JOE'S"),
             unless `config/names.toml` corrects it.
         section: Report section the entry appears in.
         text: Full paragraph text, normalized.
@@ -112,13 +112,13 @@ class Entry:
         warn_notice: Whether the entry mentions a WARN notice.
         union: Union named in the entry, or "".
         stale_flags: Sentences that promise a date already past.
-        low_confidence: True when no company name could be found.
-        name_as_printed: Company name exactly as the report prints it. The
+        low_confidence: True when no business name could be found.
+        name_as_printed: Business name exactly as the report prints it. The
             key comes from this, so corrections never change keys.
     """
 
     key: str
-    company: str
+    business: str
     section: Section
     text: str
     county: str = ""

@@ -35,7 +35,7 @@ from cbw.checks import edition_problems, review_notes
 from cbw.compare import compare_editions
 from cbw.fetch import download_current
 from cbw.history import build_history, write_history_csv
-from cbw.knowledge import BUSINESS_CHARTS, profile_slugs, track_companies, write_knowledge
+from cbw.knowledge import BUSINESS_CHARTS, profile_slugs, track_businesses, write_knowledge
 from cbw.models import Edition
 from cbw.newsletter.config import Settings, load_settings
 from cbw.newsletter.digest import find_updates
@@ -53,7 +53,7 @@ from cbw.parse import NotTheReportError, parse_pdf
 from cbw.report import maintainer_notes
 from cbw.site import Home, SiteInfo, footer_html, write_home, write_layout, write_site
 from cbw.stats import one_line_summary
-from cbw.table import write_companies_table, write_table
+from cbw.table import write_businesses_table, write_table
 
 DEFAULT_REPO = "quinn-p-mchugh/cny-business-watch"
 """Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
@@ -261,7 +261,7 @@ def edition_input(
         settings: Newsletter settings.
         editions: Publishable editions, oldest first.
         index: Which edition.
-        slugs: Company page slugs by edition id, then entry key.
+        slugs: Business page slugs by edition id, then entry key.
 
     Returns:
         The newsletter input, with its charts.
@@ -284,7 +284,7 @@ def newsletter_input(site: SiteInfo, editions: list[Edition], index: int, charts
         editions: Publishable editions, oldest first.
         index: Which edition.
         charts: Charts written for it.
-        slugs: Company page slugs by edition id, then entry key (see `profile_slugs`).
+        slugs: Business page slugs by edition id, then entry key (see `profile_slugs`).
 
     Returns:
         The input.
@@ -292,7 +292,7 @@ def newsletter_input(site: SiteInfo, editions: list[Edition], index: int, charts
     edition = editions[index]
     previous = editions[index - 1] if index else None
     target = edition.edition_id
-    tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
+    tracks = {t.latest.key: t for t in track_businesses(editions[: index + 1]) if t.last_seen == target}
     return NewsletterInput(
         edition=edition,
         previous=previous,
@@ -340,7 +340,7 @@ def chart_context(editions: list[Edition], settings: Settings, profiles: dict[st
     Args:
         editions: Editions up to and including the one charted, oldest first.
         settings: Newsletter settings, for the chart filters.
-        profiles: Entry key to company profile slug, for drill-down links.
+        profiles: Entry key to business profile slug, for drill-down links.
 
     Returns:
         The chart context.
@@ -367,7 +367,7 @@ def build_edition(
         settings: Newsletter settings.
         editions: Publishable editions, oldest first.
         index: Which edition.
-        slugs: Company page slugs by edition id, then entry key.
+        slugs: Business page slugs by edition id, then entry key.
 
     Returns:
         (report Markdown, one-line summary for the feed, Markdown to add
@@ -396,7 +396,7 @@ def build_edition(
 def home_info(settings: Settings, site: SiteInfo, editions: list[Edition]) -> Home:
     """What the home page says about the businesses and the latest report.
 
-    Counts come from `track_companies` and the newsletter's input, as
+    Counts come from `track_businesses` and the newsletter's input, as
     everywhere else, so the home page and the report never disagree.
 
     Args:
@@ -410,7 +410,7 @@ def home_info(settings: Settings, site: SiteInfo, editions: list[Edition]) -> Ho
     inp = newsletter_input(site, editions, len(editions) - 1, [], {})
     titles = [a.title for a in settings.audiences] + [g.title for a in settings.audiences for g in a.groups]
     return Home(
-        tracked=len(track_companies(editions)),
+        tracked=len(track_businesses(editions)),
         listed=len(inp.tracks),
         anchors=tuple((t, heading_id(t)) for t in titles),
     )
@@ -433,7 +433,7 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     settings = load_settings(paths.root / "config" / "newsletter.toml")
     site = replace(site, subscribe_url=settings.subscribe_url)
     tracks = write_knowledge(paths.root, site, editions)
-    write_companies_table(paths.root / "site", tracks, editions[-1].edition_id, footer_html(settings.pitch.site))
+    write_businesses_table(paths.root / "site", tracks, editions[-1].edition_id, footer_html(settings.pitch.site))
     slugs = profile_slugs(tracks)
     reports, summaries, extras = {}, {}, {}
     for i, ed in enumerate(editions):
@@ -466,7 +466,7 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
         return None
     index = ids.index(target)
     settings = load_settings(paths.root / "config" / "newsletter.toml")
-    slugs = profile_slugs(track_companies(editions))
+    slugs = profile_slugs(track_businesses(editions))
     inp = edition_input(paths, site, settings, editions, index, slugs)
     text, notes = render_newsletter(inp, settings)
     notes += review_notes(inp.edition, text)

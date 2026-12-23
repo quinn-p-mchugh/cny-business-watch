@@ -58,7 +58,7 @@
     if (v) form[f].value = v;
   }
   if (form.pay) form.pay.checked = given.get("pay") === "yes";
-  const wanted = /^(company|kind|stage|category|jobs|date|first|last)-(asc|desc)$/.exec(given.get("sort") || "");
+  const wanted = /^(business|kind|stage|category|jobs|date|first|last)-(asc|desc)$/.exec(given.get("sort") || "");
   if (wanted) sortBy(wanted[1], wanted[2] === "asc");
   form.addEventListener("input", apply);
   form.addEventListener("submit", e => e.preventDefault());

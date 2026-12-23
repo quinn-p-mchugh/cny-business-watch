@@ -1,5 +1,5 @@
 {#
-  One business's page, site/companies/<slug>.md. The order: description, key facts, the latest entry
+  One business's page, site/businesses/<slug>.md. The order: description, key facts, the latest entry
   (what is true now), the timeline, then every report's entry, newest first.
 
   Values filled in by cbw/knowledge.py:

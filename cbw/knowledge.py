@@ -1,12 +1,12 @@
-"""Follow each company across editions and export what is known about it.
+"""Follow each business across editions and export what is known about it.
 
 Three outputs, rebuilt from scratch on every build:
 
-- `site/companies/<slug>.md`: one profile per company, with every edition
+- `site/businesses/<slug>.md`: one profile per business, with every edition
   it appeared in and how its wording changed. These are the history an LLM
   (or a person) cannot get from any single PDF. The site shows them as
   pages; on GitHub they read as plain Markdown.
-- `data/graph.json`: the same facts as nodes and edges (company, town,
+- `data/graph.json`: the same facts as nodes and edges (business, town,
   county, category, union, edition), in the plain node-link layout that
   graph tools such as NetworkX, Gephi, and Cytoscape read.
 - `site/llms.txt`: an index of the data files for AI tools, following the
@@ -59,11 +59,11 @@ GRAPH_FORMAT = "node-link"
 
 @dataclass
 class Appearance:
-    """One edition's entry for a company.
+    """One edition's entry for a business.
 
     Attributes:
         edition: The edition.
-        entry: The company's entry in it.
+        entry: The business's entry in it.
     """
 
     edition: Edition
@@ -72,7 +72,7 @@ class Appearance:
 
 @dataclass
 class Track:
-    """A company's entries across editions, oldest first.
+    """A business's entries across editions, oldest first.
 
     Attributes:
         slug: File-name-safe id, stable as long as the first key is.
@@ -89,17 +89,17 @@ class Track:
 
     @property
     def first_seen(self) -> str:
-        """Id of the first edition with the company."""
+        """Id of the first edition with the business."""
         return self.appearances[0].edition.edition_id
 
     @property
     def last_seen(self) -> str:
-        """Id of the last edition with the company."""
+        """Id of the last edition with the business."""
         return self.appearances[-1].edition.edition_id
 
     @property
     def unchanged_since(self) -> str:
-        """Date (ISO) of the report where a fact last changed, or that first listed the company.
+        """Date (ISO) of the report where a fact last changed, or that first listed the business.
 
         A fact is what `cbw.changes.deltas` compares, the same test as
         `Comparison.updated`, so a business shown as unchanged has been
@@ -132,7 +132,7 @@ def _new_track(key: str, used: set[str]) -> Track:
     """Start a track with a slug not used yet.
 
     Args:
-        key: The first entry key of the company.
+        key: The first entry key of the business.
         used: Slugs already taken; the new one is added.
 
     Returns:
@@ -145,14 +145,14 @@ def _new_track(key: str, used: set[str]) -> Track:
     return Track(slug=slug)
 
 
-def track_companies(editions: list[Edition]) -> list[Track]:
+def track_businesses(editions: list[Edition]) -> list[Track]:
     """Link each edition's entries to the previous edition's.
 
     Args:
         editions: Editions, oldest first.
 
     Returns:
-        One track per company, in order of first appearance.
+        One track per business, in order of first appearance.
     """
     tracks: list[Track] = []
     used: set[str] = set()
@@ -189,7 +189,7 @@ def edition_heading(edition: Edition) -> str:
 
 
 def _entry_link(link: Link, appearance: Appearance) -> str:
-    """The address of a company's own line in a report page, or "".
+    """The address of a business's own line in a report page, or "".
 
     Args:
         link: Address of each edition's page.
@@ -235,10 +235,10 @@ def change_summary(before: Entry, now: Entry) -> str:
 
 
 def latest_entry(track: Track, latest_edition: str, link: Link) -> dict:
-    """The company's latest entry, word for word, with which report it is from.
+    """The business's latest entry, word for word, with which report it is from.
 
     Args:
-        track: The company's entries.
+        track: The business's entries.
         latest_edition: Id of the newest edition.
         link: Address of each edition's page.
 
@@ -281,10 +281,10 @@ def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> di
 
 
 def history(track: Track, link: Link) -> list[dict]:
-    """Each report that lists the company, newest first, with its text or what changed.
+    """Each report that lists the business, newest first, with its text or what changed.
 
     Args:
-        track: The company's entries.
+        track: The business's entries.
         link: Address of each edition's page.
 
     Returns:
@@ -398,7 +398,7 @@ def timeline(track: Track, chart: ChartInfo | None) -> dict:
     return {"chart": "\n".join(chart_embed(chart, BUSINESS_CHARTS, groups)).rstrip("\n"), "groups": groups}
 
 
-BUSINESS_CHARTS = "companies"
+BUSINESS_CHARTS = "businesses"
 """The folder under `site/charts/` holding each business's timeline chart."""
 
 
@@ -437,17 +437,17 @@ def profile_titles(tracks: list[Track]) -> dict[str, str]:
     Camillus". If the town is shared too, the street address is added.
 
     Args:
-        tracks: Company tracks.
+        tracks: Business tracks.
 
     Returns:
         Slug to title.
     """
 
     def where(t: Track, detail: int) -> str:
-        """Where a company is, in more detail at each level.
+        """Where a business is, in more detail at each level.
 
         Args:
-            t: The company's track.
+            t: The business's track.
             detail: 1 for the town (or county), 2 to add the street address.
 
         Returns:
@@ -459,13 +459,13 @@ def profile_titles(tracks: list[Track]) -> dict[str, str]:
             parts.append(e.addresses[0] if e.addresses else "")
         return ", ".join(x for x in parts if x)
 
-    titles = {t.slug: display_name(t.latest.company) for t in tracks}
+    titles = {t.slug: display_name(t.latest.business) for t in tracks}
     for detail in (1, 2):
         counts: dict[str, int] = {}
         for title in titles.values():
             counts[title] = counts.get(title, 0) + 1
         for t in tracks:
-            base = display_name(t.latest.company)
+            base = display_name(t.latest.business)
             if counts[titles[t.slug]] > 1 and where(t, detail):
                 titles[t.slug] = f"{base}, {where(t, detail)}"
     return titles
@@ -475,7 +475,7 @@ def key_facts(track: Track, latest_edition: str) -> dict:
     """Where the business stands, what it is, where it is, and which reports list it.
 
     Args:
-        track: The company's entries.
+        track: The business's entries.
         latest_edition: Id of the newest edition.
 
     Returns:
@@ -502,7 +502,7 @@ def _unchanged_since(track: Track, latest_edition: str) -> str:
     """The report a business still listed has been unchanged since, in words.
 
     Args:
-        track: The company's entries.
+        track: The business's entries.
         latest_edition: Id of the newest edition.
 
     Returns:
@@ -518,7 +518,7 @@ class PageOptions:
     """How a business page is shown, beyond its facts.
 
     Attributes:
-        title: The page heading; the company's name when empty.
+        title: The page heading; the business's name when empty.
         chart: The timeline chart; without one, the timeline is a list.
         top: A line of links to print under the heading, or "".
         page_title: The title for the site's front matter, or "" for none.
@@ -530,18 +530,18 @@ class PageOptions:
     page_title: str = ""
 
 
-def company_profile(
+def business_profile(
     track: Track,
     latest_edition: str,
     link: Link = lambda _: "",
     options: PageOptions | None = None,
 ) -> str:
-    """Write one company's profile in plain words, from `templates/business/page.md`.
+    """Write one business's profile in plain words, from `templates/business/page.md`.
 
     Args:
-        track: The company's entries.
+        track: The business's entries.
         latest_edition: Id of the newest edition, to say whether the
-            company is still listed.
+            business is still listed.
         link: Address of each edition's page, for the history headings.
         options: Heading, chart, links, and front matter.
 
@@ -554,7 +554,7 @@ def company_profile(
         render(
             "business/page.md",
             page_title=options.page_title,
-            title=options.title or display_name(track.latest.company),
+            title=options.title or display_name(track.latest.business),
             top=options.top,
             description=description(track.slug),
             facts=key_facts(track, latest_edition),
@@ -584,21 +584,21 @@ def _node(nodes: dict[str, dict], kind: str, label: str, **attrs: object) -> str
     return node_id
 
 
-def _company_edges(track: Track, nodes: dict[str, dict], edges: list[dict]) -> None:
-    """Add a company's node and its edges to places, category, union, and editions.
+def _business_edges(track: Track, nodes: dict[str, dict], edges: list[dict]) -> None:
+    """Add a business's node and its edges to places, category, union, and editions.
 
     Args:
-        track: The company's entries.
+        track: The business's entries.
         nodes: Nodes by id; updated in place.
         edges: Edges; updated in place.
     """
     e = track.latest
-    company = f"company:{track.slug}"
-    nodes[company] = {
-        "id": company,
-        "type": "company",
-        "label": e.company,
-        "profile": f"site/companies/{track.slug}.md",
+    business = f"business:{track.slug}"
+    nodes[business] = {
+        "id": business,
+        "type": "business",
+        "label": e.business,
+        "profile": f"site/businesses/{track.slug}.md",
         "first_seen": track.first_seen,
         "last_seen": track.last_seen,
     }
@@ -606,18 +606,18 @@ def _company_edges(track: Track, nodes: dict[str, dict], edges: list[dict]) -> N
         county = _node(nodes, "county", e.county)
         if e.town:
             town = _node(nodes, "town", e.town)
-            edges.append({"source": company, "target": town, "type": "located_in"})
+            edges.append({"source": business, "target": town, "type": "located_in"})
             edges.append({"source": town, "target": county, "type": "in_county"})
         else:
-            edges.append({"source": company, "target": county, "type": "located_in"})
+            edges.append({"source": business, "target": county, "type": "located_in"})
     if e.category:
-        edges.append({"source": company, "target": _node(nodes, "category", e.category), "type": "in_category"})
+        edges.append({"source": business, "target": _node(nodes, "category", e.category), "type": "in_category"})
     if e.union:
-        edges.append({"source": company, "target": _node(nodes, "union", e.union), "type": "represented_by"})
+        edges.append({"source": business, "target": _node(nodes, "union", e.union), "type": "represented_by"})
     for a in track.appearances:
         edition = _node(nodes, "edition", a.edition.edition_id, month=a.edition.edition_month)
         edge: dict[str, Any] = {
-            "source": company, "target": edition, "type": "listed_in", "section": a.entry.section.value
+            "source": business, "target": edition, "type": "listed_in", "section": a.entry.section.value
         }  # fmt: skip
         if a.entry.workers_affected:
             edge["workers_affected"] = a.entry.workers_affected
@@ -631,7 +631,7 @@ def graph(tracks: list[Track]) -> dict:
     """Build the knowledge graph.
 
     Args:
-        tracks: Company tracks.
+        tracks: Business tracks.
 
     Returns:
         {"format", "nodes", "edges"}, ready for `json.dumps`.
@@ -639,7 +639,7 @@ def graph(tracks: list[Track]) -> dict:
     nodes: dict[str, dict] = {}
     edges: list[dict] = []
     for track in tracks:
-        _company_edges(track, nodes, edges)
+        _business_edges(track, nodes, edges)
     unique_edges = list({json.dumps(e, sort_keys=True): e for e in edges}.values())
     return {"format": GRAPH_FORMAT, "nodes": list(nodes.values()), "edges": unique_edges}
 
@@ -665,10 +665,10 @@ def llms_txt(site: SiteInfo, editions: list[Edition]) -> str:
 
 
 def profile_slugs(tracks: list[Track]) -> dict[str, dict[str, str]]:
-    """Map each edition's entry keys to their company profile slug.
+    """Map each edition's entry keys to their business profile slug.
 
     Args:
-        tracks: Company tracks.
+        tracks: Business tracks.
 
     Returns:
         Edition id to {entry key: slug}.
@@ -681,32 +681,32 @@ def profile_slugs(tracks: list[Track]) -> dict[str, dict[str, str]]:
 
 
 def site_profile(track: Track, latest_edition: str, repo: str, title: str = "", chart: ChartInfo | None = None) -> str:
-    """A company profile as a site page, with links to its editions and every profile.
+    """A business profile as a site page, with links to its editions and every profile.
 
     Args:
-        track: The company's entries.
+        track: The business's entries.
         latest_edition: Id of the newest edition.
         repo: GitHub "owner/name", for the data file link.
-        title: The page title (see `profile_titles`); the company's name when empty.
+        title: The page title (see `profile_titles`); the business's name when empty.
         chart: The timeline chart, if one was drawn.
 
     Returns:
         Markdown with front matter.
     """
-    title = title or display_name(track.latest.company)
+    title = title or display_name(track.latest.business)
     top = " · ".join([
         "[All business profiles](./)",
-        f"[This page as plain text](https://github.com/{repo}/blob/main/docs/companies/{track.slug}.md)",
+        f"[This page as plain text](https://github.com/{repo}/blob/main/site/businesses/{track.slug}.md)",
     ])  # fmt: skip
     options = PageOptions(title=title, chart=chart, top=top, page_title=title.replace('"', "'"))
-    return company_profile(track, latest_edition, lambda ed: f"../editions/{ed.edition_id}.html", options)
+    return business_profile(track, latest_edition, lambda ed: f"../editions/{ed.edition_id}.html", options)
 
 
 def site_index(tracks: list[Track], latest_edition: str) -> str:
-    """The site's list of every company profile.
+    """The site's list of every business profile.
 
     Args:
-        tracks: Company tracks.
+        tracks: Business tracks.
         latest_edition: Id of the newest edition.
 
     Returns:
@@ -730,7 +730,7 @@ def timeline_charts(
     """Each business's timeline chart, its words, and the chart for its image.
 
     Args:
-        tracks: Company tracks.
+        tracks: Business tracks.
         as_of: The newest report's date, ISO.
 
     Yields:
@@ -757,8 +757,8 @@ def write_timelines(folder: Path, tracks: list[Track], as_of: str) -> dict[str, 
     a new copy of each image with every report.
 
     Args:
-        folder: The business charts folder, `site/charts/companies/`.
-        tracks: Company tracks.
+        folder: The business charts folder, `site/charts/businesses/`.
+        tracks: Business tracks.
         as_of: The newest report's date, ISO.
 
     Returns:
@@ -777,7 +777,7 @@ def write_timelines(folder: Path, tracks: list[Track], as_of: str) -> dict[str, 
 
 
 def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list[Track]:
-    """Write company profile pages, the graph, and llms.txt.
+    """Write business profile pages, the graph, and llms.txt.
 
     Args:
         root: Repository root.
@@ -787,9 +787,9 @@ def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list
     Returns:
         The company tracks, for the newsletter.
     """
-    tracks = track_companies(editions)
+    tracks = track_businesses(editions)
     latest = editions[-1].edition_id
-    pages = root / "site" / "companies"
+    pages = root / "site" / "businesses"
     shutil.rmtree(pages, ignore_errors=True)
     pages.mkdir(parents=True)
     titles = profile_titles(tracks)

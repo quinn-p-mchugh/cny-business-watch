@@ -128,7 +128,7 @@ def _listed_for(inp: NewsletterInput, entry: Entry) -> str:
     """How long the archive has listed an entry, when it is more than one edition.
 
     Args:
-        inp: Newsletter input, for company histories.
+        inp: Newsletter input, for business histories.
         entry: An entry.
 
     Returns:
@@ -200,7 +200,7 @@ def _event_line(event: Event, held: bool) -> str:
     Returns:
         A Markdown list line.
     """
-    name = display_name(event.entry.company)
+    name = display_name(event.entry.business)
     named = name in event.text
     text = bold_name(event.text, event.entry) if named else event.text
     return say("event", text=text, name="" if named else name, when=event.when, held=held)

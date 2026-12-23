@@ -17,9 +17,9 @@ They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/
 | `newsletter/top.md`, `newsletter/bottom.md` | The top of the newsletter and of each report page (title, links to other reports, tagline) and the end (sources, links, the AI note) |
 | `newsletter/sentences.md` | The newsletter's fixed sentences and headings, one macro each, such as "In 60 seconds", the counts since the last report, "Coming up", and the dropped list. Section titles and notes are in `config/newsletter.toml`. |
 | `newsletter/charts.md` | Chart images in the newsletter, and the list of extra charts written beside each draft (`newsletter/<date>-charts.md`) |
-| `business/page.md` | Each business's page, `site/companies/<slug>.md` |
+| `business/page.md` | Each business's page, `site/businesses/<slug>.md` |
 | `business/index.md` | The plain list of business pages that `llms.txt` points to |
-| `table/edition.html`, `table/companies.html` | The searchable tables of one report and of every business; both share `table/base.html`, `table/macros.html`, `table/table.css`, and `table/table.js` |
+| `table/edition.html`, `table/businesses.html` | The searchable tables of one report and of every business; both share `table/base.html`, `table/macros.html`, `table/table.css`, and `table/table.js` |
 | `chart/page.html` | Each interactive chart, with `chart/chart.css` and `chart/chart.js` |
 | `chart/embed.html` | A chart in a page: the frame, its numbers, and the image link |
 | `feed.xml` | The RSS feed |

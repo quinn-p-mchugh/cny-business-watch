@@ -30,8 +30,8 @@ class Item:
     Attributes:
         entry: The entry.
         status: "new", "updated", or "listed".
-        track: The company's history, if known.
-        url: Its company page on the site, or "".
+        track: The business's history, if known.
+        url: Its business page on the site, or "".
     """
 
     entry: Entry
@@ -333,7 +333,7 @@ def model_data(item: Item) -> dict:
     """
     e = item.entry
     data = {
-        "company": e.company,
+        "business": e.business,
         "status": item.status,
         "section": e.section.title,
         "place": ", ".join(p for p in (e.town, e.county) if p),

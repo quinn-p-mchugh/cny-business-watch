@@ -16,7 +16,7 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 | `edition_date` | The "Latest update on" date (ISO) |
 | `edition_month` | Edition label, such as `November 2026` |
 | `pages` | Pages in the PDF |
-| `labor_disputes_note` | Text under Labor Disputes that names no company, such as `None to report.` |
+| `labor_disputes_note` | Text under Labor Disputes that names no business, such as `None to report.` |
 | `warnings` | Parser warnings |
 | `entries` | The entries, in reading order (below) |
 
@@ -25,8 +25,8 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 | Field | Meaning |
 |---|---|
 | `key` | Matching key from the name as printed, such as `TRADER JOE`. Repeated names get ` #2`. Name corrections never change it, so matching and profile addresses stay stable. |
-| `company` | Company name to show: as printed, unless `config/names.toml` corrects it |
-| `name_as_printed` | Company name exactly as the report prints it |
+| `business` | Business name to show: as printed, unless `config/names.toml` corrects it |
+| `name_as_printed` | Business name exactly as the report prints it |
 | `section` | `expansions`, `layoffs`, or `labor_disputes` |
 | `text` | The whole entry, with quotes straightened |
 | `county` | First of the five counties named, or empty |
@@ -46,7 +46,7 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 | `warn_notice` | `true` if the entry mentions a WARN notice (New York's advance notice of large layoffs and closings) |
 | `union` | Union named, such as `Teamsters Local 1149` |
 | `stale_flags` | Sentences that promise something by a date before the edition's date |
-| `low_confidence` | `true` when no company name was found |
+| `low_confidence` | `true` when no business name was found |
 
 ### Fact fields
 
@@ -80,15 +80,15 @@ One file per edition. The edition id is the "Latest update on" date, with `-2`, 
 | `rooms`, `housing_units`, `locations`, `floors`, `contracts`, `durations` | Counts of hotel rooms, homes, stores or sites, floors, contracts or grants, and years or months |
 | `other` | No rule matched. These are listed in each report under "Unclassified numbers". |
 
-Street numbers, years, days of the month, times, route and union-local numbers, codes such as "5G", and numbers inside a company's name are not facts.
+Street numbers, years, days of the month, times, route and union-local numbers, codes such as "5G", and numbers inside a business's name are not facts.
 
-## `docs/data/entries.csv`
+## `site/data/entries.csv`
 
-One row per company ever listed, built from every edition. Values come from the latest edition the company appears in.
+One row per business ever listed, built from every edition. Values come from the latest edition the business appears in.
 
 | Column | Meaning |
 |---|---|
-| `key`, `company`, `section`, `stage`, `category`, `town`, `county` | As above |
+| `key`, `business`, `section`, `stage`, `category`, `town`, `county` | As above |
 | `addresses` | Addresses separated by `; ` |
 | `first_seen`, `last_seen` | First and last edition ids with the entry |
 | `in_latest` | Whether the newest edition lists it |
@@ -98,9 +98,9 @@ One row per company ever listed, built from every edition. Values come from the 
 | `expected_date`, `reason` | As above |
 | `warn_notice`, `text` | As above |
 
-## `docs/companies/<slug>.md`
+## `site/businesses/<slug>.md`
 
-One profile per company: its latest details and figures, then a timeline of every edition it appeared in, with word-level changes. Entries whose company name changed between editions keep one profile. `index.md` in that folder lists them all.
+One profile per business: its latest details and figures, then a timeline of every edition it appeared in, with word-level changes. Entries whose business name changed between editions keep one profile. `index.md` in that folder lists them all.
 
 ## `data/graph.json`
 
@@ -110,7 +110,7 @@ One profile per company: its latest details and figures, then a timeline of ever
 
 | Node `type` | `id` example | Extra fields |
 |---|---|---|
-| `company` | `company:byrne-dairy` | `label`, `profile`, `first_seen`, `last_seen` |
+| `business` | `business:byrne-dairy` | `label`, `profile`, `first_seen`, `last_seen` |
 | `town` | `town:cicero` | `label` |
 | `county` | `county:onondaga` | `label` |
 | `category` | `category:manufacturing` | `label` |
@@ -119,8 +119,8 @@ One profile per company: its latest details and figures, then a timeline of ever
 
 | Edge `type` | From, to | Extra fields |
 |---|---|---|
-| `located_in` | company to town (or to county when no town is named) | |
+| `located_in` | business to town (or to county when no town is named) | |
 | `in_county` | town to county | |
-| `in_category` | company to category | |
-| `represented_by` | company to union | |
-| `listed_in` | company to edition | `section`, `workers_affected`, `jobs_new_max` |
+| `in_category` | business to category | |
+| `represented_by` | business to union | |
+| `listed_in` | business to edition | `section`, `workers_affected`, `jobs_new_max` |

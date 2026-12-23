@@ -12,13 +12,13 @@
 
 ## Data
 
-- [Latest edition, parsed]({{ raw }}/data/editions/{{ latest }}.json): every entry with company, section, town, county, addresses, category, and classified figures (jobs, money, wages, area).
-- [Latest report]({{ raw }}/docs/editions/{{ latest }}.md): what changed since the previous edition.
-- [Company profiles]({{ raw }}/docs/companies/index.md): one Markdown file per company with its history across editions.
-- [Knowledge graph]({{ raw }}/data/graph.json): companies, towns, counties, categories, unions, and editions as nodes and edges.
-- [All entries]({{ raw }}/docs/data/entries.csv): one row per company ever listed.
+- [Latest edition, parsed]({{ raw }}/data/editions/{{ latest }}.json): every entry with business, section, town, county, addresses, category, and classified figures (jobs, money, wages, area).
+- [Latest report]({{ raw }}/site/editions/{{ latest }}.md): what changed since the previous edition.
+- [Business profiles]({{ raw }}/site/businesses/index.md): one Markdown file per business with its history across editions.
+- [Knowledge graph]({{ raw }}/data/graph.json): businesses, towns, counties, categories, unions, and editions as nodes and edges.
+- [All entries]({{ raw }}/site/data/entries.csv): one row per business ever listed.
 
 ## Optional
 
-- [Field definitions]({{ raw }}/docs/DATA.md)
+- [Field definitions]({{ raw }}/site/DATA.md)
 - [Source code](https://github.com/{{ repo }})

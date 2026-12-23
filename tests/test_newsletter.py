@@ -6,7 +6,7 @@ import pytest
 from conftest import ROOT
 
 from cbw.compare import compare_editions
-from cbw.knowledge import track_companies
+from cbw.knowledge import track_businesses
 from cbw.newsletter import openrouter, render
 from cbw.newsletter.config import ConfigError, load_settings
 from cbw.newsletter.openrouter import Client, ModelError, choose_free_models
@@ -23,7 +23,7 @@ def test_settings_load_every_audience():
     assert [a.id for a in SETTINGS.audiences] == ["hiring", "cutting", "building"]
     assert all(a.useful_for for a in SETTINGS.audiences)
     for audience in SETTINGS.audiences:
-        assert (ROOT / audience.prompt).exists()
+        assert (SETTINGS.folder / audience.prompt).exists()
 
 
 def test_bad_settings_are_rejected(tmp_path):
@@ -31,7 +31,11 @@ def test_bad_settings_are_rejected(tmp_path):
     (tmp_path / "newsletter.toml").write_text(text)
     with pytest.raises(ConfigError, match="nonsense"):
         load_settings(tmp_path / "newsletter.toml")
-    text = (ROOT / "config" / "newsletter.toml").read_text().replace('kind = "Closing", sort', 'kind = "Closing", colour', 1)
+    text = (
+        (ROOT / "config" / "newsletter.toml")
+        .read_text()
+        .replace('kind = "Closing", sort', 'kind = "Closing", colour', 1)
+    )
     (tmp_path / "newsletter.toml").write_text(text)
     with pytest.raises(ConfigError, match="colour"):
         load_settings(tmp_path / "newsletter.toml")
@@ -56,7 +60,7 @@ def test_choose_free_models():
 
 
 def test_numbers_must_come_from_the_data():
-    data = '{"company": "BYRNE DAIRY", "figures": ["224 new jobs", "$1,300"]}'
+    data = '{"business": "BYRNE DAIRY", "figures": ["224 new jobs", "$1,300"]}'
     assert problems_with("Byrne Dairy plans 224 new jobs.", data, 80, BANNED) == []
     assert problems_with("Byrne Dairy plans 225 new jobs.", data, 80, BANNED) == ["numbers not in the data: 225"]
     assert numbers_in("1,300") == {"1300"}
@@ -91,7 +95,7 @@ class FakeClient(Client):
 
 def newsletter_input(nov2026):
     site = SiteInfo("owner/repo")
-    tracks = {t.latest.key: t for t in track_companies([nov2026])}
+    tracks = {t.latest.key: t for t in track_businesses([nov2026])}
     return NewsletterInput(nov2026, None, compare_editions(None, nov2026), tracks, site, "report", "pdf")
 
 
@@ -125,7 +129,7 @@ def test_draft_with_ai_on_but_no_key_says_why(nov2026, monkeypatch):
     assert any("No OPENROUTER_API_KEY secret is set" in n for n in notes)
 
 
-def test_draft_lists_each_company_once(nov2026, monkeypatch):
+def test_draft_lists_each_business_once(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     lists = text[text.index("## Hiring now") : text.index("## Coming up")]
@@ -142,7 +146,7 @@ def test_draft_sections_follow_layout_order(nov2026, monkeypatch):
 
 
 def test_invented_names_are_rejected():
-    data = '{"company": "BYRNE DAIRY", "place": "Cortlandville, Cortland"}'
+    data = '{"business": "BYRNE DAIRY", "place": "Cortlandville, Cortland"}'
     allowed = SETTINGS.allowed_names
     assert problems_with("The plant in Cortlandville will grow. Byrne Dairy says so.", data, 80, BANNED, allowed) == []
     problems = problems_with("Byrne Dairy joins Acme Foods in Syracuse.", data, 80, BANNED, allowed)
@@ -186,7 +190,7 @@ def test_client_reports_api_errors(monkeypatch):
 
 def test_prompt_files_exist():
     for name in ("system.md", "audience.md"):
-        assert (Path(ROOT) / "prompts" / name).read_text().strip()
+        assert (Path(ROOT) / "config" / "prompts" / name).read_text().strip()
 
 
 def test_model_choice_skips_routers_and_non_text_models_and_puts_reasoning_last():
@@ -243,11 +247,11 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     inp = replace(inp, charts=charts)
     text, _ = render_newsletter(inp, SETTINGS)
     assert "## What's happening when: job fairs, hiring, layoffs, and projects" in text
-    assert "site/charts/2026-11-23/calendar.png" in text and "employers.png" not in text
+    assert "site/charts/2026-11-23/calendar.png" in text and "businesses.png" not in text
     assert "The same items are listed in the sections below.](" in text  # short alt text
     assert text.index("## In 60 seconds") < text.index("## What's happening when") < text.index("## Hiring now")
     gallery = chart_gallery(inp, SETTINGS)
-    assert "Name: `employers`" in gallery and "`calendar`" not in gallery
+    assert "Name: `businesses`" in gallery and "`calendar`" not in gallery
     assert gallery.count("Alt text: ") == len(charts) - 1
 
 
@@ -459,7 +463,7 @@ def test_what_changed_names_the_change_and_skips_wording_only():
     assert updates.text == {"PICKLE": "Expected date moved from ~~November 2024~~ to **January 9, 2025**."}
     assert updates.wording_only == ["CAFE"]
     text = "\n".join(changes_section(inp, SETTINGS, updates, set()))
-    page = "https://o.github.io/r/companies"
+    page = "https://o.github.io/r/businesses"
     assert (
         f"## Also changed since December 19, 2024\n\n### 🔄 Updated\n\n- **[Pickle]({page}/pickle.html)**: Expected"
         in text
@@ -679,7 +683,7 @@ def test_calendar_page_links_names_and_fills_the_window(nov2026):
     spec = chart.to_dict()
     page = chart_page(spec, info, "lib.js", "table.html", "2026-11-23")
     assert info.fluid and "view.width = Math.max(240, document.documentElement.clientWidth" in page
-    assert label_links(spec)["Trader Joe's (Camillus)"].endswith("/companies/trader-joe.html")
+    assert label_links(spec)["Trader Joe's (Camillus)"].endswith("/businesses/trader-joe.html")
     assert "TOWN_IN_LABEL.exec(label.textContent)" in page  # bold names, plain towns
     panels = {"data": {"values": [{"label": "Retail", "href": "a"}, {"label": "Retail", "href": "b"}]}}
     assert label_links(panels) == {}  # one label, two links: none is right
@@ -709,7 +713,7 @@ def test_event_lines_put_the_date_first_and_name_the_business():
 
     from cbw.newsletter.sections import Event, _event_line
 
-    e = make_entry("micron", "Micron will hold a job fair.", company="Micron")
+    e = make_entry("micron", "Micron will hold a job fair.", business="Micron")
     assert _event_line(Event(e, "march 3, 2027", "2027-03-03", "Micron will hold a job fair."), held=False) == (
         "- **March 3, 2027**: **Micron** will hold a job fair."
     )
@@ -777,7 +781,7 @@ def moved_aquarium(nov2026):
                    expected_date="2026-09-22") if e.key == "AQUARIUM" else e
            for e in nov2026.entries]  # fmt: skip
     before = replace(nov2026, edition_id="2026-06-01", edition_date="2026-06-01", entries=old)
-    tracks = {t.latest.key: t for t in track_companies([before, nov2026])}
+    tracks = {t.latest.key: t for t in track_businesses([before, nov2026])}
     site = SiteInfo("owner/repo")
     return NewsletterInput(nov2026, before, compare_editions(before, nov2026), tracks, site, "report", "pdf")
 
@@ -808,7 +812,7 @@ def test_calendar_shows_where_a_moved_date_was(nov2026):
 def test_unchanged_businesses_say_since_when_newest_first():
     from conftest import make_edition, make_entry
 
-    from cbw.knowledge import track_companies
+    from cbw.knowledge import track_businesses
     from cbw.newsletter.config import StatusMarks
     from cbw.newsletter.digest import LineStyle, Updates, status_lines
     from cbw.newsletter.select import Item
@@ -820,7 +824,7 @@ def test_unchanged_businesses_say_since_when_newest_first():
         make_edition("2026-11-23", [old, recent]),
         make_edition("2026-12-14", [old, recent]),
     ]
-    tracks = {t.latest.key: t for t in track_companies(editions)}
+    tracks = {t.latest.key: t for t in track_businesses(editions)}
     items = [Item(e, "listed", tracks[e.key]) for e in (old, recent)]
     items.sort(key=lambda i: i.since_order)  # as `_ordered` and the full report's last list do
     style = LineStyle("2026-12-14", StatusMarks(), Updates())

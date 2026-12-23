@@ -48,7 +48,7 @@ import vl_convert as vlc
 
 from cbw.compare import Comparison
 from cbw.dates import latest_year
-from cbw.knowledge import track_companies
+from cbw.knowledge import track_businesses
 from cbw.models import Edition, Entry, Section
 from cbw.prose import display_name, long_date, short_months
 from cbw.templates import render
@@ -139,7 +139,7 @@ class ChartContext:
             at least this recent relative to the edition's year (1 means
             this year or last year).
         upcoming_days: How far ahead the "coming up" timeline looks.
-        profiles: Entry key to company profile slug, for drill-down links.
+        profiles: Entry key to business profile slug, for drill-down links.
     """
 
     editions: list[Edition]
@@ -150,7 +150,7 @@ class ChartContext:
     profiles: dict[str, str] = field(default_factory=dict)
 
     def table_url(self, edition_id: str | None = None, **filters: str) -> str:
-        """Link from a chart page to the employer table, filtered.
+        """Link from a chart page to the business table, filtered.
 
         Args:
             edition_id: Which edition's table; the charted one by default.
@@ -164,7 +164,7 @@ class ChartContext:
         return f"../../tables/{edition_id or self.edition.edition_id}.html" + (f"?{query}" if query else "")
 
     def profile_url(self, entry: Entry) -> str:
-        """Link from a chart page to an employer's profile, or the table searched for it.
+        """Link from a chart page to a business's profile, or the table searched for it.
 
         Args:
             entry: An entry in the charted edition.
@@ -173,7 +173,7 @@ class ChartContext:
             A relative URL.
         """
         slug = self.profiles.get(entry.key)
-        return f"../../companies/{slug}.html" if slug else self.table_url(q=entry.company)
+        return f"../../businesses/{slug}.html" if slug else self.table_url(q=entry.business)
 
     @property
     def edition(self) -> Edition:
@@ -280,7 +280,7 @@ NAME_CHARS = 30
 
 
 def _name(entry: Entry) -> str:
-    """A company name in normal capitals, cut to fit a row label.
+    """A business name in normal capitals, cut to fit a row label.
 
     Args:
         entry: An entry.
@@ -288,7 +288,7 @@ def _name(entry: Entry) -> str:
     Returns:
         The name, at most `NAME_CHARS` long.
     """
-    name = display_name(entry.company)
+    name = display_name(entry.business)
     return name if len(name) <= NAME_CHARS else name[: NAME_CHARS - 3].rstrip(" ,") + "..."
 
 
@@ -379,7 +379,7 @@ class JobsFilter:
         """
         parts = []
         if self.megaprojects:
-            names = ", ".join(display_name(e.company) for e in self.megaprojects)
+            names = ", ".join(display_name(e.business) for e in self.megaprojects)
             parts.append(f"projects over {cap:,} jobs ({names}) left out")
         if self.old:
             parts.append(f"{plural(len(self.old), 'older item')} left out")
@@ -397,7 +397,7 @@ def unchanged_since(editions: list[Edition]) -> dict[str, str]:
         Date (ISO) by entry key; "" for entries new or updated in the last edition.
     """
     last = editions[-1].edition_id if editions else ""
-    return {t.latest.key: t.unchanged_since for t in track_companies(editions) if t.last_seen == last}
+    return {t.latest.key: t.unchanged_since for t in track_businesses(editions) if t.last_seen == last}
 
 
 def filter_jobs(ctx: ChartContext, entries: list[Entry]) -> JobsFilter:
@@ -493,15 +493,15 @@ REPORTED_KEY = "Rings: no date given; placed on the date of the report that gave
 """The key line for a business timeline's report-dated items."""
 
 
-def _employer_bars(
+def _business_bars(
     ctx: ChartContext, entries: list[Entry], value: Callable[[Entry], int], noun: str, color: str, heading: str
 ) -> alt.Chart:
-    """One panel of labeled bars, one per employer, each linked to its profile.
+    """One panel of labeled bars, one per business, each linked to its profile.
 
     Args:
         ctx: Chart context, for profile links.
-        entries: Employers, in display order.
-        value: Each employer's figure.
+        entries: Businesses, in display order.
+        value: Each business's figure.
         noun: What the figure counts, such as "new job".
         color: Bar color.
         heading: The panel's title.
@@ -511,7 +511,7 @@ def _employer_bars(
     """
     rows: list[dict[str, Any]] = [
         {"label": _name(e), "value": value(e), "text": f"{value(e):,}", "href": ctx.profile_url(e),
-         "description": f"{display_name(e.company)}: {plural(value(e), noun)}"} for e in entries
+         "description": f"{display_name(e.business)}: {plural(value(e), noun)}"} for e in entries
     ]  # fmt: skip
     base = alt.Chart(alt.Data(values=rows), title=alt.TitleParams(heading, fontSize=15, anchor="start"))
     y = alt.Y("label:N", sort=[r["label"] for r in rows], title=None)
@@ -523,8 +523,8 @@ def _employer_bars(
     return (bars + text).properties(width=WIDTH - LABEL_WIDTH, height=ROW_HEIGHT * max(len(rows), 1))
 
 
-def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """The employers adding and cutting the most jobs, as stated.
+def businesses_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
+    """The businesses adding and cutting the most jobs, as stated.
 
     Args:
         ctx: Chart context.
@@ -542,9 +542,9 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
 
     parts = []
     if adding:
-        parts.append(_employer_bars(ctx, adding, jobs_added, "new job", OPENINGS_COLOR, "Adding the most jobs"))
+        parts.append(_business_bars(ctx, adding, jobs_added, "new job", OPENINGS_COLOR, "Adding the most jobs"))
     if cutting:
-        parts.append(_employer_bars(ctx, cutting, jobs_lost, "lost job", CLOSINGS_COLOR, "Cutting the most jobs"))
+        parts.append(_business_bars(ctx, cutting, jobs_lost, "lost job", CLOSINGS_COLOR, "Cutting the most jobs"))
     note = jobs.note(ctx.megaproject_jobs)
     title = "The biggest moves, by jobs added or cut"
     subtitle = "The largest jobs figure the report gives for each business" + (f"\n{note}." if note else "")
@@ -553,11 +553,11 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
         .properties(title=alt.TitleParams(title, subtitle=short_months(subtitle).split("\n")))
         .configure(**_theme())
     )
-    lines = [f"Adding: {display_name(e.company)}, {jobs_added(e):,}." for e in adding]
-    lines += [f"Cutting: {display_name(e.company)}, {jobs_lost(e):,}." for e in cutting]
+    lines = [f"Adding: {display_name(e.business)}, {jobs_added(e):,}." for e in adding]
+    lines += [f"Cutting: {display_name(e.business)}, {jobs_lost(e):,}." for e in cutting]
     if note:
         lines.append(note + ".")
-    info = _info("employers", title, subtitle, lines, "Job seekers, recruiters", "Bar charts")
+    info = _info("businesses", title, subtitle, lines, "Job seekers, recruiters", "Bar charts")
     return chart, info
 
 
@@ -607,7 +607,7 @@ def calendar_chart(
     Each item is labeled with its date in words and its status, so
     neither the bar nor the color carries meaning alone. Each group has
     its own date axis, so dates can be read anywhere on a long calendar.
-    Bars, dots, and date labels link to the company's page, and on the
+    Bars, dots, and date labels link to the business's page, and on the
     website so do the names.
 
     Args:
@@ -669,7 +669,7 @@ def calendar_chart(
 def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) -> alt.LayerChart | alt.FacetChart:
     """The calendar's layers for one group: today line, bars, dots, and date labels; names are the axis labels.
 
-    Every mark but the today line links to its company and shows its
+    Every mark but the today line links to its business and shows its
     sentence on hover; the page links the names (see `chart_page`). The tooltip also keeps the marks clickable when
     the chart can be dragged: Vega-Lite otherwise leaves only the layer
     holding the drag setting interactive.
@@ -739,7 +739,7 @@ def _calendar_moves(moved: alt.Chart, scale: alt.Scale, clip: dict[str, Any]) ->
     """The calendar's moved dates: a gray dashed outline where the date was, and an arrow to where it is.
 
     The outline is a bar or a dot, as the old date would have been drawn.
-    It links to the company like the item's other marks, but is hidden
+    It links to the business like the item's other marks, but is hidden
     from screen readers, since the item's sentence already says where its
     date was.
 
@@ -813,7 +813,7 @@ def _calendar_axis() -> alt.Axis:
 
 
 CHARTS: dict[str, Callable[[ChartContext], tuple[alt.TopLevelMixin, ChartInfo] | None]] = {
-    "employers": employers_chart,
+    "businesses": businesses_chart,
 }
 """Every chart by name, in gallery order. Names are what `newsletter.toml` uses."""
 
@@ -898,10 +898,10 @@ def drill_links(spec: dict) -> list[tuple[str, str]]:
     """
     found = []
     for row in linked_rows(spec):
-        # A zero in a count panel is an empty bar; an employer row with no stated figure still counts.
+        # A zero in a count panel is an empty bar; a business row with no stated figure still counts.
         if row.get("panel") is not None and row.get("value") == 0:
             continue
-        name = row.get("company", row.get("label", ""))
+        name = row.get("business", row.get("label", ""))
         text = row.get("description") or f"{name}: {row.get('when', '')}"
         found.append((text.rstrip(": "), row["href"]))
     return list(dict.fromkeys(found))
@@ -939,7 +939,7 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str, as_of:
         spec: The Vega-Lite spec.
         info: The chart's words.
         library: Path from this page to the shared library.
-        table_url: Link to the employer table, or "" for no hint below the chart.
+        table_url: Link to the business table, or "" for no hint below the chart.
         as_of: The date of the report the data comes from, ISO.
 
     Returns:
@@ -1025,7 +1025,7 @@ def save(
         info: Its words; `files` and `spec` are filled in.
         folder: Output folder (`site/charts/<edition>/`); created if missing.
         edition_date: The edition's ISO date, for the image's "today".
-        table_url: Link to the employer table, for the page's hint.
+        table_url: Link to the business table, for the page's hint.
         image: A different chart for the PNG, such as a calendar limited to
             what the newsletter shows; `chart` when None.
 
@@ -1044,7 +1044,7 @@ def save_page(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, as_of: st
         info: Its words; `files["html"]` and `spec` are filled in.
         folder: Output folder, one level under `site/charts/`; created if missing.
         as_of: The date of the report the data comes from, ISO.
-        table_url: Link to the employer table, for the page's hint; "" for none.
+        table_url: Link to the business table, for the page's hint; "" for none.
 
     Returns:
         `info`, with its page and spec set.
@@ -1241,7 +1241,7 @@ def chart_embed(chart: ChartInfo, edition_id: str, groups: dict[str, list[str]] 
     Args:
         chart: The chart.
         edition_id: The folder under `site/charts/` holding it: an edition,
-            or "companies" for business timelines.
+            or "businesses" for business timelines.
         groups: The numbers grouped under headings, such as years, to list
             instead of `chart.lines`.
 

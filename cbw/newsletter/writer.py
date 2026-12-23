@@ -57,7 +57,7 @@ def unknown_names(paragraph: str, data_text: str, allowed: tuple[str, ...] = ())
         The unknown words, in order, without repeats.
 
     Examples:
-        >>> unknown_names("Openings lead. Micron and Acme grow in Clay.", '{"company": "MICRON", "place": "Clay"}')
+        >>> unknown_names("Openings lead. Micron and Acme grow in Clay.", '{"business": "MICRON", "place": "Clay"}')
         ['Acme']
     """
     known = (data_text + " " + " ".join(allowed)).lower()

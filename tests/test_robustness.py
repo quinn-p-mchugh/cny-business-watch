@@ -9,7 +9,7 @@ import pipeline
 from cbw import fetch
 from cbw.checks import MIN_ENTRIES, edition_problems
 from cbw.compare import compare_editions
-from cbw.extract import find_company
+from cbw.extract import find_business
 from cbw.models import Section
 
 
@@ -80,7 +80,7 @@ def test_a_figure_not_in_the_reports_words_holds_the_edition_back(nov2026):
     ],
 )
 def test_sentence_initial_article_is_dropped_only_there(text, name):
-    assert find_company(text) == name
+    assert find_business(text) == name
 
 
 def test_renamed_entry_counts_as_changed():

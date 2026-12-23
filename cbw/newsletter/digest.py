@@ -246,10 +246,10 @@ def short_sentence(entry: Entry, limit: int = SENTENCE_CHARS) -> str:
 
 
 def full_entry_link(item: Item, quote: str) -> str:
-    """A link to the company page after a quote that is not DOL's whole paragraph, or "".
+    """A link to the business page after a quote that is not DOL's whole paragraph, or "".
 
     Args:
-        item: The item; its url is the company page.
+        item: The item; its url is the business page.
         quote: The quote as shown.
 
     Returns:
@@ -259,7 +259,7 @@ def full_entry_link(item: Item, quote: str) -> str:
     whole = readable_text(item.entry.text, item.entry)
     if not item.url or " ".join(quote.split()) == " ".join(whole.split()):
         return ""
-    return say("full_entry_link", name=display_name(item.entry.company), url=item.url)
+    return say("full_entry_link", name=display_name(item.entry.business), url=item.url)
 
 
 def next_step(entry: Entry) -> str:
@@ -483,7 +483,7 @@ def _names(items: list[Item], since: bool = False) -> str:
         The names, comma-separated.
     """
     return ", ".join(
-        linked(display_name(i.entry.company), i.url)
+        linked(display_name(i.entry.business), i.url)
         + say("place_and_since", place=where(i.entry), since=long_date(i.since) if since and i.since else "")
         for i in items
     )
@@ -878,11 +878,11 @@ def _successor(inp: NewsletterInput, gone: Entry) -> str:
     Returns:
         The current business's name, or "".
     """
-    names = {gone.company, display_name(gone.company), gone.name_as_printed or ""} - {""}
+    names = {gone.business, display_name(gone.business), gone.name_as_printed or ""} - {""}
     patterns = [re.compile(rf"\b{re.escape(n)}\b", re.IGNORECASE) for n in names]
     for e in inp.edition.entries:
         if e.key != gone.key and any(p.search(e.text) for p in patterns):
-            return display_name(e.company)
+            return display_name(e.business)
     return ""
 
 
@@ -996,7 +996,7 @@ def _dropped_names(inp: NewsletterInput, gone: list[Entry]) -> str:
     """Dropped businesses as one line of linked names and towns.
 
     Args:
-        inp: Newsletter input, for links to company pages.
+        inp: Newsletter input, for links to business pages.
         gone: Entries from the previous report.
 
     Returns:

@@ -452,7 +452,7 @@ class Settings:
         max_new: Most new businesses per subsection.
         max_updated: Most updated businesses per subsection.
         max_listed: Most unchanged businesses per subsection.
-        repeat_companies: Whether a company may be listed under several audiences.
+        repeat_businesses: Whether a business may be listed under several audiences.
         footer: Closing text; "{site_url}" is filled in.
         subscribe_line: Optional line after the footer.
         subscribe_url: Where readers sign up by email; the website links to it. "" for none.
@@ -489,7 +489,7 @@ class Settings:
     max_new: int
     max_updated: int
     max_listed: int
-    repeat_companies: bool
+    repeat_businesses: bool
     footer: str
     subscribe_line: str
     subscribe_url: str
@@ -550,7 +550,7 @@ def full_report_settings(settings: Settings) -> Settings:
     return replace(
         settings,
         full=True,
-        repeat_companies=False,  # each entry once, so each line's anchor id is unique
+        repeat_businesses=False,  # each entry once, so each line's anchor id is unique
         max_new=NO_LIMIT,
         max_updated=NO_LIMIT,
         max_listed=NO_LIMIT,
@@ -650,7 +650,7 @@ def load_settings(path: Path) -> Settings:
         max_new=news.get("max_new", 10),
         max_updated=news.get("max_updated", 5),
         max_listed=news.get("max_listed", 8),
-        repeat_companies=news.get("repeat_companies", False),
+        repeat_businesses=news.get("repeat_businesses", False),
         footer=news.get("footer", ""),
         subscribe_line=news.get("subscribe_line", ""),
         subscribe_url=news.get("subscribe_url", ""),

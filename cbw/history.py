@@ -6,11 +6,11 @@ import csv
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from cbw.knowledge import track_companies
+from cbw.knowledge import track_businesses
 from cbw.models import Edition, Entry
 
 CSV_COLUMNS = [
-    "key", "company", "section", "stage", "category", "town", "county", "addresses", "first_seen", "last_seen",
+    "key", "business", "section", "stage", "category", "town", "county", "addresses", "first_seen", "last_seen",
     "in_latest", "editions", "workers_affected", "jobs_new", "expected_date", "reason", "warn_notice", "text",
 ]  # fmt: skip
 """Column order of `entries.csv`."""
@@ -22,7 +22,7 @@ class HistoryRow:
 
     Attributes:
         key: Entry key.
-        company: Name as printed in the latest edition that has it, with straight apostrophes.
+        business: Name as printed in the latest edition that has it, with straight apostrophes.
         section: Section value in that edition.
         stage: Stage id in that edition.
         category: Industry category in that edition.
@@ -42,7 +42,7 @@ class HistoryRow:
     """
 
     key: str
-    company: str
+    business: str
     section: str
     stage: str
     category: str
@@ -80,7 +80,7 @@ def largest_new_jobs(entry: Entry) -> int | str:
 def build_history(editions: list[Edition]) -> list[HistoryRow]:
     """Build one row per business seen in any edition.
 
-    Businesses are grouped by `track_companies`, as on the website, so the
+    Businesses are grouped by `track_businesses`, as on the website, so the
     same name in a different town is a different row, and a renamed entry
     stays one row.
 
@@ -92,12 +92,12 @@ def build_history(editions: list[Edition]) -> list[HistoryRow]:
     """
     latest = editions[-1].edition_id if editions else ""
     rows = []
-    for track in track_companies(editions):
+    for track in track_businesses(editions):
         e = track.latest
         rows.append(
             HistoryRow(
                 key=e.key,
-                company=e.company.replace("’", "'"),
+                business=e.business.replace("’", "'"),
                 section=e.section.value,
                 stage=e.stage,
                 category=e.category,

@@ -23,11 +23,11 @@ max_updated = 5
 max_listed = 8
 # false: a business appears only once, in the first part it fits, so readers
 # don't see it repeated. true: it can appear in several sections.
-repeat_companies = false
+repeat_businesses = false
 # Closing line of every issue. {site_url} becomes the website address.
 footer = """\
 Every item comes from the New York State Department of Labor's report on Central New York \
-employers. Past reports, every chart, and a searchable list of every business are at {site_url}."""
+businesses. Past reports, every chart, and a searchable list of every business are at {site_url}."""
 # Optional: added at the very end, for example your Substack subscribe link.
 subscribe_line = ""
 # Where readers sign up for the newsletter by email. The website links to it.
@@ -63,7 +63,7 @@ site = "CNY Business Watch is built and maintained for free by Quinn McHugh, a S
 # the website address.
 text = """\
 **How this works.** The New York State Department of Labor keeps a running list of Central New York \
-employers that are opening, growing, closing, or laying people off. We compare each report with the one \
+businesses that are opening, growing, closing, or laying people off. We compare each report with the one \
 before it, so you don't have to.
 
 - {new}: not in the previous report.
@@ -167,7 +167,7 @@ order = ["about", "brief", "charts", "audience:hiring", "events", "audience:cutt
 #
 #   calendar   one timeline of every dated entry: job fairs, hiring, layoffs
 #              and projects
-#   employers  businesses adding and cutting the most jobs
+#   businesses the businesses adding and cutting the most jobs
 include = ["calendar"]
 # The calendar holds every dated entry. It opens on this window: days
 # before and after the report. On the website readers can drag or zoom to
@@ -199,7 +199,7 @@ recent_years = 1
 # Job fairs, public hearings, and other dated events the report mentions,
 # date first. Which sentences count as events is set in config/events.toml,
 # [events] keywords, which the parser also uses. A job fair already held is
-# a sign the employer is hiring, so it lands under "Hiring now" instead (see
+# a sign the business is hiring, so it lands under "Hiring now" instead (see
 # its phrases).
 enabled = true
 title = "Job fairs and other events"
@@ -207,7 +207,7 @@ title = "Job fairs and other events"
 past_days = 0
 max_items = 8
 # A line under the heading. {days} becomes past_days.
-note = "Dates and places are as the report gives them. Check with the employer or organizer before you go. The state also keeps a [Central New York career fair directory](https://dol.ny.gov/central-ny-regional-career-fair-directory)."
+note = "Dates and places are as the report gives them. Check with the business or organizer before you go. The state also keeps a [Central New York career fair directory](https://dol.ny.gov/central-ny-regional-career-fair-directory)."
 
 [ranking]
 # How lists put the biggest updates first. An item's importance is its size
@@ -297,7 +297,7 @@ useful_for = "job seekers, recruiters, and career centers"
 # The home page's line for this section, under "What you can do here".
 enabled = true
 words = 0
-focus = "which employers are adding jobs, in what kinds of work, how many, the pay when it's given, and when hiring starts"
+focus = "which businesses are adding jobs, in what kinds of work, how many, the pay when it's given, and when hiring starts"
 sections = ["expansions"]
 fields = ["wage", "jobs_new", "role", "expected"]
 rank_by = "new_jobs"
@@ -315,7 +315,7 @@ phrases = [
     "are recruiting", "job fair", "career fair", "hiring event", "accepting applications", "apply online",
 ]
 # Leave out items dated more than this many days before the report: a job
-# fair or opening from long ago doesn't mean the employer is hiring now.
+# fair or opening from long ago doesn't mean the business is hiring now.
 max_age_days = 90
 
 [[audience.group]]
@@ -332,7 +332,7 @@ useful_for = "people affected, recruiters looking for experienced workers, and c
 note = "Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/rapid-response-help-workers-facing-layoffs) helps with unemployment, retraining, and finding work, and [Central New York's career centers](https://dol.ny.gov/nys-career-centers-central-new-york-p13cny-english), including CNY Works in Syracuse, are free. Larger layoffs show up first on the state's [WARN dashboard](https://dol.ny.gov/warn-dashboard)."
 enabled = true
 words = 0
-focus = "which employers are closing or laying people off, how many workers are affected, why, and when"
+focus = "which businesses are closing or laying people off, how many workers are affected, why, and when"
 sections = ["layoffs"]
 fields = ["jobs_lost", "warn", "reason", "expected"]
 rank_by = "workers_affected"

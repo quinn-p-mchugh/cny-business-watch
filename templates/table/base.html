@@ -1,6 +1,6 @@
 {#
   The layout both searchable tables share: site/tables/<date>.html (edition.html) and
-  site/companies/index.html (companies.html). Each fills in the blocks below.
+  site/businesses/index.html (businesses.html). Each fills in the blocks below.
   The page is self-contained: its style (table.css) and script (table.js) are written into it.
 
   Values filled in by cbw/table.py:
@@ -8,7 +8,7 @@
     count      how many rows
     filters    choices for each filter, drawn from the rows: .kinds, .categories, .counties, .towns, .stages, .themes
     pay_filter whether to offer the "Pay stated" filter
-    rows       the rows: see edition.html and companies.html
+    rows       the rows: see edition.html and businesses.html
     footer     the site footer's HTML, or "" (written as it is, not escaped)
 #}
 {% from "table/macros.html" import options %}

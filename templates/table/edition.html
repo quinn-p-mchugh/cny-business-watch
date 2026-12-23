@@ -15,10 +15,10 @@
 {% block title %}Every business in the report of {{ date }}{% endblock %}
 {% block nav %}<a href="{{ report_page }}#charts">Back to the charts</a> ·
 <a href="{{ report_page }}">{{ report_name }}</a> ·
-<a href="../companies/">All business profiles</a>{% endblock %}
+<a href="../businesses/">All business profiles</a>{% endblock %}
 {% block intro %}Every opening and closing in the New York State Department of Labor's report of
 {{ date }}.
-Search, filter, and sort to find the employers that matter to you. Figures are as the report states them;
+Search, filter, and sort to find the businesses that matter to you. Figures are as the report states them;
 many entries give none.{% endblock %}
 {% block status_filter %}
 {% if statuses %}
@@ -27,7 +27,7 @@ many entries give none.{% endblock %}
 {% endblock %}
 {% block caption %}Entries in the report of {{ date }}.{% endblock %}
 {% block headers -%}
-{{ header("Business", "company") }}{{ header("Type", "kind") }}{{ header("What is happening") }}
+{{ header("Business", "business") }}{{ header("Type", "kind") }}{{ header("What is happening") }}
 {{- header("Stage", "stage") }}{{ header("Industry", "category") }}{{ header("Place") }}
 {{- header("Jobs (as stated)", "jobs") }}{{ header("Pay") }}{{ header("Date", "date") }}
 {%- endblock %}

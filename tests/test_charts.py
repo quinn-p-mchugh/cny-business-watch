@@ -1,4 +1,4 @@
-"""Tests for the accessible charts (cbw/charts.py) and the employer table (cbw/table.py)."""
+"""Tests for the accessible charts (cbw/charts.py) and the business table (cbw/table.py)."""
 
 import json
 
@@ -38,20 +38,20 @@ def test_every_chart_with_data_is_written(nov_charts):
         assert chart.lines and chart.alt and chart.audience
 
 
-def test_employers_leave_out_megaprojects_and_old_news(nov_charts):
-    lines = nov_charts["employers"].lines
+def test_businesses_leave_out_megaprojects_and_old_news(nov_charts):
+    lines = nov_charts["businesses"].lines
     assert lines[0] == "Adding: TTM Technologies, 400."
     assert not any(line.startswith("Adding: MICRON") or "TRAMMELL" in line for line in lines)
 
 
 def test_every_mark_has_a_screen_reader_label_and_labels_are_not_read_twice(nov_charts):
-    svg = vlc.vegalite_to_svg(nov_charts["employers"].spec)
+    svg = vlc.vegalite_to_svg(nov_charts["businesses"].spec)
     assert 'aria-label="TTM Technologies: 400 new jobs"' in svg
     assert "text mark" not in svg
 
 
 def test_colors_and_text_size(nov_charts):
-    spec = nov_charts["employers"].spec
+    spec = nov_charts["businesses"].spec
     assert spec["config"]["axis"]["labelFontSize"] >= 14
     assert spec["config"]["background"] == "#ffffff"
     assert OPENINGS_COLOR in json.dumps(spec) and CLOSINGS_COLOR in json.dumps(spec)
@@ -82,7 +82,7 @@ def test_stale_chart_files_are_removed(tmp_path):
 
 def test_site_markdown(nov_charts):
     md = site_markdown(list(nov_charts.values()), "2026-11-23")
-    assert '<iframe src="../charts/2026-11-23/employers.html"' in md
+    assert '<iframe src="../charts/2026-11-23/businesses.html"' in md
     assert "<details><summary>Show the numbers in this chart</summary>" in md
     assert "<li>Adding: TTM Technologies, 400.</li>" in md
 
@@ -103,19 +103,19 @@ def test_table_page(nov2026):
     assert not {"—", "’", "…"} & set(page)  # no em dashes, curly apostrophes, or ellipsis characters
 
 
-def test_employer_marks_link_to_profiles(nov2026, tmp_path):
+def test_business_marks_link_to_profiles(nov2026, tmp_path):
     from cbw.charts import drill_links
 
     ctx = ChartContext([nov2026], compare_editions(None, nov2026), profiles={"NOVANTA CORPORATION": "novanta"})
     charts = {c.name: c for c in write_charts(tmp_path, ctx)}
-    links = dict(drill_links(charts["employers"].spec))
-    assert "../../companies/novanta.html" in links.values()
-    # Without a profile, an employer links to the table searched for its name.
+    links = dict(drill_links(charts["businesses"].spec))
+    assert "../../businesses/novanta.html" in links.values()
+    # Without a profile, a business links to the table searched for its name.
     assert any("?q=PIEDMONT+AIRLINES" in url for url in links.values())
 
 
 def test_chart_page_is_self_contained_keyboard_friendly_and_opens_links_in_the_page(nov_charts):
-    page = nov_charts["employers"].files["html"].read_text()
+    page = nov_charts["businesses"].files["html"].read_text()
     assert '<script src="../vendor/vega-' in page and "cdn.jsdelivr" not in page
     assert 'loader: {target: "_top"}' in page
     assert "<details><summary>Show the businesses behind each bar or point</summary>" in page
@@ -124,7 +124,7 @@ def test_chart_page_is_self_contained_keyboard_friendly_and_opens_links_in_the_p
 
 
 def test_shared_library_is_written_once(nov_charts):
-    folder = nov_charts["employers"].files["html"].parent.parent / "vendor"
+    folder = nov_charts["businesses"].files["html"].parent.parent / "vendor"
     files = list(folder.glob("vega-*.js"))
     assert len(files) == 1 and "vegaEmbed" in files[0].read_text()[-400:]
 
@@ -137,7 +137,7 @@ def test_table_reads_filters_from_the_link(nov2026):
         assert f'name="{name}"' in page
     assert 'name="status"' not in page  # a first edition has nothing to compare
     assert "new URLSearchParams(location.search)" in page and "history.replaceState" in page
-    assert '<th scope="row"><a href="../companies/ttm-technologies.html">TTM Technologies</a></th>' in page
+    assert '<th scope="row"><a href="../businesses/ttm-technologies.html">TTM Technologies</a></th>' in page
     assert 'data-theme="Owner retirement"' in page
     assert 'href="../editions/2026-11-23.html#charts">Back to the charts' in page
 

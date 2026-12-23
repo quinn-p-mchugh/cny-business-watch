@@ -18,16 +18,16 @@ from cbw import extract
         ("no capitals here", ""),
     ],
 )
-def test_find_company(text, name):
-    assert extract.find_company(text) == name
+def test_find_business(text, name):
+    assert extract.find_business(text) == name
 
 
 @pytest.mark.parametrize(
     ("name", "key"),
     [("TRADER JOE’S", "TRADER JOE"), ("SRC, INC.", "SRC INC"), ("CHICK-FIL-A", "CHICK FIL A")],
 )
-def test_company_key(name, key):
-    assert extract.company_key(name) == key
+def test_business_key(name, key):
+    assert extract.business_key(name) == key
 
 
 @pytest.mark.parametrize(

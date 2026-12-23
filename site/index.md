@@ -15,7 +15,7 @@ So I made it easier to keep up with. I save each report here, compare it with th
 ## Find what you need
 
 - **Looking for work:** [Businesses hiring now](editions/2026-12-14.html#hiring-now) · [Businesses with jobs announced, hiring later](editions/2026-12-14.html#jobs-announced-hiring-later)
-- **Researching a business:** [A page for every business](companies/)
+- **Researching a business:** [A page for every business](businesses/)
 - **Tracking layoffs and closings:** [Layoffs in the latest report](editions/2026-12-14.html#layoffs)
 - **Following the local economy:** [Report of December 14, 2026](editions/2026-12-14.html)
 - **Using the data:** [Download every business as a spreadsheet (CSV file)](data/entries.csv) · [The code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch)

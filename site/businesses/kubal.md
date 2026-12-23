@@ -1,0 +1,43 @@
+---
+title: "Kubal"
+---
+
+# Kubal
+
+[All business profiles](./) · [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/site/businesses/kubal.md)
+
+## Key facts
+
+- **Status:** No longer on the state's list. Last listed in the report of January 22, 2025
+- **Industry:** Food and drink
+- **Where:** Auburn, Cayuga County
+- **Address:** 27 E. Genesee Street
+- **Listed in:** 2 reports, December 19, 2024 to January 22, 2025
+
+## Latest entry
+
+*From the state Department of Labor's [report of January 22, 2025](../editions/2025-01-22.html#entry-kubal). Later reports no longer list it.*
+
+> CAFÉ **Kubal** will open a coffee shop at 27 E. Genesee Street in Auburn (Cayuga County) on November 23, 2024.
+
+## Timeline
+
+<iframe src="../charts/businesses/kubal.html" title="Kubal: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+
+<details><summary>Show the numbers in this chart</summary>
+<ul><li><strong>2024</strong><ul><li>November 23, 2024: Opening soon.</li></ul></li></ul>
+</details>
+
+[Chart image](../charts/businesses/kubal.png)
+
+## History
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-kubal)
+
+No change.
+
+### [Report of December 19, 2024](../editions/2024-12-19.html#entry-kubal)
+
+Listed under "Expansions, Openings, Recalls".
+
+> CAFÉ Kubal will open a coffee shop at 27 E. Genesee Street in Auburn (Cayuga County) on November 23, 2024.

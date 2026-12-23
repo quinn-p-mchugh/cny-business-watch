@@ -1,6 +1,6 @@
-# Company names.
+# Business names.
 #
-# DOL prints company names in capitals. Readers see them in normal
+# DOL prints business names in capitals. Readers see them in normal
 # capitalization: "TRADER JOE'S" becomes "Trader Joe's". Short words with
 # no vowels stay in capitals (SRC, TTM, LLC), as do the acronyms listed
 # below.

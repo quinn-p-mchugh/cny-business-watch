@@ -14,11 +14,11 @@ from pathlib import Path
 COUNTIES = ("Cayuga", "Cortland", "Madison", "Onondaga", "Oswego")
 """Counties in DOL's Central New York region."""
 
-NOT_COMPANY_NAMES = frozenset({
+NOT_BUSINESS_NAMES = frozenset({
     "WARN", "LLC", "CNY", "CWA", "U.S.", "EDA", "OCC", "CMI", "OCIDA", "ULTRA",
     "N.A.", "II", "III", "NY", "NYS", "USA", "AI", "CEO", "CAD",
 })  # fmt: skip
-"""Upper-case tokens that are acronyms, not company names, when they come first."""
+"""Upper-case tokens that are acronyms, not business names, when they come first."""
 
 SENTENCE_START_ARTICLE = "A"
 """At the start of a sentence, the article "a" looks like an upper-case word.
@@ -30,7 +30,7 @@ the very start of a sentence would lose its "A"; that only affects how the
 name is shown."""
 
 MIN_NAME_LETTERS = 3
-"""A company name needs at least this many letters."""
+"""A business name needs at least this many letters."""
 
 _ONES = (
     "zero one two three four five six seven eight nine ten eleven twelve thirteen "
@@ -236,7 +236,7 @@ def _letters(token: str) -> str:
 
 
 def _is_caps(token: str) -> bool:
-    """Check whether a token can be part of an upper-case company name.
+    """Check whether a token can be part of an upper-case business name.
 
     Args:
         token: A word as printed.
@@ -272,20 +272,20 @@ def _trim_run(run: list[str], at_sentence_start: bool) -> list[str]:
 
 
 def _is_name(name: str, run_length: int) -> bool:
-    """Decide whether a trimmed upper-case run is a company name.
+    """Decide whether a trimmed upper-case run is a business name.
 
     Args:
         name: The trimmed run, joined.
         run_length: How many words it has.
 
     Returns:
-        True if it reads as a company name.
+        True if it reads as a business name.
     """
     if not name or len(_letters(name)) < MIN_NAME_LETTERS:
         return False
-    if name.strip(".,") in NOT_COMPANY_NAMES:
+    if name.strip(".,") in NOT_BUSINESS_NAMES:
         return False
-    return not (run_length == 1 and name.split(" ")[0].strip(".,") in NOT_COMPANY_NAMES)
+    return not (run_length == 1 and name.split(" ")[0].strip(".,") in NOT_BUSINESS_NAMES)
 
 
 NAMES_CONFIG = Path(__file__).resolve().parents[1] / "config" / "names.toml"
@@ -293,7 +293,7 @@ NAMES_CONFIG = Path(__file__).resolve().parents[1] / "config" / "names.toml"
 
 @cache
 def name_corrections(path: Path = NAMES_CONFIG) -> dict[str, str]:
-    """Read the company name corrections.
+    """Read the business name corrections.
 
     Args:
         path: The TOML file.
@@ -309,7 +309,7 @@ def tidy_name(name: str) -> str:
     """Apply a correction from `config/names.toml`, if there is one.
 
     Args:
-        name: Company name as found.
+        name: Business name as found.
 
     Returns:
         The name to use.
@@ -323,10 +323,10 @@ def tidy_name(name: str) -> str:
     return name_corrections().get(name.replace("’", "'"), name)
 
 
-def find_company(text: str) -> str:
-    """Find the first upper-case company name in an entry.
+def find_business(text: str) -> str:
+    """Find the first upper-case business name in an entry.
 
-    DOL prints company names in capitals. This returns the first run of
+    DOL prints business names in capitals. This returns the first run of
     upper-case tokens that looks like a name, skipping dates and acronyms.
 
     Args:
@@ -336,9 +336,9 @@ def find_company(text: str) -> str:
         The name as printed, or "" if none is found.
 
     Examples:
-        >>> find_company("On August 18, 2026, defense contractor SAAB opened")
+        >>> find_business("On August 18, 2026, defense contractor SAAB opened")
         'SAAB'
-        >>> find_company("M. LEMP JEWELERS jewelry store")
+        >>> find_business("M. LEMP JEWELERS jewelry store")
         'M. LEMP JEWELERS'
     """
     tokens = text.split()
@@ -359,17 +359,17 @@ def find_company(text: str) -> str:
     return ""
 
 
-def company_key(name: str) -> str:
-    """Make a stable matching key from a company name.
+def business_key(name: str) -> str:
+    """Make a stable matching key from a business name.
 
     Args:
-        name: Company name as printed.
+        name: Business name as printed.
 
     Returns:
         Upper-case key without punctuation or possessives.
 
     Examples:
-        >>> company_key("TRADER JOE’S")
+        >>> business_key("TRADER JOE’S")
         'TRADER JOE'
     """
     key = normalize(name).upper()

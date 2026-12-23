@@ -22,12 +22,12 @@ from cbw.prose import display_name, long_date, readable_text, report_name, where
 from cbw.templates import render
 
 STILL_LISTED, OFF_THE_LIST = "Still listed", "Off the list"
-"""Values of the companies table's "Latest report" filter."""
+"""Values of the businesses table's "Latest report" filter."""
 
 
 @dataclass(frozen=True)
 class Listing:
-    """When a business was first and last listed, for the companies table.
+    """When a business was first and last listed, for the businesses table.
 
     Attributes:
         first: Id of the first edition that listed it.
@@ -86,10 +86,10 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
     Args:
         entry: An entry.
         status: "New", "Updated", or "Unchanged" since the last edition; on the
-            companies table, "Still listed" or "Off the list"; or "".
-        profile: Link to the employer's profile page, or "".
+            businesses table, "Still listed" or "Off the list"; or "".
+        profile: Link to the business's profile page, or "".
         listing: When the business was first and last listed, for the
-            companies table. None on an edition's table.
+            businesses table. None on an edition's table.
 
     Returns:
         The row's values.
@@ -106,7 +106,7 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
         "data-pay": "yes" if pay else "no",
         "data-date": date_key,
         "data-jobs": str(jobs_key),
-        "data-company": display_name(entry.company),
+        "data-business": display_name(entry.business),
         "data-town": entry.town,
         "data-theme": reason_theme_label(entry),
         "data-status": status,
@@ -116,7 +116,7 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
         attrs |= {"data-first": listing.first, "data-last": listing.last, "data-text": readable_text(entry.text, entry)}
     return {
         "attrs": attrs,
-        "name": display_name(entry.company),
+        "name": display_name(entry.business),
         "profile": profile,
         "kind": kind,
         "what": readable_text(context_sentence(entry), entry),
@@ -182,7 +182,7 @@ def table_page(
         edition: The edition.
         back_link: Relative link to the edition's report page.
         comparison: The edition compared with the previous one, for the status filter.
-        profiles: Entry key to company profile slug, for links on employer names.
+        profiles: Entry key to business profile slug, for links on business names.
         since: The previous report's date (ISO), to name it on the status filter.
         footer: HTML for the end of the page, such as the site footer, or "".
 
@@ -193,7 +193,7 @@ def table_page(
     statuses = entry_statuses(edition, comparison)
     entries = [x for x in edition.entries if x.section is not Section.LABOR_DISPUTES]
     rows = [
-        row_data(x, statuses.get(x.key, ""), f"../companies/{profiles[x.key]}.html" if x.key in profiles else "")
+        row_data(x, statuses.get(x.key, ""), f"../businesses/{profiles[x.key]}.html" if x.key in profiles else "")
         for x in entries
     ]
     return render(
@@ -212,14 +212,14 @@ def table_page(
     )
 
 
-def companies_page(tracks: list[Track], latest_edition: str, footer: str = "") -> str:
+def businesses_page(tracks: list[Track], latest_edition: str, footer: str = "") -> str:
     """Build the table of every business the reports have listed, one row per business.
 
     Each row shows the business's latest entry, with when it was first and
     last listed. Labor disputes are left out, as on an edition's table.
 
     Args:
-        tracks: Company tracks.
+        tracks: Business tracks.
         latest_edition: Id of the newest edition.
         footer: HTML for the end of the page, such as the site footer, or "".
 
@@ -228,7 +228,7 @@ def companies_page(tracks: list[Track], latest_edition: str, footer: str = "") -
     """
     shown = sorted(
         (t for t in tracks if t.latest.section is not Section.LABOR_DISPUTES),
-        key=lambda t: display_name(t.latest.company).lower(),
+        key=lambda t: display_name(t.latest.business).lower(),
     )
     rows = [
         row_data(
@@ -240,7 +240,7 @@ def companies_page(tracks: list[Track], latest_edition: str, footer: str = "") -
         for t in shown
     ]
     return render(
-        "table/companies.html",
+        "table/businesses.html",
         noun="businesses",
         count=len(shown),
         filters=_filters([t.latest for t in shown]),
@@ -252,21 +252,21 @@ def companies_page(tracks: list[Track], latest_edition: str, footer: str = "") -
     )
 
 
-def write_companies_table(site_dir: Path, tracks: list[Track], latest_edition: str, footer: str = "") -> Path:
-    """Write the companies table as the company profiles' index page.
+def write_businesses_table(site_dir: Path, tracks: list[Track], latest_edition: str, footer: str = "") -> Path:
+    """Write the businesses table as the business profiles' index page.
 
     Args:
         site_dir: The `site/` folder.
-        tracks: Company tracks.
+        tracks: Business tracks.
         latest_edition: Id of the newest edition.
         footer: HTML added at the end of the page, such as the site footer.
 
     Returns:
         The page's path.
     """
-    path = site_dir / "companies" / "index.html"
+    path = site_dir / "businesses" / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(companies_page(tracks, latest_edition, footer), encoding="utf-8")
+    path.write_text(businesses_page(tracks, latest_edition, footer), encoding="utf-8")
     return path
 
 
@@ -284,7 +284,7 @@ def write_table(
         site_dir: The `site/` folder.
         edition: The edition.
         comparison: Its comparison with the previous edition, for the status filter.
-        profiles: Entry key to company profile slug.
+        profiles: Entry key to business profile slug.
         footer: HTML added at the end of the page, such as the site footer.
         since: The previous report's date (ISO), to name it on the status filter.
 

@@ -2,7 +2,7 @@
 
 DOL edits the report by hand. If a layout change breaks the parser, the
 result is usually far fewer entries than normal, or many entries with no
-company name. A figure or date that is not word for word in its
+business name. A figure or date that is not word for word in its
 paragraph means the parser invented or garbled it. Editions that fail
 these checks are still archived and saved as JSON, but they are left out
 of reports, the site, and the newsletter, and the workflow opens an issue.
@@ -19,7 +19,7 @@ MIN_ENTRIES = 30
 """Real editions have had about 100 entries. Far fewer means the parser broke."""
 
 MAX_LOW_CONFIDENCE_SHARE = 0.10
-"""At most this share of entries may lack a company name."""
+"""At most this share of entries may lack a business name."""
 
 REQUIRED_SECTIONS = (Section.EXPANSIONS, Section.LAYOFFS)
 """Sections every edition has had."""
@@ -43,9 +43,9 @@ def edition_problems(edition: Edition) -> list[str]:
     ]
     low = sum(1 for e in edition.entries if e.low_confidence)
     if total and low / total > MAX_LOW_CONFIDENCE_SHARE:
-        problems.append(f"{low} of {total} entries have no company name.")
+        problems.append(f"{low} of {total} entries have no business name.")
     problems += [
-        f"{display_name(e.company)}: {phrase!r} is not in the report's words."
+        f"{display_name(e.business)}: {phrase!r} is not in the report's words."
         for e in edition.entries
         for phrase in ungrounded(e)
     ]
@@ -84,7 +84,7 @@ def review_notes(edition: Edition, draft: str) -> list[str]:
         One note per business to check.
     """
     notes = []
-    shown = [e for e in edition.entries if any(m + display_name(e.company) in draft for m in ("**", "["))]
+    shown = [e for e in edition.entries if any(m + display_name(e.business) in draft for m in ("**", "["))]
     for e in shown:
         reasons = [f"not in the report's words: {p!r}" for p in ungrounded(e)]
         dates = [when for _, when in promises(e.text)]
@@ -94,5 +94,5 @@ def review_notes(edition: Edition, draft: str) -> list[str]:
         if len(money) > 1:
             reasons.append(f"dollar figure shown is {largest_phrase(e, 'money')!r}, the largest of {len(money)}")
         if reasons:
-            notes.append(f"Check {display_name(e.company)}: {'; '.join(reasons)}.")
+            notes.append(f"Check {display_name(e.business)}: {'; '.join(reasons)}.")
     return notes

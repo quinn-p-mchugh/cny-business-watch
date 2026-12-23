@@ -99,9 +99,9 @@ The first version restated DOL's report as one long list. Readers already have t
 
 This covers the newsletter, the report, business pages, and chart text.
 
-- **Start from what the reader needs. House rule.** Treat the maintainer's notes as background, not as copy to repeat. This is a free public service, so do not write like a company selling software.
-- **Use plain words. House rule.** No jargon or idioms, such as "bet on employers" or "sizing up a business".
-- **Keep the words already agreed. House rule.** Write "business", not "company" or "employer", in new text readers see. Names in code and addresses, such as `site/companies/`, stay as they are. So do DOL's quotes.
+- **Start from what the reader needs. House rule.** Treat the maintainer's notes as background, not as copy to repeat. This is a free public service, so do not write like a business selling software.
+- **Use plain words. House rule.** No jargon or idioms, such as "bet on businesses" or "sizing up a business".
+- **Keep the words already agreed. House rule.** Write "business", not "company" or "employer", everywhere: text readers see, names in code, data fields, and file and web addresses, such as `site/businesses/`. The only exceptions are DOL's quotes and proper names, such as "Oswego Beverage Company".
 - **Publish only claims you have checked. House rule.** This matters most for claims about accuracy, coverage, and how AI is used.
 - **Labels say exactly what they mean.** Headings and labels describe their topic or purpose ([WCAG 2.4.6](https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html)).
   - Name the report by its date: "compared with the report of January 22, 2025", not "the report" or "last time".
