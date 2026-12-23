@@ -26,7 +26,7 @@ title: "Oswego Health Medical Practice"
 <iframe src="../charts/businesses/oswego-health-medical-practice.html" title="Oswego Health Medical Practice: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show this chart as a list</summary>
-<ul><li><strong>2026</strong><ul><li>March 2, 2026: Opening soon.</li></ul></li></ul>
+<ul><li><strong>2026</strong><ul><li>Summer 2026: Opening soon.</li></ul></li></ul>
 </details>
 
 ## History
