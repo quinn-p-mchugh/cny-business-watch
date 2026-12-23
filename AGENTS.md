@@ -34,7 +34,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 - `cbw/`: the pipeline, one module per job. [ARCHITECTURE.md](ARCHITECTURE.md) lists every module and the data passed between them.
 - `cbw/newsletter/`: the newsletter and the full report, drawn by the same code.
-- `templates/`: the website's wording and layout, as Jinja templates that `cbw/templates.py` fills in. Edit a page's words there, not in Python. [templates/README.md](templates/README.md) says which file is which page.
+- `templates/`: the wording and layout of the website and the newsletter, as Jinja templates that `cbw/templates.py` fills in. Edit a page's words there, not in Python. [templates/README.md](templates/README.md) says which file is which page.
 - `config/*.toml`: words and places the parser uses. `newsletter.toml`: limits, labels, section order, and windows. [CONTRIBUTING.md](CONTRIBUTING.md) says which file fixes which symptom.
 - `archive/`: DOL's PDFs, one per edition. `inbox/`: new PDFs waiting to be processed.
 - `docs/` and `newsletter/`: written by the pipeline. Do not edit them by hand; change the code or config and rebuild.

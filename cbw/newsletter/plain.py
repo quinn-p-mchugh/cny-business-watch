@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from cbw.templates import say
+
 if TYPE_CHECKING:
     from cbw.newsletter.config import Audience
 
@@ -17,4 +19,4 @@ def section_lead(audience: Audience) -> str:
     Returns:
         Markdown, or "".
     """
-    return f"*Most useful for {audience.useful_for}.*" if audience.useful_for else ""
+    return say("section_lead", useful_for=audience.useful_for) if audience.useful_for else ""

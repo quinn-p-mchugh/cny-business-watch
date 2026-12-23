@@ -30,7 +30,7 @@ _ENV = Environment(
 """One environment for every template. A missing value is an error, not a blank."""
 
 
-def render(template: str, **context: Any) -> str:
+def render(template: str, /, **context: Any) -> str:
     """Fill in a template.
 
     Args:
@@ -41,6 +41,33 @@ def render(template: str, **context: Any) -> str:
         The filled-in text.
     """
     return _ENV.get_template(template).render(**context)
+
+
+def macro(template: str, name: str, /, **values: Any) -> str:
+    """Fill in one macro from a template, such as one fixed sentence.
+
+    Args:
+        template: The template's path under `templates/`.
+        name: The macro's name.
+        **values: The macro's arguments.
+
+    Returns:
+        The filled-in text.
+    """
+    return str(getattr(_ENV.get_template(template).module, name)(**values))
+
+
+def say(name: str, /, **values: Any) -> str:
+    """One of the newsletter's fixed sentences or headings, from `templates/newsletter/sentences.md`.
+
+    Args:
+        name: The sentence's macro name, such as "more_line".
+        **values: The values it uses.
+
+    Returns:
+        The sentence.
+    """
+    return macro("newsletter/sentences.md", name, **values)
 
 
 def raw(name: str) -> str:

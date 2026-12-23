@@ -35,12 +35,7 @@ from cbw.newsletter.select import model_data
 from cbw.newsletter.writer import Writer, fill
 from cbw.prose import long_date, report_name
 from cbw.site import SiteInfo
-
-PASTE_NOTE = (
-    "<!-- Paste-ready draft. To use it: open this file on GitHub (or the issue that links it), "
-    "select the rendered text from the title down, copy, and paste into a new Substack post. "
-    "Review it, then publish or schedule. -->"
-)
+from cbw.templates import macro, render
 
 
 @dataclass(frozen=True)
@@ -231,34 +226,32 @@ def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str
     Returns:
         Markdown lines.
     """
-    lines = ["---", ""]
-    # On the website the site footer carries the pitch, so the full report leaves it out here.
-    if settings.pitch.bottom.strip() and not settings.full:
-        lines += [settings.pitch.bottom.strip(), ""]
-    lines += [fill(settings.footer, site_url=inp.site.url), ""]
-    table = f"{inp.site.url}/tables/{inp.edition.edition_id}.html"
-    if settings.full:
-        lines.append(
-            f"You can [search, filter, and sort every business in this report]({table}) "
-            f"or see [the state's original PDF]({inp.pdf_url})."
-        )
-    else:
-        lines.append(
-            f"You can [search every business in this report]({table}), read [the full report]({inp.report_url}), "
-            f"or see [the state's original PDF]({inp.pdf_url})."
-        )
-    if writer.used_models:
-        lines += [
-            "",
-            f"*The short summaries were drafted by an AI model ({', '.join(sorted(writer.used_models))}) "
-            "from the report's figures and checked automatically; the lists come straight from the report.*",
-        ]
     survey = survey_line(settings.survey.bottom, settings.survey.url)
-    if survey:
-        lines += ["", *survey[:1]]
-    if settings.subscribe_line:
-        lines += ["", settings.subscribe_line]
-    return [*lines, ""]
+    return render_lines(
+        "newsletter/bottom.md",
+        full=settings.full,
+        pitch=settings.pitch.bottom.strip(),
+        footer=fill(settings.footer, site_url=inp.site.url),
+        table=f"{inp.site.url}/tables/{inp.edition.edition_id}.html",
+        report_url=inp.report_url,
+        pdf_url=inp.pdf_url,
+        models=", ".join(sorted(writer.used_models)),
+        survey=survey[0] if survey else "",
+        subscribe=settings.subscribe_line,
+    )
+
+
+def render_lines(template: str, **values: object) -> list[str]:
+    """Fill in a template and split it into lines, as the draft is built.
+
+    Args:
+        template: The template's path under `templates/`.
+        **values: The values it uses.
+
+    Returns:
+        Its lines; the last is "" when the text ends with a line break.
+    """
+    return render(template, **values).split("\n")
 
 
 def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, list[str]]:
@@ -272,17 +265,20 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         The Markdown draft and notes on what the AI step did.
     """
     writer = make_writer(settings, inp.site)
-    title = f"# {report_name(inp.edition)}" if settings.full else f"# {settings.name}: {inp.edition.edition_month}"
-    lines = [
-        *([] if settings.full else [PASTE_NOTE, ""]),
-        title,
-        "",
-        *report_nav(inp, settings),
-        f"*{settings.tagline} This covers the state's report of {long_date(inp.edition.edition_date)}.*",
-        "",
-        *survey_line(settings.survey.top, settings.survey.url),
-        *([settings.pitch.top.strip(), ""] if settings.pitch.top.strip() else []),
-    ]
+    survey = survey_line(settings.survey.top, settings.survey.url)
+    lines = render_lines(
+        "newsletter/top.md",
+        full=settings.full,
+        name=settings.name,
+        month=inp.edition.edition_month,
+        report=report_name(inp.edition),
+        previous=_report_link(inp.previous),
+        next=_report_link(inp.next_edition),
+        tagline=settings.tagline,
+        date=long_date(inp.edition.edition_date),
+        survey=survey[0] if survey else "",
+        pitch=settings.pitch.top.strip(),
+    )
     if not settings.survey.url:
         writer.notes.append("No survey link: set `[survey] url` in newsletter.toml to add one at the top and end.")
     listed: set[str] = set()
@@ -313,25 +309,16 @@ def report_order(settings: Settings) -> tuple[str, ...]:
     return tuple(order)
 
 
-def report_nav(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """Links to the previous and next reports, for the full report on the website; none in the newsletter.
+def _report_link(edition: Edition | None) -> dict[str, str] | None:
+    """Another report's date and page, for the links between reports on the website.
 
     Args:
-        inp: Newsletter input.
-        settings: Newsletter settings; only the full report has links.
+        edition: The report, or None.
 
     Returns:
-        Markdown lines.
+        Its date, written out, and its page; or None.
     """
-    if not settings.full:
-        return []
-    links = []
-    if inp.previous:
-        links.append(f"[Previous report: {long_date(inp.previous.edition_date)}]({inp.previous.edition_id}.html)")
-    links.append("[All reports](../#every-report)")
-    if inp.next_edition:
-        links.append(f"[Next report: {long_date(inp.next_edition.edition_date)}]({inp.next_edition.edition_id}.html)")
-    return [" · ".join(links), ""]  # not "|", which the website reads as a table
+    return {"date": long_date(edition.edition_date), "page": f"{edition.edition_id}.html"} if edition else None
 
 
 def heading_id(heading: str) -> str:
@@ -400,28 +387,38 @@ def chosen_charts(inp: NewsletterInput, settings: Settings) -> list[ChartInfo]:
     return [by_name[n] for n in names]
 
 
-def chart_block(chart: ChartInfo, site: SiteInfo, alt: str = "") -> list[str]:
-    """One chart as Markdown: bold title, image with alt text, and a link to the interactive chart.
+def chart_block(chart: ChartInfo, site: SiteInfo, alt: str = "", title: str = "") -> list[str]:
+    """One chart as Markdown: image with alt text and a link to the interactive chart, under an optional title.
+
+    The layout is the `chart` macro in `templates/newsletter/charts.md`.
 
     Args:
         chart: The chart.
         site: Site locations, for image and page URLs.
         alt: Alt text; the chart's full description when empty.
+        title: A bold title line above the image, or "" for none.
 
     Returns:
         Markdown lines.
     """
+    image, page = _chart_addresses(chart, site)
+    text = macro("newsletter/charts.md", "chart", title=title, alt=alt or chart.alt, image=image, page=page)
+    return text.split("\n")
+
+
+def _chart_addresses(chart: ChartInfo, site: SiteInfo) -> tuple[str, str]:
+    """Where a chart's image and its interactive page are on the web.
+
+    Args:
+        chart: The chart.
+        site: Site locations.
+
+    Returns:
+        The image's address and the page's.
+    """
     png = chart.files["png"]
     rel = png.as_posix()[png.as_posix().index("docs/charts/") :]
-    page = f"{site.url}/{rel.removeprefix('docs/').removesuffix('.png')}.html"
-    return [
-        f"**{chart.title}.**",
-        "",
-        f"![{alt or chart.alt}]({site.raw_url(rel)})",
-        "",
-        f"*[Open the interactive chart]({page}) to see the businesses behind each bar.*",
-        "",
-    ]
+    return site.raw_url(rel), f"{site.url}/{rel.removeprefix('docs/').removesuffix('.png')}.html"
 
 
 def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
@@ -445,8 +442,8 @@ def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         if settings.full:
             lines += chart_embed(c, inp.edition.edition_id)
         else:
-            alt = f"{c.title}. {c.alt.split('. ')[0]}. The same items are listed in the sections below."
-            lines += chart_block(c, inp.site, alt)[2:]  # the heading replaces the bold title
+            alt = macro("newsletter/charts.md", "newsletter_alt", title=c.title, first_sentence=c.alt.split(". ")[0])
+            lines += chart_block(c, inp.site, alt)  # the heading names it, so no bold title
         lines += c.notes
     return lines
 
@@ -465,19 +462,12 @@ def chart_gallery(inp: NewsletterInput, settings: Settings) -> str:
     extra = [c for c in inp.charts if c.name not in chosen]
     if not extra:
         return ""
-    lines = [
-        "## More charts you can add",
-        "",
-        "Copy a chart's image into the post. To make one permanent, add its name "
-        "to `[charts] include` in `newsletter.toml`. When you paste an image into Substack, set its alt "
-        "text to the line given.",
-        "",
+    charts = [
+        {"title": c.title, "name": c.name, "audience": c.audience, "alt": c.alt}
+        | dict(zip(("image", "page"), _chart_addresses(c, inp.site), strict=True))
+        for c in extra
     ]
-    for chart in extra:
-        lines += [f"### {chart.title}", "", f"Name: `{chart.name}` · Mainly for: {chart.audience}", ""]
-        lines += chart_block(chart, inp.site)
-        lines += [f"Alt text: {chart.alt}", ""]
-    return "\n".join(lines)
+    return macro("newsletter/charts.md", "gallery", charts=charts).rstrip("\n") + "\n"
 
 
 def _part(

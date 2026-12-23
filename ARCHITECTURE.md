@@ -15,7 +15,7 @@ The levels follow the [C4 model](https://c4model.com/). Each diagram has a text 
 ```mermaid
 flowchart TB
     accTitle: Level 3, components of the pipeline
-    accDescr: The modules of the cbw package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into an Edition of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares editions and follows companies. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing, publishing, and the newsletter, and page templates hold the website's wording and layout. Publishing also uses the newsletter's wording code.
+    accDescr: The modules of the cbw package, one row per stage, in order. Ingest fetches and archives the PDF. Parse turns it into an Edition of entries and fills in each entry's fields. Check holds back a bad parse. Analyze compares editions and follows companies. Publish writes the report, charts, table, CSV, site, profiles, and graph. Newsletter picks entries, asks OpenRouter for paragraphs, checks them, and writes the draft. Plain-text settings steer parsing, publishing, and the newsletter, and templates hold the wording and layout of the website and the newsletter. Publishing also uses the newsletter's wording code.
 
     subgraph ingest["1 · Ingest"]
         direction LR
@@ -55,7 +55,7 @@ flowchart TB
     analyze --> letter
     settings -. "word lists" .-> parse
     settings -. "chart and site settings, page templates" .-> publish
-    settings -. "audiences, prompts" .-> letter
+    settings -. "audiences, prompts, templates" .-> letter
     letter -. "table.py uses select.py" .-> publish
 
     classDef default fill:#ffffff,stroke:#1b64be,color:#191919
@@ -72,7 +72,7 @@ In words:
 5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, company profiles, knowledge graph, and `llms.txt`. `newsletter.toml` sets the charts' windows and the site's links, so `build` reads it too. `table.py` borrows wording from `newsletter/select.py`, so the table and the newsletter describe an entry the same way.
 6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries; `timeline.py` builds the calendar's rows and `plain.py` the line under each heading. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft.
 
-Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `newsletter.toml`, the page templates in `templates/` (the website's wording and layout), and `prompts/`.
+Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `newsletter.toml`, the templates in `templates/` (the wording and layout of the website and the newsletter), and `prompts/`.
 
 ### Every module
 
@@ -98,7 +98,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
 | `cbw/history.py` | `docs/data/entries.csv` across all editions, one row per business from `track_companies` |
 | `cbw/site.py` | GitHub Pages home page (`write_home`), About page (`about_markdown`), and RSS feed |
-| `cbw/templates.py` | Fills in the page templates in `templates/` (`render`); every page's wording and layout live there |
+| `cbw/templates.py` | Fills in the templates in `templates/` (`render`), and gives the newsletter its fixed sentences (`say`, from `templates/newsletter/sentences.md`); the wording and layout of every page and of the newsletter live there |
 | `cbw/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
 | `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
 | `cbw/knowledge.py` | Company histories, profile pages (description, key facts, latest entry, timeline, history), graph, and `llms.txt` |
@@ -128,7 +128,7 @@ Every file or folder a module opens, and during which `pipeline.py` command. `te
 | `config/places.toml` | `cbw/extract.py` | reads | `build` |
 | `newsletter.toml` | `cbw/newsletter/config.py` | reads | `build`, `newsletter` |
 | `prompts/` | `cbw/newsletter/config.py` | reads | `newsletter`, when AI paragraphs are on |
-| `templates/` | `cbw/templates.py` | reads | `build` |
+| `templates/` | `cbw/templates.py` | reads | `build`, `newsletter` |
 | `archive/` | `cbw/parse.py` | reads | `build`, `newsletter` |
 | `archive/` | `cbw/archive.py` | reads | `fetch`, `inbox` |
 | `archive/` | `cbw/archive.py` | writes | `fetch`, `inbox` |

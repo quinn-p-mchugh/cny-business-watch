@@ -10,6 +10,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import jinja2
 import pytest
 from conftest import ROOT
 
@@ -73,12 +74,14 @@ def record_open(event, args):
 
 
 def clear_caches():
-    """Empty every `functools` cache in `cbw`, so the traced run opens files that earlier tests already read."""
+    """Empty `cbw`'s `functools` and Jinja template caches, so the traced run opens files earlier tests already read."""
     for name, mod in list(sys.modules.items()):
         if name == "cbw" or name.startswith("cbw."):
             for obj in vars(mod).values():
                 if callable(getattr(obj, "cache_clear", None)):
                     obj.cache_clear()
+                elif isinstance(obj, jinja2.Environment) and obj.cache is not None:
+                    obj.cache.clear()
 
 
 @pytest.fixture(scope="module")

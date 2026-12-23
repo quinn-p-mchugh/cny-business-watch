@@ -228,7 +228,7 @@ Everything below is plain text. Edit it on GitHub and the next run uses it.
 |---|---|
 | `newsletter.toml` | Name, tagline, footer, the note on who makes it (`[pitch]`, also the site footer), survey link, counties, items per section, subsections, which parts and charts appear and in what order, what each line shows, strikethrough for changes, AI settings, tone, banned phrases, allowed names |
 | `prompts/*.md` | What the AI is asked to write. `system.md` holds the rules for every paragraph. |
-| `templates/` | The website's wording and layout: the home and About pages, business pages, the searchable tables, chart pages, the feed, and `llms.txt`. [templates/README.md](templates/README.md) says which file is which page. |
+| `templates/` | The wording and layout of the website and the newsletter: the home and About pages, business pages, the searchable tables, chart pages, the feed, `llms.txt`, and the newsletter's fixed sentences. [templates/README.md](templates/README.md) says which file is which page. |
 | `config/facts.toml` | Which nouns and verbs make a number a jobs figure, money, pay, square feet, and so on |
 | `config/categories.toml` | Industry categories and their keywords |
 | `config/events.toml` | Stages (proposed, opened, closing, and so on), the words that start a stated reason, and reason themes |

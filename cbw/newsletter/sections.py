@@ -13,6 +13,7 @@ from cbw.models import Entry
 from cbw.newsletter.select import entry_status
 from cbw.newsletter.writer import fill
 from cbw.prose import bold_name, display_name, long_date, name_and_place, readable_text
+from cbw.templates import say
 
 if TYPE_CHECKING:
     from cbw.newsletter.config import Settings
@@ -50,23 +51,29 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     overdue = overdue if p.max_overdue else []
     if not upcoming and not overdue:
         return []
-    lines = ["## Coming up", ""]
+    lines = [say("coming_up"), ""]
     if upcoming:
-        lines += [f"Expected in the next {p.upcoming_days // 30} months:", ""]
+        lines += [say("upcoming_intro", months=p.upcoming_days // 30), ""]
         lines += [
-            f"- {e.expected_when[:1].upper() + e.expected_when[1:]}: {name_and_place(e, inp.profile_url(e.key))}, "
-            f"{(future_mark(e.stage) or 'expected').lower()}."
+            say(
+                "upcoming",
+                when=e.expected_when,
+                who=name_and_place(e, inp.profile_url(e.key)),
+                mark=(future_mark(e.stage) or "expected").lower(),
+            )
             for e in upcoming[: p.max_upcoming]
         ]
         lines += more_line(len(upcoming) - p.max_upcoming, inp.report_url)
         lines.append("")
     if overdue:
+        lines += [say("overdue_intro"), ""]
         lines += [
-            "Promised dates that have passed, with no update in the report yet. These are worth asking about:",
-            "",
-        ]
-        lines += [
-            f"- {name_and_place(e, inp.profile_url(e.key))}: was expected {e.expected_when}{_listed_for(inp, e)}."
+            say(
+                "overdue",
+                who=name_and_place(e, inp.profile_url(e.key)),
+                when=e.expected_when,
+                since=_listed_for(inp, e),
+            )
             for e in overdue[: p.max_overdue]
         ]
         lines += more_line(len(overdue) - p.max_overdue, inp.report_url)
@@ -114,7 +121,7 @@ def more_line(hidden: int, report_url: str) -> list[str]:
     Returns:
         A one-line list, or an empty list when nothing was cut.
     """
-    return [f"- And {hidden} more in [the full report]({report_url})."] if hidden > 0 else []
+    return [say("more_line", hidden=hidden, url=report_url)] if hidden > 0 else []
 
 
 def _listed_for(inp: NewsletterInput, entry: Entry) -> str:
@@ -125,11 +132,11 @@ def _listed_for(inp: NewsletterInput, entry: Entry) -> str:
         entry: An entry.
 
     Returns:
-        A phrase such as "; it has been listed since May 1, 2025", or "".
+        The first report's date, such as "May 1, 2025", or "".
     """
     track = inp.tracks.get(entry.key)
     if track and len(track.appearances) > 1:
-        return f"; it has been listed since {long_date(track.first_seen[:10])}"
+        return long_date(track.first_seen[:10])
     return ""
 
 
@@ -193,10 +200,9 @@ def _event_line(event: Event, held: bool) -> str:
         A Markdown list line.
     """
     name = display_name(event.entry.company)
-    text = bold_name(event.text, event.entry) if name in event.text else f"{event.text} (listed under **{name}**)"
-    if not event.when:
-        return f"- **Date not given:** {text}"
-    return f"- **{event.when[:1].upper() + event.when[1:]}**{' (held)' if held else ''}: {text}"
+    named = name in event.text
+    text = bold_name(event.text, event.entry) if named else event.text
+    return say("event", text=text, name="" if named else name, when=event.when, held=held)
 
 
 def events_section(inp: NewsletterInput, settings: Settings) -> list[str]:
