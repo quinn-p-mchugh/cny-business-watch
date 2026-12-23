@@ -55,16 +55,16 @@ def test_graph_links_companies_places_and_editions():
 def test_write_knowledge(tmp_path):
     from cbw.charts import draw_saved_images
 
-    (tmp_path / "docs").mkdir()
+    (tmp_path / "site").mkdir()
     editions = three_editions()
     write_knowledge(tmp_path, SiteInfo("owner/repo"), editions)
-    profile = (tmp_path / "docs" / "companies" / "acme.md").read_text()
+    profile = (tmp_path / "site" / "companies" / "acme.md").read_text()
     assert not (tmp_path / "data" / "companies").exists()  # one copy only
     assert "# Acme Inc" in profile
     assert "- **Status:** No longer on the state's list. Last listed in the report of December 17, 2026" in profile
     assert "- **Listed in:** 2 reports, November 23, 2026 to December 17, 2026" in profile
     assert "~~March~~ **April**" in profile
-    charts = tmp_path / "docs" / "charts" / "companies"
+    charts = tmp_path / "site" / "charts" / "companies"
     # Images are drawn when the site is published, from the saved specs, and never committed.
     assert {p.name for p in charts.iterdir()} == {"acme.html", "acme.image.json", "beta.html", "beta.image.json"}
     assert draw_saved_images(charts, "2027-01-20") == 2
@@ -74,7 +74,7 @@ def test_write_knowledge(tmp_path):
     write_knowledge(tmp_path, SiteInfo("owner/repo"), editions)
     assert not (charts / "gone.html").exists()  # a business no longer in the data loses its chart
     assert json.loads((tmp_path / "data" / "graph.json").read_text())["format"] == "node-link"
-    assert "raw.githubusercontent.com/owner/repo/main/data/graph.json" in (tmp_path / "docs" / "llms.txt").read_text()
+    assert "raw.githubusercontent.com/owner/repo/main/data/graph.json" in (tmp_path / "site" / "llms.txt").read_text()
 
 
 def test_slugify_and_llms_txt():
@@ -91,9 +91,9 @@ def test_real_edition_profiles(nov2026):
 def test_profiles_are_published_on_the_site(tmp_path):
     from cbw.knowledge import profile_slugs
 
-    (tmp_path / "docs").mkdir()
+    (tmp_path / "site").mkdir()
     tracks = write_knowledge(tmp_path, SiteInfo("owner/repo"), three_editions())
-    page = (tmp_path / "docs" / "companies" / "acme.md").read_text()
+    page = (tmp_path / "site" / "companies" / "acme.md").read_text()
     assert page.startswith('---\ntitle: "Acme Inc"\n---')
     assert "### [Report of November 23, 2026](../editions/2026-11-23.html#entry-acme)" in page
     # Links to every profile and the plain text sit under the heading, not at the foot of the page.
@@ -103,7 +103,7 @@ def test_profiles_are_published_on_the_site(tmp_path):
         "[This page as plain text](https://github.com/owner/repo/blob/main/docs/companies/acme.md)"
     )
     assert "Every business in the report" not in page
-    index = (tmp_path / "docs" / "companies" / "index.md").read_text()
+    index = (tmp_path / "site" / "companies" / "index.md").read_text()
     assert "- [Acme Inc](acme.html) (last listed December 17, 2026)" in index
     assert profile_slugs(tracks)["2026-12-17"] == {"ACME INC": "acme"}
 

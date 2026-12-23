@@ -246,7 +246,7 @@ grace_days = 14
 #   brief_label the label of this section's bullet in "In 60 seconds"
 #   calendar_label  this section's row title on the calendar chart
 #   sections    which part of the report to draw from: "expansions", "layoffs"
-#   fact_kinds  only items with one of these kinds of figures (see docs/DATA.md);
+#   fact_kinds  only items with one of these kinds of figures (see site/DATA.md);
 #               leave empty for no filter
 #   categories  only these industries; leave empty for all
 #   stages      only items at these stages (see config/events.toml); empty for all

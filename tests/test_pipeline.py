@@ -89,9 +89,9 @@ def built(tmp_path_factory):
     """Run `build` and `newsletter` in a fresh folder holding only the inputs a run reads, recording file opens."""
     global opened  # noqa: PLW0603
     root = tmp_path_factory.mktemp("repo")
-    for name in ("archive", "prompts"):
+    for name in ("archive", "config/prompts"):
         shutil.copytree(ROOT / name, root / name)
-    shutil.copy(ROOT / "newsletter.toml", root)
+    shutil.copy(ROOT / "config" / "newsletter.toml", root / "config")
     record_open.roots = (root.resolve(), ROOT)
     if not getattr(sys, "_cbw_hook", False):  # an audit hook cannot be removed, so add it once
         sys.addaudithook(record_open)
@@ -111,7 +111,7 @@ def built(tmp_path_factory):
     return root, draft, trace
 
 
-@pytest.mark.parametrize("folder", ["docs", "data", "newsletter"])
+@pytest.mark.parametrize("folder", ["site", "data", "newsletter"])
 def test_a_fresh_run_reproduces_the_committed_output(built, folder):
     """If this fails, the code changed the output: run `build` and `newsletter`, and commit what they write."""
     root, _, _ = built

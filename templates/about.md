@@ -1,5 +1,5 @@
 {#
-  The About page, docs/about.md. Written in the maintainer's voice (AGENTS.md allows first person here).
+  The About page, site/about.md. Written in the maintainer's voice (AGENTS.md allows first person here).
 
   Values filled in by cbw/site.py:
     site_title         the site's name

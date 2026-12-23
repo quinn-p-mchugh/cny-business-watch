@@ -1,5 +1,5 @@
 {#
-  The home page, docs/index.md. Written in the maintainer's voice (AGENTS.md allows first person here).
+  The home page, site/index.md. Written in the maintainer's voice (AGENTS.md allows first person here).
 
   Values filled in by cbw/site.py:
     site_title      the site's name

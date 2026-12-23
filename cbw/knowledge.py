@@ -2,14 +2,14 @@
 
 Three outputs, rebuilt from scratch on every build:
 
-- `docs/companies/<slug>.md`: one profile per company, with every edition
+- `site/companies/<slug>.md`: one profile per company, with every edition
   it appeared in and how its wording changed. These are the history an LLM
   (or a person) cannot get from any single PDF. The site shows them as
   pages; on GitHub they read as plain Markdown.
 - `data/graph.json`: the same facts as nodes and edges (company, town,
   county, category, union, edition), in the plain node-link layout that
   graph tools such as NetworkX, Gephi, and Cytoscape read.
-- `docs/llms.txt`: an index of the data files for AI tools, following the
+- `site/llms.txt`: an index of the data files for AI tools, following the
   llms.txt convention (https://llmstxt.org).
 
 Entries are linked from one edition to the next with `compare_editions`,
@@ -399,7 +399,7 @@ def timeline(track: Track, chart: ChartInfo | None) -> dict:
 
 
 BUSINESS_CHARTS = "companies"
-"""The folder under `docs/charts/` holding each business's timeline chart."""
+"""The folder under `site/charts/` holding each business's timeline chart."""
 
 
 @cache
@@ -598,7 +598,7 @@ def _company_edges(track: Track, nodes: dict[str, dict], edges: list[dict]) -> N
         "id": company,
         "type": "company",
         "label": e.company,
-        "profile": f"docs/companies/{track.slug}.md",
+        "profile": f"site/companies/{track.slug}.md",
         "first_seen": track.first_seen,
         "last_seen": track.last_seen,
     }
@@ -757,7 +757,7 @@ def write_timelines(folder: Path, tracks: list[Track], as_of: str) -> dict[str, 
     a new copy of each image with every report.
 
     Args:
-        folder: The business charts folder, `docs/charts/companies/`.
+        folder: The business charts folder, `site/charts/companies/`.
         tracks: Company tracks.
         as_of: The newest report's date, ISO.
 
@@ -789,11 +789,11 @@ def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list
     """
     tracks = track_companies(editions)
     latest = editions[-1].edition_id
-    pages = root / "docs" / "companies"
+    pages = root / "site" / "companies"
     shutil.rmtree(pages, ignore_errors=True)
     pages.mkdir(parents=True)
     titles = profile_titles(tracks)
-    charts = write_timelines(root / "docs" / "charts" / BUSINESS_CHARTS, tracks, editions[-1].edition_date)
+    charts = write_timelines(root / "site" / "charts" / BUSINESS_CHARTS, tracks, editions[-1].edition_date)
     for track in tracks:
         page = site_profile(track, latest, site.repo, titles[track.slug], charts[track.slug])
         (pages / f"{track.slug}.md").write_text(page, encoding="utf-8")
@@ -802,5 +802,5 @@ def write_knowledge(root: Path, site: SiteInfo, editions: list[Edition]) -> list
     (root / "data" / "graph.json").write_text(
         json.dumps(graph(tracks), indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    (root / "docs" / "llms.txt").write_text(llms_txt(site, editions), encoding="utf-8")
+    (root / "site" / "llms.txt").write_text(llms_txt(site, editions), encoding="utf-8")
     return tracks

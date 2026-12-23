@@ -1,6 +1,6 @@
 # Page templates
 
-The wording and layout of the website's pages and the newsletter. Edit a file here to change what a page says or how it's laid out; no Python needed. `python pipeline.py build` fills them in and writes `docs/`; `python pipeline.py newsletter` writes the newsletter from the same files.
+The wording and layout of the website's pages and the newsletter. Edit a file here to change what a page says or how it's laid out; no Python needed. `python pipeline.py build` fills them in and writes `site/`; `python pipeline.py newsletter` writes the newsletter from the same files.
 
 They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/). Ordinary text is printed as it is. A few marks are Jinja's:
 
@@ -10,21 +10,21 @@ They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/
 
 | File | Page |
 |---|---|
-| `home.md` | The home page, `docs/index.md` |
-| `about.md` | The About page, `docs/about.md` |
+| `home.md` | The home page, `site/index.md` |
+| `about.md` | The About page, `site/about.md` |
 | `links.md` | Outside links the home and About pages share |
-| `edition.md` | The frame around each report's page, `docs/editions/<date>.md`. The report itself is the newsletter, drawn by the same code and the `newsletter/` templates, so the two can't disagree. |
+| `edition.md` | The frame around each report's page, `site/editions/<date>.md`. The report itself is the newsletter, drawn by the same code and the `newsletter/` templates, so the two can't disagree. |
 | `newsletter/top.md`, `newsletter/bottom.md` | The top of the newsletter and of each report page (title, links to other reports, tagline) and the end (sources, links, the AI note) |
-| `newsletter/sentences.md` | The newsletter's fixed sentences and headings, one macro each, such as "In 60 seconds", the counts since the last report, "Coming up", and the dropped list. Section titles and notes are in `newsletter.toml`. |
+| `newsletter/sentences.md` | The newsletter's fixed sentences and headings, one macro each, such as "In 60 seconds", the counts since the last report, "Coming up", and the dropped list. Section titles and notes are in `config/newsletter.toml`. |
 | `newsletter/charts.md` | Chart images in the newsletter, and the list of extra charts written beside each draft (`newsletter/<date>-charts.md`) |
-| `business/page.md` | Each business's page, `docs/companies/<slug>.md` |
+| `business/page.md` | Each business's page, `site/companies/<slug>.md` |
 | `business/index.md` | The plain list of business pages that `llms.txt` points to |
 | `table/edition.html`, `table/companies.html` | The searchable tables of one report and of every business; both share `table/base.html`, `table/macros.html`, `table/table.css`, and `table/table.js` |
 | `chart/page.html` | Each interactive chart, with `chart/chart.css` and `chart/chart.js` |
 | `chart/embed.html` | A chart in a page: the frame, its numbers, and the image link |
 | `feed.xml` | The RSS feed |
 | `llms.txt` | The index of data files for AI tools |
-| `footer.html` | The footer on every page. Its words are `[pitch] site` in `newsletter.toml`. |
+| `footer.html` | The footer on every page. Its words are `[pitch] site` in `config/newsletter.toml`. |
 | `jekyll/default.html` | The page layout GitHub Pages wraps every Markdown page in. It's written in Jekyll's own template language and copied as it is. |
 
 What stays in the code: every number, date, and link, the sentences built from the report's facts (such as "Expected date moved from ~~March 2027~~ to **April 2027**"), and the sentences built from each business's facts in the newsletter (pay, jobs, stage). Those come from one function each, so the site and the newsletter can't disagree (see AGENTS.md, "One source for every number").

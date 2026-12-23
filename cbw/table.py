@@ -1,6 +1,6 @@
 """A searchable, sortable table of every entry in an edition, for the site.
 
-One self-contained HTML page per edition (`docs/tables/<edition>.html`),
+One self-contained HTML page per edition (`site/tables/<edition>.html`),
 with no external scripts or styles. It is built for screen readers and
 keyboards first: real form labels, a native table with a caption and
 column headers, sort buttons that announce their state, and a live
@@ -252,11 +252,11 @@ def companies_page(tracks: list[Track], latest_edition: str, footer: str = "") -
     )
 
 
-def write_companies_table(docs: Path, tracks: list[Track], latest_edition: str, footer: str = "") -> Path:
+def write_companies_table(site_dir: Path, tracks: list[Track], latest_edition: str, footer: str = "") -> Path:
     """Write the companies table as the company profiles' index page.
 
     Args:
-        docs: The `docs/` folder.
+        site_dir: The `site/` folder.
         tracks: Company tracks.
         latest_edition: Id of the newest edition.
         footer: HTML added at the end of the page, such as the site footer.
@@ -264,14 +264,14 @@ def write_companies_table(docs: Path, tracks: list[Track], latest_edition: str, 
     Returns:
         The page's path.
     """
-    path = docs / "companies" / "index.html"
+    path = site_dir / "companies" / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(companies_page(tracks, latest_edition, footer), encoding="utf-8")
     return path
 
 
 def write_table(
-    docs: Path,
+    site_dir: Path,
     edition: Edition,
     comparison: Comparison | None = None,
     profiles: dict[str, str] | None = None,
@@ -281,7 +281,7 @@ def write_table(
     """Write an edition's table page.
 
     Args:
-        docs: The `docs/` folder.
+        site_dir: The `site/` folder.
         edition: The edition.
         comparison: Its comparison with the previous edition, for the status filter.
         profiles: Entry key to company profile slug.
@@ -291,7 +291,7 @@ def write_table(
     Returns:
         The page's path.
     """
-    folder = docs / "tables"
+    folder = site_dir / "tables"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{edition.edition_id}.html"
     page = table_page(edition, f"../editions/{edition.edition_id}.html", comparison, profiles, since, footer)

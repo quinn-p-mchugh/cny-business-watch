@@ -1,5 +1,5 @@
 {#
-  One report's page, docs/editions/<date>.md.
+  One report's page, site/editions/<date>.md.
 
   Values filled in by cbw/site.py:
     title    the page's title ("Report of December 14, 2026")

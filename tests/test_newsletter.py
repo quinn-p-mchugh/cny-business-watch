@@ -15,7 +15,7 @@ from cbw.newsletter.writer import numbers_in, problems_with
 from cbw.prose import entry_anchor
 from cbw.site import SiteInfo
 
-SETTINGS = load_settings(ROOT / "newsletter.toml")
+SETTINGS = load_settings(ROOT / "config" / "newsletter.toml")
 BANNED = SETTINGS.banned_phrases
 
 
@@ -27,11 +27,11 @@ def test_settings_load_every_audience():
 
 
 def test_bad_settings_are_rejected(tmp_path):
-    text = (ROOT / "newsletter.toml").read_text().replace('"jobs_new", "role"', '"jobs_new", "nonsense"', 1)
+    text = (ROOT / "config" / "newsletter.toml").read_text().replace('"jobs_new", "role"', '"jobs_new", "nonsense"', 1)
     (tmp_path / "newsletter.toml").write_text(text)
     with pytest.raises(ConfigError, match="nonsense"):
         load_settings(tmp_path / "newsletter.toml")
-    text = (ROOT / "newsletter.toml").read_text().replace('kind = "Closing", sort', 'kind = "Closing", colour', 1)
+    text = (ROOT / "config" / "newsletter.toml").read_text().replace('kind = "Closing", sort', 'kind = "Closing", colour', 1)
     (tmp_path / "newsletter.toml").write_text(text)
     with pytest.raises(ConfigError, match="colour"):
         load_settings(tmp_path / "newsletter.toml")
@@ -238,12 +238,12 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     inp = newsletter_input(nov2026)
     cal = calendar(inp, SETTINGS, find_updates(inp, True))
     assert cal[2] is not None  # the image has its own, windowed chart
-    folder = tmp_path / "docs" / "charts" / "2026-11-23"
+    folder = tmp_path / "site" / "charts" / "2026-11-23"
     charts = write_charts(folder, ChartContext([nov2026], compare_editions(None, nov2026)), [cal])
     inp = replace(inp, charts=charts)
     text, _ = render_newsletter(inp, SETTINGS)
     assert "## What's happening when: job fairs, hiring, layoffs, and projects" in text
-    assert "docs/charts/2026-11-23/calendar.png" in text and "employers.png" not in text
+    assert "site/charts/2026-11-23/calendar.png" in text and "employers.png" not in text
     assert "The same items are listed in the sections below.](" in text  # short alt text
     assert text.index("## In 60 seconds") < text.index("## What's happening when") < text.index("## Hiring now")
     gallery = chart_gallery(inp, SETTINGS)

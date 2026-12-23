@@ -4,7 +4,7 @@
 Usage:
     python pipeline.py fetch   # download DOL's current PDF; archive it if new
     python pipeline.py inbox   # move PDFs dropped in inbox/ into archive/
-    python pipeline.py build   # parse every archived edition; write data/ and docs/
+    python pipeline.py build   # parse every archived edition; write data/ and site/
     python pipeline.py newsletter [--edition ID]   # write newsletter/<ID>.md (default: latest)
 
 `fetch` and `inbox` set the GitHub Actions step outputs `new` ("true" or
@@ -92,7 +92,7 @@ class Paths:
     @property
     def charts(self) -> Path:
         """Chart images, interactive pages, and specs, one folder per edition."""
-        return self.root / "docs" / "charts"
+        return self.root / "site" / "charts"
 
     @property
     def newsletter(self) -> Path:
@@ -320,9 +320,9 @@ def remove_orphans(paths: Paths) -> None:
     archived = {p.stem for p in archived_pdfs(paths.archive)}
     derived = [
         *(paths.data / "editions").glob("*.json"),
-        *(paths.root / "docs" / "editions").glob("*.md"),
-        *(paths.root / "docs" / "tables").glob("*.html"),
-        *(paths.root / "docs" / "maintainers").glob("*.md"),
+        *(paths.root / "site" / "editions").glob("*.md"),
+        *(paths.root / "site" / "tables").glob("*.html"),
+        *(paths.root / "site" / "maintainers").glob("*.md"),
     ]
     for folder in paths.charts.glob("*") if paths.charts.exists() else []:
         if folder.is_dir() and folder.name not in archived and folder.name not in (VENDOR_DIR, BUSINESS_CHARTS):
@@ -378,10 +378,10 @@ def build_edition(
     inp = edition_input(paths, site, settings, editions, index, slugs)
     footer = footer_html(settings.pitch.site)
     since = inp.previous.edition_date if inp.previous else ""
-    write_table(paths.root / "docs", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer, since)
+    write_table(paths.root / "site", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer, since)
     c = inp.comparison
     counts = (None, None, None) if c.baseline else (len(c.added), len(c.removed), len(c.updated))
-    maintainers = paths.root / "docs" / "maintainers"
+    maintainers = paths.root / "site" / "maintainers"
     maintainers.mkdir(parents=True, exist_ok=True)
     (maintainers / f"{ed.edition_id}.md").write_text(maintainer_notes(ed), encoding="utf-8")
     shown = {
@@ -429,11 +429,11 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     if not editions:
         print("No archived editions yet.")
         return
-    write_history_csv(build_history(editions), paths.root / "docs" / "data" / "entries.csv")
-    settings = load_settings(paths.root / "newsletter.toml")
+    write_history_csv(build_history(editions), paths.root / "site" / "data" / "entries.csv")
+    settings = load_settings(paths.root / "config" / "newsletter.toml")
     site = replace(site, subscribe_url=settings.subscribe_url)
     tracks = write_knowledge(paths.root, site, editions)
-    write_companies_table(paths.root / "docs", tracks, editions[-1].edition_id, footer_html(settings.pitch.site))
+    write_companies_table(paths.root / "site", tracks, editions[-1].edition_id, footer_html(settings.pitch.site))
     slugs = profile_slugs(tracks)
     reports, summaries, extras = {}, {}, {}
     for i, ed in enumerate(editions):
@@ -441,8 +441,8 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
             paths, site, settings, editions, i, slugs
         )
     write_site(paths.root, site, editions, reports, summaries, extras)
-    write_home(paths.root / "docs", site, editions, home_info(settings, site, editions))
-    write_layout(paths.root / "docs", settings.pitch.site)
+    write_home(paths.root / "site", site, editions, home_info(settings, site, editions))
+    write_layout(paths.root / "site", settings.pitch.site)
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
 
 
@@ -465,7 +465,7 @@ def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path
         print(f"No publishable edition {target!r}; no newsletter written.")
         return None
     index = ids.index(target)
-    settings = load_settings(paths.root / "newsletter.toml")
+    settings = load_settings(paths.root / "config" / "newsletter.toml")
     slugs = profile_slugs(track_companies(editions))
     inp = edition_input(paths, site, settings, editions, index, slugs)
     text, notes = render_newsletter(inp, settings)

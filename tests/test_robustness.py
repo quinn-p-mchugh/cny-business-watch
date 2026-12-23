@@ -110,7 +110,7 @@ def test_unrelated_entries_are_not_matched():
 
 def test_build_removes_files_of_editions_no_longer_archived(tmp_path):
     paths = pipeline.Paths(tmp_path)
-    tables = paths.root / "docs" / "tables"
+    tables = paths.root / "site" / "tables"
     for folder, name in ((paths.data / "editions", "gone.json"), (tables, "gone.html")):
         folder.mkdir(parents=True)
         (folder / name).write_text("x")

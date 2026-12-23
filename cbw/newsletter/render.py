@@ -417,8 +417,8 @@ def _chart_addresses(chart: ChartInfo, site: SiteInfo) -> tuple[str, str]:
         The image's address and the page's.
     """
     png = chart.files["png"]
-    rel = png.as_posix()[png.as_posix().index("docs/charts/") :]
-    return site.raw_url(rel), f"{site.url}/{rel.removeprefix('docs/').removesuffix('.png')}.html"
+    rel = png.as_posix()[png.as_posix().index("site/charts/") :]
+    return site.raw_url(rel), f"{site.url}/{rel.removeprefix('site/').removesuffix('.png')}.html"
 
 
 def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:

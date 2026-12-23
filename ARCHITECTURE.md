@@ -40,7 +40,7 @@ flowchart TB
     end
 
     subgraph publish["5 · Publish"]
-        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, About, RSS<br/>knowledge.py · profiles, graph, llms.txt<br/>templates.py · fills in templates/<br/>prose.py · plain-English names, dates, pay"]
+        outputs["writes site/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, About, RSS<br/>knowledge.py · profiles, graph, llms.txt<br/>templates.py · fills in templates/<br/>prose.py · plain-English names, dates, pay"]
     end
 
     subgraph letter["6 · Newsletter"]
@@ -48,7 +48,7 @@ flowchart TB
         select["newsletter/select.py, digest.py,<br/>sections.py, timeline.py, plain.py<br/>pick entries and word them;<br/>also the full report"] --> writer["writer.py + openrouter.py<br/>AI paragraphs, checked<br/>(off by default)"] --> render["render.py<br/>the draft"]
     end
 
-    settings[("Plain-text settings<br/>config/*.toml · newsletter.toml · prompts/ · templates/")]
+    settings[("Plain-text settings<br/>config/ (TOML files and prompts/) · templates/")]
 
     ingest --> parse --> check --> analyze
     analyze --> publish
@@ -69,10 +69,10 @@ In words:
 2. **Parse.** `parse.py` drives the rest. `layout.py` reads the two-column PDF by word position into paragraphs. `entries.py` groups paragraphs into entries, joins entries split across columns, and fills in each one using `extract.py`, `facts.py` (spaCy finds the noun each number counts and the verb governing it), `events.py`, `categories.py`, and `dates.py`.
 3. **Check.** `checks.py` holds back an edition that parsed badly, including one with any figure or date not word for word in its paragraph, so it never reaches a report, the site, or the newsletter.
 4. **Analyze.** `compare.py` matches entries to the previous edition by key, then by text, so renamed entries count as changed. `knowledge.py` chains those matches into each company's history. `changes.py` says, fact by fact, what changed in a business between two reports.
-5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, company profiles, knowledge graph, and `llms.txt`. `newsletter.toml` sets the charts' windows and the site's links, so `build` reads it too. `table.py` borrows wording from `newsletter/select.py`, so the table and the newsletter describe an entry the same way.
+5. **Publish.** The edition report, charts, searchable table, `entries.csv`, home page, RSS feed, company profiles, knowledge graph, and `llms.txt`. `config/newsletter.toml` sets the charts' windows and the site's links, so `build` reads it too. `table.py` borrows wording from `newsletter/select.py`, so the table and the newsletter describe an entry the same way.
 6. **Newsletter.** `select.py` and `sections.py` choose and word each section's entries; `timeline.py` builds the calendar's rows and `plain.py` the line under each heading. When `[llm] enabled` is true and a section asks for one, `writer.py` asks free models through `openrouter.py` for a short paragraph and rejects any that uses a number or name not in the data. It is off by default. `render.py` assembles the draft.
 
-Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `newsletter.toml`, the templates in `templates/` (the wording and layout of the website and the newsletter), and `prompts/`.
+Plain-text settings steer most of this, so new wording or a new audience needs no code change: `config/facts.toml`, `events.toml`, `categories.toml`, `places.toml`, `names.toml`, `config/newsletter.toml`, the templates in `templates/` (the wording and layout of the website and the newsletter), and `config/prompts/`.
 
 ### Every module
 
@@ -96,13 +96,13 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |
 | `cbw/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
 | `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
-| `cbw/history.py` | `docs/data/entries.csv` across all editions, one row per business from `track_companies` |
+| `cbw/history.py` | `site/data/entries.csv` across all editions, one row per business from `track_companies` |
 | `cbw/site.py` | GitHub Pages home page (`write_home`), About page (`about_markdown`), and RSS feed |
 | `cbw/templates.py` | Fills in the templates in `templates/` (`render`), and gives the newsletter its fixed sentences (`say`, from `templates/newsletter/sentences.md`); the wording and layout of every page and of the newsletter live there |
 | `cbw/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
 | `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
 | `cbw/knowledge.py` | Company histories, profile pages (description, key facts, latest entry, timeline, history), graph, and `llms.txt` |
-| `cbw/newsletter/config.py` | Reads and checks `newsletter.toml` |
+| `cbw/newsletter/config.py` | Reads and checks `config/newsletter.toml` |
 | `cbw/newsletter/select.py` | Picks, ranks (`Ranker`), and formats each audience's entries |
 | `cbw/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "What changed", and the full report's links to the filtered table |
 | `cbw/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items, with each moved date's old span (`with_move`, using `cbw.changes.date_moved`); also each business page's timeline rows and chart (`business_rows`, `business_chart`), from the same functions |
@@ -126,8 +126,8 @@ Every file or folder a module opens, and during which `pipeline.py` command. `te
 | `config/names.toml` | `cbw/extract.py` | reads | `build` |
 | `config/names.toml` | `cbw/prose.py` | reads | `build` |
 | `config/places.toml` | `cbw/extract.py` | reads | `build` |
-| `newsletter.toml` | `cbw/newsletter/config.py` | reads | `build`, `newsletter` |
-| `prompts/` | `cbw/newsletter/config.py` | reads | `newsletter`, when AI paragraphs are on |
+| `config/newsletter.toml` | `cbw/newsletter/config.py` | reads | `build`, `newsletter` |
+| `config/prompts/` | `cbw/newsletter/config.py` | reads | `newsletter`, when AI paragraphs are on |
 | `templates/` | `cbw/templates.py` | reads | `build`, `newsletter` |
 | `archive/` | `cbw/parse.py` | reads | `build`, `newsletter` |
 | `archive/` | `cbw/archive.py` | reads | `fetch`, `inbox` |
@@ -136,12 +136,12 @@ Every file or folder a module opens, and during which `pipeline.py` command. `te
 | `data/` | `pipeline.py` | writes | `build`, `newsletter` |
 | `data/` | `pipeline.py` | reads | `images` |
 | `data/` | `cbw/knowledge.py` | writes | `build` |
-| `docs/` | `pipeline.py` | writes | `build` |
-| `docs/` | `cbw/charts.py` | writes | `build`, `images` |
-| `docs/` | `cbw/history.py` | writes | `build` |
-| `docs/` | `cbw/knowledge.py` | writes | `build` |
-| `docs/` | `cbw/site.py` | writes | `build` |
-| `docs/` | `cbw/table.py` | writes | `build` |
+| `site/` | `pipeline.py` | writes | `build` |
+| `site/` | `cbw/charts.py` | writes | `build`, `images` |
+| `site/` | `cbw/history.py` | writes | `build` |
+| `site/` | `cbw/knowledge.py` | writes | `build` |
+| `site/` | `cbw/site.py` | writes | `build` |
+| `site/` | `cbw/table.py` | writes | `build` |
 | `newsletter/` | `cbw/newsletter/render.py` | writes | `newsletter` |
 | `newsletter-notes.md` | `pipeline.py` | writes | `newsletter` |
 | `problems.md` | `pipeline.py` | writes | `inbox`, `build`, `newsletter`, when something needs a person |
@@ -244,9 +244,9 @@ In words:
 - A **Comparison** says how an edition differs from the one before it. `updated` lists entries where a fact changed and `reworded` those where only the wording did; `updated` is the one source for every "updated" count. `matches` pairs current keys with previous ones, including renames.
 - A **Track** follows one company across editions; each **Appearance** pairs an edition with that company's entry. Tracks become profile pages and the graph.
 - **ChartContext** holds what charts are built from, including the links for drill-down; each chart comes back as a **ChartInfo** with its words (title, alt text, numbers as sentences) and files.
-- **Settings** is `newsletter.toml`, read and checked: audiences, chart choices, AI model settings, and the order of the newsletter's parts.
+- **Settings** is `config/newsletter.toml`, read and checked: audiences, chart choices, AI model settings, and the order of the newsletter's parts.
 
-Field definitions for the published JSON and CSV are in [docs/DATA.md](docs/DATA.md).
+Field definitions for the published JSON and CSV are in [site/DATA.md](site/DATA.md).
 
 ## A run, step by step
 
@@ -279,11 +279,11 @@ sequenceDiagram
         OR-->>Watch: paragraphs (any with unknown numbers or names are rejected)
     end
     Watch->>Watch: pytest tests/test_pipeline.py (a fresh run matches what was written)
-    Watch->>Repo: commit archive/, inbox/, data/, docs/, newsletter/
+    Watch->>Repo: commit archive/, inbox/, data/, site/, newsletter/
     Watch->>You: issue "Newsletter draft: date" (by email)
     Repo->>Pages: after the watch run finishes
     Pages->>Pages: pipeline.py images: draw business timeline images
-    Pages->>Pages: Jekyll builds docs/
+    Pages->>Pages: Jekyll builds site/
     Pages-->>You: site updated on GitHub Pages
     You->>Sub: paste the draft, review, publish
 ```
@@ -293,10 +293,10 @@ In words:
 1. The **Watch DOL report** workflow runs twice each weekday afternoon. It first archives any PDF uploaded by hand to `inbox/`, then downloads the current PDF.
 2. If the PDF's file and text are both new, it is archived. Otherwise the run ends, quietly.
 3. The tests run. If they fail, the run stops before publishing anything, and GitHub marks it as failed (by default, GitHub emails you about failed scheduled runs).
-4. `pipeline.py build` re-parses every archived edition from scratch, holds back any that fail the checks, compares each with the one before, and rewrites `data/` and `docs/`. A correction to a config file therefore reaches every past edition at once. Files are written only when they change.
+4. `pipeline.py build` re-parses every archived edition from scratch, holds back any that fail the checks, compares each with the one before, and rewrites `data/` and `site/`. A correction to a config file therefore reaches every past edition at once. Files are written only when they change.
 5. `pipeline.py newsletter` writes the draft. Lists and figures come straight from the data. Free models write the short paragraphs, and each paragraph is checked; without a working model the draft still goes out, without them.
 6. The workflow commits, then opens a **"Newsletter draft"** issue, which GitHub emails to you.
-7. The **Publish site** workflow starts when the watch run finishes. `pipeline.py images` draws each business's timeline image from the spec `build` saved beside its page (`docs/charts/companies/<slug>.image.json`); these images are never committed, since every report would add a new copy of all of them. Then it deploys `docs/` to GitHub Pages.
+7. The **Publish site** workflow starts when the watch run finishes. `pipeline.py images` draws each business's timeline image from the spec `build` saved beside its page (`site/charts/companies/<slug>.image.json`); these images are never committed, since every report would add a new copy of all of them. Then it deploys `site/` to GitHub Pages.
 8. You paste the draft into Substack, review it, and publish.
 
 If anything needs a person (a failed download, a rejected upload, an edition that failed the checks, or no new edition for 45 days), the workflow opens an issue saying what and why. See [What needs you, and when](README.md#what-needs-you-and-when).

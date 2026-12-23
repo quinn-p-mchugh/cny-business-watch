@@ -1,4 +1,4 @@
-"""Write the GitHub Pages site (`docs/`) and its RSS feed."""
+"""Write the GitHub Pages site (`site/`) and its RSS feed."""
 
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ class SiteInfo:
         return f"https://github.com/{self.repo}/raw/main/archive/{edition_id}.pdf"
 
 
-def write_config(docs: Path) -> None:
+def write_config(site_dir: Path) -> None:
     """Write Jekyll's `_config.yml`.
 
     `companies/index.md` is the plain-text list of company profiles that
@@ -72,9 +72,9 @@ def write_config(docs: Path) -> None:
     `companies/index.html`, at that address instead, so Jekyll skips it.
 
     Args:
-        docs: The `docs/` folder.
+        site_dir: The `site/` folder.
     """
-    (docs / "_config.yml").write_text(
+    (site_dir / "_config.yml").write_text(
         f"title: {SITE_TITLE}\ndescription: >-\n  {SITE_DESCRIPTION}\ntheme: {JEKYLL_THEME}\n"
         "exclude:\n  - companies/index.md\n",
         encoding="utf-8",
@@ -82,18 +82,18 @@ def write_config(docs: Path) -> None:
 
 
 def write_edition_pages(
-    docs: Path, editions: list[Edition], reports: dict[str, str], extras: dict[str, str] | None = None
+    site_dir: Path, editions: list[Edition], reports: dict[str, str], extras: dict[str, str] | None = None
 ) -> None:
     """Write one page per edition from its report.
 
     Args:
-        docs: The `docs/` folder.
+        site_dir: The `site/` folder.
         editions: All editions.
         reports: Report Markdown by edition id.
         extras: Markdown to add after the report, by edition id (charts).
     """
     extras = extras or {}
-    folder = docs / "editions"
+    folder = site_dir / "editions"
     folder.mkdir(parents=True, exist_ok=True)
     for ed in editions:
         page = render(
@@ -252,7 +252,7 @@ def footer_html(text: str) -> str:
     return render("footer.html", text=markdown_links_to_html(text.strip())).rstrip("\n")
 
 
-def write_layout(docs: Path, pitch: str) -> None:
+def write_layout(site_dir: Path, pitch: str) -> None:
     """Write the page layout and its footer include.
 
     The layout, `templates/jekyll/default.html`, is the Primer theme's page
@@ -263,25 +263,25 @@ def write_layout(docs: Path, pitch: str) -> None:
     copied as it is.
 
     Args:
-        docs: The `docs/` folder.
+        site_dir: The `site/` folder.
         pitch: The `[pitch] site` text.
     """
-    (docs / "_layouts").mkdir(parents=True, exist_ok=True)
-    (docs / "_includes").mkdir(parents=True, exist_ok=True)
-    (docs / "_layouts" / "default.html").write_text(raw("jekyll/default.html"), encoding="utf-8")
-    (docs / "_includes" / "pitch.html").write_text(footer_html(pitch) + "\n", encoding="utf-8")
+    (site_dir / "_layouts").mkdir(parents=True, exist_ok=True)
+    (site_dir / "_includes").mkdir(parents=True, exist_ok=True)
+    (site_dir / "_layouts" / "default.html").write_text(raw("jekyll/default.html"), encoding="utf-8")
+    (site_dir / "_includes" / "pitch.html").write_text(footer_html(pitch) + "\n", encoding="utf-8")
 
 
-def write_home(docs: Path, site: SiteInfo, editions: list[Edition], home: Home | None = None) -> None:
-    """Write the home page, `docs/index.md`.
+def write_home(site_dir: Path, site: SiteInfo, editions: list[Edition], home: Home | None = None) -> None:
+    """Write the home page, `site/index.md`.
 
     Args:
-        docs: The `docs/` folder.
+        site_dir: The `site/` folder.
         site: Site locations.
         editions: All editions, oldest first.
         home: What to say about the latest report.
     """
-    (docs / "index.md").write_text(index_markdown(site, editions, home), encoding="utf-8")
+    (site_dir / "index.md").write_text(index_markdown(site, editions, home), encoding="utf-8")
 
 
 def write_site(
@@ -292,7 +292,7 @@ def write_site(
     summaries: dict[str, str],
     extras: dict[str, str] | None = None,
 ) -> None:
-    """Write every site file under `root/docs` except the home page (`write_home`).
+    """Write every site file under `root/site` except the home page (`write_home`).
 
     Args:
         root: Repository root.
@@ -302,10 +302,10 @@ def write_site(
         summaries: One-line summary by edition id.
         extras: Markdown to add to each edition's page, by edition id.
     """
-    docs = root / "docs"
-    (docs / "data").mkdir(parents=True, exist_ok=True)
-    write_config(docs)
-    write_edition_pages(docs, editions, reports, extras)
-    (docs / "about.md").write_text(about_markdown(site), encoding="utf-8")
+    site_dir = root / "site"
+    (site_dir / "data").mkdir(parents=True, exist_ok=True)
+    write_config(site_dir)
+    write_edition_pages(site_dir, editions, reports, extras)
+    (site_dir / "about.md").write_text(about_markdown(site), encoding="utf-8")
     latest = datetime.fromisoformat(editions[-1].edition_date).replace(tzinfo=UTC)
-    (docs / "feed.xml").write_text(feed_xml(site, editions, summaries, latest), encoding="utf-8")
+    (site_dir / "feed.xml").write_text(feed_xml(site, editions, summaries, latest), encoding="utf-8")

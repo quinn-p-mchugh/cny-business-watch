@@ -1,5 +1,5 @@
 {#
-  The plain-text list of every business page, docs/companies/index.md. llms.txt links to it on GitHub;
+  The plain-text list of every business page, site/companies/index.md. llms.txt links to it on GitHub;
   the site shows the searchable table (templates/table/companies.html) at this address instead.
 
   Values filled in by cbw/knowledge.py:

@@ -169,8 +169,8 @@ conda-meta/
 # Rope project settings
 .ropeproject
 
-# mkdocs/Zensical documentation
-/site
+# mkdocs/Zensical documentation: not used here. Its usual /site rule
+# would hide the website folder, site/.
 
 # mypy
 .mypy_cache/
@@ -233,4 +233,4 @@ backfill-downloads/
 # Business timeline images: drawn by `python pipeline.py images` when the
 # site is published (.github/workflows/pages.yml), so the repository does
 # not keep a new copy of each one with every report.
-docs/charts/companies/*.png
+site/charts/companies/*.png

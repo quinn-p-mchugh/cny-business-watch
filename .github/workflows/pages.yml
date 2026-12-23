@@ -1,9 +1,9 @@
-# Publishes docs/ to GitHub Pages.
+# Publishes site/ to GitHub Pages.
 #
 # Pages' own "Deploy from a branch" mode does not rebuild when a workflow
 # pushes with GITHUB_TOKEN, so the site would miss every edition the watch
 # workflow commits. This workflow runs after each watch run instead, and
-# on pushes to docs/ by people. In Settings > Pages, set Source to
+# on pushes to site/ by people. In Settings > Pages, set Source to
 # "GitHub Actions".
 
 name: Publish site
@@ -14,7 +14,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["docs/**"]
+    paths: ["site/**"]
   workflow_dispatch:
 
 permissions:
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
-          source: ./docs
+          source: ./site
           destination: ./_site
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
 

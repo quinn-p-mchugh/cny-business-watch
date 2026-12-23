@@ -13,7 +13,7 @@ from cbw.site import SiteInfo
 
 GOLDEN = Path(__file__).parent / "golden" / "2026-11-23.md"
 SITE = SiteInfo("quinn-p-mchugh/cny-business-watch")
-SETTINGS = load_settings(Path(__file__).parent.parent / "newsletter.toml")
+SETTINGS = load_settings(Path(__file__).parent.parent / "config" / "newsletter.toml")
 
 
 def two_editions():

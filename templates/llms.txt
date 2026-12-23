@@ -1,5 +1,5 @@
 {#
-  docs/llms.txt: an index of the data files for AI tools (https://llmstxt.org/).
+  site/llms.txt: an index of the data files for AI tools (https://llmstxt.org/).
 
   Values filled in by cbw/knowledge.py:
     site_title, site_description, repo

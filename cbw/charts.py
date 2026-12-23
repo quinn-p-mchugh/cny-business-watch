@@ -822,7 +822,7 @@ CHARTS: dict[str, Callable[[ChartContext], tuple[alt.TopLevelMixin, ChartInfo] |
 
 
 VENDOR_DIR = "vendor"
-"""Folder under `docs/charts/` holding the shared chart library."""
+"""Folder under `site/charts/` holding the shared chart library."""
 
 _SCRIPT = re.compile(r"<script[^>]*>(.*?)</script>", re.DOTALL)
 
@@ -835,7 +835,7 @@ def vendor_script(charts_root: Path) -> str:
     file name carries vl-convert's version; older copies are removed.
 
     Args:
-        charts_root: The `docs/charts/` folder.
+        charts_root: The `site/charts/` folder.
 
     Returns:
         The file name, such as "vega-1.9.0.post1.js".
@@ -1023,7 +1023,7 @@ def save(
     Args:
         chart: The chart.
         info: Its words; `files` and `spec` are filled in.
-        folder: Output folder (`docs/charts/<edition>/`); created if missing.
+        folder: Output folder (`site/charts/<edition>/`); created if missing.
         edition_date: The edition's ISO date, for the image's "today".
         table_url: Link to the employer table, for the page's hint.
         image: A different chart for the PNG, such as a calendar limited to
@@ -1042,7 +1042,7 @@ def save_page(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, as_of: st
     Args:
         chart: The chart.
         info: Its words; `files["html"]` and `spec` are filled in.
-        folder: Output folder, one level under `docs/charts/`; created if missing.
+        folder: Output folder, one level under `site/charts/`; created if missing.
         as_of: The date of the report the data comes from, ISO.
         table_url: Link to the employer table, for the page's hint; "" for none.
 
@@ -1240,7 +1240,7 @@ def chart_embed(chart: ChartInfo, edition_id: str, groups: dict[str, list[str]] 
 
     Args:
         chart: The chart.
-        edition_id: The folder under `docs/charts/` holding it: an edition,
+        edition_id: The folder under `site/charts/` holding it: an edition,
             or "companies" for business timelines.
         groups: The numbers grouped under headings, such as years, to list
             instead of `chart.lines`.

@@ -230,7 +230,7 @@ class Audience:
         categories: Entries must be in one of these categories; empty for any.
         fields: What each list line shows, in order.
         rank_by: How entries are ordered, largest first.
-        prompt: Prompt template file, relative to the repository root.
+        prompt: Prompt template file, relative to the folder holding `newsletter.toml`.
         max_new: Most new businesses per subsection; 0 uses the newsletter's `max_new`.
         max_updated: Most updated businesses per subsection; 0 uses the newsletter's `max_updated`.
         max_listed: Most unchanged businesses per subsection (named in one
@@ -445,7 +445,7 @@ class Settings:
     """Everything in `newsletter.toml`.
 
     Attributes:
-        root: Repository root, for resolving prompt files.
+        folder: The folder holding `newsletter.toml`, for resolving prompt files.
         name: Newsletter name.
         tagline: One-line description.
         counties: Counties to include; empty for all.
@@ -482,7 +482,7 @@ class Settings:
             (see `full_report_settings`).
     """
 
-    root: Path
+    folder: Path
     name: str
     tagline: str
     counties: tuple[str, ...]
@@ -516,12 +516,12 @@ class Settings:
         """Read a prompt template.
 
         Args:
-            relative: Path relative to the repository root.
+            relative: Path relative to the folder holding `newsletter.toml`.
 
         Returns:
             The template text.
         """
-        return (self.root / relative).read_text(encoding="utf-8")
+        return (self.folder / relative).read_text(encoding="utf-8")
 
 
 NO_LIMIT = 1_000_000
@@ -643,7 +643,7 @@ def load_settings(path: Path) -> Settings:
     llm = LlmSettings(**llm_fields)
     audiences = tuple(a for a in (_audience(r) for r in raw.get("audience", [])) if a.enabled)
     return Settings(
-        root=path.parent,
+        folder=path.parent,
         name=news["name"],
         tagline=news.get("tagline", ""),
         counties=tuple(news.get("counties", [])),
