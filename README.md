@@ -194,13 +194,13 @@ Ten other charts were removed in December 2026 to keep the product small. Ideas 
 - Adding and cutting jobs sit in separate panels with text labels, so color is never the only cue.
 - Every bar and point is labeled. The blue and orange pair was checked for colorblind readers, and both have at least 3:1 contrast against white ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)).
 - Large text on a solid white background, readable on a phone and in dark-mode email.
-- Each mark has its own screen-reader label, and every chart's numbers are written out as text. On the site they sit under each chart, collapsed behind "Show the numbers in this chart".
+- Each mark has its own screen-reader label, and every chart's numbers are written out as text. On the site they sit under each chart, collapsed behind "Show this chart as a list", with each business's name linked to its page.
 
 Substack may not carry images over when you paste. If a chart is missing, drag its PNG from `site/charts/<report>/` into the post, and set its alt text to the line given.
 
-**Drill-down.** On the site, every bar and point is a link to the business's profile, or to the table searched for its name when it has none. Under each chart, "Show the businesses behind each bar or point" lists the same links as plain text, for keyboard and screen-reader users (chart marks themselves cannot take keyboard focus). The chart library is saved once in `site/charts/vendor/` and served from the site, so charts load no code from outside servers.
+**Drill-down.** On the site, every bar and point is a link to the business's profile, or to the table searched for its name when it has none. The list under each chart ("Show this chart as a list") links each business's name the same way, for keyboard and screen-reader users (chart marks themselves cannot take keyboard focus), so one list is both the chart's long text version and its links (`linked_lines` in `cbw/charts.py`). On the page, the chart's title and subtitle wrap to the window, and its frame grows or shrinks to fit the chart once it is drawn. The chart library is saved once in `site/charts/vendor/` and served from the site, so charts load no code from outside servers.
 
-**Saving a chart.** Each chart's menu (vega-embed's `actions`, export only) saves it as PNG or SVG. In the browser, a line under the subtitle names the report the data comes from and the day the chart was viewed, and the file name ends with that day, so a saved copy says when it was made. The PNG the build writes for the newsletter and the "Chart image" link leaves that line out, so rebuilding does not change it.
+**Saving a chart.** Each chart's menu (vega-embed's `actions`, export only) saves it as PNG or SVG. In the browser, a line under the subtitle names the report the data comes from and the day the chart was viewed, and the file name ends with that day, so a saved copy says when it was made. The PNG the build writes for the newsletter leaves that line out, so rebuilding does not change it.
 
 **The calendar** marks a date that moved since the previous report with a gray dashed outline at the old date and an arrow to the new one, and says "moved, was summer 2026". It shows a dashed line for today. On the site that is the reader's own date; in a newsletter image it is the report's date.
 

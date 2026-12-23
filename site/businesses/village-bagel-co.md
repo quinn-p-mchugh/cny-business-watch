@@ -25,11 +25,9 @@ title: "Village Bagel Co."
 
 <iframe src="../charts/businesses/village-bagel-co.html" title="Village Bagel Co.: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2027</strong><ul><li>Spring 2027: Opening soon.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/village-bagel-co.png)
 
 ## History
 

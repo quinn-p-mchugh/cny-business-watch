@@ -24,10 +24,8 @@ title: "Crumbl Cookies"
 
 <iframe src="../charts/businesses/crumbl-cookies.html" title="Crumbl Cookies: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>January 12, 2024: Opened, more than 35 workers.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/crumbl-cookies.png)
 
 Listed only in [teport of December 19, 2024](../reports/2024-12-19.html#entry-crumbl-cookies).

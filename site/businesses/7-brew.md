@@ -25,11 +25,9 @@ title: "7 Brew"
 
 <iframe src="../charts/businesses/7-brew.html" title="7 Brew: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>September 14, 2026: Opened.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/7-brew.png)
 
 ## History
 

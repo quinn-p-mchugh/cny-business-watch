@@ -24,11 +24,9 @@ title: "Livaway Suites"
 
 <iframe src="../charts/businesses/livaway-suites.html" title="Livaway Suites: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>Spring 2025: Listed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/livaway-suites.png)
 
 ## History
 

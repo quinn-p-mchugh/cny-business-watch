@@ -24,10 +24,8 @@ title: "Inn Between Restaurant"
 
 <iframe src="../charts/businesses/inn-between-restaurant.html" title="Inn Between Restaurant: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>January 18, 2025: Closed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/inn-between-restaurant.png)
 
 Listed only in [teport of January 22, 2025](../reports/2025-01-22.html#entry-inn-between-restaurant).

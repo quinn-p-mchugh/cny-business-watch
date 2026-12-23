@@ -24,10 +24,8 @@ title: "Baghdad Restaurant"
 
 <iframe src="../charts/businesses/baghdad-restaurant.html" title="Baghdad Restaurant: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>January 30, 2024: Opening soon.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/baghdad-restaurant.png)
 
 Listed only in [teport of December 19, 2024](../reports/2024-12-19.html#entry-baghdad-restaurant).

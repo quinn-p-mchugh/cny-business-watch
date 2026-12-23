@@ -296,11 +296,13 @@ def label_rows(rows: list[dict]) -> list[dict]:
         rows: Rows from `make_row`.
 
     Returns:
-        The same rows, each with a "label" such as "Aquarium (Syracuse)".
+        The same rows, each with a "label" such as "Aquarium (Syracuse)",
+        and the label uncut as "business", for the list under the chart.
     """
     for r in rows:
         name = r["name"] if len(r["name"]) <= NAME_CHARS else r["name"][: NAME_CHARS - 3].rstrip(" ,") + "..."
         r["label"] = f"{name} ({r['place']})" if r["place"] else name
+        r["business"] = f"{r['name']} ({r['place']})" if r["place"] else r["name"]
     return rows
 
 

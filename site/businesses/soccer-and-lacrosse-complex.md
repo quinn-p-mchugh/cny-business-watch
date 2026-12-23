@@ -23,11 +23,9 @@ title: "Soccer and Lacrosse Complex"
 
 <iframe src="../charts/businesses/soccer-and-lacrosse-complex.html" title="Soccer and Lacrosse Complex: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2021</strong><ul><li>September 14, 2021: Proposed, $25 million, 400 full-time direct and spin-off jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/soccer-and-lacrosse-complex.png)
 
 ## History
 

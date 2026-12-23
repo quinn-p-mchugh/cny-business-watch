@@ -24,11 +24,9 @@ title: "Tropical Smoothie"
 
 <iframe src="../charts/businesses/tropical-smoothie.html" title="Tropical Smoothie: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>November 7, 2024: Opened.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/tropical-smoothie.png)
 
 ## History
 

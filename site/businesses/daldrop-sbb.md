@@ -24,11 +24,9 @@ title: "Daldrop SBB"
 
 <iframe src="../charts/businesses/daldrop-sbb.html" title="Daldrop SBB: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2023</strong><ul><li>In 2023: Under construction, 20 new jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/daldrop-sbb.png)
 
 ## History
 

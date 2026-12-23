@@ -24,11 +24,9 @@ title: "Tempo by Hilton"
 
 <iframe src="../charts/businesses/tempo-by-hilton.html" title="Tempo by Hilton: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>Spring 2026: Planned, $83 million hotel.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/tempo-by-hilton.png)
 
 ## History
 

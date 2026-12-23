@@ -24,11 +24,9 @@ title: "New York Correct Care Solutions Medical Services, P.C."
 
 <iframe src="../charts/businesses/new-york-correct-care-solutions-medical-services-p-c.html" title="New York Correct Care Solutions Medical Services, P.C.: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>August 30, 2024: Layoffs, 52 workers affected.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/new-york-correct-care-solutions-medical-services-p-c.png)
 
 ## History
 

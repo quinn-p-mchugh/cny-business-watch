@@ -24,10 +24,8 @@ title: "Starbucks, Manlius"
 
 <iframe src="../charts/businesses/starbucks-3.html" title="Starbucks, Manlius: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>December 27, 2024: Opened.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/starbucks-3.png)
 
 Listed only in [teport of January 22, 2025](../reports/2025-01-22.html#entry-starbucks).
