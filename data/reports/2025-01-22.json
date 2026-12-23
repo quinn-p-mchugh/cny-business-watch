@@ -17,14 +17,37 @@
    "expected_when": "summer 2026",
    "event_date": "2022-08-02",
    "event_when": "August 2, 2022",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "August 2, 2022",
+     "date": "2022-08-02",
+     "start": "2022-08-02",
+     "sentence": "On August 2, 2022, the proposal was approved by the county legislature."
+    },
+    {
+     "kind": "stated",
+     "when": "May 2024",
+     "date": "2024-05-31",
+     "start": "2024-05-01",
+     "sentence": "Work on the foundation began in May 2024 and the aquarium is slated to open in summer 2026."
+    },
+    {
+     "kind": "promise",
+     "when": "summer 2026",
+     "date": "2026-09-22",
+     "start": "2026-06-21",
+     "sentence": "Work on the foundation began in May 2024 and the aquarium is slated to open in summer 2026."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 85000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$85 million",
      "sentence": "Onondaga County Executive Ryan McMahon has proposed building an $85 million AQUARIUM at Syracuse's Inner Harbor."
     },
@@ -32,9 +55,9 @@
      "kind": "area_sqft",
      "value": 80000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "area_sqft",
-     "verb": "",
+     "verb": null,
      "phrase": "80,000-square-foot",
      "sentence": "The 80,000-square-foot aquarium would create hundreds of construction jobs and permanent jobs."
     },
@@ -42,7 +65,7 @@
      "kind": "jobs_new",
      "value": null,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "create",
      "phrase": "hundreds of construction jobs",
@@ -50,18 +73,11 @@
     }
    ],
    "stage": "proposed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "hundreds of construction jobs"
-   ],
-   "money_mentions": [
-    "$85 million"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "AQUARIUM"
@@ -75,20 +91,26 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-08-28",
    "event_when": "August 28, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "August 28, 2024",
+     "date": "2024-08-28",
+     "start": "2024-08-28",
+     "sentence": "A BARNES & NOBLE bookstore opened on August 28, 2024, at Destiny USA mall in Syracuse (Onondaga County)."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "BARNES & NOBLE"
@@ -102,16 +124,25 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-04-01",
    "event_when": "April 1, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "April 1, 2024",
+     "date": "2024-04-01",
+     "start": "2024-04-01",
+     "sentence": "BASH POTATO restaurant opened on April 1, 2024, at Destiny USA mall in Syracuse (Onondaga County)."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_existing",
      "value": 4.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "employ",
      "phrase": "four people",
@@ -119,16 +150,11 @@
     }
    ],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "four people"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "BASH POTATO"
@@ -142,18 +168,19 @@
    "town": "DeWitt",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "money",
      "value": 5000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$5 million federal grant",
      "sentence": "BITZER SCROLL INC. is getting a $5 million federal grant to increase its production of electric heat pump components at its factory in DeWitt (Onondaga County)."
     },
@@ -161,7 +188,7 @@
      "kind": "jobs_new",
      "value": 20.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "create",
      "phrase": "20 new jobs",
@@ -171,7 +198,7 @@
      "kind": "jobs_existing",
      "value": 150.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "employ",
      "phrase": "150 people",
@@ -179,19 +206,11 @@
     }
    ],
    "stage": "funded",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "20 new jobs",
-    "150 people"
-   ],
-   "money_mentions": [
-    "$5 million federal grant"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "BITZER SCROLL INC."
@@ -202,7 +221,7 @@
    "section": "expansions",
    "text": "BRICKHOUSE KITCHEN restaurant will open on July 20, 2024, in the Yellow Brick Road Casino & Sports Book in the Chittenango Plaza at 800 W. Genesee Street (Route 5), just east of the Onondaga-Madison County line. The restaurant is billed as an upscale comfort food venue.",
    "county": "Madison",
-   "town": "",
+   "town": null,
    "addresses": [
     "800 W. Genesee Street"
    ],
@@ -211,16 +230,22 @@
    "expected_when": "July 20, 2024",
    "event_date": "2024-07-20",
    "event_when": "July 20, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "July 20, 2024",
+     "date": "2024-07-20",
+     "start": "2024-07-20",
+     "sentence": "BRICKHOUSE KITCHEN restaurant will open on July 20, 2024, in the Yellow Brick Road Casino & Sports Book in the Chittenango Plaza at 800 W. Genesee Street (Route 5), just east of the Onondaga-Madison County line."
+    }
+   ],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "BRICKHOUSE KITCHEN restaurant will open on July 20, 2024, in the Yellow Brick Road Casino & Sports Book in the Chittenango Plaza at 800 W. Genesee Street (Route 5), just east of the Onondaga-Madison County line."
    ],
@@ -236,18 +261,19 @@
    "town": "Cortlandville",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "money",
      "value": 120000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$120 million expansion",
      "sentence": "BYRNE DAIRY is planning a $120 million expansion at its plant in Cortlandville (Cortland County)."
     },
@@ -257,7 +283,7 @@
      "value_max": null,
      "qualifier": "more than",
      "unit": "feet",
-     "verb": "",
+     "verb": null,
      "phrase": "more than 252,000 feet",
      "sentence": "The company wants to add more than 252,000 feet to its facility and the expansion could add 224 new jobs to the plant."
     },
@@ -265,7 +291,7 @@
      "kind": "jobs_new",
      "value": 224.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "add",
      "phrase": "224 new jobs",
@@ -273,18 +299,11 @@
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "224 new jobs"
-   ],
-   "money_mentions": [
-    "$120 million expansion"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "BYRNE DAIRY"
@@ -304,16 +323,22 @@
    "expected_when": "November 23, 2024",
    "event_date": "2024-11-23",
    "event_when": "November 23, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "November 23, 2024",
+     "date": "2024-11-23",
+     "start": "2024-11-23",
+     "sentence": "CAFÉ KUBAL will open a coffee shop at 27 E. Genesee Street in Auburn (Cayuga County) on November 23, 2024."
+    }
+   ],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "CAFÉ KUBAL will open a coffee shop at 27 E. Genesee Street in Auburn (Cayuga County) on November 23, 2024."
    ],
@@ -331,20 +356,18 @@
     "7687-7785 Frontage Road"
    ],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "CARMAX AUTO SUPERSTORES INC."
@@ -360,16 +383,25 @@
    "category": "Agriculture",
    "expected_date": "2023-06-20",
    "expected_when": "spring 2023",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "spring 2023",
+     "date": "2023-06-20",
+     "start": "2023-03-20",
+     "sentence": "It plans to break ground on the project in spring 2023."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 150000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$150 million expansion project",
      "sentence": "CAYUGA MILK INGREDIENTS milk plant in Aurelius (Cayuga County) is planning a $150 million expansion project that will create 74 new jobs paying an average of $70,000 a year."
     },
@@ -377,7 +409,7 @@
      "kind": "jobs_new",
      "value": 74.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "create",
      "phrase": "74 new jobs",
@@ -387,9 +419,9 @@
      "kind": "wage",
      "value": 70000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$70,000 a year",
      "sentence": "CAYUGA MILK INGREDIENTS milk plant in Aurelius (Cayuga County) is planning a $150 million expansion project that will create 74 new jobs paying an average of $70,000 a year."
     },
@@ -397,7 +429,7 @@
      "kind": "jobs_existing",
      "value": 91.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "employ",
      "phrase": "91 people",
@@ -415,22 +447,11 @@
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "74 new jobs",
-    "91 people",
-    "more than 400 construction jobs"
-   ],
-   "money_mentions": [
-    "$150 million expansion project"
-   ],
-   "wage_mentions": [
-    "$70,000 a year"
-   ],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "It plans to break ground on the project in spring 2023."
    ],
@@ -446,20 +467,18 @@
    "town": "DeWitt",
    "addresses": [],
    "category": "Construction and development",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "approved",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "CHICK-FIL-A"
@@ -475,20 +494,26 @@
     "260 NY 104"
    ],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-08-13",
    "event_when": "August 13, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "August 13, 2024",
+     "date": "2024-08-13",
+     "start": "2024-08-13",
+     "sentence": "CLIFF'S LOCAL MARKET convenience store opened on August 13, 2024, at 260 NY 104 in Oswego (Oswego County)."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "CLIFF’S LOCAL MARKET"
@@ -502,18 +527,19 @@
    "town": "Cicero",
    "addresses": [],
    "category": "Other",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "money",
      "value": 41000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$41 million expansion",
      "sentence": "CLINTON'S DITCH CO-OPERATIVE CO. on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs."
     },
@@ -521,7 +547,7 @@
      "kind": "jobs_new",
      "value": 15.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "result",
      "phrase": "15 new jobs",
@@ -531,7 +557,7 @@
      "kind": "jobs_existing",
      "value": 299.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "employ",
      "phrase": "299 people",
@@ -539,19 +565,11 @@
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "15 new jobs",
-    "299 people"
-   ],
-   "money_mentions": [
-    "$41 million expansion"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "CLINTON’S DITCH CO-OPERATIVE CO."
@@ -571,12 +589,28 @@
    "expected_when": "by the end of 2025",
    "event_date": "2024-10-16",
    "event_when": "October 16, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "by the end of 2025",
+     "date": "2025-12-31",
+     "start": "2025-12-31",
+     "sentence": "COMMUNITY BANK, N.A. will open four new bank branches in the Syracuse metro area by the end of 2025, including one in downtown Syracuse (Onondaga County)."
+    },
+    {
+     "kind": "stated",
+     "when": "October 16, 2024",
+     "date": "2024-10-16",
+     "start": "2024-10-16",
+     "sentence": "The first new branch opened at 109 South Warren Street in Hanover Square in downtown Syracuse (Onondaga County) on October 16, 2024."
+    }
+   ],
    "facts": [
     {
      "kind": "locations",
      "value": 4.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "branch",
      "verb": "open",
      "phrase": "four new bank branches",
@@ -584,14 +618,11 @@
     }
    ],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "COMMUNITY BANK, N.A."
@@ -609,14 +640,23 @@
    "category": "Health care",
    "expected_date": "2024-12-31",
    "expected_when": "in 2024",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "in 2024",
+     "date": "2024-12-31",
+     "start": "2024-12-31",
+     "sentence": "CROUSE HEALTH will open a clinic at 5404 South Bay Road in Salina (Onondaga County) in 2024."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_new",
      "value": 50.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "employ",
      "phrase": "50 new people",
@@ -624,16 +664,11 @@
     }
    ],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "50 new people"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "CROUSE HEALTH will open a clinic at 5404 South Bay Road in Salina (Onondaga County) in 2024."
    ],
@@ -649,16 +684,17 @@
    "town": "Aurelius",
    "addresses": [],
    "category": "Construction and development",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "jobs_new",
      "value": 50.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "add",
      "phrase": "50 jobs",
@@ -668,7 +704,7 @@
      "kind": "durations",
      "value": 2.0,
      "value_max": 3.0,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "year",
      "verb": "add",
      "phrase": "two to three years",
@@ -678,7 +714,7 @@
      "kind": "jobs_existing",
      "value": 260.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "employ",
      "phrase": "260 workers",
@@ -686,17 +722,11 @@
     }
    ],
    "stage": "acquired",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "50 jobs",
-    "260 workers"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "CURRIER PLASTICS INC."
@@ -710,16 +740,25 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Semiconductors and technology",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2023-07-31",
    "event_when": "July 2023",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "July 2023",
+     "date": "2023-07-31",
+     "start": "2023-07-01",
+     "sentence": "CXTEC Inc. moved its headquarters and 100 jobs from Salina to the City Center building in Downtown Syracuse (Onondaga County) in July 2023."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs",
      "value": 100.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "move",
      "phrase": "100 jobs",
@@ -729,7 +768,7 @@
      "kind": "jobs_new",
      "value": 25.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "add",
      "phrase": "25 new jobs",
@@ -741,7 +780,7 @@
      "value_max": null,
      "qualifier": "up to",
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "up to $1 million",
      "sentence": "Empire State Development has agreed to give the company a grant of up to $1 million and up to $1 million in tax credits under the state's Excelsior Jobs Tax Credit Program."
     },
@@ -751,26 +790,17 @@
      "value_max": null,
      "qualifier": "up to",
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "up to $1 million in tax credits",
      "sentence": "Empire State Development has agreed to give the company a grant of up to $1 million and up to $1 million in tax credits under the state's Excelsior Jobs Tax Credit Program."
     }
    ],
    "stage": "funded",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "100 jobs",
-    "25 new jobs"
-   ],
-   "money_mentions": [
-    "up to $1 million",
-    "up to $1 million in tax credits"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "CXTEC"
@@ -786,14 +816,23 @@
    "category": "Manufacturing",
    "expected_date": "2023-12-31",
    "expected_when": "in 2023",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "in 2023",
+     "date": "2023-12-31",
+     "start": "2023-12-31",
+     "sentence": "They plan to consolidate those operations into the new site when it is complete later in 2023."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_new",
      "value": 20.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "add",
      "phrase": "20 new jobs",
@@ -801,16 +840,11 @@
     }
    ],
    "stage": "under_construction",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "20 new jobs"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "They plan to consolidate those operations into the new site when it is complete later in 2023."
    ],
@@ -832,16 +866,22 @@
    "expected_when": "March 1, 2024",
    "event_date": "2024-03-01",
    "event_when": "March 1, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "March 1, 2024",
+     "date": "2024-03-01",
+     "start": "2024-03-01",
+     "sentence": "DAVE'S HOT CHICKEN will open a restaurant at 7915 Brewerton Road (Route 11) in Cicero (Onondaga County) on March 1, 2024."
+    }
+   ],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "DAVE'S HOT CHICKEN will open a restaurant at 7915 Brewerton Road (Route 11) in Cicero (Onondaga County) on March 1, 2024."
    ],
@@ -859,20 +899,18 @@
     "3809 Route 31"
    ],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "proposed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "DELTA SONIC"
@@ -889,16 +927,32 @@
     "2711 S. Salina Street"
    ],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-04-15",
    "event_when": "April 15, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "April 15, 2024",
+     "date": "2024-04-15",
+     "start": "2024-04-15",
+     "sentence": "DG MARKET, operated by Dollar General stores, opened at 401 W. Seneca Turnpike in Syracuse (Onondaga County) on April 15, 2024."
+    },
+    {
+     "kind": "stated",
+     "when": "February 2024",
+     "date": "2024-02-29",
+     "start": "2024-02-01",
+     "sentence": "Another DG MARKET opened in February 2024 at 2711 S. Salina Street in Syracuse (Onondaga County)."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_existing",
      "value": 10.0,
      "value_max": 15.0,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "employ",
      "phrase": "10 to 15 people",
@@ -906,16 +960,11 @@
     }
    ],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "10 to 15 people"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "DG MARKET"
@@ -929,18 +978,27 @@
    "town": "DeWitt",
    "addresses": [],
    "category": "Construction and development",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2022-07-20",
    "event_when": "July 20, 2022",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "July 20, 2022",
+     "date": "2022-07-20",
+     "start": "2022-07-20",
+     "sentence": "It was reported on July 20, 2022, that Onondaga County has entered a contract to sell the closed ShoppingTown Mall property in DeWitt to OHB Redev LLC for $8 million."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 8000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$8 million",
      "sentence": "It was reported on July 20, 2022, that Onondaga County has entered a contract to sell the closed ShoppingTown Mall property in DeWitt to OHB Redev LLC for $8 million."
     },
@@ -948,9 +1006,9 @@
      "kind": "money",
      "value": 400000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$400 million project",
      "sentence": "OHB will redevelop the property into a $400 million project called DISTRICT EAST which focuses on turning the property into five distinct but blended areas that include housing, entertainment, restaurants, hospitality, retail, and office space."
     },
@@ -958,7 +1016,7 @@
      "kind": "other",
      "value": 5.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "area",
      "verb": "turn",
      "phrase": "five distinct but blended areas",
@@ -988,28 +1046,19 @@
      "kind": "durations",
      "value": 5.0,
      "value_max": 7.0,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "year",
      "verb": "last",
      "phrase": "five to seven years",
      "sentence": "Once started, construction could last five to seven years."
     }
    ],
-   "stage": "",
-   "reason": "",
-   "reason_theme": "",
+   "stage": null,
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "approximately 950 construction jobs",
-    "almost 1,500 on-site jobs"
-   ],
-   "money_mentions": [
-    "$8 million",
-    "$400 million project"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "OHB"
@@ -1025,18 +1074,24 @@
    "category": "Food and drink",
    "expected_date": "2024-12-31",
    "expected_when": "by the end of 2024",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "by the end of 2024",
+     "date": "2024-12-31",
+     "start": "2024-12-31",
+     "sentence": "D. PARKER STEAK & SEAFOOD restaurant will open by the end of 2024 on the first floor of the City Center building at the corner of Jefferson and Clinton streets in downtown Syracuse (Onondaga County)."
+    }
+   ],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "D. PARKER STEAK & SEAFOOD restaurant will open by the end of 2024 on the first floor of the City Center building at the corner of Jefferson and Clinton streets in downtown Syracuse (Onondaga County)."
    ],
@@ -1058,6 +1113,22 @@
    "expected_when": "fall 2024",
    "event_date": "2024-02-29",
    "event_when": "February 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "February 2024",
+     "date": "2024-02-29",
+     "start": "2024-02-01",
+     "sentence": "A DRAKOS URGENT CARE medical facility opened in February 2024 at 5586 Legionnaire Drive in Cicero (Onondaga County)."
+    },
+    {
+     "kind": "promise",
+     "when": "fall 2024",
+     "date": "2024-12-20",
+     "start": "2024-09-22",
+     "sentence": "DRAKOS URGENT CARE will also open a new location in fall 2024 in Camillus Commons (Onondaga County)."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_new",
@@ -1073,7 +1144,7 @@
      "kind": "jobs_new",
      "value": null,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "professional",
      "verb": "hire",
      "phrase": "dozens of new medical professionals",
@@ -1081,17 +1152,11 @@
     }
    ],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "up to 10 new workers",
-    "dozens of new medical professionals"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "DRAKOS URGENT CARE will also open a new location in fall 2024 in Camillus Commons (Onondaga County)."
    ],
@@ -1107,18 +1172,27 @@
    "town": "Cicero",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2022-01-28",
    "event_when": "January 28, 2022",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "January 28, 2022",
+     "date": "2022-01-28",
+     "start": "2022-01-28",
+     "sentence": "It was reported on January 28, 2022, that DUNN TIRE CORP. is planning to build a $5.9 million tire warehouse in Hancock Airpark in Cicero (Onondaga County)."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 5900000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$5.9 million tire warehouse",
      "sentence": "It was reported on January 28, 2022, that DUNN TIRE CORP. is planning to build a $5.9 million tire warehouse in Hancock Airpark in Cicero (Onondaga County)."
     },
@@ -1126,7 +1200,7 @@
      "kind": "jobs_new",
      "value": 50.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "employ",
      "phrase": "50 people",
@@ -1136,8 +1210,8 @@
      "kind": "other",
      "value": 11.0,
      "value_max": null,
-     "qualifier": "",
-     "unit": "",
+     "qualifier": null,
+     "unit": null,
      "verb": "be",
      "phrase": "11",
      "sentence": "The new facility will employ 50 people, which is 11 more than the current facility."
@@ -1146,27 +1220,19 @@
      "kind": "money",
      "value": 572325.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$572,325 in tax breaks",
      "sentence": "The Onondaga County Industrial Development Agency has approved $572,325 in tax breaks for the new warehouse."
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "50 people"
-   ],
-   "money_mentions": [
-    "$5.9 million tire warehouse",
-    "$572,325 in tax breaks"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "DUNN TIRE CORP."
@@ -1182,14 +1248,23 @@
    "category": "Manufacturing",
    "expected_date": "2025-12-31",
    "expected_when": "by 2025",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "by 2025",
+     "date": "2025-12-31",
+     "start": "2025-12-31",
+     "sentence": "EMPIRE POLYMER SOLUTIONS in Van Buren (Onondaga County) plans to increase its employment from 30 to 70 people by 2025."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_new",
      "value": 30.0,
      "value_max": 70.0,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "increase",
      "phrase": "30 to 70 people",
@@ -1199,26 +1274,19 @@
      "kind": "wage",
      "value": 16.5,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$16.50 an hour",
      "sentence": "Entry-level wages for production workers at the facility start at $16.50 an hour."
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "30 to 70 people"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [
-    "$16.50 an hour"
-   ],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "EMPIRE POLYMER SOLUTIONS"
@@ -1236,12 +1304,21 @@
    "expected_when": "January 9, 2025",
    "event_date": "2025-01-09",
    "event_when": "January 9, 2025",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "January 9, 2025",
+     "date": "2025-01-09",
+     "start": "2025-01-09",
+     "sentence": "The new ERIE CANAL PICKLEBALL CENTER in DeWitt (Onondaga County) will open on January 9, 2025, in the DeWitt Town Center."
+    }
+   ],
    "facts": [
     {
      "kind": "other",
      "value": 9.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "court",
      "verb": "include",
      "phrase": "nine indoor pickleball courts",
@@ -1251,7 +1328,7 @@
      "kind": "jobs_new",
      "value": 20.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "hire",
      "phrase": "Twenty people",
@@ -1259,16 +1336,11 @@
     }
    ],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "Twenty people"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "The new ERIE CANAL PICKLEBALL CENTER in DeWitt (Onondaga County) will open on January 9, 2025, in the DeWitt Town Center."
    ],
@@ -1284,20 +1356,18 @@
    "town": "Fayetteville",
    "addresses": [],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "FAYETTE’S"
@@ -1311,10 +1381,19 @@
    "town": "Pulaski",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2023-11-30",
    "event_when": "November 2023",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "November 2023",
+     "date": "2023-11-30",
+     "start": "2023-11-01",
+     "sentence": "Construction and equipment installation for the project was completed in November 2023."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
@@ -1322,7 +1401,7 @@
      "value_max": null,
      "qualifier": "more than",
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "more than $20 million in a new coating operation",
      "sentence": "FELIX SCHOELLER NORTH AMERICA invested more than $20 million in a new coating operation in Pulaski (Oswego County)."
     },
@@ -1330,7 +1409,7 @@
      "kind": "jobs_new",
      "value": 30.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "support",
      "phrase": "30 new jobs",
@@ -1340,7 +1419,7 @@
      "kind": "jobs_retained",
      "value": 145.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "position",
      "verb": "retain",
      "phrase": "145 existing positions",
@@ -1350,7 +1429,7 @@
      "kind": "durations",
      "value": 5.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "year",
      "verb": "retain",
      "phrase": "5 years",
@@ -1358,19 +1437,11 @@
     }
    ],
    "stage": "expanding",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "30 new jobs",
-    "145 existing positions"
-   ],
-   "money_mentions": [
-    "more than $20 million in a new coating operation"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "FELIX SCHOELLER NORTH AMERICA"
@@ -1386,20 +1457,18 @@
     "4599 State Route 31"
    ],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "GRAZE CRAZE"
@@ -1415,31 +1484,29 @@
     "547 E. Genesee Street"
    ],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "area_sqft",
      "value": 56000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "area_sqft",
-     "verb": "",
+     "verb": null,
      "phrase": "56,000 square-foot",
      "sentence": "A 56,000 square-foot HANNAFORD supermarket is being proposed at 547 E. Genesee Street in Fayetteville (Onondaga County)."
     }
    ],
    "stage": "proposed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "HANNAFORD"
@@ -1453,20 +1520,26 @@
    "town": "Clay",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2023-07-31",
    "event_when": "July 2023",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "July 2023",
+     "date": "2023-07-31",
+     "start": "2023-07-01",
+     "sentence": "Central New York developer HART-LYMAN COS. signed a contract to purchase the troubled Great Northern Mall in Clay (Onondaga County) and the deal to purchase the mall was completed at the end of July 2023."
+    }
+   ],
    "facts": [],
    "stage": "acquired",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "HART-LYMAN COS."
@@ -1482,16 +1555,25 @@
     "5490 Cobbler Way"
    ],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-09-30",
    "event_when": "September 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "September 2024",
+     "date": "2024-09-30",
+     "start": "2024-09-01",
+     "sentence": "In September 2024, HEMATOLOGY-ONCOLOGY ASSOCIATES OF CNY has moved into a larger facility at 5490 Cobbler Way in Camillus (Onondaga County)."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_new",
      "value": 20.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "employee",
      "verb": "add",
      "phrase": "20 new employees",
@@ -1499,16 +1581,11 @@
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "20 new employees"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "HEMATOLOGY-ONCOLOGY ASSOCIATES OF CNY"
@@ -1524,20 +1601,26 @@
     "7 Fennell Street"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-03-19",
    "event_when": "March 19, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "March 19, 2024",
+     "date": "2024-03-19",
+     "start": "2024-03-19",
+     "sentence": "HIDDEN FISH sushi restaurant opened on March 19, 2024, at 7 Fennell Street in Skaneateles (Onondaga County)."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "HIDDEN FISH"
@@ -1555,14 +1638,30 @@
    "expected_when": "March 2025",
    "event_date": "2025-03-31",
    "event_when": "March 2025",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "March 2025",
+     "date": "2025-03-31",
+     "start": "2025-03-01",
+     "sentence": "Construction on the new headquarters should begin in March 2025 and by completed by November 2026."
+    },
+    {
+     "kind": "promise",
+     "when": "November 2026",
+     "date": "2026-11-30",
+     "start": "2026-11-01",
+     "sentence": "Construction on the new headquarters should begin in March 2025 and by completed by November 2026."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 45000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$45 million expansion",
      "sentence": "HIDDEN LEVEL INC. is planning a $45 million expansion with a new headquarters building in Syracuse's (Onondaga County) Inner Harbor area."
     },
@@ -1570,7 +1669,7 @@
      "kind": "jobs_new",
      "value": 100.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "lead",
      "phrase": "100 more jobs",
@@ -1580,7 +1679,7 @@
      "kind": "durations",
      "value": 5.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "year",
      "verb": "lead",
      "phrase": "five years",
@@ -1592,25 +1691,17 @@
      "value_max": null,
      "qualifier": "more than",
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "more than $2 million in tax breaks",
      "sentence": "The company is asking the Syracuse Industrial Development Agency for more than $2 million in tax breaks for the project."
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "100 more jobs"
-   ],
-   "money_mentions": [
-    "$45 million expansion",
-    "more than $2 million in tax breaks"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "HIDDEN LEVEL INC."
@@ -1626,31 +1717,29 @@
     "241 Elwood Davis Road"
    ],
    "category": "Hotels and tourism",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "rooms",
      "value": 110.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "room",
      "verb": "expect",
      "phrase": "110-room",
      "sentence": "The 110-room extended stay hotel is expected to open in early 2025."
     }
    ],
-   "stage": "",
-   "reason": "",
-   "reason_theme": "",
+   "stage": null,
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "HOME 2 SUITES BY HILTON"
@@ -1666,14 +1755,23 @@
    "category": "Semiconductors and technology",
    "expected_date": "2025-12-31",
    "expected_when": "by 2025",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "by 2025",
+     "date": "2025-12-31",
+     "start": "2025-12-31",
+     "sentence": "IMPEL, a company that creates digital engagement software for car dealers, expects to double its workforce by 2025."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_existing",
      "value": 200.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "employ",
      "phrase": "200 people",
@@ -1683,7 +1781,7 @@
      "kind": "jobs_existing",
      "value": 80.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "employee",
      "verb": "employ",
      "phrase": "80 of those employees",
@@ -1691,17 +1789,11 @@
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "200 people",
-    "80 of those employees"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "IMPEL"
@@ -1717,20 +1809,26 @@
     "201 South Salina Street"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-11-30",
    "event_when": "November 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "November 2024",
+     "date": "2024-11-30",
+     "start": "2024-11-01",
+     "sentence": "INKA'S, a Peruvian-fusion restaurant, opened at 201 South Salina Street in Syracuse (Onondaga County) in November 2024."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "INKA’S"
@@ -1747,16 +1845,39 @@
     "217 Montgomery Street"
    ],
    "category": "Construction and development",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-05-31",
    "event_when": "May 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "May 2024",
+     "date": "2024-05-31",
+     "start": "2024-05-01",
+     "sentence": "A third contract was awarded in May 2024 to Salt City Constructors, LLC. A fourth contract was awarded to CNY Alliance in July 2024."
+    },
+    {
+     "kind": "stated",
+     "when": "July 2024",
+     "date": "2024-07-31",
+     "start": "2024-07-01",
+     "sentence": "A third contract was awarded in May 2024 to Salt City Constructors, LLC. A fourth contract was awarded to CNY Alliance in July 2024."
+    },
+    {
+     "kind": "stated",
+     "when": "June 5, 2024",
+     "date": "2024-06-05",
+     "start": "2024-06-05",
+     "sentence": "The New York State Department of Transportation held a job fair on June 5, 2024, to recruit construction workers from several disadvantaged zip codes within the City of Syracuse and the Onondaga Nation."
+    }
+   ],
    "facts": [
     {
      "kind": "contracts",
      "value": 2.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "contract",
      "verb": "award",
      "phrase": "two contracts",
@@ -1766,9 +1887,9 @@
      "kind": "money",
      "value": 2250000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$2.25 billion INTERSTATE 81 road construction project",
      "sentence": "The first two contracts have been awarded on the $2.25 billion INTERSTATE 81 road construction project in Onondaga County."
     },
@@ -1776,7 +1897,7 @@
      "kind": "locations",
      "value": 2.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "center",
      "verb": "be",
      "phrase": "Two outreach centers",
@@ -1786,7 +1907,7 @@
      "kind": "durations",
      "value": 6.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "year",
      "verb": "take",
      "phrase": "six years",
@@ -1796,7 +1917,7 @@
      "kind": "contracts",
      "value": 8.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "contract",
      "verb": "award",
      "phrase": "eight contracts",
@@ -1806,24 +1927,19 @@
      "kind": "percent",
      "value": 15.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "percent",
-     "verb": "",
+     "verb": null,
      "phrase": "15%",
      "sentence": "The state requires contractors to hire 15% of its staff from local disadvantaged areas."
     }
    ],
    "stage": "funded",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [
-    "$2.25 billion INTERSTATE 81 road construction project"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "INTERSTATE 81"
@@ -1837,10 +1953,11 @@
    "town": "Cortland",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "jobs_new",
@@ -1856,7 +1973,7 @@
      "kind": "durations",
      "value": 5.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "year",
      "verb": "come",
      "phrase": "five years",
@@ -1864,16 +1981,11 @@
     }
    ],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "at least 350 new jobs"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "ISPICE"
@@ -1887,20 +1999,26 @@
    "town": "DeWitt",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-08-31",
    "event_when": "August 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "August 2024",
+     "date": "2024-08-31",
+     "start": "2024-08-01",
+     "sentence": "J. CREW FACTORY discount outlet clothing store opened at the beginning of August 2024 in the Marshall's Plaza in DeWitt (Onondaga County)."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "J. CREW FACTORY"
@@ -1918,14 +2036,44 @@
    "expected_when": "July 2026",
    "event_date": "2022-02-28",
    "event_when": "February 28, 2022",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "February 28, 2022",
+     "date": "2022-02-28",
+     "start": "2022-02-28",
+     "sentence": "The facility opened the week of February 28, 2022."
+    },
+    {
+     "kind": "stated",
+     "when": "December 7, 2022",
+     "date": "2022-12-07",
+     "start": "2022-12-07",
+     "sentence": "It was reported on December 7, 2022, that the company is planning a $24 million expansion at its facility to build a logistics center that will add 40 more jobs."
+    },
+    {
+     "kind": "promise",
+     "when": "July 2026",
+     "date": "2026-07-31",
+     "start": "2026-07-01",
+     "sentence": "The expansion project is targeted for completion in July 2026."
+    },
+    {
+     "kind": "stated",
+     "when": "December 2024",
+     "date": "2024-12-31",
+     "start": "2024-12-01",
+     "sentence": "In December 2024, the company won a nearly $44 million federal grant from the CHIPS and Science Act."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 25000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$25 million investment",
      "sentence": "with a $25 million investment."
     },
@@ -1933,7 +2081,7 @@
      "kind": "jobs_existing",
      "value": 200.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "include",
      "phrase": "200 jobs",
@@ -1943,9 +2091,9 @@
      "kind": "money",
      "value": 24000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$24 million expansion",
      "sentence": "It was reported on December 7, 2022, that the company is planning a $24 million expansion at its facility to build a logistics center that will add 40 more jobs."
     },
@@ -1953,7 +2101,7 @@
      "kind": "jobs_new",
      "value": 40.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "add",
      "phrase": "40 more jobs",
@@ -1965,7 +2113,7 @@
      "value_max": null,
      "qualifier": "nearly",
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "nearly $44 million federal grant",
      "sentence": "In December 2024, the company won a nearly $44 million federal grant from the CHIPS and Science Act."
     },
@@ -1973,7 +2121,7 @@
      "kind": "jobs_new",
      "value": 30.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "lead",
      "phrase": "30 new jobs",
@@ -1981,22 +2129,11 @@
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "200 jobs",
-    "40 more jobs",
-    "30 new jobs"
-   ],
-   "money_mentions": [
-    "$25 million investment",
-    "$24 million expansion",
-    "nearly $44 million federal grant"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "JMA WIRELESS"
@@ -2016,16 +2153,22 @@
    "expected_when": "April 11, 2024",
    "event_date": "2024-04-11",
    "event_when": "April 11, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "April 11, 2024",
+     "date": "2024-04-11",
+     "start": "2024-04-11",
+     "sentence": "KID TO KID children's merchandise consignment store will open in the Bear Road Plaza at 709 N. Main Street in North Syracuse (Onondaga County) on April 11, 2024."
+    }
+   ],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "KID TO KID children's merchandise consignment store will open in the Bear Road Plaza at 709 N. Main Street in North Syracuse (Onondaga County) on April 11, 2024."
    ],
@@ -2043,20 +2186,18 @@
     "3112 Erie Blvd."
    ],
    "category": "Health care",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "LALOR FAMILY DENTAL"
@@ -2074,29 +2215,35 @@
    "category": "Hotels and tourism",
    "expected_date": "2025-06-20",
    "expected_when": "spring 2025",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "spring 2025",
+     "date": "2025-06-20",
+     "start": "2025-03-20",
+     "sentence": "The 126-room extended-stay hotel is expected to open in spring 2025."
+    }
+   ],
    "facts": [
     {
      "kind": "rooms",
      "value": 126.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "room",
      "verb": "expect",
      "phrase": "126-room",
      "sentence": "The 126-room extended-stay hotel is expected to open in spring 2025."
     }
    ],
-   "stage": "",
-   "reason": "",
-   "reason_theme": "",
+   "stage": null,
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "LIVAWAY SUITES"
@@ -2110,18 +2257,27 @@
    "town": "Salina",
    "addresses": [],
    "category": "Semiconductors and technology",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-03-27",
    "event_when": "March 27, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "March 27, 2024",
+     "date": "2024-03-27",
+     "start": "2024-03-27",
+     "sentence": "It was reported on March 27, 2024, that the U.S. Air Force has awarded LOCKHEED MARTIN'S plant in Salina (Onondaga County) an initial contract of $276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3)."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 276000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$276 million",
      "sentence": "It was reported on March 27, 2024, that the U.S. Air Force has awarded LOCKHEED MARTIN'S plant in Salina (Onondaga County) an initial contract of $276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3)."
     },
@@ -2147,19 +2303,11 @@
     }
    ],
    "stage": "funded",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "about 100 jobs",
-    "about 2,600 employees"
-   ],
-   "money_mentions": [
-    "$276 million"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "LOCKHEED MARTIN’S"
@@ -2173,18 +2321,19 @@
    "town": "East Syracuse",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "money",
      "value": 160000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$160 million",
      "sentence": "LOTTE GLOBAL, a South Korean conglomerate, has bought the Bristol Myers Squibb pharmaceutical plant in East Syracuse (Onondaga County) for $160 million."
     },
@@ -2202,7 +2351,7 @@
      "kind": "jobs_existing",
      "value": 450.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "person",
      "verb": "add",
      "phrase": "450-person",
@@ -2212,28 +2361,19 @@
      "kind": "money",
      "value": 77000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$77 million",
      "sentence": "Lotte will add about 70 jobs to the plant's 450-person workforce and invest $77 million to expand its manufacturing capacity."
     }
    ],
    "stage": "acquired",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "about 70 jobs",
-    "450-person"
-   ],
-   "money_mentions": [
-    "$160 million",
-    "$77 million"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "LOTTE GLOBAL"
@@ -2247,16 +2387,25 @@
    "town": "DeWitt",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-04-13",
    "event_when": "April 13, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "April 13, 2024",
+     "date": "2024-04-13",
+     "start": "2024-04-13",
+     "sentence": "LOUD PACK EXOTICS, a recreational cannabis retail shop, opened on April 13, 2024, in DeWitt (Onondaga County)."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_existing",
      "value": 25.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "people",
      "verb": "employ",
      "phrase": "25 people",
@@ -2264,16 +2413,11 @@
     }
    ],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "25 people"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "LOUD PACK EXOTICS"
@@ -2289,20 +2433,18 @@
     "3703 Brewerton Road"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "MCGRAW BOX BREWING"
@@ -2320,12 +2462,56 @@
    "expected_when": "in 2025",
    "event_date": "2024-04-30",
    "event_when": "April 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "in 2023",
+     "date": "2023-12-31",
+     "start": "2023-12-31",
+     "sentence": "Site preparation work began in 2023 and major construction will start in 2025 on the first fabrication facility."
+    },
+    {
+     "kind": "promise",
+     "when": "in 2025",
+     "date": "2025-12-31",
+     "start": "2025-12-31",
+     "sentence": "Site preparation work began in 2023 and major construction will start in 2025 on the first fabrication facility."
+    },
+    {
+     "kind": "promise",
+     "when": "in 2027",
+     "date": "2027-12-31",
+     "start": "2027-12-31",
+     "sentence": "Initial production will start in 2027."
+    },
+    {
+     "kind": "promise",
+     "when": "in 2029",
+     "date": "2029-12-31",
+     "start": "2029-12-31",
+     "sentence": "The second fabrication facility could be completed in 2029."
+    },
+    {
+     "kind": "stated",
+     "when": "in 2041",
+     "date": "2041-12-31",
+     "start": "2041-12-31",
+     "sentence": "The last (fourth) fabrication facility would be completed in 2041."
+    },
+    {
+     "kind": "stated",
+     "when": "April 2024",
+     "date": "2024-04-30",
+     "start": "2024-04-01",
+     "sentence": "In April 2024, MICRON started advertising for more than 20 local high-paying positions, including environmental engineer, electrical engineer, construction manager, wastewater engineer, and health and safety manager."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_new",
      "value": 9000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "create",
      "phrase": "9,000 direct jobs",
@@ -2345,9 +2531,9 @@
      "kind": "money",
      "value": 100000000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$100 billion over 20 years",
      "sentence": "The company will invest $100 billion over 20 years."
     },
@@ -2373,20 +2559,11 @@
     }
    ],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "9,000 direct jobs",
-    "an additional 40,000 spin-off jobs",
-    "more than 20 local high-paying positions"
-   ],
-   "money_mentions": [
-    "$100 billion over 20 years"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "MICRON TECHNOLOGY INC."
@@ -2400,20 +2577,18 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "MOOCHI"
@@ -2433,14 +2608,30 @@
    "expected_when": "September 2025",
    "event_date": "2024-08-31",
    "event_when": "August 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "August 2024",
+     "date": "2024-08-31",
+     "start": "2024-08-01",
+     "sentence": "Renovation and construction on the building in Syracuse will begin by August 2024."
+    },
+    {
+     "kind": "promise",
+     "when": "September 2025",
+     "date": "2025-09-30",
+     "start": "2025-09-01",
+     "sentence": "The company plans on moving into the Syracuse building by September 2025."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 820000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$820,000 in tax breaks",
      "sentence": "The firm is also receiving $820,000 in tax breaks."
     },
@@ -2448,7 +2639,7 @@
      "kind": "jobs_retained",
      "value": 80.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "employee",
      "verb": "retain",
      "phrase": "80 employees",
@@ -2458,7 +2649,7 @@
      "kind": "jobs_new",
      "value": 22.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "create",
      "phrase": "22 new jobs",
@@ -2466,19 +2657,11 @@
     }
    ],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "80 employees",
-    "22 new jobs"
-   ],
-   "money_mentions": [
-    "$820,000 in tax breaks"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "Renovation and construction on the building in Syracuse will begin by August 2024."
    ],
@@ -2500,16 +2683,22 @@
    "expected_when": "May 18, 2024",
    "event_date": "2024-05-18",
    "event_when": "May 18, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "May 18, 2024",
+     "date": "2024-05-18",
+     "start": "2024-05-18",
+     "sentence": "An OLD NAVY clothing and accessories store will open on May 18, 2024, at 3597 W. Genesee Street in Fairmount Fair in Camillus (Onondaga County)."
+    }
+   ],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "An OLD NAVY clothing and accessories store will open on May 18, 2024, at 3597 W. Genesee Street in Fairmount Fair in Camillus (Onondaga County)."
    ],
@@ -2525,18 +2714,19 @@
    "town": "DeWitt",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "money",
      "value": 20000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$20 million",
      "sentence": "ONSEMI has purchased the former NexGen Power Systems fabrication plant in DeWitt (Onondaga County) from New York State for $20 million."
     },
@@ -2544,7 +2734,7 @@
      "kind": "jobs_new",
      "value": 80.0,
      "value_max": 100.0,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "hire",
      "phrase": "80 to 100 workers",
@@ -2552,18 +2742,11 @@
     }
    ],
    "stage": "acquired",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "80 to 100 workers"
-   ],
-   "money_mentions": [
-    "$20 million"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "ONSEMI"
@@ -2579,20 +2762,18 @@
     "3160 Erie Blvd. East"
    ],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "O’REILLY AUTO PARTS"
@@ -2608,33 +2789,29 @@
     "246 W. Seneca Street"
    ],
    "category": "Construction and development",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "money",
      "value": 500000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$500,000 in state grants and tax credits",
      "sentence": "Empire State Development has awarded the project $500,000 in state grants and tax credits."
     }
    ],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [
-    "$500,000 in state grants and tax credits"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "OSWEGO BEER PROJECT"
@@ -2650,16 +2827,25 @@
     "8687 Carling Road"
    ],
    "category": "Health care",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-05-31",
    "event_when": "May 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "May 2024",
+     "date": "2024-05-31",
+     "start": "2024-05-01",
+     "sentence": "In May 2024, Upstate University Hospital opened its PHYSICAL MEDICINE AND REHABILITATION facility at 8687 Carling Road in Clay (Onondaga County)."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_new",
      "value": 40.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "physician",
      "verb": "hire",
      "phrase": "40 physicians",
@@ -2667,16 +2853,11 @@
     }
    ],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "40 physicians"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "PHYSICAL MEDICINE AND REHABILITATION"
@@ -2692,18 +2873,19 @@
     "450 State Route 31"
    ],
    "category": "Hotels and tourism",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "money",
      "value": 50000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$50 million expansion",
      "sentence": "The Oneida Indian Nation-owned POINT PLACE CASINO at 450 State Route 31 in Bridgeport (Madison County) is undergoing a $50 million expansion."
     },
@@ -2711,7 +2893,7 @@
      "kind": "rooms",
      "value": 100.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "room",
      "verb": "include",
      "phrase": "100-room",
@@ -2719,16 +2901,11 @@
     }
    ],
    "stage": "expanding",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [
-    "$50 million expansion"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "POINT PLACE CASINO"
@@ -2742,20 +2919,18 @@
    "town": "Auburn",
    "addresses": [],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "proposed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "POPEYES"
@@ -2766,21 +2941,22 @@
    "section": "expansions",
    "text": "The PORT OF OSWEGO (Oswego County) will use a $4 million federal grant for improvements to rail infrastructure and to buy new cargo-handling equipment. The funding is from the Economic Development Administration (EDA). The upgrades will lead to 19 new jobs, increased export capacity, and better access to global markets for local businesses. The port will also receive more than $11 million in federal funding to help it become a portal for Micron Technology's planned computer chipmaking plant in Clay (Onondaga County). The money would be used to build a climate-controlled warehouse that could temporarily store temperature-sensitive materials like chemicals and gasses used in the chipmaking process. The port could also be used to bring in machinery that is pressurized and cannot be put on an airplane.",
    "county": "Oswego",
-   "town": "",
+   "town": null,
    "addresses": [],
    "category": "Construction and development",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "money",
      "value": 4000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$4 million federal grant",
      "sentence": "The PORT OF OSWEGO (Oswego County) will use a $4 million federal grant for improvements to rail infrastructure and to buy new cargo-handling equipment."
     },
@@ -2788,7 +2964,7 @@
      "kind": "jobs_new",
      "value": 19.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "lead",
      "phrase": "19 new jobs",
@@ -2800,25 +2976,17 @@
      "value_max": null,
      "qualifier": "more than",
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "more than $11 million in federal funding",
      "sentence": "The port will also receive more than $11 million in federal funding to help it become a portal for Micron Technology's planned computer chipmaking plant in Clay (Onondaga County)."
     }
    ],
    "stage": "funded",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "19 new jobs"
-   ],
-   "money_mentions": [
-    "$4 million federal grant",
-    "more than $11 million in federal funding"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "PORT OF OSWEGO"
@@ -2836,14 +3004,37 @@
    "category": "Manufacturing",
    "expected_date": "2024-12-31",
    "expected_when": "by the end of 2024",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "by the end of 2024",
+     "date": "2024-12-31",
+     "start": "2024-12-31",
+     "sentence": "PPC BROADBAND at 6176 E. Molloy Road in DeWitt (Onondaga County) is adding 200 jobs by the end of 2024 as the company grows and brings back manufacturing jobs from overseas."
+    },
+    {
+     "kind": "stated",
+     "when": "in 2021",
+     "date": "2021-12-31",
+     "start": "2021-12-31",
+     "sentence": "Employment at the company stood at 350 in 2021 and will reach 550 by the end of 2024."
+    },
+    {
+     "kind": "promise",
+     "when": "by the end of 2024",
+     "date": "2024-12-31",
+     "start": "2024-12-31",
+     "sentence": "Employment at the company stood at 350 in 2021 and will reach 550 by the end of 2024."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_new",
      "value": 200.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "add",
      "phrase": "200 jobs",
@@ -2853,8 +3044,8 @@
      "kind": "other",
      "value": 350.0,
      "value_max": null,
-     "qualifier": "",
-     "unit": "",
+     "qualifier": null,
+     "unit": null,
      "verb": "stand",
      "phrase": "350",
      "sentence": "Employment at the company stood at 350 in 2021 and will reach 550 by the end of 2024."
@@ -2863,24 +3054,19 @@
      "kind": "other",
      "value": 550.0,
      "value_max": null,
-     "qualifier": "",
-     "unit": "",
+     "qualifier": null,
+     "unit": null,
      "verb": "reach",
      "phrase": "550",
      "sentence": "Employment at the company stood at 350 in 2021 and will reach 550 by the end of 2024."
     }
    ],
-   "stage": "",
-   "reason": "",
-   "reason_theme": "",
+   "stage": null,
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "200 jobs"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "PPC BROADBAND at 6176 E. Molloy Road in DeWitt (Onondaga County) is adding 200 jobs by the end of 2024 as the company grows and brings back manufacturing jobs from overseas.",
     "Employment at the company stood at 350 in 2021 and will reach 550 by the end of 2024."
@@ -2899,18 +3085,24 @@
    "category": "Retail",
    "expected_date": "2024-09-22",
    "expected_when": "late summer 2024",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "late summer 2024",
+     "date": "2024-09-22",
+     "start": "2024-06-21",
+     "sentence": "A RALLY HOUSE sports apparel store will open at Destiny USA mall in Syracuse (Onondaga County) in late summer 2024."
+    }
+   ],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "A RALLY HOUSE sports apparel store will open at Destiny USA mall in Syracuse (Onondaga County) in late summer 2024."
    ],
@@ -2928,16 +3120,25 @@
     "1046 Old Seneca Turnpike"
    ],
    "category": "Hotels and tourism",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "fall 2023",
+     "date": "2023-12-20",
+     "start": "2023-09-22",
+     "sentence": "The hotel is scheduled to open in fall 2023."
+    }
+   ],
    "facts": [
     {
      "kind": "rooms",
      "value": 88.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "room",
      "verb": "build",
      "phrase": "88-room",
@@ -2947,9 +3148,9 @@
      "kind": "money",
      "value": 1200000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$1.2 million in tax breaks",
      "sentence": "He is seeking $1.2 million in tax breaks for the project."
     },
@@ -2957,7 +3158,7 @@
      "kind": "jobs_new",
      "value": 34.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "open",
      "phrase": "34 full-time or full-time equivalent jobs",
@@ -2967,7 +3168,7 @@
      "kind": "jobs_new",
      "value": 49.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "have",
      "phrase": "49 jobs",
@@ -2975,19 +3176,11 @@
     }
    ],
    "stage": "proposed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "34 full-time or full-time equivalent jobs",
-    "49 jobs"
-   ],
-   "money_mentions": [
-    "$1.2 million in tax breaks"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "SKANEATELES LODGE"
@@ -3001,18 +3194,27 @@
    "town": "Salina",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2021-09-14",
    "event_when": "September 14, 2021",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "September 14, 2021",
+     "date": "2021-09-14",
+     "start": "2021-09-14",
+     "sentence": "It was reported on September 14, 2021, that Onondaga County Executive Ryan McMahon has proposed building a $25 million tournament-quality SOCCER AND LACROSSE COMPLEX at Hopkins Road Park in Salina."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 25000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$25 million",
      "sentence": "It was reported on September 14, 2021, that Onondaga County Executive Ryan McMahon has proposed building a $25 million tournament-quality SOCCER AND LACROSSE COMPLEX at Hopkins Road Park in Salina."
     },
@@ -3020,7 +3222,7 @@
      "kind": "other",
      "value": 10.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "field",
      "verb": "build",
      "phrase": "Ten fields",
@@ -3030,7 +3232,7 @@
      "kind": "jobs_new",
      "value": 400.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "create",
      "phrase": "400 full-time direct and spin-off jobs",
@@ -3038,18 +3240,11 @@
     }
    ],
    "stage": "proposed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "400 full-time direct and spin-off jobs"
-   ],
-   "money_mentions": [
-    "$25 million"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "SOCCER AND LACROSSE COMPLEX"
@@ -3065,20 +3260,26 @@
     "406 Fayette Street"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-12-27",
    "event_when": "December 27, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "December 27, 2024",
+     "date": "2024-12-27",
+     "start": "2024-12-27",
+     "sentence": "A STARBUCKS coffee shop opened on December 27, 2024, at 406 Fayette Street in the village of Manlius (Onondaga County)."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "STARBUCKS"
@@ -3094,20 +3295,18 @@
     "5241 W. Genesee Street"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "proposed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "STARBUCKS"
@@ -3123,20 +3322,18 @@
     "5357 W. Taft Road"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "proposed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "STARBUCKS"
@@ -3150,16 +3347,25 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Health care",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2023-12-31",
    "event_when": "December 2023",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "December 2023",
+     "date": "2023-12-31",
+     "start": "2023-12-01",
+     "sentence": "The center opened temporarily in December 2023 inside the hospital but in a year, it will move to a new space in the hospital's physicians' building."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_new",
      "value": 7.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "hire",
      "verb": "expand",
      "phrase": "seven additional new hires",
@@ -3167,16 +3373,11 @@
     }
    ],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "seven additional new hires"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "ST. JOSEPH’S HOSPITAL HEALTH CENTER"
@@ -3187,13 +3388,22 @@
    "section": "expansions",
    "text": "On September 5, 2024, it was announced that the Federal Emergency Management Agency has awarded the SYRACUSE FIRE DEPARTMENT (Onondaga County) a nearly $7.6 million grant to hire up to 20 new firefighters.",
    "county": "Onondaga",
-   "town": "",
+   "town": null,
    "addresses": [],
    "category": "Other",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-09-05",
    "event_when": "September 5, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "September 5, 2024",
+     "date": "2024-09-05",
+     "start": "2024-09-05",
+     "sentence": "On September 5, 2024, it was announced that the Federal Emergency Management Agency has awarded the SYRACUSE FIRE DEPARTMENT (Onondaga County) a nearly $7.6 million grant to hire up to 20 new firefighters."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
@@ -3201,7 +3411,7 @@
      "value_max": null,
      "qualifier": "nearly",
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "nearly $7.6 million grant",
      "sentence": "On September 5, 2024, it was announced that the Federal Emergency Management Agency has awarded the SYRACUSE FIRE DEPARTMENT (Onondaga County) a nearly $7.6 million grant to hire up to 20 new firefighters."
     },
@@ -3217,18 +3427,11 @@
     }
    ],
    "stage": "funded",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "up to 20 new firefighters"
-   ],
-   "money_mentions": [
-    "nearly $7.6 million grant"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "SYRACUSE FIRE DEPARTMENT"
@@ -3242,20 +3445,18 @@
    "town": "DeWitt",
    "addresses": [],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "TAI CHI BUBBLE TEA"
@@ -3271,20 +3472,26 @@
     "165 Walton Street"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-03-16",
    "event_when": "March 16, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "March 16, 2024",
+     "date": "2024-03-16",
+     "start": "2024-03-16",
+     "sentence": "A new craft beer-centric bar called TAPHOUSE ON WALTON opened on March 16, 2024, at 165 Walton Street in Syracuse's Armory Square (Onondaga County)."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "TAPHOUSE ON WALTON"
@@ -3300,20 +3507,18 @@
     "5427 North Burdick Street"
    ],
    "category": "Energy and utilities",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "TESLA ELECTRIC CAR SERVICE CENTER"
@@ -3329,16 +3534,25 @@
    "category": "Construction and development",
    "expected_date": "2024-12-31",
    "expected_when": "in 2024",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "in 2024",
+     "date": "2024-12-31",
+     "start": "2024-12-31",
+     "sentence": "The developer hopes to begin renovations in 2024."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 8000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$8 million event venue",
      "sentence": "Developers Chino and Evelyn Ingram of Simply Ingram LLC plan to turn a vacant church on the corner of South Salina and West Colvin streets in Syracuse (Onondaga County) into an $8 million event venue called THE CASTLE featuring elegant event space, an upscale lounge, and a training center."
     },
@@ -3346,7 +3560,7 @@
      "kind": "jobs_new",
      "value": 13.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "employ",
      "phrase": "13 full-time and 29 part-time workers",
@@ -3356,7 +3570,7 @@
      "kind": "jobs_new",
      "value": 29.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "employ",
      "phrase": "29 part-time workers",
@@ -3366,9 +3580,9 @@
      "kind": "money",
      "value": 1200000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$1.2 million state grant",
      "sentence": "The project is receiving a $1.2 million state grant from Empire State Development."
     },
@@ -3376,29 +3590,19 @@
      "kind": "money",
      "value": 1000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$1 million grant",
      "sentence": "The state has also awarded the developer a $1 million grant from its Restore New York Communities Initiative."
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "13 full-time and 29 part-time workers",
-    "29 part-time workers"
-   ],
-   "money_mentions": [
-    "$8 million event venue",
-    "$1.2 million state grant",
-    "$1 million grant"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "The developer hopes to begin renovations in 2024."
    ],
@@ -3416,20 +3620,26 @@
     "120 Walton Street"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-08-27",
    "event_when": "August 27, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "August 27, 2024",
+     "date": "2024-08-27",
+     "start": "2024-08-27",
+     "sentence": "THE WHISKEY COOP restaurant opened at 120 Walton Street in Syracuse's Armory Square (Onondaga County) on August 27, 2024."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "THE WHISKEY COOP"
@@ -3447,12 +3657,70 @@
    "expected_when": "winter 2021",
    "event_date": "2019-11-30",
    "event_when": "November 2019",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "November 2019",
+     "date": "2019-11-30",
+     "start": "2019-11-01",
+     "sentence": "In November 2019, a proposed five-story, nearly 3.8-million-square-foot distribution center off Morgan Road in Clay (Onondaga County) received final approval from the Clay Planning Board."
+    },
+    {
+     "kind": "stated",
+     "when": "November 2019",
+     "date": "2019-11-30",
+     "start": "2019-11-01",
+     "sentence": "In November 2019, the Clay Town Board granted the $350 million project a needed zone change."
+    },
+    {
+     "kind": "promise",
+     "when": "winter 2021",
+     "date": "2022-03-20",
+     "start": "2021-12-21",
+     "sentence": "TRAMMELL CROW CO. began construction in the spring of 2020 and will complete the building in winter 2021."
+    },
+    {
+     "kind": "stated",
+     "when": "May 18, 2020",
+     "date": "2020-05-18",
+     "start": "2020-05-18",
+     "sentence": "It was announced on May 18, 2020, that AMAZON will be the tenant for the building and will lease the building from TRAMMELL CROW so that it can open a fulfillment center for small consumer products."
+    },
+    {
+     "kind": "stated",
+     "when": "September 16, 2021",
+     "date": "2021-09-16",
+     "start": "2021-09-16",
+     "sentence": "It was reported on September 16, 2021, that AMAZON will start hiring for warehouse associate jobs within two to three weeks."
+    },
+    {
+     "kind": "stated",
+     "when": "May 1, 2022",
+     "date": "2022-05-01",
+     "start": "2022-05-01",
+     "sentence": "The facility opened on May 1, 2022."
+    },
+    {
+     "kind": "stated",
+     "when": "September 22, 2022",
+     "date": "2022-09-22",
+     "start": "2022-09-22",
+     "sentence": "The facility is ramping up employment and as of September 22, 2022, another 1,000 workers had been hired, bringing total employment up to 2,500 and the company would like to have a total of 3,000 employees by Thanksgiving 2022."
+    },
+    {
+     "kind": "stated",
+     "when": "September 19, 2023",
+     "date": "2023-09-19",
+     "start": "2023-09-19",
+     "sentence": "AMAZON announced on September 19, 2023, that they are looking to hire more than 1,300 people for full-time, seasonal, and part-time jobs in the Syracuse area."
+    }
+   ],
    "facts": [
     {
      "kind": "floors",
      "value": 5.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "story",
      "verb": "receive",
      "phrase": "five-story",
@@ -3464,7 +3732,7 @@
      "value_max": 1000000.0,
      "qualifier": "nearly",
      "unit": "area_sqft",
-     "verb": "",
+     "verb": null,
      "phrase": "nearly 3.8-million-square-foot",
      "sentence": "In November 2019, a proposed five-story, nearly 3.8-million-square-foot distribution center off Morgan Road in Clay (Onondaga County) received final approval from the Clay Planning Board."
     },
@@ -3472,9 +3740,9 @@
      "kind": "money",
      "value": 350000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$350 million project",
      "sentence": "In November 2019, the Clay Town Board granted the $350 million project a needed zone change."
     },
@@ -3482,7 +3750,7 @@
      "kind": "jobs_new",
      "value": 1500.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "hire",
      "phrase": "1,500 workers",
@@ -3492,9 +3760,9 @@
      "kind": "percent",
      "value": 90.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "percent",
-     "verb": "",
+     "verb": null,
      "phrase": "Ninety percent",
      "sentence": "Ninety percent of the jobs will be for warehouse workers."
     },
@@ -3502,7 +3770,7 @@
      "kind": "durations",
      "value": 2.0,
      "value_max": 3.0,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "week",
      "verb": "hire",
      "phrase": "two to three weeks",
@@ -3523,7 +3791,7 @@
      "value": 2500.0,
      "value_max": null,
      "qualifier": "up to",
-     "unit": "",
+     "unit": null,
      "verb": "bring",
      "phrase": "up to 2,500",
      "sentence": "The facility is ramping up employment and as of September 22, 2022, another 1,000 workers had been hired, bringing total employment up to 2,500 and the company would like to have a total of 3,000 employees by Thanksgiving 2022."
@@ -3532,7 +3800,7 @@
      "kind": "jobs_existing",
      "value": 3000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "employee",
      "verb": "have",
      "phrase": "3,000 employees",
@@ -3554,7 +3822,7 @@
      "value_max": null,
      "qualifier": "over",
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "over $20.50 an hour",
      "sentence": "Customer fulfillment and transportation employees can earn an average wage of over $20.50 an hour."
     },
@@ -3562,7 +3830,7 @@
      "kind": "locations",
      "value": 1.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "warehouse",
      "verb": "be",
      "phrase": "one of the largest warehouses",
@@ -3570,23 +3838,11 @@
     }
    ],
    "stage": "approved",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "1,500 workers",
-    "another 1,000 workers",
-    "3,000 employees",
-    "more than 1,300 people"
-   ],
-   "money_mentions": [
-    "$350 million project"
-   ],
-   "wage_mentions": [
-    "over $20.50 an hour"
-   ],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "TRAMMELL CROW CO. began construction in the spring of 2020 and will complete the building in winter 2021."
    ],
@@ -3604,16 +3860,32 @@
     "5308 W. Genesee Street"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-11-07",
    "event_when": "November 7, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "November 7, 2024",
+     "date": "2024-11-07",
+     "start": "2024-11-07",
+     "sentence": "A new location opened at 5308 W. Genesee Street in Camillus (Onondaga County) on November 7, 2024."
+    },
+    {
+     "kind": "stated",
+     "when": "December 18, 2024",
+     "date": "2024-12-18",
+     "start": "2024-12-18",
+     "sentence": "The other location in a new plaza at the corner of Erie Boulevard East and Bridge Street in DeWitt (Onondaga County) opened on December 18, 2024."
+    }
+   ],
    "facts": [
     {
      "kind": "locations",
      "value": 2.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "location",
      "verb": "open",
      "phrase": "two more locations",
@@ -3621,14 +3893,11 @@
     }
    ],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "TROPICAL SMOOTHIE"
@@ -3644,18 +3913,34 @@
     "6635 Kirkville Road"
    ],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "in 2024",
+     "date": "2024-12-31",
+     "start": "2024-12-31",
+     "sentence": "The company broke ground on the expansion in 2024 and want to begin production by 2025."
+    },
+    {
+     "kind": "stated",
+     "when": "by 2025",
+     "date": "2025-12-31",
+     "start": "2025-12-31",
+     "sentence": "The company broke ground on the expansion in 2024 and want to begin production by 2025."
+    }
+   ],
    "facts": [
     {
      "kind": "money",
      "value": 130000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$130 million expansion",
      "sentence": "TTM TECHNOLOGIES is planning a $130 million expansion to build a new plant next to its existing manufacturing plant at 6635 Kirkville Road in DeWitt (Onondaga County) that will add 400 new jobs."
     },
@@ -3663,7 +3948,7 @@
      "kind": "jobs_new",
      "value": 400.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "add",
      "phrase": "400 new jobs",
@@ -3673,9 +3958,9 @@
      "kind": "wage",
      "value": 53000.0,
      "value_max": 112000.0,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$53,000 to $112,000 a year",
      "sentence": "The new jobs will range from production operators to engineers paying from $53,000 to $112,000 a year."
     },
@@ -3683,7 +3968,7 @@
      "kind": "jobs_existing",
      "value": 600.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "employ",
      "phrase": "600 local workers",
@@ -3695,7 +3980,7 @@
      "value_max": null,
      "qualifier": "up to",
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "up to $17 million in tax credits",
      "sentence": "New York State will provide the company with up to $17 million in tax credits from the Excelsior Jobs program."
     },
@@ -3703,9 +3988,9 @@
      "kind": "money",
      "value": 5000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$5 million grant",
      "sentence": "Empire State Development plans to award the company a $5 million grant from the Upstate Revitalization Initiative to reimburse them for some equipment costs."
     },
@@ -3713,32 +3998,19 @@
      "kind": "money",
      "value": 30000000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$30 million grant",
      "sentence": "The company will also receive a $30 million grant from the U.S. Department of Defense for the expansion."
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [
-    "400 new jobs",
-    "600 local workers"
-   ],
-   "money_mentions": [
-    "$130 million expansion",
-    "up to $17 million in tax credits",
-    "$5 million grant",
-    "$30 million grant"
-   ],
-   "wage_mentions": [
-    "$53,000 to $112,000 a year"
-   ],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "TTM TECHNOLOGIES"
@@ -3752,20 +4024,18 @@
    "town": "Fayetteville",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "WARBY PARKER"
@@ -3781,20 +4051,26 @@
     "1092 NY Route 222"
    ],
    "category": "Health care",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-07-22",
    "event_when": "July 22, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "July 22, 2024",
+     "date": "2024-07-22",
+     "start": "2024-07-22",
+     "sentence": "WELLNOW URGENT CARE opened a new healthcare facility at 1092 NY Route 222 in Cortland (Cortland County) on July 22, 2024."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "WELLNOW URGENT CARE"
@@ -3808,33 +4084,29 @@
    "town": "Clay",
    "addresses": [],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "money",
      "value": 15000.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "USD",
-     "verb": "",
+     "verb": null,
      "phrase": "$15,000 contract",
      "sentence": "OCIDA has awarded a $15,000 contract to the Barton and Loguidice engineering firm for planning, environmental and engineering services related to the industrial park."
     }
    ],
    "stage": "planned",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [
-    "$15,000 contract"
-   ],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "WHITE PINE SCIENCE & TECHNOLOGY PARK"
@@ -3850,20 +4122,26 @@
     "990 James Street"
    ],
    "category": "Nonprofit and social services",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-03-31",
    "event_when": "March 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "March 2024",
+     "date": "2024-03-31",
+     "start": "2024-03-01",
+     "sentence": "In March 2024, WHOLE ME opened a preschool for deaf and hard-of-hearing children at 990 James Street in Syracuse (Onondaga County)."
+    }
+   ],
    "facts": [],
    "stage": "opened",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "WHOLE ME"
@@ -3877,20 +4155,18 @@
    "town": "Fayetteville",
    "addresses": [],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "opening_soon",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "WOOF GANG BAKERY & GROOMING"
@@ -3907,16 +4183,17 @@
     "2410 Erie Blvd. East"
    ],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "locations",
      "value": 2.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "store",
      "verb": "close",
      "phrase": "two local Onondaga County stores",
@@ -3927,11 +4204,8 @@
    "reason": "due to sustained inflation and macroeconomic challenges facing the large durable goods sector",
    "reason_theme": "Costs and the economy",
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "AMERICAN FREIGHT FURNITURE AND MATTRESS"
@@ -3945,20 +4219,26 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-08-01",
    "event_when": "August 1, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "August 1, 2024",
+     "date": "2024-08-01",
+     "start": "2024-08-01",
+     "sentence": "Home décor superstore AT HOME located at Destiny USA mall in Syracuse (Onondaga County) closed on August 1, 2024."
+    }
+   ],
    "facts": [],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "AT HOME"
@@ -3974,16 +4254,25 @@
     "11 Corcoran Drive"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-09-06",
    "event_when": "September 6, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "September 6, 2024",
+     "date": "2024-09-06",
+     "start": "2024-09-06",
+     "sentence": "The company is laying off 49 workers at its commercial bakery at 11 Corcoran Drive in Auburn (Cayuga County) on September 6, 2024."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_lost",
      "value": 49.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "lay",
      "phrase": "49 workers",
@@ -3992,15 +4281,10 @@
    ],
    "stage": "laid_off",
    "reason": "due to reduced capacity in their manufacturing network",
-   "reason_theme": "",
+   "reason_theme": null,
    "workers_affected": 49,
-   "job_mentions": [
-    "49 workers"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": true,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "BIMBO BAKERIES USA, INC."
@@ -4014,20 +4298,26 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2025-01-31",
    "event_when": "January 2025",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "January 2025",
+     "date": "2025-01-31",
+     "start": "2025-01-01",
+     "sentence": "Upscale clothing retailer BOSS BY HUGO BOSS closed its outlet store in Destiny USA mall in Syracuse (Onondaga County) in January 2025."
+    }
+   ],
    "facts": [],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "BOSS BY HUGO BOSS"
@@ -4041,10 +4331,11 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Hotels and tourism",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "jobs_lost",
@@ -4058,16 +4349,11 @@
     }
    ],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": 100,
-   "job_mentions": [
-    "over 100 workers"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "CROWNE PLAZA HOTEL"
@@ -4083,16 +4369,32 @@
     "575 State Fair Boulevard"
    ],
    "category": "Manufacturing",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2025-03-05",
    "event_when": "March 5, 2025",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "March 5, 2025",
+     "date": "2025-03-05",
+     "start": "2025-03-05",
+     "sentence": "The closure would begin on March 5, 2025, and terminations would occur through March 19, 2025."
+    },
+    {
+     "kind": "stated",
+     "when": "March 19, 2025",
+     "date": "2025-03-19",
+     "start": "2025-03-19",
+     "sentence": "The closure would begin on March 5, 2025, and terminations would occur through March 19, 2025."
+    }
+   ],
    "facts": [
     {
      "kind": "other",
      "value": 11.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "chapter",
      "verb": "look",
      "phrase": "11",
@@ -4102,7 +4404,7 @@
      "kind": "jobs_existing",
      "value": 158.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "employ",
      "phrase": "158 workers",
@@ -4110,16 +4412,11 @@
     }
    ],
    "stage": "closing",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": 158,
-   "job_mentions": [
-    "158 workers"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "CRUCIBLE INDUSTRIES, LLC"
@@ -4133,20 +4430,26 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-03-31",
    "event_when": "March 31, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "March 31, 2024",
+     "date": "2024-03-31",
+     "start": "2024-03-31",
+     "sentence": "The FOREVER 21 clothing and accessories store at Destiny USA mall in Syracuse (Onondaga County) closed on March 31, 2024."
+    }
+   ],
    "facts": [],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "FOREVER 21"
@@ -4160,20 +4463,26 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-03-31",
    "event_when": "March 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "March 2024",
+     "date": "2024-03-31",
+     "start": "2024-03-01",
+     "sentence": "A FREIHOFER'S BAKERY outlet store in the Lyncourt Plaza at Teall and Court streets just outside of Syracuse (Onondaga County) closed in March 2024."
+    }
+   ],
    "facts": [],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "FREIHOFER’S BAKERY"
@@ -4187,20 +4496,18 @@
    "town": "Camillus",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "GAMESTOP"
@@ -4216,20 +4523,26 @@
     "2290 W. Genesee Turnpike"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2025-01-18",
    "event_when": "January 18, 2025",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "January 18, 2025",
+     "date": "2025-01-18",
+     "start": "2025-01-18",
+     "sentence": "The INN BETWEEN RESTAURANT at 2290 W. Genesee Turnpike (Route 5) in Camillus (Onondaga County) closed on January 18, 2025."
+    }
+   ],
    "facts": [],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "INN BETWEEN RESTAURANT"
@@ -4245,14 +4558,23 @@
    "category": "Manufacturing",
    "expected_date": "2025-12-31",
    "expected_when": "by mid-2025",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "by mid-2025",
+     "date": "2025-12-31",
+     "start": "2025-12-31",
+     "sentence": "Manufacturer MARQUARDT SWITCHES in Cazenovia (Madison County) will transfer 180 of its local jobs to its plant in Irapuato, Mexico by mid-2025."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_lost",
      "value": 180.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "transfer",
      "phrase": "180 of its local jobs",
@@ -4262,7 +4584,7 @@
      "kind": "jobs_retained",
      "value": 60.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "job",
      "verb": "retain",
      "phrase": "60 jobs",
@@ -4270,17 +4592,11 @@
     }
    ],
    "stage": "laid_off",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": 180,
-   "job_mentions": [
-    "180 of its local jobs",
-    "60 jobs"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "MARQUARDT SWITCHES"
@@ -4298,16 +4614,22 @@
    "expected_when": "April 20, 2024",
    "event_date": "2024-04-20",
    "event_when": "April 20, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "April 20, 2024",
+     "date": "2024-04-20",
+     "start": "2024-04-20",
+     "sentence": "The MUSEUM OF INTRIGUE, an interactive mystery-solving escape room-like attraction, at Destiny USA mall in Syracuse (Onondaga County) will close on April 20, 2024."
+    }
+   ],
    "facts": [],
    "stage": "closing",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "The MUSEUM OF INTRIGUE, an interactive mystery-solving escape room-like attraction, at Destiny USA mall in Syracuse (Onondaga County) will close on April 20, 2024."
    ],
@@ -4320,19 +4642,28 @@
    "section": "layoffs",
    "text": "NEW YORK CORRECT CARE SOLUTIONS MEDICAL SERVICES, P.C. (WELLPATH, LLC) filed a WARN notice with the state giving notice that they will lay off 52 workers on August 30, 2024, due to a contract loss. The workers provided healthcare services at three Onondaga County Correctional Facility locations.",
    "county": "Onondaga",
-   "town": "",
+   "town": null,
    "addresses": [],
    "category": "Health care",
    "expected_date": "2024-08-30",
    "expected_when": "August 30, 2024",
    "event_date": "2024-08-30",
    "event_when": "August 30, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "August 30, 2024",
+     "date": "2024-08-30",
+     "start": "2024-08-30",
+     "sentence": "NEW YORK CORRECT CARE SOLUTIONS MEDICAL SERVICES, P.C. (WELLPATH, LLC) filed a WARN notice with the state giving notice that they will lay off 52 workers on August 30, 2024, due to a contract loss."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_lost",
      "value": 52.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "lay",
      "phrase": "52 workers",
@@ -4342,7 +4673,7 @@
      "kind": "locations",
      "value": 3.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "location",
      "verb": "provide",
      "phrase": "three Onondaga County Correctional Facility locations",
@@ -4353,13 +4684,8 @@
    "reason": "due to a contract loss",
    "reason_theme": "Lost contracts or funding",
    "workers_affected": 52,
-   "job_mentions": [
-    "52 workers"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": true,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "NEW YORK CORRECT CARE SOLUTIONS MEDICAL SERVICES, P.C. (WELLPATH, LLC) filed a WARN notice with the state giving notice that they will lay off 52 workers on August 30, 2024, due to a contract loss."
    ],
@@ -4379,12 +4705,21 @@
    "expected_when": "February 1, 2025",
    "event_date": "2025-02-01",
    "event_when": "February 1, 2025",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "February 1, 2025",
+     "date": "2025-02-01",
+     "start": "2025-02-01",
+     "sentence": "The store will close on February 1, 2025, as its lease expires."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_lost",
      "value": 20.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "employee",
      "verb": "impact",
      "phrase": "Twenty employees",
@@ -4392,16 +4727,11 @@
     }
    ],
    "stage": "laid_off",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": 20,
-   "job_mentions": [
-    "Twenty employees"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": true,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "NORDSTROM RACK"
@@ -4417,20 +4747,26 @@
     "3946 Route 31"
    ],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-08-25",
    "event_when": "August 25, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "August 25, 2024",
+     "date": "2024-08-25",
+     "start": "2024-08-25",
+     "sentence": "OUTBACK STEAKHOUSE restaurant at 3946 Route 31 in Clay (Onondaga County) closed on August 25, 2024, due to its lease expiring."
+    }
+   ],
    "facts": [],
    "stage": "closed",
    "reason": "due to its lease expiring",
    "reason_theme": "Site problems",
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "OUTBACK STEAKHOUSE"
@@ -4448,16 +4784,22 @@
    "expected_when": "January 16, 2025",
    "event_date": "2025-01-16",
    "event_when": "January 16, 2025",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "January 16, 2025",
+     "date": "2025-01-16",
+     "start": "2025-01-16",
+     "sentence": "A PARTY CITY costume and party supply store in the Northern Lights Plaza in Salina (Onondaga County) will close on January 16, 2025."
+    }
+   ],
    "facts": [],
    "stage": "closing",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "A PARTY CITY costume and party supply store in the Northern Lights Plaza in Salina (Onondaga County) will close on January 16, 2025."
    ],
@@ -4477,12 +4819,21 @@
    "expected_when": "April 19, 2024",
    "event_date": "2024-04-19",
    "event_when": "April 19, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "April 19, 2024",
+     "date": "2024-04-19",
+     "start": "2024-04-19",
+     "sentence": "The PRICE CHOPPER grocery store on Route 31 in Clay (Onondaga County) will close on April 19, 2024."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_lost",
      "value": 103.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "employee",
      "verb": "offer",
      "phrase": "103 employees",
@@ -4490,16 +4841,11 @@
     }
    ],
    "stage": "closing",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": 103,
-   "job_mentions": [
-    "103 employees"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "The PRICE CHOPPER grocery store on Route 31 in Clay (Onondaga County) will close on April 19, 2024."
    ],
@@ -4521,16 +4867,22 @@
    "expected_when": "July 2025",
    "event_date": "2025-07-31",
    "event_when": "July 2025",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "July 2025",
+     "date": "2025-07-31",
+     "start": "2025-07-01",
+     "sentence": "RITE AID will close its Liverpool (Onondaga County) distribution center by July 2025 and move its operations to Perryman, Maryland to increase efficiency."
+    }
+   ],
    "facts": [],
    "stage": "closing",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "RITE AID"
@@ -4548,18 +4900,24 @@
    "category": "Other",
    "expected_date": "2024-12-31",
    "expected_when": "in 2024",
-   "event_date": "",
-   "event_when": "",
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "in 2024",
+     "date": "2024-12-31",
+     "start": "2024-12-31",
+     "sentence": "RITE AID drugstore at 153 Grant Avenue in Auburn (Cayuga County) will close in 2024."
+    }
+   ],
    "facts": [],
    "stage": "closing",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "RITE AID drugstore at 153 Grant Avenue in Auburn (Cayuga County) will close in 2024."
    ],
@@ -4579,16 +4937,22 @@
    "expected_when": "June 2024",
    "event_date": "2024-06-30",
    "event_when": "June 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "June 2024",
+     "date": "2024-06-30",
+     "start": "2024-06-01",
+     "sentence": "RUE 21 clothing retail store at Destiny USA in Syracuse (Onondaga County) will close in June 2024 after filing for bankruptcy."
+    }
+   ],
    "facts": [],
    "stage": "closing",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "RUE 21 clothing retail store at Destiny USA in Syracuse (Onondaga County) will close in June 2024 after filing for bankruptcy."
    ],
@@ -4601,25 +4965,31 @@
    "section": "layoffs",
    "text": "The SHIRT WORLD store at 125 Marshall Street near Syracuse University (Onondaga County) closed in October 2024. The store sold Syracuse University-themed sportswear merchandise.",
    "county": "Onondaga",
-   "town": "",
+   "town": null,
    "addresses": [
     "125 Marshall Street"
    ],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-10-31",
    "event_when": "October 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "October 2024",
+     "date": "2024-10-31",
+     "start": "2024-10-01",
+     "sentence": "The SHIRT WORLD store at 125 Marshall Street near Syracuse University (Onondaga County) closed in October 2024."
+    }
+   ],
    "facts": [],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "SHIRT WORLD"
@@ -4639,16 +5009,22 @@
    "expected_when": "November 24, 2024",
    "event_date": "2024-11-24",
    "event_when": "November 24, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "November 24, 2024",
+     "date": "2024-11-24",
+     "start": "2024-11-24",
+     "sentence": "Small craft brewery STOUT BEARD BREWING CO. at 715 Old Liverpool Road in Liverpool (Onondaga County) will close on November 24, 2024."
+    }
+   ],
    "facts": [],
    "stage": "closing",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "Small craft brewery STOUT BEARD BREWING CO. at 715 Old Liverpool Road in Liverpool (Onondaga County) will close on November 24, 2024."
    ],
@@ -4666,16 +5042,17 @@
     "5719 and 5786 Widewaters Parkway"
    ],
    "category": "Other",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [],
    "facts": [
     {
      "kind": "jobs_lost",
      "value": 66.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "worker",
      "verb": "inform",
      "phrase": "66 workers",
@@ -4685,8 +5062,8 @@
      "kind": "other",
      "value": 23.0,
      "value_max": null,
-     "qualifier": "",
-     "unit": "",
+     "qualifier": null,
+     "unit": null,
      "verb": "occur",
      "phrase": "23",
      "sentence": "The layoffs will occur between March 9 and 23, 2025."
@@ -4695,7 +5072,7 @@
      "kind": "locations",
      "value": 2.0,
      "value_max": null,
-     "qualifier": "",
+     "qualifier": null,
      "unit": "location",
      "verb": "locate",
      "phrase": "two of their Onondaga County locations",
@@ -4706,13 +5083,8 @@
    "reason": "due to economic reasons",
    "reason_theme": "Costs and the economy",
    "workers_affected": 66,
-   "job_mentions": [
-    "66 workers"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": true,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "SYRACUSE ORTHOPEDIC SPECIALISTS, PC"
@@ -4726,20 +5098,26 @@
    "town": "Fayetteville",
    "addresses": [],
    "category": "Retail",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-02-29",
    "event_when": "February 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "February 2024",
+     "date": "2024-02-29",
+     "start": "2024-02-01",
+     "sentence": "SWEETFROG frozen yogurt shop in the Towne Center in Fayetteville (Onondaga County) closed in February 2024 due to lack of product."
+    }
+   ],
    "facts": [],
    "stage": "closed",
    "reason": "due to lack of product",
-   "reason_theme": "",
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "SWEETFROG"
@@ -4753,20 +5131,26 @@
    "town": "Syracuse",
    "addresses": [],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-10-24",
    "event_when": "October 24, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "October 24, 2024",
+     "date": "2024-10-24",
+     "start": "2024-10-24",
+     "sentence": "T.G.I. FRIDAYS restaurant at Destiny USA mall in Syracuse (Onondaga County) closed abruptly on October 24, 2024."
+    }
+   ],
    "facts": [],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "T.G.I. FRIDAYS"
@@ -4786,16 +5170,22 @@
    "expected_when": "April 3, 2024",
    "event_date": "2024-04-03",
    "event_when": "April 3, 2024",
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "April 3, 2024",
+     "date": "2024-04-03",
+     "start": "2024-04-03",
+     "sentence": "WALGREENS drugstore at 2616 Brewerton Road in Mattydale (Onondaga County) will close on April 3, 2024."
+    }
+   ],
    "facts": [],
    "stage": "closing",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [
     "WALGREENS drugstore at 2616 Brewerton Road in Mattydale (Onondaga County) will close on April 3, 2024."
    ],
@@ -4811,20 +5201,26 @@
    "town": "Aurora",
    "addresses": [],
    "category": "Finance and professional services",
-   "expected_date": "",
-   "expected_when": "",
-   "event_date": "",
-   "event_when": "",
+   "expected_date": null,
+   "expected_when": null,
+   "event_date": null,
+   "event_when": null,
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "spring 2024",
+     "date": "2024-06-20",
+     "start": "2024-03-20",
+     "sentence": "WELLS COLLEGE in Aurora (Cayuga County) closed at the end of the spring 2024 semester due to financial issues and declining enrollment."
+    }
+   ],
    "facts": [],
    "stage": "closed",
    "reason": "due to financial issues and declining enrollment",
-   "reason_theme": "",
+   "reason_theme": null,
    "workers_affected": null,
-   "job_mentions": [],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "WELLS COLLEGE"
@@ -4838,10 +5234,19 @@
    "town": "Mattydale",
    "addresses": [],
    "category": "Food and drink",
-   "expected_date": "",
-   "expected_when": "",
+   "expected_date": null,
+   "expected_when": null,
    "event_date": "2024-10-13",
    "event_when": "October 13, 2024",
+   "dates": [
+    {
+     "kind": "stated",
+     "when": "October 13, 2024",
+     "date": "2024-10-13",
+     "start": "2024-10-13",
+     "sentence": "ZEBB'S DELUXE GRILL & BAR restaurant in Mattydale (Onondaga County) closed on October 13, 2024."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_existing",
@@ -4855,16 +5260,11 @@
     }
    ],
    "stage": "closed",
-   "reason": "",
-   "reason_theme": "",
+   "reason": null,
+   "reason_theme": null,
    "workers_affected": 30,
-   "job_mentions": [
-    "over 30 people"
-   ],
-   "money_mentions": [],
-   "wage_mentions": [],
    "warn_notice": false,
-   "union": "",
+   "union": null,
    "stale_flags": [],
    "low_confidence": false,
    "name_as_printed": "ZEBB’S DELUXE GRILL & BAR"

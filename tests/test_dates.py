@@ -1,8 +1,11 @@
+import json
 from datetime import date
+from pathlib import Path
 
 import pytest
 
-from cbw.dates import DATE_PATTERN, is_stale, period_end, split_sentences, stale_sentences
+from cbw.dates import DATE_PATTERN, date_mentions, is_stale, period_end, split_sentences, stale_sentences
+from cbw.models import Report
 
 AS_OF = date(2026, 11, 23)
 
@@ -47,3 +50,32 @@ def test_split_sentences_keeps_initials():
 def test_stale_sentences_returns_only_overdue():
     text = "It will open by 2025. It will hire in spring 2027."
     assert stale_sentences(text, AS_OF) == ["It will open by 2025."]
+
+
+def test_every_date_is_kept():
+    """Micron's entry of December 14, 2026 gives 11 dates, counted by hand in its text; all are kept, in order.
+
+    Before `dates`, only the promise picked for `expected_date` (in 2030) and
+    the first month-and-year date (January 16, 2026) were stored. Four are
+    promises; "would be completed in 2041" and "By June 2027, ... will be on
+    site" are not, because "would" is not future wording and the date comes
+    before "will".
+    """
+    path = Path(__file__).resolve().parents[1] / "data" / "reports" / "2026-12-14.json"
+    report = Report.from_dict(json.loads(path.read_text(encoding="utf-8")))
+    micron = next(e for e in report.entries if e.key.startswith("MICRON"))
+    found = [(m.kind, m.when) for m in date_mentions(micron.text)]
+    assert found == [
+        ("stated", "in 2023"),
+        ("promise", "January 16, 2026"),
+        ("promise", "in 2030"),
+        ("promise", "in 2033"),
+        ("stated", "in 2041"),
+        ("stated", "April 2024"),
+        ("stated", "In 2025"),
+        ("stated", "June 2026"),
+        ("stated", "July 2026"),
+        ("promise", "October 21, 2026"),
+        ("stated", "June 2027"),
+    ]
+    assert micron.dates == date_mentions(micron.text)

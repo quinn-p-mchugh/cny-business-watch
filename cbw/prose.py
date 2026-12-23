@@ -221,8 +221,8 @@ def pay_phrase(entry: Entry, limit: int = 2) -> str:
         hour for working on Sundays", or "" when no pay is stated.
     """
     wages = entry.facts_of("wage")
-    base = [f.phrase for f in wages if f.qualifier.lower() not in ADDED_PAY][:limit]
-    added = [f.phrase for f in wages if f.qualifier.lower() in ADDED_PAY][:1]
+    base = [f.phrase for f in wages if (f.qualifier or "").lower() not in ADDED_PAY][:limit]
+    added = [f.phrase for f in wages if (f.qualifier or "").lower() in ADDED_PAY][:1]
     if not base:
         return join_words(added)
     return "pay of " + join_words(base, "or") + "".join(f", plus {a}" for a in added)

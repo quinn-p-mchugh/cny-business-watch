@@ -7,7 +7,7 @@ Each stage passes these typed objects to the next one. Only the
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 from enum import Enum
 from typing import Any
 
@@ -43,6 +43,17 @@ SECTION_TITLES: dict[Section, str] = {
 }
 
 
+def blanks_to_none(obj: Any) -> None:
+    """Store a missing text value as None, never "", so the data has one rule for "missing".
+
+    Args:
+        obj: A dataclass instance; its optional text fields are changed in place.
+    """
+    for f in fields(obj):
+        if f.type == "str | None" and getattr(obj, f.name) == "":
+            setattr(obj, f.name, None)
+
+
 @dataclass
 class Fact:
     """One number in an entry, with what it counts.
@@ -56,9 +67,10 @@ class Fact:
         value: The number; dollar amounts in dollars ("$13 million" is
             13000000).
         value_max: Upper end of a range ("80 to 100"), or None.
-        qualifier: Words before the number, such as "at least" or "about".
-        unit: Counted noun (lemma), "USD", or the quantity kind.
-        verb: Governing verb (lemma), for counts.
+        qualifier: Words before the number, such as "at least" or "about",
+            or None.
+        unit: Counted noun (lemma), "USD", or the quantity kind, or None.
+        verb: Governing verb (lemma), for counts, or None.
         phrase: The words as printed, for example "40 new jobs".
         sentence: The sentence the number is in.
     """
@@ -66,16 +78,44 @@ class Fact:
     kind: str
     value: float | None
     value_max: float | None = None
-    qualifier: str = ""
-    unit: str = ""
-    verb: str = ""
+    qualifier: str | None = None
+    unit: str | None = None
+    verb: str | None = None
     phrase: str = ""
     sentence: str = ""
+
+    def __post_init__(self) -> None:
+        """Store missing text as None."""
+        blanks_to_none(self)
 
     @property
     def is_jobs(self) -> bool:
         """Whether this is a jobs figure of any kind."""
         return self.kind.startswith("jobs")
+
+
+@dataclass
+class DateMention:
+    """One date in an entry, such as "spring 2027" or "May 8, 2025".
+
+    Attributes:
+        kind: "promise" when the entry says something will happen by then
+            (future wording before the date, outside reported speech; see
+            `cbw.dates.date_mentions`), else "stated".
+        when: The date as printed.
+        date: ISO last day of the period: "spring 2027" is "2027-06-20",
+            "March 2025" is "2025-03-31", "by 2025" is "2025-12-31".
+        start: ISO first day the period could arrive ("spring 2027" is
+            "2027-03-20"); the same as `date` for a full date or a year
+            (see `cbw.dates.earliest_date`).
+        sentence: The sentence the date is in.
+    """
+
+    kind: str
+    when: str
+    date: str
+    start: str
+    sentence: str
 
 
 @dataclass
@@ -89,28 +129,27 @@ class Entry:
             unless `config/names.toml` corrects it.
         section: Report section the entry appears in.
         text: Full paragraph text, normalized.
-        county: County named in the entry, or "" when none is stated.
-        town: Town, village, or city named with the county, or "".
+        county: County named in the entry, or None when none is stated.
+        town: Town, village, or city named with the county, or None.
         addresses: Street addresses in the entry, as printed.
         category: Industry, from `config/categories.toml`.
-        expected_date: ISO end of the first promised date ("spring 2027"
-            is "2027-06-20"), or "".
-        expected_when: That date as printed, for example "spring 2027".
+        expected_date: ISO end of the promised date to watch, picked from
+            `dates` (see `cbw.dates.promised_date`; "spring 2027" is
+            "2027-06-20"), or None.
+        expected_when: That date as printed, for example "spring 2027", or None.
         event_date: ISO date of the first month-and-year date in the entry,
-            past or future ("laid off on May 8, 2025"), or "".
-        event_when: That date as printed.
+            past or future ("laid off on May 8, 2025"), or None.
+        event_when: That date as printed, or None.
+        dates: Every date in the entry, in reading order.
         facts: Every number in the entry, classified.
         stage: What is happening, as a stage id from `config/events.toml`
-            ("proposed", "opened", "closing", and so on), or "".
-        reason: The reason the entry gives ("due to recent tariffs"), or "".
-        reason_theme: The reason's broad theme ("Tariffs and trade"), or "".
+            ("proposed", "opened", "closing", and so on), or None.
+        reason: The reason the entry gives ("due to recent tariffs"), or None.
+        reason_theme: The reason's broad theme ("Tariffs and trade"), or None.
         workers_affected: Workers affected by a layoff or closing, when the
             entry states a number. Only set for layoff entries.
-        job_mentions: Phrases of the entry's jobs facts.
-        money_mentions: Phrases of its dollar-amount facts.
-        wage_mentions: Phrases of its pay-rate facts.
         warn_notice: Whether the entry mentions a WARN notice.
-        union: Union named in the entry, or "".
+        union: Union named in the entry, or None.
         stale_flags: Sentences that promise a date already past.
         low_confidence: True when no business name could be found.
         name_as_printed: Business name exactly as the report prints it. The
@@ -121,27 +160,29 @@ class Entry:
     business: str
     section: Section
     text: str
-    county: str = ""
-    town: str = ""
+    county: str | None = None
+    town: str | None = None
     addresses: list[str] = field(default_factory=list)
     category: str = ""
-    expected_date: str = ""
-    expected_when: str = ""
-    event_date: str = ""
-    event_when: str = ""
+    expected_date: str | None = None
+    expected_when: str | None = None
+    event_date: str | None = None
+    event_when: str | None = None
+    dates: list[DateMention] = field(default_factory=list)
     facts: list[Fact] = field(default_factory=list)
-    stage: str = ""
-    reason: str = ""
-    reason_theme: str = ""
+    stage: str | None = None
+    reason: str | None = None
+    reason_theme: str | None = None
     workers_affected: int | None = None
-    job_mentions: list[str] = field(default_factory=list)
-    money_mentions: list[str] = field(default_factory=list)
-    wage_mentions: list[str] = field(default_factory=list)
     warn_notice: bool = False
-    union: str = ""
+    union: str | None = None
     stale_flags: list[str] = field(default_factory=list)
     low_confidence: bool = False
     name_as_printed: str = ""
+
+    def __post_init__(self) -> None:
+        """Store missing text as None."""
+        blanks_to_none(self)
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize to a JSON-ready dict.
@@ -193,7 +234,8 @@ class Entry:
             The reconstructed entry.
         """
         facts = [Fact(**f) for f in d.get("facts", [])]
-        return cls(**{**d, "section": Section(d["section"]), "facts": facts})
+        dates = [DateMention(**m) for m in d.get("dates", [])]
+        return cls(**{**d, "section": Section(d["section"]), "facts": facts, "dates": dates})
 
 
 @dataclass
@@ -208,7 +250,7 @@ class Report:
         pages: Page count of the PDF.
         entries: Entries in reading order.
         labor_disputes_note: Free text under Labor Disputes, such as
-            "None to report.".
+            "None to report.", or None.
         warnings: Parser warnings worth showing to a reader.
     """
 
@@ -217,8 +259,12 @@ class Report:
     report_month: str
     pages: int
     entries: list[Entry]
-    labor_disputes_note: str = ""
+    labor_disputes_note: str | None = None
     warnings: list[str] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        """Store missing text as None."""
+        blanks_to_none(self)
 
     def in_section(self, section: Section) -> list[Entry]:
         """Return the entries in one section, in reading order.

@@ -95,7 +95,7 @@ def deltas(old: Entry, new: Entry) -> list[Delta]:
         found.append(Delta("stage", stage_label(old.stage), stage_label(new.stage)))
     done = new.stage in DONE_STAGES and old.stage != new.stage
     if promise_changed(old, new) and not done:
-        found.append(Delta("date", previous_promise(old, new)[1], new.expected_when))
+        found.append(Delta("date", previous_promise(old, new)[1], new.expected_when or ""))
     return found + _figure_deltas(old, new)
 
 
@@ -150,11 +150,11 @@ def previous_promise(old: Entry, new: Entry) -> tuple[str, str]:
         >>> previous_promise(old, new)
         ('2027-12-31', 'in 2027')
     """
-    lead = _lead(new.text, new.expected_when)
+    lead = _lead(new.text, new.expected_when or "")
     for iso, when in promises(old.text):
         if lead and _lead(old.text, when) == lead:
             return iso, when
-    return old.expected_date, old.expected_when
+    return old.expected_date or "", old.expected_when or ""
 
 
 def _lead(text: str, when: str) -> str:
@@ -239,7 +239,7 @@ def _done_text(old: Entry, new: Entry | None, done: str) -> str:
     was = stage_label(old.stage).lower() or "listed"
     due = f" (expected {old.expected_when})" if old.expected_when else ""
     when = ""
-    if new is not None and new.event_when and new.event_date > (old.event_date or ""):
+    if new is not None and new.event_when and (new.event_date or "") > (old.event_date or ""):
         when = f" {'on' if DAY_IN_DATE.search(new.event_when) else 'in'} {new.event_when}"
     return f"Went from {was}{due} to {done}{when}"
 

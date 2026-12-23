@@ -78,7 +78,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 
 | Module | Job |
 |---|---|
-| `cbw/models.py` | The data types every stage passes along (`Report`, `Entry`, `Fact`, `Section`) and their JSON layout |
+| `cbw/models.py` | The data types every stage passes along (`Report`, `Entry`, `Fact`, `DateMention`, `Section`) and their JSON layout |
 | `cbw/fetch.py` | Download the PDF from DOL, with retries |
 | `cbw/archive.py` | Validate it and store it as `archive/<update-date>.pdf`, unless the same file or text is already archived |
 | `cbw/layout.py` | PDF word positions to paragraphs in reading order |
@@ -153,7 +153,7 @@ Stages hand each other typed objects, defined mostly in `cbw/models.py`. Only `t
 ```mermaid
 classDiagram
     accTitle: Level 4, the main data types
-    accDescr: A Report holds many Entries; each Entry holds many Facts and belongs to one Section. A Comparison relates two Reports. A Track follows one business through many Appearances, each pairing a Report with an Entry. ChartContext builds ChartInfo objects. Settings holds Audiences and chart settings.
+    accDescr: A Report holds many Entries; each Entry holds many Facts and DateMentions and belongs to one Section. A Comparison relates two Reports. A Track follows one business through many Appearances, each pairing a Report with an Entry. ChartContext builds ChartInfo objects. Settings holds Audiences and chart settings.
 
     class Report {
         report_id: str
@@ -174,7 +174,13 @@ classDiagram
         stage, reason: str
         expected_date, event_date: str
         workers_affected: int
+        dates: list~DateMention~
         facts: list~Fact~
+    }
+    class DateMention {
+        kind: str
+        when, date, start: str
+        sentence: str
     }
     class Fact {
         kind: str
@@ -227,6 +233,7 @@ classDiagram
 
     Report "1" *-- "many" Entry
     Entry "1" *-- "many" Fact
+    Entry "1" *-- "many" DateMention
     Entry --> Section
     Comparison ..> Report : compares two
     Track "1" *-- "many" Appearance
@@ -241,6 +248,8 @@ In words:
 - An **Report** is one parsed PDF. It holds **Entries**, one per business paragraph, each in a **Section** (expansions, layoffs, or labor disputes).
 - An **Entry** keeps its text and everything pulled from it. `business` is the name to show; `name_as_printed` is exactly what DOL printed, and the `key` comes from it, so name corrections never break matching or move a profile page.
 - A **Fact** is one number with what it counts: a kind (new jobs, jobs lost, money, pay, square feet, ...), its value or range, and the phrase and sentence it came from.
+- A **DateMention** is one date in an entry: as printed, the first and last day of its period, the sentence, and whether it is a promise ("will open in spring 2027") or a date stated ("opened on May 8, 2025"). An entry's `expected_date` and `event_date` are the two dates the pipeline picks to show.
+- A missing value is `None`, which the JSON stores as `null`, never `""`. Templates print `None` as nothing.
 - A **Comparison** says how a report differs from the one before it. `updated` lists entries where a fact changed and `reworded` those where only the wording did; `updated` is the one source for every "updated" count. `matches` pairs current keys with previous ones, including renames.
 - A **Track** follows one business across reports; each **Appearance** pairs a report with that business's entry. Tracks become profile pages and the graph.
 - **ChartContext** holds what charts are built from, including the links for drill-down; each chart comes back as a **ChartInfo** with its words (title, alt text, numbers as sentences) and files.

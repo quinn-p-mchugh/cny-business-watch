@@ -161,14 +161,14 @@ def stage_of(text: str, section: Section) -> str:
     return ""
 
 
-def stage_label(stage_id: str) -> str:
+def stage_label(stage_id: str | None) -> str:
     """Return a stage's reader-facing name.
 
     Args:
-        stage_id: A stage id.
+        stage_id: A stage id, or None.
 
     Returns:
-        Its label, or "" for an unknown id.
+        Its label, or "" for an unknown or missing id.
     """
     return next((s.label for s in load_rules().stages if s.id == stage_id), "")
 
