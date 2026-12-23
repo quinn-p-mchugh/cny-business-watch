@@ -95,8 +95,10 @@ def test_stale_chart_files_are_removed(tmp_path):
 def test_site_markdown(nov_charts):
     md = site_markdown(list(nov_charts.values()), "2026-11-23")
     assert '<iframe src="../charts/2026-11-23/businesses.html"' in md
-    assert "<details><summary>Show the numbers in this chart</summary>" in md
-    assert "<li>Adding: TTM Technologies, 400.</li>" in md
+    assert "<details><summary>Show this chart as a list</summary>" in md
+    # One list: the chart's numbers, with each business linked from the report page's folder.
+    assert '<li>Adding: <a href="../tables/2026-11-23.html?q=TTM+TECHNOLOGIES">TTM Technologies</a>, 400.</li>' in md
+    assert "Chart image" not in md
 
 
 def test_plural():
@@ -116,11 +118,11 @@ def test_table_page(nov2026):
 
 
 def test_business_marks_link_to_profiles(nov2026, tmp_path):
-    from cbw.charts import drill_links
+    from cbw.charts import label_links
 
     ctx = ChartContext([nov2026], compare_reports(None, nov2026), profiles={"NOVANTA CORPORATION": "novanta"})
     charts = {c.name: c for c in write_charts(tmp_path, ctx)}
-    links = dict(drill_links(charts["businesses"].spec))
+    links = label_links(charts["businesses"].spec)
     assert "../../businesses/novanta.html" in links.values()
     # Without a profile, a business links to the table searched for its name.
     assert any("?q=PIEDMONT+AIRLINES" in url for url in links.values())
@@ -130,8 +132,7 @@ def test_chart_page_is_self_contained_keyboard_friendly_and_opens_links_in_the_p
     page = nov_charts["businesses"].files["html"].read_text()
     assert '<script src="../vendor/vega-' in page and "cdn.jsdelivr" not in page
     assert 'loader: {target: "_top"}' in page
-    assert "<details><summary>Show the businesses behind each bar or point</summary>" in page
-    assert '<a href="../../tables/2026-11-23.html?q=TTM+TECHNOLOGIES" target="_top">' in page
+    assert "<details>" not in page  # the linked list is under the frame, on the page that embeds it
     assert "<noscript><img" in page
 
 
@@ -214,3 +215,25 @@ def test_reprinted_entries_with_jobs_leave_the_jobs_totals():
     reprinted = {"CLINTON DITCH CO OPERATIVE CO", "DALDROP SBB", "ISPICE", "LOTTE GLOBAL", "PORT OF OSWEGO"}
     assert reprinted <= old
     assert len(old) == 7  # and the 2 that mention a year before 2025
+
+
+def test_list_under_a_chart_links_whole_names_cut_short_on_the_chart():
+    from cbw.charts import ChartInfo, linked_lines
+
+    spec = {"data": {"values": [
+        {"label": "Laboratory Alliance of Cent...", "business": "Laboratory Alliance of Central New York, LLC",
+         "href": "../../businesses/lab.html"},
+        {"label": "Byrne Dairy & Deli (Camillus)", "href": "https://example.org/byrne.html"},
+        {"label": "Byrne Dairy", "href": "../../businesses/byrne-dairy.html"},
+    ]}}  # fmt: skip
+    lines = [
+        "Cutting: Laboratory Alliance of Central New York, LLC, 45.",
+        "Opening: Byrne Dairy & Deli (Camillus).",
+        "Total: 3.",
+    ]
+    got = linked_lines(ChartInfo("x", "X", "", lines, spec=spec))
+    assert got == [
+        'Cutting: <a href="../businesses/lab.html">Laboratory Alliance of Central New York, LLC</a>, 45.',
+        'Opening: <a href="https://example.org/byrne.html">Byrne Dairy &amp; Deli (Camillus)</a>.',
+        "Total: 3.",
+    ]

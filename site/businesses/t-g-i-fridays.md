@@ -23,11 +23,9 @@ title: "T.G.I. Fridays"
 
 <iframe src="../charts/businesses/t-g-i-fridays.html" title="T.G.I. Fridays: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>October 24, 2024: Closed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/t-g-i-fridays.png)
 
 ## History
 

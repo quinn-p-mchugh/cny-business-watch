@@ -25,11 +25,9 @@ title: "Graze Craze"
 
 <iframe src="../charts/businesses/graze-craze.html" title="Graze Craze: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>Reported January 22, 2025: Opened.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/graze-craze.png)
 
 ## History
 

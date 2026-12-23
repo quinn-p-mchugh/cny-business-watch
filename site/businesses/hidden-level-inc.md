@@ -24,11 +24,9 @@ title: "Hidden Level Inc."
 
 <iframe src="../charts/businesses/hidden-level-inc.html" title="Hidden Level Inc.: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>March 2025: Planned, $45 million expansion, 100 more jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/hidden-level-inc.png)
 
 ## History
 

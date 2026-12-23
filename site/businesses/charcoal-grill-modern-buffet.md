@@ -24,11 +24,9 @@ title: "Charcoal Grill & Modern Buffet"
 
 <iframe src="../charts/businesses/charcoal-grill-modern-buffet.html" title="Charcoal Grill &amp; Modern Buffet: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>October 20, 2026: Opened.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/charcoal-grill-modern-buffet.png)
 
 ## History
 

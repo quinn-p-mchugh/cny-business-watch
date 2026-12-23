@@ -22,7 +22,7 @@ They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/
 | `business/index.md` | The plain list of business pages that `llms.txt` points to |
 | `table/report.html`, `table/businesses.html`, `table/reports.html` | The searchable tables of one report, of every business, and of all reports (`site/reports/index.html`); all share `table/base.html`, `table/macros.html`, `table/table.css`, and `table/table.js` |
 | `chart/page.html` | Each interactive chart, with `chart/chart.css` and `chart/chart.js` |
-| `chart/embed.html` | A chart in a page: the frame, its numbers, and the image link |
+| `chart/embed.html` | A chart in a page: the frame, then its numbers as a collapsed list with business names linked |
 | `feed.xml` | The RSS feed |
 | `llms.txt` | The index of data files for AI tools |
 | `footer.html` | The footer on every page. Links in it can be written the Markdown way. |

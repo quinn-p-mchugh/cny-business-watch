@@ -543,8 +543,9 @@ def _business_bars(
         The panel.
     """
     rows: list[dict[str, Any]] = [
-        {"label": _name(e), "value": value(e), "text": f"{value(e):,}", "href": ctx.profile_url(e),
-         "description": f"{display_name(e.business)}: {plural(value(e), noun)}"} for e in entries
+        {"label": _name(e), "business": display_name(e.business), "value": value(e), "text": f"{value(e):,}",
+         "href": ctx.profile_url(e), "description": f"{display_name(e.business)}: {plural(value(e), noun)}"}
+        for e in entries
     ]  # fmt: skip
     base = alt.Chart(alt.Data(values=rows), title=alt.TitleParams(heading, fontSize=15, anchor="start"))
     y = alt.Y("label:N", sort=[r["label"] for r in rows], title=None)
@@ -917,29 +918,6 @@ def linked_rows(spec: dict) -> list[dict]:
     return found
 
 
-def drill_links(spec: dict) -> list[tuple[str, str]]:
-    """Every drill-down link in a chart, with words describing its bar or point.
-
-    These are listed under the chart as ordinary links, because chart
-    marks cannot be reached with a keyboard.
-
-    Args:
-        spec: The Vega-Lite spec.
-
-    Returns:
-        (text, url) pairs in chart order, without repeats or empty count bars.
-    """
-    found = []
-    for row in linked_rows(spec):
-        # A zero in a count panel is an empty bar; a business row with no stated figure still counts.
-        if row.get("panel") is not None and row.get("value") == 0:
-            continue
-        name = row.get("business", row.get("label", ""))
-        text = row.get("description") or f"{name}: {row.get('when', '')}"
-        found.append((text.rstrip(": "), row["href"]))
-    return list(dict.fromkeys(found))
-
-
 def label_links(spec: dict) -> dict[str, str]:
     """Links for axis labels that name exactly one linked row, so the page can link them.
 
@@ -995,7 +973,6 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str, as_of:
         name=info.name,
         alt=info.alt,
         lines=info.lines,
-        links=drill_links(spec),
         library=library,
         table_url=table_url,
         margin=FLUID_MARGIN if info.fluid else 0,
@@ -1244,7 +1221,11 @@ FLUID_LABEL_ROOM = 520
 """Pixels a window-sized calendar leaves for names on the left and date labels on the right."""
 
 IFRAME_EXTRA_HEIGHT = 240
-"""Room for the title, subtitle, panel headers, and padding above the rows."""
+"""Room for the title, subtitle, panel headers, and padding above the rows.
+
+The frame starts at this guess; once the chart is drawn, its page sets
+the frame to the height it needs (chart.js).
+"""
 
 
 def site_markdown(charts: list[ChartInfo], report_id: str) -> str:
@@ -1268,8 +1249,41 @@ def site_markdown(charts: list[ChartInfo], report_id: str) -> str:
     return "\n".join(lines)
 
 
+def linked_lines(chart: ChartInfo) -> list[str]:
+    """The chart's numbers as HTML, with each business's name linked to its page.
+
+    This list is the chart's long text version, and it stands in for the
+    chart's bars and points, which can't be reached with a keyboard. It
+    sits on the page that embeds the chart, one folder above the chart's
+    own page, so a relative link loses one "../".
+
+    Args:
+        chart: The chart.
+
+    Returns:
+        One HTML line for each of `chart.lines`.
+    """
+    named: dict[str, set[str]] = {}
+    for row in linked_rows(chart.spec):
+        # The whole name, where the row's label is cut to fit the chart.
+        named.setdefault(str(row.get("business") or row.get("label", "")), set()).add(row["href"])
+    # Longest first, so "Byrne Dairy & Deli (Camillus)" is found before a shorter name inside it.
+    links = sorted(((k, next(iter(v))) for k, v in named.items() if k and len(v) == 1), key=lambda pair: -len(pair[0]))
+    found = []
+    for line in chart.lines:
+        text = html.escape(line, quote=False)
+        for label, href in links:
+            name = html.escape(label, quote=False)
+            if name in text:
+                link = html.escape(href.removeprefix("../") if href.startswith("../../") else href)
+                text = text.replace(name, f'<a href="{link}">{name}</a>', 1)
+                break
+        found.append(text)
+    return found
+
+
 def chart_embed(chart: ChartInfo, report_id: str, groups: dict[str, list[str]] | None = None) -> list[str]:
-    """One chart on a site page: interactive, then its numbers in a collapsed list and a link to the image.
+    """One chart on a site page: interactive, then its numbers in a collapsed list, with names linked.
 
     Args:
         chart: The chart.
@@ -1287,7 +1301,7 @@ def chart_embed(chart: ChartInfo, report_id: str, groups: dict[str, list[str]] |
         src=f"../charts/{report_id}/{chart.name}",
         height=max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT,
         width="" if chart.fluid else "max-width:720px",
-        lines=chart.lines,
+        lines=linked_lines(chart),
         groups=groups,
     )
     return [*page.rstrip("\n").split("\n"), ""]

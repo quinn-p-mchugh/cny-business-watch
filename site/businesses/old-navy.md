@@ -24,11 +24,9 @@ title: "Old Navy"
 
 <iframe src="../charts/businesses/old-navy.html" title="Old Navy: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>May 18, 2024: Opening soon.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/old-navy.png)
 
 ## History
 

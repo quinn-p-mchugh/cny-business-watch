@@ -24,11 +24,9 @@ title: "Lotte Global"
 
 <iframe src="../charts/businesses/lotte-global.html" title="Lotte Global: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Bought or sold, $160 million, about 70 jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/lotte-global.png)
 
 ## History
 

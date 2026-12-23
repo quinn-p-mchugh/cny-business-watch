@@ -25,11 +25,9 @@ title: "Rescue Mission"
 
 <iframe src="../charts/businesses/rescue-mission.html" title="Rescue Mission: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>December 2026: Planned, $11 million Mission Exchange Building, 10 to 14 new jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/rescue-mission.png)
 
 ## History
 

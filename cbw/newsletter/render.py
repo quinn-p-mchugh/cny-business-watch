@@ -350,7 +350,8 @@ def with_contents(text: str, full: bool) -> str:
     before, mark, after = text.partition(CONTENTS_MARK)
     headings = [x[3:] for x in after.split("\n") if x.startswith("## ")]
     if mark and full and len(headings) >= 3:
-        mark = "**On this page:** " + " | ".join(f"[{h}](#{heading_id(h)})" for h in headings) + "\n"
+        # "·", not "|": GitHub Pages reads a line of "|" as a table, which shows as a wide box on phones.
+        mark = "**On this page:** " + " · ".join(f"[{h}](#{heading_id(h)})" for h in headings) + "\n"
     else:
         mark = ""
     return re.sub(r"\n{3,}", "\n\n", before + mark + after)

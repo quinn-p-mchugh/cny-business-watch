@@ -26,11 +26,9 @@ title: "Piedmont Airlines"
 
 <iframe src="../charts/businesses/piedmont-airlines.html" title="Piedmont Airlines: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>September 10, 2026: Layoffs, 88 workers affected.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/piedmont-airlines.png)
 
 ## History
 

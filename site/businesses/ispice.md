@@ -24,11 +24,9 @@ title: "Ispice"
 
 <iframe src="../charts/businesses/ispice.html" title="Ispice: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Opening soon, at least 350 new jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/ispice.png)
 
 ## History
 

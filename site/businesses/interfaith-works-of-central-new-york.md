@@ -24,11 +24,9 @@ title: "Interfaith Works of Central New York"
 
 <iframe src="../charts/businesses/interfaith-works-of-central-new-york.html" title="Interfaith Works of Central New York: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>Reported November 23, 2026: Layoffs, 19 workers affected.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/interfaith-works-of-central-new-york.png)
 
 ## History
 

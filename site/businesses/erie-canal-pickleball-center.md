@@ -23,11 +23,9 @@ title: "Erie Canal Pickleball Center"
 
 <iframe src="../charts/businesses/erie-canal-pickleball-center.html" title="Erie Canal Pickleball Center: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>January 9, 2025: Opening soon, Twenty people. Earlier dates: November 2024 (report of December 19, 2024).</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/erie-canal-pickleball-center.png)
 
 ## History
 

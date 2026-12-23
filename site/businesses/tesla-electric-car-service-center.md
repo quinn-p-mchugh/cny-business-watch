@@ -25,11 +25,9 @@ title: "Tesla Electric Car Service Center"
 
 <iframe src="../charts/businesses/tesla-electric-car-service-center.html" title="Tesla Electric Car Service Center: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Opened.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/tesla-electric-car-service-center.png)
 
 ## History
 

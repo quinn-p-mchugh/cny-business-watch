@@ -25,11 +25,9 @@ title: "Holiday Inn Express"
 
 <iframe src="../charts/businesses/holiday-inn-express.html" title="Holiday Inn Express: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>Reported November 23, 2026: Proposed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/holiday-inn-express.png)
 
 ## History
 

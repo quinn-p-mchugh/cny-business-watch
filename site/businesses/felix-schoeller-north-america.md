@@ -24,11 +24,9 @@ title: "Felix Schoeller North America"
 
 <iframe src="../charts/businesses/felix-schoeller-north-america.html" title="Felix Schoeller North America: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2023</strong><ul><li>November 2023: Expanding, more than $20 million in a new coating operation, 30 new jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/felix-schoeller-north-america.png)
 
 ## History
 

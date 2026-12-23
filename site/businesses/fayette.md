@@ -23,11 +23,9 @@ title: "Fayette's"
 
 <iframe src="../charts/businesses/fayette.html" title="Fayette&#39;s: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Opening soon.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/fayette.png)
 
 ## History
 

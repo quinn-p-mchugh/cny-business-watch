@@ -23,11 +23,9 @@ title: "Aquarium"
 
 <iframe src="../charts/businesses/aquarium.html" title="Aquarium: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>December 18, 2026: Proposed, $85 million, hundreds of construction jobs. Earlier dates: summer 2026 (report of January 22, 2025); fall 2026 (report of November 23, 2026).</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/aquarium.png)
 
 ## History
 

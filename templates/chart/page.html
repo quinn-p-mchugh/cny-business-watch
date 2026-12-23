@@ -7,7 +7,6 @@
     name         the chart's file name, without extension
     alt          the PNG's short alt text
     lines        the chart's numbers, one sentence each: its long text version, for screen readers
-    links        (text, link) for every business behind a bar or point, since chart marks can't be reached by keyboard
     library      path to the shared chart library
     table_url    link to the searchable table, or "" for no hint under the chart
     margin       pixels kept clear on each side
@@ -30,9 +29,6 @@ body { margin: 0 {{ margin }}px; background: #ffffff; color: #191919; font: 16px
 {% if table_url %}
 <p class="hint">Select a bar or point to see those businesses.
 <a href="{{ table_url }}" target="_top">Open the full table</a>.</p>
-{% endif %}
-{% if links %}
-<details><summary>Show the businesses behind each bar or point</summary><ul>{% for text, url in links %}<li><a href="{{ url }}" target="_top">{{ text }}</a></li>{% endfor %}</ul></details>
 {% endif %}
 <div class="sr-only"><p>{{ title }}. In numbers:</p><ul>{% for line in lines %}<li>{{ line }}</li>{% endfor %}</ul></div>
 <noscript><img src="{{ name }}.png" alt="{{ alt }}"></noscript>

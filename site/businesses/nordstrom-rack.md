@@ -24,11 +24,9 @@ title: "Nordstrom Rack"
 
 <iframe src="../charts/businesses/nordstrom-rack.html" title="Nordstrom Rack: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>February 1, 2025: Layoffs, 20 workers affected.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/nordstrom-rack.png)
 
 ## History
 

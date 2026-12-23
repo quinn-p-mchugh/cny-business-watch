@@ -24,11 +24,9 @@ title: "Micron Technology Inc."
 
 <iframe src="../charts/businesses/micron-technology-inc.html" title="Micron Technology Inc.: what happened when" width="100%" height="300" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2030</strong><ul><li>In 2030: Opening soon, $100 billion over 20 years, 9,000 direct jobs. Earlier dates: in 2027 (report of January 22, 2025).</li></ul></li><li><strong>2025</strong><ul><li>In 2025: Opening soon, $100 billion over 20 years, 9,000 direct jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/micron-technology-inc.png)
 
 ## History
 

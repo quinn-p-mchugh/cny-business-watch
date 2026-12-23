@@ -640,7 +640,7 @@ def test_report_order_contents_and_table_views(nov2026, monkeypatch):
     with pytest.raises(ConfigError, match="unknown parts"):
         layout_parts({"hiring"})  # the layout places sections this list doesn't have
     page = f"intro\n\n{CONTENTS_MARK}\n## One\n\n\n\n## Two, too\n## Three\n"
-    contents = "**On this page:** [One](#one) | [Two, too](#two-too) | [Three](#three)"
+    contents = "**On this page:** [One](#one) · [Two, too](#two-too) · [Three](#three)"
     assert with_contents(page, True) == f"intro\n\n{contents}\n\n## One\n\n## Two, too\n## Three\n"
     assert with_contents(page, False) == "intro\n\n## One\n\n## Two, too\n## Three\n"
     inp = newsletter_input(nov2026)
