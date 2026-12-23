@@ -3,8 +3,8 @@
 {# A filter's choices, after "All". #}
 {% macro options(values) %}<option value="">All</option>{% for v in values %}<option value="{{ v }}">{{ v }}</option>{% endfor %}{% endmacro %}
 
-{# A column heading, with a sort button when the column can be sorted (key is the sort key, or none). #}
-{% macro header(label, key=none) %}{% if key %}<th scope="col"><button type="button" data-key="{{ key }}">{{ label }}</button></th>{% else %}<th scope="col">{{ label }}</th>{% endif %}{% endmacro %}
+{# A column heading, with a sort button when the column can be sorted (key is the sort key, or none). Numeric columns sort by number. #}
+{% macro header(label, key=none, numeric=false) %}{% if key %}<th scope="col"><button type="button" data-key="{{ key }}"{% if numeric %} data-numeric{% endif %}>{{ label }}</button></th>{% else %}<th scope="col">{{ label }}</th>{% endif %}{% endmacro %}
 
 {# The opening of a row, with the data attributes the page's script filters and sorts on, and the business's name. #}
 {% macro row_start(row) %}<tr{% for k, v in row.attrs.items() %} {{ k }}="{{ v }}"{% endfor %}><th scope="row">{% if row.profile %}<a href="{{ row.profile }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}</th>{% endmacro %}

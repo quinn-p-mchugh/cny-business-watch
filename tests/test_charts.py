@@ -13,6 +13,7 @@ from cbw.charts import (
     ChartContext,
     filter_jobs,
     is_recent,
+    new_jobs,
     plural,
     site_markdown,
     write_charts,
@@ -71,6 +72,17 @@ def test_jobs_filter():
     assert [e.key for e in split.counted] == ["OK"]
     assert split.note(5000) == "Projects over 5,000 jobs (Big) left out; 1 older item left out"
     assert is_recent(report.entries[2], 2026, 1) and not is_recent(report.entries[1], 2026, 1)
+
+
+def test_new_jobs_add_up_only_new_entries_by_the_jobs_charts_rules():
+    before = make_report("2026-11-23", [jobs_entry("KEPT", 100)])
+    after = make_report("2026-12-14", [
+        jobs_entry("KEPT", 100), jobs_entry("NEW", 40), jobs_entry("BIG", 9000),
+        jobs_entry("CUT", 12, "It will lay off 12 in 2026.", Section.LAYOFFS),
+    ])  # fmt: skip
+    jobs = new_jobs(ChartContext([before, after], compare_reports(before, after)))
+    assert (jobs.added, jobs.lost) == (40, 12)
+    assert jobs.note == "Projects over 5,000 jobs (Big) left out"
 
 
 def test_stale_chart_files_are_removed(tmp_path):

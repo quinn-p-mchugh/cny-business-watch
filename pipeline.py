@@ -30,7 +30,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from cbw.archive import archive_pdf, archived_pdfs
-from cbw.charts import VENDOR_DIR, ChartContext, draw_saved_images, site_markdown, write_charts
+from cbw.charts import VENDOR_DIR, ChartContext, draw_saved_images, new_jobs, site_markdown, write_charts
 from cbw.checks import report_problems, review_notes
 from cbw.compare import compare_reports
 from cbw.fetch import download_current
@@ -53,7 +53,7 @@ from cbw.newsletter.timeline import calendar
 from cbw.parse import NotTheReportError, parse_pdf
 from cbw.site import Home, SiteInfo, footer_html, write_home, write_layout, write_site
 from cbw.stats import one_line_summary
-from cbw.table import write_businesses_table, write_table
+from cbw.table import ReportRow, write_businesses_table, write_reports_table, write_table
 
 DEFAULT_REPO = "quinn-p-mchugh/cny-business-watch"
 """Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
@@ -358,7 +358,7 @@ def chart_context(reports: list[Report], settings: Settings, profiles: dict[str,
 
 def build_report(
     paths: Paths, site: SiteInfo, settings: Settings, reports: list[Report], index: int, slugs: dict
-) -> tuple[str, str, str]:
+) -> tuple[str, str, str, ReportRow]:
     """Write one report's table, charts, and maintainers' notes, and render its report page.
 
     Args:
@@ -372,7 +372,8 @@ def build_report(
     Returns:
         (report Markdown, one-line summary for the feed, Markdown to add
         after the report: the table link, the charts the report doesn't
-        show in place, and the maintainers' notes link).
+        show in place, and the maintainers' notes link; its line on the
+        table of all reports).
     """
     ed = reports[index]
     inp = report_input(paths, site, settings, reports, index, slugs)
@@ -390,7 +391,8 @@ def build_report(
     more_charts = [chart for chart in inp.charts if chart.name not in shown]
     notes = f"\n*For maintainers: [parser checks for this report](../maintainers/{ed.report_id}.html).*\n"
     extra = site_markdown(more_charts, ed.report_id) + notes  # the footer already links the table
-    return render_report(inp, settings), one_line_summary(ed, *counts), extra
+    row = ReportRow(ed, len(inp.tracks), c, new_jobs(chart_context(reports[: index + 1], settings)))
+    return render_report(inp, settings), one_line_summary(ed, *counts), extra, row
 
 
 def home_info(settings: Settings, site: SiteInfo, reports: list[Report]) -> Home:
@@ -435,12 +437,14 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     tracks = write_knowledge(paths.root, site, reports)
     write_businesses_table(paths.root / "site", tracks, reports[-1].report_id, footer_html(settings.pitch.site))
     slugs = profile_slugs(tracks)
-    pages, summaries, extras = {}, {}, {}
+    pages, summaries, extras, rows = {}, {}, {}, []
     for i, ed in enumerate(reports):
-        pages[ed.report_id], summaries[ed.report_id], extras[ed.report_id] = build_report(
+        pages[ed.report_id], summaries[ed.report_id], extras[ed.report_id], row = build_report(
             paths, site, settings, reports, i, slugs
         )
+        rows.append(row)
     write_site(paths.root, site, reports, pages, summaries, extras)
+    write_reports_table(paths.root / "site", site, rows, footer_html(settings.pitch.site))
     write_home(paths.root / "site", site, reports, home_info(settings, site, reports))
     write_layout(paths.root / "site", settings.pitch.site)
     print(f"Built {len(reports)} report(s); latest {reports[-1].report_id}.")

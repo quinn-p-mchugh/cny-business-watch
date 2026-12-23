@@ -143,15 +143,6 @@ def index_markdown(site: SiteInfo, reports: list[Report], home: Home | None = No
     latest = reports[-1]
     home = home or Home()
     page = f"reports/{latest.report_id}.html"
-    listed = [
-        {
-            "name": report_name(ed),
-            "page": f"reports/{ed.report_id}.html",
-            "date": long_date(ed.report_date),
-            "pdf": site.pdf_url(ed.report_id),
-        }
-        for ed in reversed(reports)
-    ]
     return render(
         "home.md",
         site_title=SITE_TITLE,
@@ -162,7 +153,6 @@ def index_markdown(site: SiteInfo, reports: list[Report], home: Home | None = No
         tracked=home.tracked,
         listed=home.listed,
         sections=_sections(home, page),
-        reports=listed,
     )
 
 

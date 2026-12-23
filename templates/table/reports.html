@@ -1,0 +1,66 @@
+{#
+  The table of all reports, site/reports/index.html. The layout is in base.html.
+
+  Values filled in by cbw/table.py (reports_page), besides base.html's:
+    years     the year filter's choices, newest first
+    first     the first report's date (ISO), the earliest the date range can start
+    last      the latest report's date (ISO), the latest the date range can end
+    rows      each report, newest first:
+                .attrs     data attributes the page's script filters and sorts on
+                .name      the report page's title ("Report of December 14, 2026")
+                .profile   link to the report's page
+                .date      the report's date, written out
+                .table     link to the report's searchable table
+                .pdf       link to the state's original PDF
+                .listed    businesses in the report
+                .counts    new, updated, off the list, new jobs announced, and workers
+                           affected by new layoffs, as text; empty for the first report
+    notes     what the jobs columns leave out: .name, .left_out; may be empty
+#}
+{% extends "table/base.html" %}
+{% from "table/macros.html" import header, options, row_start %}
+{% block title %}All reports{% endblock %}
+{% block nav %}<a href="../">Back to the home page</a> ·
+<a href="../businesses/">All business profiles</a>{% endblock %}
+{% block intro %}The New York State Department of Labor puts out a new report every few weeks. Each one
+replaces the last on the state's website, so this site saves every one. Each row says what changed since
+the report before it.{% endblock %}
+{% block intro_note %}To follow one business from report to report, use
+<a href="../businesses/">the table of every business</a>.{% endblock %}
+{% block before_form %}
+<ul>
+<li><strong>New</strong>: businesses that weren't in the report before.</li>
+<li><strong>Updated</strong>: businesses where a fact changed, such as a date, a job count, or a project's stage.</li>
+<li><strong>Off the list</strong>: businesses the state stopped listing. That usually means it's old news, not that plans fell through.</li>
+<li><strong>New jobs announced</strong> and <strong>Workers affected by new layoffs</strong>: the numbers given for the new businesses, added up. Businesses that give no number count as zero.</li>
+</ul>
+{% endblock %}
+{% block filters %}
+<label>Year<select name="year">{{ options(years) }}</select></label>
+<label>From<input type="date" name="from" min="{{ first }}" max="{{ last }}"></label>
+<label>To<input type="date" name="to" min="{{ first }}" max="{{ last }}"></label>
+{% endblock %}
+{% block caption %}Every report this site has saved.{% endblock %}
+{% block headers -%}
+{{ header("Report", "date") }}{{ header("Businesses listed", "listed", numeric=true) }}
+{{- header("New", "new", numeric=true) }}{{ header("Updated", "updated", numeric=true) }}
+{{- header("Off the list", "removed", numeric=true) }}{{ header("New jobs announced", "added", numeric=true) }}
+{{- header("Workers affected by new layoffs", "lost", numeric=true) }}{{ header("Searchable table") }}
+{{- header("State's PDF") }}
+{%- endblock %}
+{% block row -%}
+{{ row_start(row) }}<td class="num">{{ row.listed }}</td>
+{%- if row.counts %}{% for n in row.counts %}<td class="num">{{ n }}</td>{% endfor %}
+{%- else %}{% for _ in range(5) %}<td>No earlier report</td>{% endfor %}{% endif -%}
+<td><a href="{{ row.table }}">Table of {{ row.date }}</a></td><td><a href="{{ row.pdf }}">PDF of {{ row.date }}</a></td></tr>
+{%- endblock %}
+{% block after_table %}
+{% if notes %}
+<p>Left out of the jobs columns, as on the charts:</p>
+<ul>
+{% for n in notes %}
+<li>{{ n.name }}: {{ n.left_out }}.</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

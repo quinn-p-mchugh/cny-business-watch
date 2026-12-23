@@ -18,6 +18,7 @@ So I made it easier to keep up with. I save each report here, compare it with th
 - **Researching a business:** [A page for every business](businesses/)
 - **Tracking layoffs and closings:** [Layoffs in the latest report](reports/2026-12-14.html#layoffs)
 - **Following the local economy:** [Report of December 14, 2026](reports/2026-12-14.html)
+- **Reading past reports:** [All reports, with what changed in each](reports/)
 - **Using the data:** [Download every business as a spreadsheet (CSV file)](data/entries.csv) · [The code on GitHub](https://github.com/quinn-p-mchugh/cny-business-watch)
 
 ## Get each new report
@@ -55,10 +56,3 @@ Syracuse, NY 13202
 [Find the state's latest report and other Central New York job data](https://dol.ny.gov/labor-statistics-central-new-york-region)
 
 CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor. Please send questions about this site to me, not to them. [How to report a mistake on this site](about.html#found-a-mistake)
-
-## Every report
-
-- [Report of December 14, 2026](reports/2026-12-14.html) ([the state's original PDF of December 14, 2026](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-12-14.pdf))
-- [Report of November 23, 2026](reports/2026-11-23.html) ([the state's original PDF of November 23, 2026](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-11-23.pdf))
-- [Report of January 22, 2025](reports/2025-01-22.html) ([the state's original PDF of January 22, 2025](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2025-01-22.pdf))
-- [Report of December 19, 2024](reports/2024-12-19.html) ([the state's original PDF of December 19, 2024](https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2024-12-19.pdf))

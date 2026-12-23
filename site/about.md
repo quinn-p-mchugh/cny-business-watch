@@ -8,7 +8,7 @@ title: "How CNY Business Watch works"
 
 Everything here comes from one source: the report on business expansions, contractions, and labor disputes in Central New York that the New York State Department of Labor's Division of Policy, Strategy & Research prepares. The state posts it on [the Department of Labor's page for the report](https://dol.ny.gov/statistics-central-ny-expansions-contractions-and-labor-disputes). Each new report replaces the last one there.
 
-The site checks that page every weekday afternoon and evening. When a new report appears, it saves the PDF and rebuilds every page. You can find each saved PDF in [the list of every report on the home page](./#every-report).
+The site checks that page every weekday afternoon and evening. When a new report appears, it saves the PDF and rebuilds every page. You can find each saved PDF on [the page of all reports](reports/).
 
 ## How a report becomes these pages
 

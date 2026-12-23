@@ -13,4 +13,4 @@ title: "{{ title }}"
 {{ body }}
 
 {{ extras }}
-[All reports](../#every-report)
+[All reports](./)
