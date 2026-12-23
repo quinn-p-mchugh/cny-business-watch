@@ -307,6 +307,38 @@ class LlmSettings:
 
 
 @dataclass(frozen=True)
+class RankingSettings:
+    """How much each kind of change counts when ordering updated businesses.
+
+    An updated business's importance is its size times the share of it the
+    change touches (see `importance` in `cbw/newsletter/select.py`). Each
+    value here is that share, from 0 to 1. A change in jobs or workers
+    counts by how much the figure moved, so 100 to 70 counts 0.3.
+
+    Attributes:
+        done: Opened, closed, finished, or laid off.
+        warn: A WARN notice was filed.
+        section: Moved between the report's sections.
+        stage: Any other stage change.
+        date_months: A promised date that moved this many months or more
+            counts fully; a shorter move counts in proportion.
+        pay: Pay changed.
+        money: A dollar figure changed.
+        floor: The least any change counts, so a small change still
+            ranks above none.
+    """
+
+    done: float = 1.0
+    warn: float = 1.0
+    section: float = 1.0
+    stage: float = 0.5
+    date_months: int = 12
+    pay: float = 0.5
+    money: float = 0.25
+    floor: float = 0.25
+
+
+@dataclass(frozen=True)
 class PromiseSettings:
     """Promises to watch: dates coming up, and promised dates already past.
 
@@ -442,6 +474,7 @@ class Settings:
             place one section.
         charts: Chart settings.
         llm: Model settings.
+        ranking: How much each kind of change counts when ordering updates.
         audiences: Enabled audiences, in order.
         full: True for the full report on the website: the same parts as
             the newsletter, but every entry, whole paragraphs, and no AI
@@ -474,6 +507,7 @@ class Settings:
     order: tuple[str, ...]
     charts: ChartSettings
     llm: LlmSettings
+    ranking: RankingSettings = field(default_factory=RankingSettings)
     audiences: tuple[Audience, ...] = field(default_factory=tuple)
     full: bool = False
 
@@ -634,5 +668,6 @@ def load_settings(path: Path) -> Settings:
         order=order,
         charts=_charts(raw.get("charts", {})),
         llm=llm,
+        ranking=RankingSettings(**raw.get("ranking", {})),
         audiences=audiences,
     )

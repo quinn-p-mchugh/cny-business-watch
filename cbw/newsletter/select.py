@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import math
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 
+from cbw.changes import DONE_STAGES, Delta, deltas, previous_promise
 from cbw.compare import Comparison
 from cbw.dates import DATE_PATTERN, period_end, split_sentences
 from cbw.events import stage_label
 from cbw.knowledge import Track
 from cbw.models import Entry
-from cbw.newsletter.config import Audience, Settings
+from cbw.newsletter.config import Audience, RankingSettings, Settings
 
 STATUS_ORDER = {"new": 0, "updated": 1, "listed": 2}
 CONTEXT_CHARS = 240
@@ -73,6 +76,133 @@ def rank_value(entry: Entry, rank_by: str) -> float:
     )
     values = [f.value_max or f.value or 0 for f in entry.facts_of(*kinds)]
     return max(values, default=0)
+
+
+def _months_moved(old: Entry, new: Entry) -> float | None:
+    """How far a promised date moved, in months, either way.
+
+    Args:
+        old: The entry in the previous report.
+        new: The entry in this report.
+
+    Returns:
+        The months, or None when either date can't be read.
+    """
+    try:
+        was, now = date.fromisoformat(previous_promise(old, new)[0]), date.fromisoformat(new.expected_date)
+    except ValueError:
+        return None
+    return abs((now - was).days) / (365.25 / 12)
+
+
+def _figure_share(was: float, now: float) -> float:
+    """How much a figure moved, as a share of the larger value.
+
+    Args:
+        was: The old figure.
+        now: The new figure.
+
+    Returns:
+        From 0 to 1; 100 to 70 gives 0.3, none to 50 gives 1.
+
+    Examples:
+        >>> _figure_share(100, 70)
+        0.3
+    """
+    return abs(now - was) / max(was, now, 1)
+
+
+def delta_share(delta: Delta, old: Entry, new: Entry, weights: RankingSettings) -> float:
+    """The share of a business one change touches, from `[ranking]` in newsletter.toml.
+
+    Args:
+        delta: One field that changed.
+        old: The entry in the previous report.
+        new: The entry in this report.
+        weights: The ranking settings.
+
+    Returns:
+        From 0 to 1.
+    """
+    if delta.field == "stage":
+        return weights.done if new.stage in DONE_STAGES else weights.stage
+    if delta.field == "date":
+        months = _months_moved(old, new)
+        return weights.floor if months is None else min(months / weights.date_months, 1.0)
+    if delta.field == "jobs":
+        return _figure_share(rank_value(old, "new_jobs"), rank_value(new, "new_jobs"))
+    if delta.field == "workers":
+        return _figure_share(old.workers_affected or 0, new.workers_affected or 0)
+    return {"warn": weights.warn, "section": weights.section, "pay": weights.pay, "money": weights.money}.get(
+        delta.field, weights.floor
+    )
+
+
+def change_share(old: Entry, new: Entry, weights: RankingSettings) -> float:
+    """The share of a business its biggest change touches, at least `weights.floor`.
+
+    Args:
+        old: The entry in the previous report.
+        new: The entry in this report.
+        weights: The ranking settings.
+
+    Returns:
+        From `weights.floor` to 1.
+    """
+    shares = [delta_share(d, old, new, weights) for d in deltas(old, new)]
+    return max([weights.floor, *shares])
+
+
+@dataclass(frozen=True)
+class Ranker:
+    """Orders items so the biggest changes come first: one rule for every list.
+
+    Attributes:
+        weights: How much each kind of change counts (`[ranking]`).
+        previous: Current key to the matching entry in the previous report.
+    """
+
+    weights: RankingSettings = field(default_factory=RankingSettings)
+    previous: Mapping[str, Entry] = field(default_factory=dict)
+
+    def importance(self, item: Item, measure: str) -> float:
+        """How much an item matters: its size, times the share its change touches if updated.
+
+        Size counts on a tenfold scale (`log10(size + 10)`), so 10 jobs
+        count 1.3, 100 count 2, and 9,000 count about 4. A giant business
+        then can't outrank everything with any small edit, and a business
+        with no figure still counts 1.
+
+        Args:
+            item: The item.
+            measure: The figure that sizes it, as for `rank_value`.
+
+        Returns:
+            The importance; higher comes first.
+        """
+        size = math.log10(rank_value(item.entry, measure) + 10)
+        old = self.previous.get(item.entry.key)
+        if item.status != "updated" or old is None:
+            return size
+        return size * change_share(old, item.entry, self.weights)
+
+    def key(self, item: Item, measure: str) -> tuple[float, ...]:
+        """A sort key: status, then importance, then other figures to break ties.
+
+        Args:
+            item: The item.
+            measure: The figure that sizes it, as for `rank_value`.
+
+        Returns:
+            The key; smaller comes first.
+        """
+        e = item.entry
+        return (
+            STATUS_ORDER[item.status],
+            -self.importance(item, measure),
+            -rank_value(e, "jobs"),
+            -rank_value(e, "money"),
+        )
 
 
 def matches(entry: Entry, audience: Audience, settings: Settings) -> bool:

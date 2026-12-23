@@ -206,6 +206,23 @@ max_items = 8
 # A line under the heading. {days} becomes past_days.
 note = "Dates and places are as the report gives them. Check with the employer or organizer before you go. The state also keeps a [Central New York career fair directory](https://dol.ny.gov/central-ny-regional-career-fair-directory)."
 
+[ranking]
+# How lists put the biggest updates first. An item's importance is its size
+# (the section's rank_by figure, on a tenfold scale: 10 jobs count 1.3, 100
+# count 2, 9,000 about 4), times, for an updated business, the share of it
+# the change touches, from 0 to 1. A change in jobs or workers counts by how
+# much the figure moved (100 to 70 counts 0.3). The rest are set here.
+# "In 60 seconds", "Biggest change", and "Also changed" size items by jobs,
+# so businesses from different sections compare.
+done = 1.0          # opened, closed, finished, or laid off
+warn = 1.0          # a WARN notice was filed
+section = 1.0       # moved between the report's sections
+stage = 0.5         # any other stage change
+date_months = 12    # a date moved this many months or more counts fully; less, in proportion
+pay = 0.5           # pay changed
+money = 0.25        # a dollar figure changed
+floor = 0.25        # the least any change counts
+
 [promises]
 # Coming up: dates within this many days, and promised dates already past.
 # max_overdue = 0 leaves the passed dates to the website.
@@ -246,7 +263,8 @@ grace_days = 14
 #   focus       what that paragraph should help readers see
 #
 # Within a section, new items come first, then updated ones (with what
-# changed), then the rest, largest first.
+# changed), then the rest. Within each status, the most important come
+# first (see [ranking]); ties go to the larger jobs figure, then dollars.
 #
 # [[audience.group]] blocks split a section into subsections, in order. Each
 # item goes under the first group it fits; items that fit none are left out.
