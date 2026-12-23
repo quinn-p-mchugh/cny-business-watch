@@ -74,8 +74,8 @@ before it, so you don't have to.
 {warn} CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor."""
 
 [status_marks]
-# Emoji shown before the words "New", "Updated", "Off the list", and "Still
-# listed, no change". The words are always shown, so the status never rests
+# Emoji shown before the words "New", "Updated", "Off the list", and
+# "Unchanged". The words are always shown, so the status never rests
 # on the emoji alone. Leave one empty ("") to show only the word.
 #
 # In each section, new and updated businesses get a full line each, and
