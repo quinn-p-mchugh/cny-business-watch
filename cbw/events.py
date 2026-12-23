@@ -34,14 +34,12 @@ class Stage:
         id: Identifier stored on entries.
         label: Name shown to readers.
         section: The report section it applies to.
-        pipeline: Whether it is a step in the development pipeline.
         pattern: Compiled phrases.
     """
 
     id: str
     label: str
     section: Section
-    pipeline: bool
     pattern: re.Pattern[str]
 
 
@@ -92,7 +90,6 @@ def load_rules(path: Path = CONFIG_PATH) -> EventRules:
             s["id"],
             s["label"],
             Section(s["section"]),
-            s.get("pipeline", False),
             _phrases(s["phrases"]),
         )  # fmt: skip
         for s in raw["stage"]
@@ -171,17 +168,6 @@ def stage_label(stage_id: str | None) -> str:
         Its label, or "" for an unknown or missing id.
     """
     return next((s.label for s in load_rules().stages if s.id == stage_id), "")
-
-
-def pipeline_stages() -> list[Stage]:
-    """The development pipeline's stages, in pipeline order.
-
-    Returns:
-        Stages marked `pipeline` in the config, ordered from idea to open.
-    """
-    order = ["proposed", "planned", "approved", "under_construction", "opening_soon", "opened", "completed"]
-    stages = [s for s in load_rules().stages if s.pipeline]
-    return sorted(stages, key=lambda s: order.index(s.id) if s.id in order else len(order))
 
 
 def find_reason(text: str) -> str:

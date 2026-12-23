@@ -45,14 +45,6 @@ def test_find_county(text, county):
 
 
 @pytest.mark.parametrize(
-    ("token", "number"),
-    [("45", 45), ("1,300", 1300), ("eight", 8), ("forty-nine", 49), ("Twenty-two", 22), ("many", None)],
-)
-def test_word_to_int(token, number):
-    assert extract.word_to_int(token) == number
-
-
-@pytest.mark.parametrize(
     ("text", "town"),
     [
         ("at 5671 Circle Drive East in Cicero (Onondaga County) on", "Cicero"),

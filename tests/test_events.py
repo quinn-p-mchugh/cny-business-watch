@@ -2,7 +2,7 @@
 
 import pytest
 
-from cbw.events import find_reason, pipeline_stages, reason_theme, stage_label, stage_of
+from cbw.events import find_reason, reason_theme, stage_label, stage_of
 from cbw.models import Section
 
 EXP, LAY = Section.EXPANSIONS, Section.LAYOFFS
@@ -51,8 +51,7 @@ def test_reasons(text, reason, theme):
     assert reason_theme(reason) == theme
 
 
-def test_pipeline_order_and_labels():
-    assert [s.id for s in pipeline_stages()][:4] == ["proposed", "planned", "approved", "under_construction"]
+def test_stage_label():
     assert stage_label("opening_soon") == "Opening soon"
 
 

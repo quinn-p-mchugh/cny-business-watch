@@ -97,7 +97,7 @@ def unique_key(key: str, seen: dict[str, int]) -> str:
     """Make a key unique within one report by adding " #2", " #3", and so on.
 
     Args:
-        key: The company key.
+        key: The business key.
         seen: Counts of keys used so far; updated in place.
 
     Returns:

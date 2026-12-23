@@ -92,7 +92,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/parse.py` | One PDF to a `Report` |
 | `cbw/checks.py` | Sanity checks that hold back a bad parse, including any figure not in the report's words; figures picked from several, for the draft's notes |
 | `cbw/compare.py` | Added, removed, changed, renamed, and moved entries; `updated` (a fact changed) and `reworded` (wording only), the one source for every "updated" count |
-| `cbw/stats.py` | Counts for tables and the feed |
+| `cbw/stats.py` | Counts for the RSS feed's one-line summary of each report |
 | `cbw/prose.py` | Plain English from parsed data: readable names, dates, places, and pay |
 | `cbw/maintainers.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
 | `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |

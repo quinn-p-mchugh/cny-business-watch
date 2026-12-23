@@ -7,32 +7,23 @@ from dataclasses import dataclass
 
 from cbw.models import Report, Section
 
-NO_COUNTY = "Not stated"
-"""County label for entries that name none."""
-
 
 @dataclass(frozen=True)
-class EditionStats:
-    """Counts used in the report's tables and the RSS summary.
+class ReportStats:
+    """Counts for the RSS feed's one-line summary of a report.
 
     Attributes:
         entries_by_section: Entry count per section.
-        entries_by_county: Entry count per (section, county).
         layoff_workers_stated: Sum of workers affected across layoff entries
             that state a number. Not an official statistic.
         layoff_entries_with_number: Layoff entries that state a number.
-        layoff_entries: All layoff entries.
         warn_notices: Layoff entries that mention a WARN notice.
-        stale_entries: Entries with at least one overdue promise.
     """
 
     entries_by_section: dict[Section, int]
-    entries_by_county: dict[tuple[Section, str], int]
     layoff_workers_stated: int
     layoff_entries_with_number: int
-    layoff_entries: int
     warn_notices: int
-    stale_entries: int
 
     def count(self, section: Section) -> int:
         """Return the entry count for a section.
@@ -46,7 +37,7 @@ class EditionStats:
         return self.entries_by_section.get(section, 0)
 
 
-def report_stats(report: Report) -> EditionStats:
+def report_stats(report: Report) -> ReportStats:
     """Compute summary counts for a report.
 
     Args:
@@ -57,14 +48,11 @@ def report_stats(report: Report) -> EditionStats:
     """
     layoffs = report.in_section(Section.LAYOFFS)
     with_number = [e for e in layoffs if e.workers_affected]
-    return EditionStats(
+    return ReportStats(
         entries_by_section=dict(Counter(e.section for e in report.entries)),
-        entries_by_county=dict(Counter((e.section, e.county or NO_COUNTY) for e in report.entries)),
         layoff_workers_stated=sum(e.workers_affected or 0 for e in with_number),
         layoff_entries_with_number=len(with_number),
-        layoff_entries=len(layoffs),
         warn_notices=sum(1 for e in layoffs if e.warn_notice),
-        stale_entries=sum(1 for e in report.entries if e.stale_flags),
     )
 
 

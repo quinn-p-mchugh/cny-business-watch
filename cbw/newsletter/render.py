@@ -70,7 +70,7 @@ class NewsletterInput:
     previous_profiles: dict[str, str] = field(default_factory=dict)
 
     def profile_url(self, key: str, previous: bool = False) -> str:
-        """The company page for an entry key, or "" when it has none.
+        """The business page for an entry key, or "" when it has none.
 
         Args:
             key: An entry key.
