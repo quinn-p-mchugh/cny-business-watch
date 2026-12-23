@@ -2492,7 +2492,7 @@
      "sentence": "The second fabrication facility could be completed in 2029."
     },
     {
-     "kind": "stated",
+     "kind": "promise",
      "when": "in 2041",
      "date": "2041-12-31",
      "start": "2041-12-31",
@@ -4369,20 +4369,20 @@
     "575 State Fair Boulevard"
    ],
    "category": "Manufacturing",
-   "expected_date": null,
-   "expected_when": null,
+   "expected_date": "2025-03-05",
+   "expected_when": "March 5, 2025",
    "event_date": "2025-03-05",
    "event_when": "March 5, 2025",
    "dates": [
     {
-     "kind": "stated",
+     "kind": "promise",
      "when": "March 5, 2025",
      "date": "2025-03-05",
      "start": "2025-03-05",
      "sentence": "The closure would begin on March 5, 2025, and terminations would occur through March 19, 2025."
     },
     {
-     "kind": "stated",
+     "kind": "promise",
      "when": "March 19, 2025",
      "date": "2025-03-19",
      "start": "2025-03-19",

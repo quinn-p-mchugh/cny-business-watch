@@ -56,10 +56,10 @@ def test_every_date_is_kept():
     """Micron's entry of December 14, 2026 gives 11 dates, counted by hand in its text; all are kept, in order.
 
     Before `dates`, only the promise picked for `expected_date` (in 2030) and
-    the first month-and-year date (January 16, 2026) were stored. Four are
-    promises; "would be completed in 2041" and "By June 2027, ... will be on
-    site" are not, because "would" is not future wording and the date comes
-    before "will".
+    the first month-and-year date (January 16, 2026) were stored. Six are
+    promises, including "would be completed in 2041" and "By June 2027, ...
+    will be on site", which the promise rule missed until "would" counted as
+    future wording and a date opening the sentence could come before "will".
     """
     path = Path(__file__).resolve().parents[1] / "data" / "reports" / "2026-12-14.json"
     report = Report.from_dict(json.loads(path.read_text(encoding="utf-8")))
@@ -70,12 +70,12 @@ def test_every_date_is_kept():
         ("promise", "January 16, 2026"),
         ("promise", "in 2030"),
         ("promise", "in 2033"),
-        ("stated", "in 2041"),
+        ("promise", "in 2041"),
         ("stated", "April 2024"),
         ("stated", "In 2025"),
         ("stated", "June 2026"),
         ("stated", "July 2026"),
         ("promise", "October 21, 2026"),
-        ("stated", "June 2027"),
+        ("promise", "June 2027"),
     ]
     assert micron.dates == date_mentions(micron.text)

@@ -272,6 +272,25 @@ def test_calendar_image_pins_today_to_the_report_date(nov2026):
     assert vlc.vegalite_to_svg(json.loads(pinned)).startswith("<svg")
 
 
+def test_calendar_shows_every_promised_date(nov2026):
+    """Each other promise is a mark on the business's row; a business at a job fair gets its own row for them."""
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import site_rows
+
+    inp = newsletter_input(nov2026)
+    rows = site_rows(inp, SETTINGS, find_updates(inp, True))
+    micron = [(r["lane"], r["when"]) for r in rows if r["label"] == "Micron Technology Inc. (Clay)"]
+    assert micron == [
+        ("Job fairs and other events", "October 21, 2026"),
+        ("Hiring, openings, and expansions", "Opening soon: In 2030"),
+        ("Hiring, openings, and expansions", "Expected: In 2033"),
+        ("Hiring, openings, and expansions", "Expected: In 2041"),
+        ("Hiring, openings, and expansions", "Expected: June 2027"),
+    ]
+    extra = next(r for r in rows if r.get("extra") and r["date"] == "In 2041")
+    assert extra["description"].endswith('"The last (fourth) fabrication facility would be completed in 2041."')
+
+
 def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     from cbw.newsletter.digest import find_updates
     from cbw.newsletter.timeline import image_rows, later_notes, site_rows, window
@@ -280,8 +299,10 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     rows = site_rows(inp, SETTINGS, find_updates(inp, True))
     first, last = window(inp, SETTINGS)
     assert (first, last) == ("2026-08-25", "2027-11-23")  # calendar_days_back 90, calendar_days_ahead 365
-    keys = {r["description"] for r in rows}
-    assert len(keys) == len(rows) and len({r["label"] for r in rows}) == len(rows)  # each business once
+    own = [(r["lane"], r["label"]) for r in rows if not r.get("extra")]
+    assert len({r["description"] for r in rows}) == len(rows) and len(set(own)) == len(
+        own
+    )  # each business once per group
     lanes = {r["lane"] for r in rows}
     assert {"Hiring, openings, and expansions", "Layoffs and closings"} <= lanes  # one group per kind of news
     seven = next(r for r in rows if r["label"] == "7 Brew (Oswego)")  # the town goes with the name
@@ -299,8 +320,8 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     assert next(r for r in shown if r["label"] == "FedEx (North Syracuse)")["exact"]
     later = {**rows[0], "start": "2028-03-20", "end": "2028-06-20", "date": "Spring 2028", "what": "Planned",
              "lane": "Projects", "place": "Clay", "status": ""}  # fmt: skip
-    assert later_notes([*rows, later], last)[-2].startswith("- **Spring 2028:** ")
-    assert later_notes([*rows, later], last)[-2].endswith(" (Clay), planned (projects).")
+    notes = later_notes([*rows, later], last)  # soonest first: Micron's 2030, 2033, and 2041 come after
+    assert notes[2].startswith("- **Spring 2028:** ") and notes[2].endswith(" (Clay), planned (projects).")
     assert later_notes(rows, "2099-01-01") == []
 
 

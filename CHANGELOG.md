@@ -4,6 +4,8 @@
 
 ### Added
 
+- Every promised date on the calendar, not just one per business. Each other promise is a mark on the business's row, labeled "Expected" for openings and projects, and its tooltip quotes DOL's sentence. Micron now shows June 2027, 2030, 2033, and 2041, and Novanta both layoff dates, March 31 and April 14, 2027. A business listed for a job fair also gets its own row for its promises (`with_promises` in `cbw/newsletter/timeline.py`).
+
 - A `dates` list on each entry in `data/reports/*.json`: every date the entry gives, each with the date as printed, the first and last day of its period, its sentence, and whether it is a promise. Only two were kept before, so Micron's entry kept "in 2030" and "January 16, 2026" and dropped nine others, such as "in 2033" and "in 2041" (`date_mentions` in `cbw/dates.py`). Pages and the newsletter are unchanged.
 - A table of all reports (`site/reports/index.html`, at `/reports/`), one row per report, newest first, sortable by any number and filterable by year or by a range of dates. It's built like the other searchable tables. Each row gives the businesses listed, how many are new, updated, and off the list since the report before, the new jobs announced and workers affected by new layoffs (added up from the new businesses only, by the jobs chart's rules, so a business the state keeps listing isn't counted again), and links to the report, its searchable table, and the state's PDF. It replaces the "Every report" list at the bottom of the home page, so it can grow without making the home page longer.
 - Entries DOL reprints word for word for years now count as old news. An entry that mentions no year is dated by the report it has been unchanged since, not treated as current. In the December 14, 2026 report, 15 entries unchanged since December 19, 2024 become old news. 8 of them (such as Ispice, Hannaford, and Lotte Global) leave "Hiring now" and "Projects and construction" and move to the full report's "Everything else in this report", and the 5 with jobs figures leave the jobs chart (`is_recent` in `cbw/charts.py`).
@@ -121,6 +123,7 @@
 
 ### Fixed
 
+- Promised dates the finder missed: "would" now counts as future wording ("The last (fourth) fabrication facility would be completed in 2041"), and so does a date that opens the sentence before "will" ("By June 2027, about 3,000 construction workers will be on site"), but not one followed by "and" ("In 2025, Micron hired Gilbane Co., and they will hire"). Crunch Fitness's September 18, 2026 closing now counts as passed with no news, and Oswego Health Medical Practice's last missed date is now summer 2026 instead of March 2, 2026 (`is_promise` in `cbw/dates.py`).
 - "On this page" on report pages showed as a wide, mostly blank box on phones, because GitHub Pages read its "|" separators as a table. The links are now separated by "·".
 - Chart titles and the calendar's key no longer run off the right edge on narrow screens ("Drag or scroll to see l..."); they wrap to the window.
 - Business timelines no longer leave a band of empty space under the chart. The frame was sized from a guess; it now fits the chart once it is drawn.
