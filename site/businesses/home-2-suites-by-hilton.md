@@ -24,11 +24,9 @@ title: "Home2 Suites by Hilton"
 
 <iframe src="../charts/businesses/home-2-suites-by-hilton.html" title="Home2 Suites by Hilton: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Listed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/home-2-suites-by-hilton.png)
 
 ## History
 

@@ -24,11 +24,9 @@ title: "Trader Joe's"
 
 <iframe src="../charts/businesses/trader-joe.html" title="Trader Joe&#39;s: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>December 8, 2026: Opening soon, pay of $18 to $21 an hour, plus an additional $10 an hour for working on Sundays. Earlier dates: by the end of 2026 (report of November 23, 2026).</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/trader-joe.png)
 
 ## History
 

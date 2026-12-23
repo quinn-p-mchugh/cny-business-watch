@@ -24,11 +24,9 @@ title: "Outback Steakhouse"
 
 <iframe src="../charts/businesses/outback-steakhouse.html" title="Outback Steakhouse: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>August 25, 2024: Closed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/outback-steakhouse.png)
 
 ## History
 

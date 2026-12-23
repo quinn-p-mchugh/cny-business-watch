@@ -351,7 +351,8 @@ def with_contents(lines: list[str]) -> list[str]:
     if len(headings) < 3:
         return lines
     first = next(n for n, x in enumerate(lines) if x.startswith("## "))
-    contents = ["**On this page:** " + " | ".join(f"[{h}](#{heading_id(h)})" for h in headings), ""]
+    # "·", not "|": GitHub Pages reads a line of "|" as a table, which shows as a wide box on phones.
+    contents = ["**On this page:** " + " · ".join(f"[{h}](#{heading_id(h)})" for h in headings), ""]
     return [*lines[:first], *contents, *lines[first:]]
 
 

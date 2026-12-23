@@ -25,11 +25,9 @@ title: "Point Place Casino"
 
 <iframe src="../charts/businesses/point-place-casino.html" title="Point Place Casino: what happened when" width="100%" height="300" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>Reported November 23, 2026: Completed, $50 million expansion.</li></ul></li><li><strong>2024</strong><ul><li>Reported December 19, 2024: Expanding, $50 million expansion.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/point-place-casino.png)
 
 ## History
 

@@ -24,10 +24,8 @@ title: "St. Joseph's Health Orthopedic and Spine Care"
 
 <iframe src="../charts/businesses/st-joseph-health-orthopedic-and-spine-care.html" title="St. Joseph&#39;s Health Orthopedic and Spine Care: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>December 1, 2025: Opening soon.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/st-joseph-health-orthopedic-and-spine-care.png)
 
 Listed only in [teport of November 23, 2026](../reports/2026-11-23.html#entry-st-joseph-health-orthopedic-and-spine-care).

@@ -24,11 +24,9 @@ title: "Oxbow Hill Solar"
 
 <iframe src="../charts/businesses/oxbow-hill-solar.html" title="Oxbow Hill Solar: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>Reported November 23, 2026: Approved, 330 jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/oxbow-hill-solar.png)
 
 ## History
 

@@ -25,11 +25,9 @@ title: "New York Bus Sales"
 
 <iframe src="../charts/businesses/new-york-bus-sales.html" title="New York Bus Sales: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>September 2025: Opening soon, $820,000 in tax breaks, 22 new jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/new-york-bus-sales.png)
 
 ## History
 

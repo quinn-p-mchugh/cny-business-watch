@@ -24,11 +24,9 @@ title: "Chick-fil-A, Fairmount"
 
 <iframe src="../charts/businesses/chick-fil-a-2.html" title="Chick-fil-A, Fairmount: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>Reported November 23, 2026: Proposed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/chick-fil-a-2.png)
 
 ## History
 

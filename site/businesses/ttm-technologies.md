@@ -25,11 +25,9 @@ title: "TTM Technologies"
 
 <iframe src="../charts/businesses/ttm-technologies.html" title="TTM Technologies: what happened when" width="100%" height="300" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>June 22, 2026: Opened, $130 million expansion, 400 new jobs, pay of $53,000 to $112,000 a year.</li></ul></li><li><strong>2024</strong><ul><li>Reported December 19, 2024: Planned, $130 million expansion, 400 new jobs, pay of $53,000 to $112,000 a year.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/ttm-technologies.png)
 
 ## History
 

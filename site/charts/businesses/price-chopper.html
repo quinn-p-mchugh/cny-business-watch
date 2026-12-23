@@ -69,9 +69,36 @@ function stamp(spec) {
 }
 // The file name ends with the reader's own date, as YYYY-MM-DD.
 const SAVED_AS = "price-chopper" + "-" + VIEWED.toLocaleDateString("en-CA");
+// Subtitle lines wrap to the window, so none is cut off on a phone.
+const measure = document.createElement("canvas").getContext("2d");
+function wrapped(lines, font, room) {
+  measure.font = font + " " + getComputedStyle(document.body).fontFamily;
+  const found = [];
+  for (const line of lines) {
+    let now = "";
+    for (const word of line.split(" ")) {
+      if (now && measure.measureText(now + " " + word).width > room) { found.push(now); now = word; }
+      else now = now ? now + " " + word : word;
+    }
+    found.push(now);
+  }
+  return found;
+}
+const PADDING = 12;  // the chart's own padding, from _theme in cbw/charts.py
+const MENU_ROOM = 48;  // the save menu's button, top right
+// The frame on the report or business page starts at a guessed height; set it to what the chart needs.
+function fitFrame() {
+  const frame = window.frameElement;  // null when the page is opened on its own
+  if (frame) frame.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 16 + "px";
+}
 function draw(spec) {
-  return vegaEmbed("#chart", spec, {renderer: "svg", loader: {target: "_top"}, downloadFileName: SAVED_AS,
+  const room = document.body.clientWidth - 2 * PADDING;
+  // The title leaves room for the menu button at its right.
+  const title = wrapped([].concat(spec.title.text), "600 20px", room - MENU_ROOM);
+  const shown = {...spec, title: {...spec.title, text: title, subtitle: wrapped(spec.title.subtitle, "14px", room)}};
+  return vegaEmbed("#chart", shown, {renderer: "svg", loader: {target: "_top"}, downloadFileName: SAVED_AS,
       actions: {export: true, source: false, compiled: false, editor: false}})
+    .then(result => { fitFrame(); return result; })
     .catch(err => { document.getElementById("chart").innerHTML = "<img src=\"price-chopper.png\" alt=\"Calendar: each change in the state&#x27;s reports, 2024. Price Chopper (Clay), Closing: April 19, 2024.\">"; console.error(err); });
 }
 // Faceted charts can't use Vega-Lite's own "container" width, so the plot's width is set from the window before drawing.

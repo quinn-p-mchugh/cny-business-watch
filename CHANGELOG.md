@@ -41,6 +41,7 @@
 
 ### Changed
 
+- Less to read around each chart on the site. The two lists under a chart, "Show the numbers in this chart" and "Show the businesses behind each bar or point", gave the same businesses and figures, so they are now one, "Show this chart as a list", with each business's name linked to its page. It is still the chart's long text version and still gives keyboard users the chart's links (`linked_lines` in `cbw/charts.py`). Names cut short on the chart are whole in the list.
 - One word for each thing, everywhere: "business", never "company" or "employer", and "report", never "edition". This covers code names, data fields, files, folders, and web addresses, as well as what readers see. DOL's own words and proper names, such as Oswego Beverage Company, stay as printed. Breaking changes for anyone who used the old addresses or fields:
   - Business pages moved from `companies/` to `businesses/`, and their timelines from `charts/companies/` to `charts/businesses/`.
   - Report pages moved from `editions/` to `reports/`, and the parsed data from `data/editions/` to `data/reports/`.
@@ -110,12 +111,16 @@
 
 ### Removed
 
+- The "Chart image" link under each chart on the site. The chart's menu already saves it as PNG or SVG, and without JavaScript the page shows the image.
 - The first newsletter design's parts: "The short version", the intro, "At a glance", top stories, themes, "How to read this", the all-sections `audiences` part, and the compact "list" line style. The current layout used none of them. Their settings (`[intro]`, `[stories]`, `[themes]`, `[how_to_read]`, `max_figures`, an audience's `style`, each stage's `headline` in `config/events.toml`) and prompts (`intro.md`, `story.md`, `themes.md`) are gone too, about 150 statements in all. Output is unchanged.
 - The June, August, and October 2024 editions from `archive/`. They were photocopier scans with no text, so they could not be parsed.
 - Ten charts: `sectors`, `changes`, `upcoming`, `layoffs`, `towns`, `projects`, `reasons`, `pipeline`, `counties`, and `trend`, and the `lead` chart setting. They repeated what the newsletter's sections, the calendar, and the table's filters already show, or, like `trend`, measured the length of DOL's list rather than anything a reader could act on. The calendar and `employers` remain. Every chart can be restored from commit `359c6f0`. Ideas for new charts are GitHub issues labeled `idea`.
 
 ### Fixed
 
+- "On this page" on report pages showed as a wide, mostly blank box on phones, because GitHub Pages read its "|" separators as a table. The links are now separated by "·".
+- Chart titles and the calendar's key no longer run off the right edge on narrow screens ("Drag or scroll to see l..."); they wrap to the window.
+- Business timelines no longer leave a band of empty space under the chart. The frame was sized from a guess; it now fits the chart once it is drawn.
 - Business pages no longer give an event's place as the business's address. Micron's page showed Embassy Suites, where Bechtel held a job fair, and I-81's showed the CNY Works Career Center, where its job fair was held. An address in a sentence about a job fair or other event is now left out of the business's addresses. The words that mark an event (`[events] keywords`) moved from `newsletter.toml` to `config/events.toml`, so the parser and the newsletter's "Job fairs and other events" share one list.
 - A street name no longer stops at its first street word: Burlington's address was "5671 Circle" and is now "5671 Circle Drive East".
 - The labor disputes section's title is now "Labor Disputes/Union Activity", as DOL prints it, without spaces around the slash. A test checks that every section title matches DOL's heading.
