@@ -69,7 +69,7 @@ def test_adding_a_correction_later_keeps_keys_and_profile_addresses(monkeypatch)
     before = split_entries(paragraphs).entries[0]
     monkeypatch.setattr(extract, "name_corrections", lambda: {"ACME CO": "ACME CORPORATION"})
     after = split_entries(paragraphs).entries[0]
-    assert (before.company, after.company) == ("ACME CO", "ACME CORPORATION")
+    assert (before.business, after.business) == ("ACME CO", "ACME CORPORATION")
     assert before.key == after.key == "ACME CO"
     assert slugify(before.key) == slugify(after.key)
 

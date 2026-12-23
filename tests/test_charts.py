@@ -1,10 +1,10 @@
-"""Tests for the accessible charts (cbw/charts.py) and the employer table (cbw/table.py)."""
+"""Tests for the accessible charts (cbw/charts.py) and the business table (cbw/table.py)."""
 
 import json
 
 import pytest
 import vl_convert as vlc
-from conftest import ROOT, make_edition, make_entry
+from conftest import ROOT, make_entry, make_report
 
 from cbw.charts import (
     CHARTS,
@@ -17,7 +17,7 @@ from cbw.charts import (
     site_markdown,
     write_charts,
 )
-from cbw.compare import compare_editions
+from cbw.compare import compare_reports
 from cbw.models import Fact, Section
 from cbw.table import table_page
 
@@ -25,7 +25,7 @@ from cbw.table import table_page
 @pytest.fixture(scope="module")
 def nov_charts(nov2026, tmp_path_factory):
     folder = tmp_path_factory.mktemp("charts")
-    ctx = ChartContext([nov2026], compare_editions(None, nov2026))
+    ctx = ChartContext([nov2026], compare_reports(None, nov2026))
     return {c.name: c for c in write_charts(folder, ctx)}
 
 
@@ -38,20 +38,20 @@ def test_every_chart_with_data_is_written(nov_charts):
         assert chart.lines and chart.alt and chart.audience
 
 
-def test_employers_leave_out_megaprojects_and_old_news(nov_charts):
-    lines = nov_charts["employers"].lines
+def test_businesses_leave_out_megaprojects_and_old_news(nov_charts):
+    lines = nov_charts["businesses"].lines
     assert lines[0] == "Adding: TTM Technologies, 400."
     assert not any(line.startswith("Adding: MICRON") or "TRAMMELL" in line for line in lines)
 
 
 def test_every_mark_has_a_screen_reader_label_and_labels_are_not_read_twice(nov_charts):
-    svg = vlc.vegalite_to_svg(nov_charts["employers"].spec)
+    svg = vlc.vegalite_to_svg(nov_charts["businesses"].spec)
     assert 'aria-label="TTM Technologies: 400 new jobs"' in svg
     assert "text mark" not in svg
 
 
 def test_colors_and_text_size(nov_charts):
-    spec = nov_charts["employers"].spec
+    spec = nov_charts["businesses"].spec
     assert spec["config"]["axis"]["labelFontSize"] >= 14
     assert spec["config"]["background"] == "#ffffff"
     assert OPENINGS_COLOR in json.dumps(spec) and CLOSINGS_COLOR in json.dumps(spec)
@@ -63,26 +63,26 @@ def jobs_entry(key, n, text="It will add jobs in 2026.", section=Section.EXPANSI
 
 
 def test_jobs_filter():
-    edition = make_edition("2026-11-23", [
+    report = make_report("2026-11-23", [
         jobs_entry("BIG", 9000), jobs_entry("OLD", 1500, "It hired 1,500 by 2022."), jobs_entry("OK", 40),
     ])  # fmt: skip
-    ctx = ChartContext([edition], compare_editions(None, edition))
-    split = filter_jobs(ctx, edition.entries)
+    ctx = ChartContext([report], compare_reports(None, report))
+    split = filter_jobs(ctx, report.entries)
     assert [e.key for e in split.counted] == ["OK"]
     assert split.note(5000) == "Projects over 5,000 jobs (Big) left out; 1 older item left out"
-    assert is_recent(edition.entries[2], 2026, 1) and not is_recent(edition.entries[1], 2026, 1)
+    assert is_recent(report.entries[2], 2026, 1) and not is_recent(report.entries[1], 2026, 1)
 
 
 def test_stale_chart_files_are_removed(tmp_path):
     (tmp_path / "changes.png").write_bytes(b"old")
-    edition = make_edition("2026-11-01", [jobs_entry("A", 10)])
-    write_charts(tmp_path, ChartContext([edition], compare_editions(None, edition)))
+    report = make_report("2026-11-01", [jobs_entry("A", 10)])
+    write_charts(tmp_path, ChartContext([report], compare_reports(None, report)))
     assert not (tmp_path / "changes.png").exists()
 
 
 def test_site_markdown(nov_charts):
     md = site_markdown(list(nov_charts.values()), "2026-11-23")
-    assert '<iframe src="../charts/2026-11-23/employers.html"' in md
+    assert '<iframe src="../charts/2026-11-23/businesses.html"' in md
     assert "<details><summary>Show the numbers in this chart</summary>" in md
     assert "<li>Adding: TTM Technologies, 400.</li>" in md
 
@@ -93,7 +93,7 @@ def test_plural():
 
 
 def test_table_page(nov2026):
-    page = table_page(nov2026, "../editions/2026-11-23.html")
+    page = table_page(nov2026, "../reports/2026-11-23.html")
     assert page.count("<tr data-kind=") == 104
     assert '<label>Industry<select name="category">' in page
     assert '<th scope="col">Pay</th>' in page and 'data-key="date">Date' in page and 'name="pay"' in page
@@ -103,19 +103,19 @@ def test_table_page(nov2026):
     assert not {"—", "’", "…"} & set(page)  # no em dashes, curly apostrophes, or ellipsis characters
 
 
-def test_employer_marks_link_to_profiles(nov2026, tmp_path):
+def test_business_marks_link_to_profiles(nov2026, tmp_path):
     from cbw.charts import drill_links
 
-    ctx = ChartContext([nov2026], compare_editions(None, nov2026), profiles={"NOVANTA CORPORATION": "novanta"})
+    ctx = ChartContext([nov2026], compare_reports(None, nov2026), profiles={"NOVANTA CORPORATION": "novanta"})
     charts = {c.name: c for c in write_charts(tmp_path, ctx)}
-    links = dict(drill_links(charts["employers"].spec))
-    assert "../../companies/novanta.html" in links.values()
-    # Without a profile, an employer links to the table searched for its name.
+    links = dict(drill_links(charts["businesses"].spec))
+    assert "../../businesses/novanta.html" in links.values()
+    # Without a profile, a business links to the table searched for its name.
     assert any("?q=PIEDMONT+AIRLINES" in url for url in links.values())
 
 
 def test_chart_page_is_self_contained_keyboard_friendly_and_opens_links_in_the_page(nov_charts):
-    page = nov_charts["employers"].files["html"].read_text()
+    page = nov_charts["businesses"].files["html"].read_text()
     assert '<script src="../vendor/vega-' in page and "cdn.jsdelivr" not in page
     assert 'loader: {target: "_top"}' in page
     assert "<details><summary>Show the businesses behind each bar or point</summary>" in page
@@ -124,7 +124,7 @@ def test_chart_page_is_self_contained_keyboard_friendly_and_opens_links_in_the_p
 
 
 def test_shared_library_is_written_once(nov_charts):
-    folder = nov_charts["employers"].files["html"].parent.parent / "vendor"
+    folder = nov_charts["businesses"].files["html"].parent.parent / "vendor"
     files = list(folder.glob("vega-*.js"))
     assert len(files) == 1 and "vegaEmbed" in files[0].read_text()[-400:]
 
@@ -132,25 +132,25 @@ def test_shared_library_is_written_once(nov_charts):
 def test_table_reads_filters_from_the_link(nov2026):
     from cbw.table import table_page
 
-    page = table_page(nov2026, "../editions/2026-11-23.html", profiles={"TTM TECHNOLOGIES": "ttm-technologies"})
+    page = table_page(nov2026, "../reports/2026-11-23.html", profiles={"TTM TECHNOLOGIES": "ttm-technologies"})
     for name in ("town", "theme", "stage", "category", "county", "kind"):
         assert f'name="{name}"' in page
-    assert 'name="status"' not in page  # a first edition has nothing to compare
+    assert 'name="status"' not in page  # a first report has nothing to compare
     assert "new URLSearchParams(location.search)" in page and "history.replaceState" in page
-    assert '<th scope="row"><a href="../companies/ttm-technologies.html">TTM Technologies</a></th>' in page
+    assert '<th scope="row"><a href="../businesses/ttm-technologies.html">TTM Technologies</a></th>' in page
     assert 'data-theme="Owner retirement"' in page
-    assert 'href="../editions/2026-11-23.html#charts">Back to the charts' in page
+    assert 'href="../reports/2026-11-23.html#charts">Back to the charts' in page
 
 
 def test_table_is_always_light_to_match_the_report(nov2026):
     from cbw.table import table_page
 
-    page = table_page(nov2026, "../editions/2026-11-23.html")
+    page = table_page(nov2026, "../reports/2026-11-23.html")
     assert "prefers-color-scheme: dark" not in page and "color-scheme: light" in page
 
 
 def test_rebuilding_does_not_change_images(nov2026, tmp_path):
-    ctx = ChartContext([nov2026], compare_editions(None, nov2026))
+    ctx = ChartContext([nov2026], compare_reports(None, nov2026))
     first = {c.name: c.files["png"].read_bytes() for c in write_charts(tmp_path, ctx)}
     second = {c.name: c.files["png"].read_bytes() for c in write_charts(tmp_path, ctx)}
     assert first == second
@@ -161,11 +161,9 @@ def test_a_moved_date_was_the_same_milestone(nov2026):
     from conftest import ROOT
 
     from cbw.changes import date_moved, previous_promise
-    from cbw.models import Edition
+    from cbw.models import Report
 
-    jan2025 = Edition.from_dict(
-        json.loads((ROOT / "data" / "editions" / "2025-01-22.json").read_text(encoding="utf-8"))
-    )
+    jan2025 = Report.from_dict(json.loads((ROOT / "data" / "reports" / "2025-01-22.json").read_text(encoding="utf-8")))
     old, new = jan2025.by_key()["MICRON TECHNOLOGY INC"], nov2026.by_key()["MICRON TECHNOLOGY INC"]
     assert date_moved(old, new)
     assert previous_promise(old, new) == ("2027-12-31", "in 2027")
@@ -196,11 +194,11 @@ def test_reprinted_entries_with_jobs_leave_the_jobs_totals():
     # to December 14, 2026, so they count as old news, like entries that mention an old year.
     from cbw.parse import parse_pdf
 
-    editions = [
+    reports = [
         parse_pdf(ROOT / "archive" / f"{d}.pdf") for d in ("2024-12-19", "2025-01-22", "2026-11-23", "2026-12-14")
     ]
-    ctx = ChartContext(editions, compare_editions(editions[-2], editions[-1]))
-    old = {e.key for e in filter_jobs(ctx, editions[-1].entries).old}
+    ctx = ChartContext(reports, compare_reports(reports[-2], reports[-1]))
+    old = {e.key for e in filter_jobs(ctx, reports[-1].entries).old}
     reprinted = {"CLINTON DITCH CO OPERATIVE CO", "DALDROP SBB", "ISPICE", "LOTTE GLOBAL", "PORT OF OSWEGO"}
     assert reprinted <= old
     assert len(old) == 7  # and the 2 that mention a year before 2025

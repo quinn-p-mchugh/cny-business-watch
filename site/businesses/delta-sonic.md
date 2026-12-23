@@ -1,0 +1,52 @@
+---
+title: "Delta Sonic"
+---
+
+# Delta Sonic
+
+[All business profiles](./) · [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/site/businesses/delta-sonic.md)
+
+## Key facts
+
+- **Status:** Proposed
+- **Industry:** Retail
+- **Where:** Clay, Onondaga County
+- **Address:** 3809 Route 31
+- **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of December 19, 2024
+
+## Latest entry
+
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-delta-sonic), the latest.*
+
+> **Delta Sonic** has proposed building a large car wash, gas station and convenience store at 3809 Route 31 in Clay (Onondaga County).
+
+## Timeline
+
+<iframe src="../charts/businesses/delta-sonic.html" title="Delta Sonic: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+
+<details><summary>Show the numbers in this chart</summary>
+<ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Proposed.</li></ul></li></ul>
+</details>
+
+[Chart image](../charts/businesses/delta-sonic.png)
+
+## History
+
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-delta-sonic)
+
+No change.
+
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-delta-sonic)
+
+No change.
+
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-delta-sonic)
+
+No change.
+
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-delta-sonic)
+
+Listed under "Expansions, Openings, Recalls".
+
+> Delta Sonic has proposed building a large car wash, gas station and convenience store at 3809 Route 31 in Clay (Onondaga County).

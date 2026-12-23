@@ -82,7 +82,7 @@ def test_download_current_refuses_a_link_that_is_not_a_pdf(monkeypatch):
         fetch.download_current("https://dol/p")
 
 
-def test_cmd_fetch_archives_a_new_edition_once(monkeypatch, tmp_path):
+def test_cmd_fetch_archives_a_new_report_once(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "download_current", lambda: fetch.Response(REPORT_PDF, "application/pdf", "u"))
     paths = pipeline.Paths(tmp_path)
     assert pipeline.cmd_fetch(paths) == ["2026-11-23"]

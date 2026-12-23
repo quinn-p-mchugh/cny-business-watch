@@ -1,4 +1,4 @@
-"""Assemble the newsletter draft for one edition."""
+"""Assemble the newsletter draft for one report."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 from cbw.charts import ChartInfo, chart_embed
 from cbw.compare import Comparison
 from cbw.knowledge import Track
-from cbw.models import Edition
+from cbw.models import Report
 from cbw.newsletter import openrouter
 from cbw.newsletter.config import Audience, Settings, full_report_settings
 from cbw.newsletter.digest import (
@@ -43,29 +43,29 @@ class NewsletterInput:
     """Everything one newsletter is built from.
 
     Attributes:
-        edition: The edition.
-        previous: The edition before it, or None.
+        report: The report.
+        previous: The report before it, or None.
         comparison: How they differ.
-        tracks: Company history by current entry key.
+        tracks: Business history by current entry key.
         site: Site locations, for links.
-        report_url: Link to the full report for this edition.
+        report_url: Link to this report's full report page.
         pdf_url: Link to the original PDF.
-        charts: Charts written for this edition.
-        next_edition: The edition after this one, for the full report's links.
-        profiles: Company page slug by entry key, for this edition.
-        previous_profiles: The same for the previous edition, for
+        charts: Charts written for this report.
+        next_report: The report after this one, for the full report's links.
+        profiles: Business page slug by entry key, for this report.
+        previous_profiles: The same for the previous report, for
             businesses that left the report.
     """
 
-    edition: Edition
-    previous: Edition | None
+    report: Report
+    previous: Report | None
     comparison: Comparison
     tracks: dict[str, Track]
     site: SiteInfo
     report_url: str
     pdf_url: str
     charts: list[ChartInfo] = field(default_factory=list)
-    next_edition: Edition | None = None
+    next_report: Report | None = None
     profiles: dict[str, str] = field(default_factory=dict)
     previous_profiles: dict[str, str] = field(default_factory=dict)
 
@@ -74,13 +74,13 @@ class NewsletterInput:
 
         Args:
             key: An entry key.
-            previous: Look the key up in the previous edition.
+            previous: Look the key up in the previous report.
 
         Returns:
             An absolute address on the site.
         """
         slug = (self.previous_profiles if previous else self.profiles).get(key)
-        return f"{self.site.url}/companies/{slug}.html" if slug else ""
+        return f"{self.site.url}/businesses/{slug}.html" if slug else ""
 
 
 def make_writer(settings: Settings, site: SiteInfo) -> Writer:
@@ -139,7 +139,7 @@ def audience_section(
         settings: Newsletter settings.
         writer: Model writer, for the optional paragraph (`words` above 0).
         listed: Keys listed in earlier parts; skipped unless
-            `repeat_companies`, and updated in place.
+            `repeat_businesses`, and updated in place.
         updates: Field-level changes since the last report.
 
     Returns:
@@ -147,9 +147,9 @@ def audience_section(
     """
     updates = updates if updates is not None else find_updates(inp, settings.changes.redline)
     items = candidates(inp, audience, settings, updates)
-    if not settings.repeat_companies:
+    if not settings.repeat_businesses:
         items = [i for i in items if i.entry.key not in listed]
-    as_of = inp.edition.edition_date
+    as_of = inp.report.report_date
     found = blocks(items, audience, settings, as_of, updates)
     if not found:
         return []
@@ -187,7 +187,7 @@ def _paragraph(inp: NewsletterInput, audience: Audience, settings: Settings, wri
         title=audience.title,
         title_lower=audience.title[:1].lower() + audience.title[1:],
         focus=audience.focus,
-        edition_month=inp.edition.edition_month,
+        report_month=inp.report.report_month,
     )
     paragraph = writer.paragraph(audience.id, prompt, [model_data(i) for i in shown], audience.words)
     return [paragraph, ""] if paragraph else []
@@ -232,7 +232,7 @@ def footer(inp: NewsletterInput, settings: Settings, writer: Writer) -> list[str
         full=settings.full,
         pitch=settings.pitch.bottom.strip(),
         footer=fill(settings.footer, site_url=inp.site.url),
-        table=f"{inp.site.url}/tables/{inp.edition.edition_id}.html",
+        table=f"{inp.site.url}/tables/{inp.report.report_id}.html",
         report_url=inp.report_url,
         pdf_url=inp.pdf_url,
         models=", ".join(sorted(writer.used_models)),
@@ -270,12 +270,12 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         "newsletter/top.md",
         full=settings.full,
         name=settings.name,
-        month=inp.edition.edition_month,
-        report=report_name(inp.edition),
+        month=inp.report.report_month,
+        report=report_name(inp.report),
         previous=_report_link(inp.previous),
-        next=_report_link(inp.next_edition),
+        next=_report_link(inp.next_report),
         tagline=settings.tagline,
-        date=long_date(inp.edition.edition_date),
+        date=long_date(inp.report.report_date),
         survey=survey[0] if survey else "",
         pitch=settings.pitch.top.strip(),
     )
@@ -309,16 +309,16 @@ def report_order(settings: Settings) -> tuple[str, ...]:
     return tuple(order)
 
 
-def _report_link(edition: Edition | None) -> dict[str, str] | None:
+def _report_link(report: Report | None) -> dict[str, str] | None:
     """Another report's date and page, for the links between reports on the website.
 
     Args:
-        edition: The report, or None.
+        report: The report, or None.
 
     Returns:
         Its date, written out, and its page; or None.
     """
-    return {"date": long_date(edition.edition_date), "page": f"{edition.edition_id}.html"} if edition else None
+    return {"date": long_date(report.report_date), "page": f"{report.report_id}.html"} if report else None
 
 
 def heading_id(heading: str) -> str:
@@ -380,7 +380,7 @@ def chosen_charts(inp: NewsletterInput, settings: Settings) -> list[ChartInfo]:
         settings: Newsletter settings.
 
     Returns:
-        Charts that exist for this edition; names without data are skipped.
+        Charts that exist for this report; names without data are skipped.
     """
     by_name = {c.name: c for c in inp.charts}
     names = dict.fromkeys(n for n in settings.charts.include if n in by_name)
@@ -417,8 +417,8 @@ def _chart_addresses(chart: ChartInfo, site: SiteInfo) -> tuple[str, str]:
         The image's address and the page's.
     """
     png = chart.files["png"]
-    rel = png.as_posix()[png.as_posix().index("docs/charts/") :]
-    return site.raw_url(rel), f"{site.url}/{rel.removeprefix('docs/').removesuffix('.png')}.html"
+    rel = png.as_posix()[png.as_posix().index("site/charts/") :]
+    return site.raw_url(rel), f"{site.url}/{rel.removeprefix('site/').removesuffix('.png')}.html"
 
 
 def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
@@ -440,7 +440,7 @@ def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     for c in chosen_charts(inp, settings):
         lines += [f"## {c.title}", ""]
         if settings.full:
-            lines += chart_embed(c, inp.edition.edition_id)
+            lines += chart_embed(c, inp.report.report_id)
         else:
             alt = macro("newsletter/charts.md", "newsletter_alt", title=c.title, first_sentence=c.alt.split(". ")[0])
             lines += chart_block(c, inp.site, alt)  # the heading names it, so no bold title

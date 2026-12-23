@@ -1,6 +1,6 @@
 {#
   The newsletter's fixed sentences and headings, one macro each. The newsletter and each report page
-  (docs/editions/) use them; cbw/newsletter/ fills in the values. Each macro is one line of output:
+  (site/reports/) use them; cbw/newsletter/ fills in the values. Each macro is one line of output:
   keep the text between {% macro %} and {% endmacro %} on one line, or the output gains line breaks.
   Many more labels live in newsletter.toml (section titles, notes, the "How this works" text).
 #}

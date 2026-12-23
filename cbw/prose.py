@@ -1,6 +1,6 @@
 """Helpers that turn parsed data into plain, readable English.
 
-DOL prints company names in capitals and the pipeline stores ISO dates.
+DOL prints business names in capitals and the pipeline stores ISO dates.
 Readers should see "Trader Joe's" and "November 23, 2026". Names the
 automatic rules get wrong (FedEx, McFarland Johnson) are fixed in
 `config/names.toml`; a name written there in mixed case is used as is.
@@ -16,7 +16,7 @@ from functools import cache
 from pathlib import Path
 
 from cbw.extract import NAMES_CONFIG
-from cbw.models import Edition, Entry
+from cbw.models import Entry, Report
 
 SMALL_WORDS = frozenset({"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to"})
 """Words kept lower case inside a name ("Laboratory Alliance of Central New York")."""
@@ -67,7 +67,7 @@ def _title_word(word: str, first: bool) -> str:
 
 
 def display_name(name: str) -> str:
-    """Write a company name the way readers expect to see it.
+    """Write a business name the way readers expect to see it.
 
     Names already in mixed case (set in `config/names.toml`) are kept.
     Curly apostrophes from the PDF's headings are made straight, as in
@@ -99,7 +99,7 @@ def display_name(name: str) -> str:
 
 
 def readable_text(text: str, entry: Entry) -> str:
-    """Replace the entry's all-caps company name in its text with the readable name.
+    """Replace the entry's all-caps business name in its text with the readable name.
 
     Args:
         text: Text from the entry.
@@ -108,11 +108,11 @@ def readable_text(text: str, entry: Entry) -> str:
     Returns:
         The text, with "TRADER JOE'S" written as "Trader Joe's".
     """
-    shown = display_name(entry.company)
-    for printed in sorted({entry.name_as_printed, entry.company} - {""}, key=len, reverse=True):
+    shown = display_name(entry.business)
+    for printed in sorted({entry.name_as_printed, entry.business} - {""}, key=len, reverse=True):
         # A correction may drop a possessive ("LOCKHEED MARTIN'S" -> "LOCKHEED MARTIN");
         # in the report's sentence it is still a possessive ("Lockheed Martin's plant").
-        possessive = printed.upper().endswith(("'S", "’S")) and not entry.company.upper().endswith(("'S", "’S"))
+        possessive = printed.upper().endswith(("'S", "’S")) and not entry.business.upper().endswith(("'S", "’S"))
         replacement = shown + "'s" if possessive else shown
         for variant in {printed, printed.replace("’", "'"), printed.replace("'", "’")}:
             text = text.replace(variant, replacement)
@@ -168,16 +168,16 @@ WARN_NOTE = (
 """What a WARN notice is, from the Department of Labor's page; said once on each page that mentions one."""
 
 
-def report_name(edition: Edition) -> str:
+def report_name(report: Report) -> str:
     """A report's name, by its date, as readers see it everywhere.
 
     Args:
-        edition: An edition.
+        report: A report.
 
     Returns:
         Such as "Report of November 23, 2026".
     """
-    return f"Report of {long_date(edition.edition_date)}"
+    return f"Report of {long_date(report.report_date)}"
 
 
 def join_words(items: list[str], last: str = "and") -> str:
@@ -229,7 +229,7 @@ def pay_phrase(entry: Entry, limit: int = 2) -> str:
 
 
 def bold_name(sentence: str, entry: Entry) -> str:
-    """Bold the company's name in a sentence, or lead with it if it is missing.
+    """Bold the business's name in a sentence, or lead with it if it is missing.
 
     Args:
         sentence: A readable sentence about the entry.
@@ -238,7 +238,7 @@ def bold_name(sentence: str, entry: Entry) -> str:
     Returns:
         Markdown.
     """
-    shown = display_name(entry.company)
+    shown = display_name(entry.business)
     if shown in sentence:
         return sentence.replace(shown, f"**{shown}**", 1)
     return f"**{shown}**: {sentence}"
@@ -322,10 +322,10 @@ def name_and_place(entry: Entry, url: str = "") -> str:
 
     Args:
         entry: An entry.
-        url: Its company page, or "" for no link.
+        url: Its business page, or "" for no link.
 
     Returns:
         Markdown.
     """
     place = f" ({where(entry)})" if where(entry) else ""
-    return f"**{linked(display_name(entry.company), url)}{place}**"
+    return f"**{linked(display_name(entry.business), url)}{place}**"

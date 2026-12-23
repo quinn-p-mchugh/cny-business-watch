@@ -4,12 +4,12 @@ import csv
 from datetime import UTC, datetime
 
 import pytest
-from conftest import NOV_2026_PDF, make_edition, make_entry
+from conftest import NOV_2026_PDF, make_entry, make_report
 
-from cbw.archive import archive_pdf, archived_pdfs, next_edition_id
+from cbw.archive import archive_pdf, archived_pdfs, next_report_id
 from cbw.fetch import find_pdf_link
 from cbw.history import build_history, write_history_csv
-from cbw.models import Edition
+from cbw.models import Report
 from cbw.parse import NotTheReportError, ScannedPdfError, parse_pdf
 from cbw.site import SiteInfo, feed_xml, index_markdown
 
@@ -25,10 +25,10 @@ def test_archive_pdf_rejects_non_pdfs(tmp_path):
         archive_pdf(b"https://dol.ny.gov/expcont_0.pdf", "link", tmp_path)
 
 
-def test_next_edition_id(tmp_path):
+def test_next_report_id(tmp_path):
     (tmp_path / "2026-11-23.pdf").write_bytes(b"x")
-    assert next_edition_id("2026-11-23", tmp_path) == "2026-11-23-2"
-    assert next_edition_id("2026-12-17", tmp_path) == "2026-12-17"
+    assert next_report_id("2026-11-23", tmp_path) == "2026-11-23-2"
+    assert next_report_id("2026-12-17", tmp_path) == "2026-12-17"
 
 
 def test_find_pdf_link_prefers_report_file():
@@ -38,11 +38,11 @@ def test_find_pdf_link_prefers_report_file():
 
 
 def test_history_tracks_first_and_last_seen(tmp_path):
-    first = make_edition("2026-11-23", [make_entry("A", "a"), make_entry("B", "b")])
-    second = make_edition("2026-12-17", [make_entry("A", "a2")])
+    first = make_report("2026-11-23", [make_entry("A", "a"), make_entry("B", "b")])
+    second = make_report("2026-12-17", [make_entry("A", "a2")])
     rows = build_history([first, second])
     by_key = {r.key: r for r in rows}
-    assert (by_key["A"].first_seen, by_key["A"].last_seen, by_key["A"].editions) == ("2026-11-23", "2026-12-17", 2)
+    assert (by_key["A"].first_seen, by_key["A"].last_seen, by_key["A"].reports) == ("2026-11-23", "2026-12-17", 2)
     assert by_key["A"].text == "a2" and by_key["A"].in_latest
     assert not by_key["B"].in_latest
     path = tmp_path / "entries.csv"
@@ -52,34 +52,34 @@ def test_history_tracks_first_and_last_seen(tmp_path):
 
 def test_history_keeps_same_name_in_another_town_apart():
     # House rule: the same name in a different town is a different business.
-    first = make_edition("2026-11-23", [make_entry("CAFE", "CAFE opened in DeWitt.", town="DeWitt")])
-    second = make_edition("2026-12-17", [make_entry("CAFE", "CAFE opened in Fairmount.", town="Fairmount")])
+    first = make_report("2026-11-23", [make_entry("CAFE", "CAFE opened in DeWitt.", town="DeWitt")])
+    second = make_report("2026-12-17", [make_entry("CAFE", "CAFE opened in Fairmount.", town="Fairmount")])
     rows = build_history([first, second])
-    assert [(r.key, r.town, r.editions, r.in_latest) for r in rows] == [
+    assert [(r.key, r.town, r.reports, r.in_latest) for r in rows] == [
         ("CAFE", "DeWitt", 1, False),
         ("CAFE", "Fairmount", 1, True),
     ]
 
 
-def test_edition_round_trips_through_json(nov2026):
-    assert Edition.from_dict(nov2026.to_dict()) == nov2026
+def test_report_round_trips_through_json(nov2026):
+    assert Report.from_dict(nov2026.to_dict()) == nov2026
 
 
 def test_site_index_and_feed():
     site = SiteInfo("owner/repo")
-    eds = [make_edition("2026-11-23", []), make_edition("2026-12-17", [])]
+    eds = [make_report("2026-11-23", []), make_report("2026-12-17", [])]
     index = index_markdown(site, eds)
     assert index.index("[Report of December 17, 2026]") < index.index("[Report of November 23, 2026]")
     assert "By email" not in index  # no signup link without a Substack address
     signup = index_markdown(SiteInfo("owner/repo", subscribe_url="https://x.substack.com"), eds)
     assert "**By email:** [Subscribe by email on Substack](https://x.substack.com)" in signup
     feed = feed_xml(site, eds, {"2026-12-17": "summary & more"}, datetime(2026, 12, 17, tzinfo=UTC))
-    assert "https://owner.github.io/repo/editions/2026-12-17.html" in feed
+    assert "https://owner.github.io/repo/reports/2026-12-17.html" in feed
     assert "summary &amp; more" in feed
     assert "<title>Report of December 17, 2026</title>" in feed
 
 
-def test_same_text_with_different_bytes_is_not_a_new_edition(tmp_path):
+def test_same_text_with_different_bytes_is_not_a_new_report(tmp_path):
     data = NOV_2026_PDF.read_bytes()
     assert archive_pdf(data, "first", tmp_path) == "2026-11-23"
     # Same document, different bytes: an extra comment after the end marker.
@@ -126,7 +126,7 @@ def test_scanned_pdf_is_named_as_such(tmp_path):
 def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
     from cbw.site import Home
 
-    eds = [make_edition("2026-11-23", [])]
+    eds = [make_report("2026-11-23", [])]
     home = Home(
         tracked=182,
         listed=104,
@@ -135,7 +135,7 @@ def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
     index = index_markdown(SiteInfo("owner/repo"), eds, home)
     order = [
         "**See which Central New York businesses are hiring, expanding, cutting jobs, or closing.**",
-        "**[Read the November 23, 2026 report](editions/2026-11-23.html)**",
+        "**[Read the November 23, 2026 report](reports/2026-11-23.html)**",
         "## Find what you need",
         "## Get each new report",
         "## How it's made",
@@ -146,9 +146,9 @@ def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
     assert [index.index(x) for x in order] == sorted(index.index(x) for x in order)
     assert (
         "So far, that's **182** businesses, **104** of them in the "
-        "[latest report, from November 23, 2026](editions/2026-11-23.html)." in index
+        "[latest report, from November 23, 2026](reports/2026-11-23.html)." in index
     )
-    later = "[Businesses with jobs announced, hiring later](editions/2026-11-23.html#jobs-announced-hiring-later)"
+    later = "[Businesses with jobs announced, hiring later](reports/2026-11-23.html#jobs-announced-hiring-later)"
     assert later in index
     assert "[How it works and how it's checked](about.html)" in index
     assert "What's new" not in index

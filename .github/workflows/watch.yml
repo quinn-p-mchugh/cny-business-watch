@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # full history, for the "no new edition lately" check
+          fetch-depth: 0 # full history, for the "no new report lately" check
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -44,7 +44,7 @@ jobs:
         id: inbox
         run: python pipeline.py inbox
 
-      - name: Download the current edition from DOL
+      - name: Download the current report from DOL
         id: fetch
         if: github.event_name != 'push'
         continue-on-error: true
@@ -72,8 +72,8 @@ jobs:
         if: steps.inbox.outputs.new == 'true' || steps.fetch.outputs.new == 'true' || github.event_name == 'workflow_dispatch'
         run: python pipeline.py build
 
-      - name: Write a newsletter draft for the newest edition
-        # Only the newest archived edition gets a draft. Older editions
+      - name: Write a newsletter draft for the newest report
+        # Only the newest archived report gets a draft. Older reports
         # added later (a backfill) are archived and published on the site,
         # but readers don't need a newsletter about old news.
         id: draft
@@ -83,11 +83,11 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           newest=$(python -c "from pathlib import Path; from cbw.archive import archived_pdfs; print(archived_pdfs(Path('archive'))[-1].stem)")
-          for id in ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }}; do
+          for id in ${{ steps.fetch.outputs.reports }} ${{ steps.inbox.outputs.reports }}; do
             [ "$id" = "$newest" ] || continue
-            python pipeline.py newsletter --edition "$id"
+            python pipeline.py newsletter --report "$id"
             [ -f newsletter-notes.md ] && mv newsletter-notes.md "notes-$id.md"
-            echo "edition=$id" >> "$GITHUB_OUTPUT"
+            echo "report=$id" >> "$GITHUB_OUTPUT"
           done
 
       - name: Check a fresh run reproduces what this run wrote
@@ -99,13 +99,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A archive inbox data docs newsletter
+          git add -A archive inbox data site newsletter
           if git diff --cached --quiet; then
             echo "committed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          editions="$(echo ${{ steps.fetch.outputs.editions }} ${{ steps.inbox.outputs.editions }})"
-          git commit -m "Archive and process edition${editions:+ $editions}"
+          reports="$(echo ${{ steps.fetch.outputs.reports }} ${{ steps.inbox.outputs.reports }})"
+          git commit -m "Archive and process report${reports:+ $reports}"
           # Someone may have pushed while this ran; replay on top and retry.
           for attempt in 1 2 3; do
             if git pull --rebase --quiet && git push; then
@@ -137,15 +137,15 @@ jobs:
           fi
 
       - name: Open an issue with the newsletter draft
-        if: steps.commit.outputs.committed == 'true' && steps.draft.outputs.edition != ''
+        if: steps.commit.outputs.committed == 'true' && steps.draft.outputs.report != ''
         run: |
-          for id in ${{ steps.draft.outputs.edition }}; do
-            # Held-back editions have no draft; the problems issue covers them.
+          for id in ${{ steps.draft.outputs.report }}; do
+            # Held-back reports have no draft; the problems issue covers them.
             [ -f "newsletter/$id.md" ] || continue
             {
               echo "**Newsletter draft below.** Copy everything from the title down to the line before \"Notes\", paste it into a new Substack post, review, then publish or schedule."
               echo
-              echo "Full comparison report: [docs/editions/$id.md](${{ github.server_url }}/${{ github.repository }}/blob/main/docs/editions/$id.md)"
+              echo "Full comparison report: [site/reports/$id.md](${{ github.server_url }}/${{ github.repository }}/blob/main/site/reports/$id.md)"
               echo
               echo "---"
               echo
@@ -173,16 +173,16 @@ jobs:
             gh issue create --title "Newsletter draft: $id" --body-file body.md
           done
 
-      - name: Warn when no new edition has arrived for 45 days
+      - name: Warn when no new report has arrived for 45 days
         # GitHub turns off scheduled workflows after 60 days without
         # repository activity. This gives two weeks' notice.
         if: github.event_name == 'schedule'
         run: |
           last=$(git log -1 --format=%ct -- archive)
           days=$(( ($(date +%s) - ${last:-0}) / 86400 ))
-          title="No new DOL edition in 45 days"
+          title="No new DOL report in 45 days"
           if [ "$days" -ge 45 ] && ! gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number' | grep -q .; then
-            gh issue create --title "$title" --body "The last archived edition is $days days old. Check $REPORT_PAGE in a browser.
+            gh issue create --title "$title" --body "The last archived report is $days days old. Check $REPORT_PAGE in a browser.
 
           GitHub turns off this scheduled workflow after 60 days without repository activity. Closing this issue does not count; a commit does. If DOL has stopped publishing, nothing needs doing. Otherwise, upload the current PDF to \`inbox/\`, or re-enable the workflow under Actions if it has already been turned off."
           fi

@@ -1,0 +1,42 @@
+---
+title: "Central New York Business Journal"
+---
+
+# Central New York Business Journal
+
+[All business profiles](./) · [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/site/businesses/central-new-york-business-journal.md)
+
+## Key facts
+
+- **Status:** Closed
+- **Industry:** Media and communications
+- **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
+
+## Latest entry
+
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-central-new-york-business-journal), the latest.*
+
+> The **Central New York Business Journal** ceased its business news operations with its final weekly January 26, 2026, issue. The business employed around 12 workers.
+
+## Timeline
+
+<iframe src="../charts/businesses/central-new-york-business-journal.html" title="Central New York Business Journal: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+
+<details><summary>Show the numbers in this chart</summary>
+<ul><li><strong>2026</strong><ul><li>January 26, 2026: Closed, 12 workers affected.</li></ul></li></ul>
+</details>
+
+[Chart image](../charts/businesses/central-new-york-business-journal.png)
+
+## History
+
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-central-new-york-business-journal)
+
+No change.
+
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-central-new-york-business-journal)
+
+Listed under "Layoffs, Closings".
+
+> The Central New York Business Journal ceased its business news operations with its final weekly January 26, 2026, issue. The business employed around 12 workers.

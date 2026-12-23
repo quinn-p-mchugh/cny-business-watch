@@ -1,0 +1,51 @@
+---
+title: "Clinton's Ditch Co-op"
+---
+
+# Clinton's Ditch Co-op
+
+[All business profiles](./) · [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/site/businesses/clinton-ditch-co-operative-co.md)
+
+## Key facts
+
+- **Status:** Planned
+- **Industry:** Other
+- **Where:** Cicero, Onondaga County
+- **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of December 19, 2024
+
+## Latest entry
+
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-clinton-ditch-co-operative-co), the latest.*
+
+> **Clinton's Ditch Co-op** on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
+
+## Timeline
+
+<iframe src="../charts/businesses/clinton-ditch-co-operative-co.html" title="Clinton&#39;s Ditch Co-op: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+
+<details><summary>Show the numbers in this chart</summary>
+<ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Planned, $41 million expansion, 15 new jobs.</li></ul></li></ul>
+</details>
+
+[Chart image](../charts/businesses/clinton-ditch-co-operative-co.png)
+
+## History
+
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-clinton-ditch-co-operative-co)
+
+No change.
+
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-clinton-ditch-co-operative-co)
+
+No change.
+
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-clinton-ditch-co-operative-co)
+
+No change.
+
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-clinton-ditch-co-operative-co)
+
+Listed under "Expansions, Openings, Recalls".
+
+> Clinton's Ditch Co-op on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.

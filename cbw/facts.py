@@ -8,7 +8,7 @@ code. Numbers that match no list get kind "other" and are listed in each
 report under "Unclassified numbers", where a person can spot a missing word.
 
 Street numbers, years, days of the month, times, route numbers, and numbers
-inside the company's own name are skipped.
+inside the business's own name are skipped.
 """
 
 from __future__ import annotations
@@ -305,7 +305,7 @@ def should_skip(doc: Doc, span: NumberSpan, rules: Rules, name_chars: set[int]) 
         doc: Parsed text.
         span: The number.
         rules: Word lists.
-        name_chars: Character offsets covered by the company's name.
+        name_chars: Character offsets covered by the business's name.
 
     Returns:
         True if the number is not a quantity.
@@ -500,7 +500,7 @@ def _what_money_is(doc: Doc, span: NumberSpan, end: int) -> int:
         The index after the figure's words.
     """
     noun = counted_noun(span.anchor)
-    if noun is not None and not noun.text.isupper():  # not a company name in capitals
+    if noun is not None and not noun.text.isupper():  # not a business name in capitals
         end = max(end, _noun_end(span, noun))
         if end > span.end:
             return end
@@ -640,19 +640,19 @@ def _is_people_object(target: Token, verb: Token | None, rules: Rules) -> bool:
     )
 
 
-def name_offsets(text: str, company: str) -> set[int]:
-    """Character offsets covered by every occurrence of the company name.
+def name_offsets(text: str, business: str) -> set[int]:
+    """Character offsets covered by every occurrence of the business name.
 
     Args:
         text: Entry text.
-        company: Company name.
+        business: Business name.
 
     Returns:
         Offsets, so numbers in names such as "7 BREW" are skipped.
     """
     offsets: set[int] = set()
-    if company:
-        for match in re.finditer(re.escape(company), text):
+    if business:
+        for match in re.finditer(re.escape(business), text):
             offsets.update(range(match.start(), match.end()))
     return offsets
 
@@ -669,13 +669,13 @@ def _may_start_number(token: Token) -> bool:
     return token.like_num or token.text == "$" or token.lower_ in VAGUE_AMOUNTS or token.lower_ == "a"
 
 
-def extract_facts(text: str, section: Section, company: str = "") -> list[Fact]:
+def extract_facts(text: str, section: Section, business: str = "") -> list[Fact]:
     """Find and classify every number in an entry.
 
     Args:
         text: Entry text, normalized.
         section: The entry's report section.
-        company: Company name, whose own numbers are skipped.
+        business: Business name, whose own numbers are skipped.
 
     Returns:
         Facts in reading order.
@@ -687,7 +687,7 @@ def extract_facts(text: str, section: Section, company: str = "") -> list[Fact]:
     """
     rules = load_rules()
     doc = parse(text)
-    names = name_offsets(text, company)
+    names = name_offsets(text, business)
     facts: list[Fact] = []
     i = 0
     while i < len(doc):

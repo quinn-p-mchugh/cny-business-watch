@@ -1,6 +1,6 @@
-"""A searchable, sortable table of every entry in an edition, for the site.
+"""A searchable, sortable table of every entry in a report, for the site.
 
-One self-contained HTML page per edition (`docs/tables/<edition>.html`),
+One self-contained HTML page per report (`site/tables/<report>.html`),
 with no external scripts or styles. It is built for screen readers and
 keyboards first: real form labels, a native table with a caption and
 column headers, sort buttons that announce their state, and a live
@@ -16,22 +16,22 @@ from cbw.charts import jobs_added, jobs_lost
 from cbw.compare import Comparison
 from cbw.events import stage_label
 from cbw.knowledge import Track
-from cbw.models import Edition, Entry, Section
+from cbw.models import Entry, Report, Section
 from cbw.newsletter.select import context_sentence, named_roles
 from cbw.prose import display_name, long_date, readable_text, report_name, where
 from cbw.templates import render
 
 STILL_LISTED, OFF_THE_LIST = "Still listed", "Off the list"
-"""Values of the companies table's "Latest report" filter."""
+"""Values of the businesses table's "Latest report" filter."""
 
 
 @dataclass(frozen=True)
 class Listing:
-    """When a business was first and last listed, for the companies table.
+    """When a business was first and last listed, for the businesses table.
 
     Attributes:
-        first: Id of the first edition that listed it.
-        last: Id of the last edition that listed it.
+        first: Id of the first report that listed it.
+        last: Id of the last report that listed it.
     """
 
     first: str
@@ -85,11 +85,11 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
 
     Args:
         entry: An entry.
-        status: "New", "Updated", or "Unchanged" since the last edition; on the
-            companies table, "Still listed" or "Off the list"; or "".
-        profile: Link to the employer's profile page, or "".
+        status: "New", "Updated", or "Unchanged" since the last report; on the
+            businesses table, "Still listed" or "Off the list"; or "".
+        profile: Link to the business's profile page, or "".
         listing: When the business was first and last listed, for the
-            companies table. None on an edition's table.
+            businesses table. None on a report's table.
 
     Returns:
         The row's values.
@@ -106,7 +106,7 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
         "data-pay": "yes" if pay else "no",
         "data-date": date_key,
         "data-jobs": str(jobs_key),
-        "data-company": display_name(entry.company),
+        "data-business": display_name(entry.business),
         "data-town": entry.town,
         "data-theme": reason_theme_label(entry),
         "data-status": status,
@@ -116,7 +116,7 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
         attrs |= {"data-first": listing.first, "data-last": listing.last, "data-text": readable_text(entry.text, entry)}
     return {
         "attrs": attrs,
-        "name": display_name(entry.company),
+        "name": display_name(entry.business),
         "profile": profile,
         "kind": kind,
         "what": readable_text(context_sentence(entry), entry),
@@ -133,20 +133,20 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
     }
 
 
-def entry_statuses(edition: Edition, comparison: Comparison | None) -> dict[str, str]:
-    """Each entry's status since the last edition: "New", "Updated", or "Unchanged".
+def entry_statuses(report: Report, comparison: Comparison | None) -> dict[str, str]:
+    """Each entry's status since the last report: "New", "Updated", or "Unchanged".
 
     Args:
-        edition: The edition.
-        comparison: Its comparison with the previous edition, or None.
+        report: The report.
+        comparison: Its comparison with the previous report, or None.
 
     Returns:
-        Entry key to status; empty for a first edition, which has nothing to compare.
+        Entry key to status; empty for a first report, which has nothing to compare.
     """
     if comparison is None or comparison.baseline:
         return {}
     added, changed = set(comparison.added), set(comparison.updated)
-    return {e.key: "New" if e.key in added else "Updated" if e.key in changed else "Unchanged" for e in edition.entries}
+    return {e.key: "New" if e.key in added else "Updated" if e.key in changed else "Unchanged" for e in report.entries}
 
 
 def _filters(entries: list[Entry]) -> dict[str, list[str]]:
@@ -169,20 +169,20 @@ def _filters(entries: list[Entry]) -> dict[str, list[str]]:
 
 
 def table_page(
-    edition: Edition,
+    report: Report,
     back_link: str,
     comparison: Comparison | None = None,
     profiles: dict[str, str] | None = None,
     since: str = "",
     footer: str = "",
 ) -> str:
-    """Build an edition's table page.
+    """Build a report's table page.
 
     Args:
-        edition: The edition.
-        back_link: Relative link to the edition's report page.
-        comparison: The edition compared with the previous one, for the status filter.
-        profiles: Entry key to company profile slug, for links on employer names.
+        report: The report.
+        back_link: Relative link to the report's page.
+        comparison: The report compared with the previous one, for the status filter.
+        profiles: Entry key to business profile slug, for links on business names.
         since: The previous report's date (ISO), to name it on the status filter.
         footer: HTML for the end of the page, such as the site footer, or "".
 
@@ -190,37 +190,37 @@ def table_page(
         A complete HTML document.
     """
     profiles = profiles or {}
-    statuses = entry_statuses(edition, comparison)
-    entries = [x for x in edition.entries if x.section is not Section.LABOR_DISPUTES]
+    statuses = entry_statuses(report, comparison)
+    entries = [x for x in report.entries if x.section is not Section.LABOR_DISPUTES]
     rows = [
-        row_data(x, statuses.get(x.key, ""), f"../companies/{profiles[x.key]}.html" if x.key in profiles else "")
+        row_data(x, statuses.get(x.key, ""), f"../businesses/{profiles[x.key]}.html" if x.key in profiles else "")
         for x in entries
     ]
     return render(
-        "table/edition.html",
+        "table/report.html",
         noun="entries",
         count=len(entries),
         filters=_filters(entries),
         pay_filter=True,
         rows=rows,
         footer=footer,
-        date=long_date(edition.edition_date),
+        date=long_date(report.report_date),
         report_page=back_link,
-        report_name=report_name(edition),
+        report_name=report_name(report),
         since=long_date(since) if since else "",
         statuses=["New", "Updated", "Unchanged"] if statuses else [],
     )
 
 
-def companies_page(tracks: list[Track], latest_edition: str, footer: str = "") -> str:
+def businesses_page(tracks: list[Track], latest_report: str, footer: str = "") -> str:
     """Build the table of every business the reports have listed, one row per business.
 
     Each row shows the business's latest entry, with when it was first and
-    last listed. Labor disputes are left out, as on an edition's table.
+    last listed. Labor disputes are left out, as on a report's table.
 
     Args:
-        tracks: Company tracks.
-        latest_edition: Id of the newest edition.
+        tracks: Business tracks.
+        latest_report: Id of the newest report.
         footer: HTML for the end of the page, such as the site footer, or "".
 
     Returns:
@@ -228,72 +228,72 @@ def companies_page(tracks: list[Track], latest_edition: str, footer: str = "") -
     """
     shown = sorted(
         (t for t in tracks if t.latest.section is not Section.LABOR_DISPUTES),
-        key=lambda t: display_name(t.latest.company).lower(),
+        key=lambda t: display_name(t.latest.business).lower(),
     )
     rows = [
         row_data(
             t.latest,
-            STILL_LISTED if t.last_seen == latest_edition else OFF_THE_LIST,
+            STILL_LISTED if t.last_seen == latest_report else OFF_THE_LIST,
             f"{t.slug}.html",
             Listing(t.first_seen, t.last_seen),
         )
         for t in shown
     ]
     return render(
-        "table/companies.html",
+        "table/businesses.html",
         noun="businesses",
         count=len(shown),
         filters=_filters([t.latest for t in shown]),
         pay_filter=False,
         rows=rows,
         footer=footer,
-        latest=long_date(latest_edition[:10]),
+        latest=long_date(latest_report[:10]),
         statuses=[STILL_LISTED, OFF_THE_LIST],
     )
 
 
-def write_companies_table(docs: Path, tracks: list[Track], latest_edition: str, footer: str = "") -> Path:
-    """Write the companies table as the company profiles' index page.
+def write_businesses_table(site_dir: Path, tracks: list[Track], latest_report: str, footer: str = "") -> Path:
+    """Write the businesses table as the business profiles' index page.
 
     Args:
-        docs: The `docs/` folder.
-        tracks: Company tracks.
-        latest_edition: Id of the newest edition.
+        site_dir: The `site/` folder.
+        tracks: Business tracks.
+        latest_report: Id of the newest report.
         footer: HTML added at the end of the page, such as the site footer.
 
     Returns:
         The page's path.
     """
-    path = docs / "companies" / "index.html"
+    path = site_dir / "businesses" / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(companies_page(tracks, latest_edition, footer), encoding="utf-8")
+    path.write_text(businesses_page(tracks, latest_report, footer), encoding="utf-8")
     return path
 
 
 def write_table(
-    docs: Path,
-    edition: Edition,
+    site_dir: Path,
+    report: Report,
     comparison: Comparison | None = None,
     profiles: dict[str, str] | None = None,
     footer: str = "",
     since: str = "",
 ) -> Path:
-    """Write an edition's table page.
+    """Write a report's table page.
 
     Args:
-        docs: The `docs/` folder.
-        edition: The edition.
-        comparison: Its comparison with the previous edition, for the status filter.
-        profiles: Entry key to company profile slug.
+        site_dir: The `site/` folder.
+        report: The report.
+        comparison: Its comparison with the previous report, for the status filter.
+        profiles: Entry key to business profile slug.
         footer: HTML added at the end of the page, such as the site footer.
         since: The previous report's date (ISO), to name it on the status filter.
 
     Returns:
         The page's path.
     """
-    folder = docs / "tables"
+    folder = site_dir / "tables"
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{edition.edition_id}.html"
-    page = table_page(edition, f"../editions/{edition.edition_id}.html", comparison, profiles, since, footer)
+    path = folder / f"{report.report_id}.html"
+    page = table_page(report, f"../reports/{report.report_id}.html", comparison, profiles, since, footer)
     path.write_text(page, encoding="utf-8")
     return path

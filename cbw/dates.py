@@ -125,7 +125,7 @@ def is_stale(sentence: str, as_of: date) -> bool:
 
     Args:
         sentence: One sentence.
-        as_of: The edition's update date.
+        as_of: The report's update date.
 
     Returns:
         True if the promise is overdue.
@@ -202,7 +202,7 @@ def promised_date(text: str, as_of: date | None = None) -> tuple[str, str]:
 
     Args:
         text: Entry text.
-        as_of: The edition's update date, or None.
+        as_of: The report's update date, or None.
 
     Returns:
         The period's last day as an ISO date and the date as printed, or
@@ -252,7 +252,7 @@ def stale_sentences(text: str, as_of: date) -> list[str]:
 
     Args:
         text: Entry text.
-        as_of: The edition's update date.
+        as_of: The report's update date.
 
     Returns:
         Overdue sentences in order.

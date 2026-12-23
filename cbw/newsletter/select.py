@@ -30,8 +30,8 @@ class Item:
     Attributes:
         entry: The entry.
         status: "new", "updated", or "listed".
-        track: The company's history, if known.
-        url: Its company page on the site, or "".
+        track: The business's history, if known.
+        url: Its business page on the site, or "".
     """
 
     entry: Entry
@@ -54,16 +54,16 @@ class Item:
 
 
 def entry_status(entry: Entry, comparison: Comparison) -> str:
-    """Say whether an entry is new, changed, or unchanged since the last edition.
+    """Say whether an entry is new, changed, or unchanged since the last report.
 
     Args:
-        entry: An entry in the current edition.
-        comparison: The current edition's comparison.
+        entry: An entry in the current report.
+        comparison: The current report's comparison.
 
     Returns:
         "new", "updated" (a fact changed; see `Comparison.updated`) or
         "listed". Every entry of a first (baseline)
-        edition is "listed", since nothing is known about what came before.
+        report is "listed", since nothing is known about what came before.
     """
     if comparison.baseline:
         return "listed"
@@ -333,7 +333,7 @@ def model_data(item: Item) -> dict:
     """
     e = item.entry
     data = {
-        "company": e.company,
+        "business": e.business,
         "status": item.status,
         "section": e.section.title,
         "place": ", ".join(p for p in (e.town, e.county) if p),
@@ -348,5 +348,5 @@ def model_data(item: Item) -> dict:
     }
     if item.track:
         data["first_listed_in_archive"] = item.track.first_seen
-        data["editions_listed_in"] = len(item.track.appearances)
+        data["reports_listed_in"] = len(item.track.appearances)
     return {k: v for k, v in data.items() if v not in ("", [], False, None)}

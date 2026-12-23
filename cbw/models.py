@@ -2,7 +2,7 @@
 
 Each stage passes these typed objects to the next one. Only the
 `to_dict`/`from_dict` methods know about the JSON layout in
-`data/editions/*.json`.
+`data/reports/*.json`.
 """
 
 from __future__ import annotations
@@ -80,12 +80,12 @@ class Fact:
 
 @dataclass
 class Entry:
-    """One company paragraph from the report.
+    """One business paragraph from the report.
 
     Attributes:
-        key: Stable identifier used to match the entry across editions,
-            derived from the company name (for example "TRADER JOE").
-        company: Company name to show: as printed (for example "TRADER JOE'S"),
+        key: Stable identifier used to match the entry across reports,
+            derived from the business name (for example "TRADER JOE").
+        business: Business name to show: as printed (for example "TRADER JOE'S"),
             unless `config/names.toml` corrects it.
         section: Report section the entry appears in.
         text: Full paragraph text, normalized.
@@ -112,13 +112,13 @@ class Entry:
         warn_notice: Whether the entry mentions a WARN notice.
         union: Union named in the entry, or "".
         stale_flags: Sentences that promise a date already past.
-        low_confidence: True when no company name could be found.
-        name_as_printed: Company name exactly as the report prints it. The
+        low_confidence: True when no business name could be found.
+        name_as_printed: Business name exactly as the report prints it. The
             key comes from this, so corrections never change keys.
     """
 
     key: str
-    company: str
+    business: str
     section: Section
     text: str
     county: str = ""
@@ -197,14 +197,14 @@ class Entry:
 
 
 @dataclass
-class Edition:
-    """One parsed edition of the report.
+class Report:
+    """One parsed copy of DOL's report, from one PDF.
 
     Attributes:
-        edition_id: Archive file stem, usually the update date
+        report_id: Archive file stem, usually the update date
             (for example "2026-11-23"), with "-2" etc. for same-day reissues.
-        edition_date: ISO date from the "Latest update on" line.
-        edition_month: Edition label such as "November 2026".
+        report_date: ISO date from the "Latest update on" line.
+        report_month: Report label such as "November 2026".
         pages: Page count of the PDF.
         entries: Entries in reading order.
         labor_disputes_note: Free text under Labor Disputes, such as
@@ -212,9 +212,9 @@ class Edition:
         warnings: Parser warnings worth showing to a reader.
     """
 
-    edition_id: str
-    edition_date: str
-    edition_month: str
+    report_id: str
+    report_date: str
+    report_month: str
     pages: int
     entries: list[Entry]
     labor_disputes_note: str = ""
@@ -243,20 +243,20 @@ class Edition:
         """Serialize to a JSON-ready dict.
 
         Returns:
-            The edition as plain Python types.
+            The report as plain Python types.
         """
         d = asdict(self)
         d["entries"] = [e.to_dict() for e in self.entries]
         return d
 
     @classmethod
-    def from_dict(cls, d: dict[str, Any]) -> Edition:
-        """Rebuild an edition from `to_dict` output.
+    def from_dict(cls, d: dict[str, Any]) -> Report:
+        """Rebuild a report from `to_dict` output.
 
         Args:
             d: A dict produced by `to_dict`.
 
         Returns:
-            The reconstructed edition.
+            The reconstructed report.
         """
         return cls(**{**d, "entries": [Entry.from_dict(e) for e in d["entries"]]})

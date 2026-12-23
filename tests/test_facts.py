@@ -10,8 +10,8 @@ from cbw.models import Section
 EXP, LAY = Section.EXPANSIONS, Section.LAYOFFS
 
 
-def kinds(text, section=EXP, company=""):
-    return [(f.kind, f.value, f.value_max) for f in extract_facts(text, section, company)]
+def kinds(text, section=EXP, business=""):
+    return [(f.kind, f.value, f.value_max) for f in extract_facts(text, section, business)]
 
 
 @pytest.mark.parametrize(
@@ -79,8 +79,10 @@ def test_skipped_numbers(text):
     assert kinds(text) == []
 
 
-def test_numbers_in_the_company_name_are_skipped():
-    assert kinds("7 BREW drive-thru coffee shop employs 50 workers.", company="7 BREW") == [("jobs_existing", 50, None)]
+def test_numbers_in_the_business_name_are_skipped():
+    assert kinds("7 BREW drive-thru coffee shop employs 50 workers.", business="7 BREW") == [
+        ("jobs_existing", 50, None)
+    ]
 
 
 def test_unclassified_numbers_are_kept_as_other():

@@ -1,8 +1,8 @@
-"""Accessible charts for each edition, as PNG for the newsletter and HTML for the site.
+"""Accessible charts for each report, as PNG for the newsletter and HTML for the site.
 
 Charts are built with Altair (Vega-Lite). PNGs are rendered by vl-convert,
 a self-contained package, so no browser is needed. Every chart is written
-for every edition; `newsletter.toml` picks which go in the draft, and the
+for every report; `newsletter.toml` picks which go in the draft, and the
 rest are offered in the draft issue to paste in by hand.
 
 Accessibility rules every chart follows:
@@ -48,8 +48,8 @@ import vl_convert as vlc
 
 from cbw.compare import Comparison
 from cbw.dates import latest_year
-from cbw.knowledge import track_companies
-from cbw.models import Edition, Entry, Section
+from cbw.knowledge import track_businesses
+from cbw.models import Entry, Report, Section
 from cbw.prose import display_name, long_date, short_months
 from cbw.templates import render
 
@@ -132,28 +132,28 @@ class ChartContext:
     """Everything the charts are built from.
 
     Attributes:
-        editions: Editions up to and including the one charted, oldest first.
-        comparison: The charted edition compared with the one before it.
+        reports: Reports up to and including the one charted, oldest first.
+        comparison: The charted report compared with the one before it.
         megaproject_jobs: Jobs figures above this are left out of jobs bars.
         recent_years: Jobs figures count only if the entry mentions a year
-            at least this recent relative to the edition's year (1 means
+            at least this recent relative to the report's year (1 means
             this year or last year).
         upcoming_days: How far ahead the "coming up" timeline looks.
-        profiles: Entry key to company profile slug, for drill-down links.
+        profiles: Entry key to business profile slug, for drill-down links.
     """
 
-    editions: list[Edition]
+    reports: list[Report]
     comparison: Comparison
     megaproject_jobs: int = 5000
     recent_years: int = 1
     upcoming_days: int = 180
     profiles: dict[str, str] = field(default_factory=dict)
 
-    def table_url(self, edition_id: str | None = None, **filters: str) -> str:
-        """Link from a chart page to the employer table, filtered.
+    def table_url(self, report_id: str | None = None, **filters: str) -> str:
+        """Link from a chart page to the business table, filtered.
 
         Args:
-            edition_id: Which edition's table; the charted one by default.
+            report_id: Which report's table; the charted one by default.
             **filters: Table filters by name (kind, category, county, town,
                 stage, theme, status, q, sort). Empty values are left out.
 
@@ -161,29 +161,29 @@ class ChartContext:
             A relative URL.
         """
         query = urlencode({k: v for k, v in filters.items() if v})
-        return f"../../tables/{edition_id or self.edition.edition_id}.html" + (f"?{query}" if query else "")
+        return f"../../tables/{report_id or self.report.report_id}.html" + (f"?{query}" if query else "")
 
     def profile_url(self, entry: Entry) -> str:
-        """Link from a chart page to an employer's profile, or the table searched for it.
+        """Link from a chart page to a business's profile, or the table searched for it.
 
         Args:
-            entry: An entry in the charted edition.
+            entry: An entry in the charted report.
 
         Returns:
             A relative URL.
         """
         slug = self.profiles.get(entry.key)
-        return f"../../companies/{slug}.html" if slug else self.table_url(q=entry.company)
+        return f"../../businesses/{slug}.html" if slug else self.table_url(q=entry.business)
 
     @property
-    def edition(self) -> Edition:
-        """The edition being charted."""
-        return self.editions[-1]
+    def report(self) -> Report:
+        """The report being charted."""
+        return self.reports[-1]
 
     @property
     def today(self) -> date:
-        """The edition's update date."""
-        return date.fromisoformat(self.edition.edition_date)
+        """The report's update date."""
+        return date.fromisoformat(self.report.report_date)
 
 
 # ---------------------------------------------------------------- helpers
@@ -280,7 +280,7 @@ NAME_CHARS = 30
 
 
 def _name(entry: Entry) -> str:
-    """A company name in normal capitals, cut to fit a row label.
+    """A business name in normal capitals, cut to fit a row label.
 
     Args:
         entry: An entry.
@@ -288,7 +288,7 @@ def _name(entry: Entry) -> str:
     Returns:
         The name, at most `NAME_CHARS` long.
     """
-    name = display_name(entry.company)
+    name = display_name(entry.business)
     return name if len(name) <= NAME_CHARS else name[: NAME_CHARS - 3].rstrip(" ,") + "..."
 
 
@@ -304,7 +304,7 @@ def _business(entries: list[Entry]) -> list[Entry]:
     return [e for e in entries if e.section is not Section.LABOR_DISPUTES]
 
 
-def is_recent(entry: Entry, edition_year: int, recent_years: int, unchanged_since: str = "") -> bool:
+def is_recent(entry: Entry, report_year: int, recent_years: int, unchanged_since: str = "") -> bool:
     """Check whether an entry is current news rather than an old item still carried.
 
     An entry is dated by the latest year it mentions. One that mentions no
@@ -314,16 +314,16 @@ def is_recent(entry: Entry, edition_year: int, recent_years: int, unchanged_sinc
 
     Args:
         entry: An entry.
-        edition_year: The edition's year.
+        report_year: The report's year.
         recent_years: How many years back still counts as recent.
         unchanged_since: Date (ISO) of the report it has been unchanged
-            since, or "" when it is new or updated in this edition.
+            since, or "" when it is new or updated in this report.
 
     Returns:
         True if the entry's year is recent.
     """
-    year = latest_year(entry.text) or (int(unchanged_since[:4]) if unchanged_since else edition_year)
-    return year >= edition_year - recent_years
+    year = latest_year(entry.text) or (int(unchanged_since[:4]) if unchanged_since else report_year)
+    return year >= report_year - recent_years
 
 
 def jobs_added(entry: Entry) -> int:
@@ -379,7 +379,7 @@ class JobsFilter:
         """
         parts = []
         if self.megaprojects:
-            names = ", ".join(display_name(e.company) for e in self.megaprojects)
+            names = ", ".join(display_name(e.business) for e in self.megaprojects)
             parts.append(f"projects over {cap:,} jobs ({names}) left out")
         if self.old:
             parts.append(f"{plural(len(self.old), 'older item')} left out")
@@ -387,17 +387,17 @@ class JobsFilter:
         return note[:1].upper() + note[1:]
 
 
-def unchanged_since(editions: list[Edition]) -> dict[str, str]:
-    """For each entry of the last edition, the report it has been unchanged since (`Track.unchanged_since`).
+def unchanged_since(reports: list[Report]) -> dict[str, str]:
+    """For each entry of the last report, the report it has been unchanged since (`Track.unchanged_since`).
 
     Args:
-        editions: Editions up to the charted one, oldest first.
+        reports: Reports up to the charted one, oldest first.
 
     Returns:
-        Date (ISO) by entry key; "" for entries new or updated in the last edition.
+        Date (ISO) by entry key; "" for entries new or updated in the last report.
     """
-    last = editions[-1].edition_id if editions else ""
-    return {t.latest.key: t.unchanged_since for t in track_companies(editions) if t.last_seen == last}
+    last = reports[-1].report_id if reports else ""
+    return {t.latest.key: t.unchanged_since for t in track_businesses(reports) if t.last_seen == last}
 
 
 def filter_jobs(ctx: ChartContext, entries: list[Entry]) -> JobsFilter:
@@ -411,7 +411,7 @@ def filter_jobs(ctx: ChartContext, entries: list[Entry]) -> JobsFilter:
         The split.
     """
     year = ctx.today.year
-    since = unchanged_since(ctx.editions)
+    since = unchanged_since(ctx.reports)
     old = [
         e
         for e in entries
@@ -493,15 +493,15 @@ REPORTED_KEY = "Rings: no date given; placed on the date of the report that gave
 """The key line for a business timeline's report-dated items."""
 
 
-def _employer_bars(
+def _business_bars(
     ctx: ChartContext, entries: list[Entry], value: Callable[[Entry], int], noun: str, color: str, heading: str
 ) -> alt.Chart:
-    """One panel of labeled bars, one per employer, each linked to its profile.
+    """One panel of labeled bars, one per business, each linked to its profile.
 
     Args:
         ctx: Chart context, for profile links.
-        entries: Employers, in display order.
-        value: Each employer's figure.
+        entries: Businesses, in display order.
+        value: Each business's figure.
         noun: What the figure counts, such as "new job".
         color: Bar color.
         heading: The panel's title.
@@ -511,7 +511,7 @@ def _employer_bars(
     """
     rows: list[dict[str, Any]] = [
         {"label": _name(e), "value": value(e), "text": f"{value(e):,}", "href": ctx.profile_url(e),
-         "description": f"{display_name(e.company)}: {plural(value(e), noun)}"} for e in entries
+         "description": f"{display_name(e.business)}: {plural(value(e), noun)}"} for e in entries
     ]  # fmt: skip
     base = alt.Chart(alt.Data(values=rows), title=alt.TitleParams(heading, fontSize=15, anchor="start"))
     y = alt.Y("label:N", sort=[r["label"] for r in rows], title=None)
@@ -523,8 +523,8 @@ def _employer_bars(
     return (bars + text).properties(width=WIDTH - LABEL_WIDTH, height=ROW_HEIGHT * max(len(rows), 1))
 
 
-def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
-    """The employers adding and cutting the most jobs, as stated.
+def businesses_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | None:
+    """The businesses adding and cutting the most jobs, as stated.
 
     Args:
         ctx: Chart context.
@@ -532,7 +532,7 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
     Returns:
         The chart and its words, or None if no entry states a figure.
     """
-    jobs = filter_jobs(ctx, _business(ctx.edition.entries))
+    jobs = filter_jobs(ctx, _business(ctx.report.entries))
     adding = sorted((e for e in jobs.counted if jobs_added(e)), key=jobs_added, reverse=True)[: MAX_ROWS // 2 + 2]
     cutting = sorted(
         (e for e in jobs.counted if e.section is Section.LAYOFFS and jobs_lost(e)), key=jobs_lost, reverse=True
@@ -542,9 +542,9 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
 
     parts = []
     if adding:
-        parts.append(_employer_bars(ctx, adding, jobs_added, "new job", OPENINGS_COLOR, "Adding the most jobs"))
+        parts.append(_business_bars(ctx, adding, jobs_added, "new job", OPENINGS_COLOR, "Adding the most jobs"))
     if cutting:
-        parts.append(_employer_bars(ctx, cutting, jobs_lost, "lost job", CLOSINGS_COLOR, "Cutting the most jobs"))
+        parts.append(_business_bars(ctx, cutting, jobs_lost, "lost job", CLOSINGS_COLOR, "Cutting the most jobs"))
     note = jobs.note(ctx.megaproject_jobs)
     title = "The biggest moves, by jobs added or cut"
     subtitle = "The largest jobs figure the report gives for each business" + (f"\n{note}." if note else "")
@@ -553,11 +553,11 @@ def employers_chart(ctx: ChartContext) -> tuple[alt.TopLevelMixin, ChartInfo] | 
         .properties(title=alt.TitleParams(title, subtitle=short_months(subtitle).split("\n")))
         .configure(**_theme())
     )
-    lines = [f"Adding: {display_name(e.company)}, {jobs_added(e):,}." for e in adding]
-    lines += [f"Cutting: {display_name(e.company)}, {jobs_lost(e):,}." for e in cutting]
+    lines = [f"Adding: {display_name(e.business)}, {jobs_added(e):,}." for e in adding]
+    lines += [f"Cutting: {display_name(e.business)}, {jobs_lost(e):,}." for e in cutting]
     if note:
         lines.append(note + ".")
-    info = _info("employers", title, subtitle, lines, "Job seekers, recruiters", "Bar charts")
+    info = _info("businesses", title, subtitle, lines, "Job seekers, recruiters", "Bar charts")
     return chart, info
 
 
@@ -607,7 +607,7 @@ def calendar_chart(
     Each item is labeled with its date in words and its status, so
     neither the bar nor the color carries meaning alone. Each group has
     its own date axis, so dates can be read anywhere on a long calendar.
-    Bars, dots, and date labels link to the company's page, and on the
+    Bars, dots, and date labels link to the business's page, and on the
     website so do the names.
 
     Args:
@@ -642,10 +642,10 @@ def calendar_chart(
     layers = _calendar_layers(colored, start, end, interactive)
     if interactive:
         layers = layers.add_params(alt.selection_interval(bind="scales", encodings=["x"], name="move"))
-    reports = list(dict.fromkeys(r["was_report"] for r in rows if r.get("ghost")))
+    was_dates = list(dict.fromkeys(r["was_report"] for r in rows if r.get("ghost")))
     key = [_calendar_key(interactive)]
-    if reports:
-        key.append(_moved_key(reports[0] if len(reports) == 1 else "", "outline"))
+    if was_dates:
+        key.append(_moved_key(was_dates[0] if len(was_dates) == 1 else "", "outline"))
     if any(r.get("reported") for r in rows):
         key.append(REPORTED_KEY)
     # A business's timeline has one untitled group: no group title, so the rows sit closer to the title.
@@ -669,7 +669,7 @@ def calendar_chart(
 def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) -> alt.LayerChart | alt.FacetChart:
     """The calendar's layers for one group: today line, bars, dots, and date labels; names are the axis labels.
 
-    Every mark but the today line links to its company and shows its
+    Every mark but the today line links to its business and shows its
     sentence on hover; the page links the names (see `chart_page`). The tooltip also keeps the marks clickable when
     the chart can be dragged: Vega-Lite otherwise leaves only the layer
     holding the drag setting interactive.
@@ -739,7 +739,7 @@ def _calendar_moves(moved: alt.Chart, scale: alt.Scale, clip: dict[str, Any]) ->
     """The calendar's moved dates: a gray dashed outline where the date was, and an arrow to where it is.
 
     The outline is a bar or a dot, as the old date would have been drawn.
-    It links to the company like the item's other marks, but is hidden
+    It links to the business like the item's other marks, but is hidden
     from screen readers, since the item's sentence already says where its
     date was.
 
@@ -813,7 +813,7 @@ def _calendar_axis() -> alt.Axis:
 
 
 CHARTS: dict[str, Callable[[ChartContext], tuple[alt.TopLevelMixin, ChartInfo] | None]] = {
-    "employers": employers_chart,
+    "businesses": businesses_chart,
 }
 """Every chart by name, in gallery order. Names are what `newsletter.toml` uses."""
 
@@ -822,7 +822,7 @@ CHARTS: dict[str, Callable[[ChartContext], tuple[alt.TopLevelMixin, ChartInfo] |
 
 
 VENDOR_DIR = "vendor"
-"""Folder under `docs/charts/` holding the shared chart library."""
+"""Folder under `site/charts/` holding the shared chart library."""
 
 _SCRIPT = re.compile(r"<script[^>]*>(.*?)</script>", re.DOTALL)
 
@@ -835,7 +835,7 @@ def vendor_script(charts_root: Path) -> str:
     file name carries vl-convert's version; older copies are removed.
 
     Args:
-        charts_root: The `docs/charts/` folder.
+        charts_root: The `site/charts/` folder.
 
     Returns:
         The file name, such as "vega-1.9.0.post1.js".
@@ -898,10 +898,10 @@ def drill_links(spec: dict) -> list[tuple[str, str]]:
     """
     found = []
     for row in linked_rows(spec):
-        # A zero in a count panel is an empty bar; an employer row with no stated figure still counts.
+        # A zero in a count panel is an empty bar; a business row with no stated figure still counts.
         if row.get("panel") is not None and row.get("value") == 0:
             continue
-        name = row.get("company", row.get("label", ""))
+        name = row.get("business", row.get("label", ""))
         text = row.get("description") or f"{name}: {row.get('when', '')}"
         found.append((text.rstrip(": "), row["href"]))
     return list(dict.fromkeys(found))
@@ -939,7 +939,7 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str, as_of:
         spec: The Vega-Lite spec.
         info: The chart's words.
         library: Path from this page to the shared library.
-        table_url: Link to the employer table, or "" for no hint below the chart.
+        table_url: Link to the business table, or "" for no hint below the chart.
         as_of: The date of the report the data comes from, ISO.
 
     Returns:
@@ -983,17 +983,17 @@ def _script_json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False).replace("</", "<\\/")
 
 
-def fixed_today(spec: dict, edition_date: str) -> dict:
-    """Copy a spec with "today" pinned to the edition's date.
+def fixed_today(spec: dict, report_date: str) -> dict:
+    """Copy a spec with "today" pinned to the report's date.
 
     The interactive page uses the reader's date (`now()`). The PNG pins it
-    to the edition date instead, which is the day the image is made and
-    sent, so rebuilding never changes a past edition's images (and never
+    to the report date instead, which is the day the image is made and
+    sent, so rebuilding never changes a past report's images (and never
     adds new copies of them to the repository's history).
 
     Args:
         spec: A Vega-Lite spec.
-        edition_date: ISO date, such as "2026-11-23".
+        report_date: ISO date, such as "2026-11-23".
 
     Returns:
         A new spec.
@@ -1002,7 +1002,7 @@ def fixed_today(spec: dict, edition_date: str) -> dict:
         >>> fixed_today({"calculate": "now()"}, "2026-11-23")
         {'calculate': 'datetime(2026, 10, 23)'}
     """
-    year, month, day = (int(x) for x in edition_date.split("-"))
+    year, month, day = (int(x) for x in report_date.split("-"))
     pinned = f"datetime({year}, {month - 1}, {day})"  # Vega months count from 0
     return json.loads(json.dumps(spec).replace("now()", pinned))
 
@@ -1011,7 +1011,7 @@ def save(
     chart: alt.TopLevelMixin,
     info: ChartInfo,
     folder: Path,
-    edition_date: str,
+    report_date: str,
     table_url: str = "",
     image: alt.TopLevelMixin | None = None,
 ) -> ChartInfo:
@@ -1023,17 +1023,17 @@ def save(
     Args:
         chart: The chart.
         info: Its words; `files` and `spec` are filled in.
-        folder: Output folder (`docs/charts/<edition>/`); created if missing.
-        edition_date: The edition's ISO date, for the image's "today".
-        table_url: Link to the employer table, for the page's hint.
+        folder: Output folder (`site/charts/<report>/`); created if missing.
+        report_date: The report's ISO date, for the image's "today".
+        table_url: Link to the business table, for the page's hint.
         image: A different chart for the PNG, such as a calendar limited to
             what the newsletter shows; `chart` when None.
 
     Returns:
         `info`, with `files` and `spec` set.
     """
-    save_page(chart, info, folder, edition_date, table_url)
-    return save_image(image or chart, info, folder, edition_date)
+    save_page(chart, info, folder, report_date, table_url)
+    return save_image(image or chart, info, folder, report_date)
 
 
 def save_page(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, as_of: str, table_url: str = "") -> ChartInfo:
@@ -1042,9 +1042,9 @@ def save_page(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, as_of: st
     Args:
         chart: The chart.
         info: Its words; `files["html"]` and `spec` are filled in.
-        folder: Output folder, one level under `docs/charts/`; created if missing.
+        folder: Output folder, one level under `site/charts/`; created if missing.
         as_of: The date of the report the data comes from, ISO.
-        table_url: Link to the employer table, for the page's hint; "" for none.
+        table_url: Link to the business table, for the page's hint; "" for none.
 
     Returns:
         `info`, with its page and spec set.
@@ -1057,35 +1057,35 @@ def save_page(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, as_of: st
     return info
 
 
-def save_image(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, edition_date: str) -> ChartInfo:
-    """Write a chart as a PNG, with "today" pinned to the edition's date (`fixed_today`).
+def save_image(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, report_date: str) -> ChartInfo:
+    """Write a chart as a PNG, with "today" pinned to the report's date (`fixed_today`).
 
     Args:
         chart: The chart to draw.
         info: Its words, for the alt text and the file name; `files["png"]` is filled in.
         folder: Output folder; created if missing.
-        edition_date: The edition's ISO date.
+        report_date: The report's ISO date.
 
     Returns:
         `info`, with its image set.
     """
     folder.mkdir(parents=True, exist_ok=True)
     info.files["png"] = folder / f"{info.name}.png"
-    write_if_changed(info.files["png"], draw_png(chart.properties(description=info.alt).to_dict(), edition_date))
+    write_if_changed(info.files["png"], draw_png(chart.properties(description=info.alt).to_dict(), report_date))
     return info
 
 
-def draw_png(spec: dict, edition_date: str) -> bytes:
-    """Draw a Vega-Lite spec as a PNG, with "today" pinned to the edition's date and towns in normal weight.
+def draw_png(spec: dict, report_date: str) -> bytes:
+    """Draw a Vega-Lite spec as a PNG, with "today" pinned to the report's date and towns in normal weight.
 
     Args:
         spec: The spec.
-        edition_date: The edition's ISO date.
+        report_date: The report's ISO date.
 
     Returns:
         The PNG.
     """
-    svg = vlc.vegalite_to_svg(fixed_today(spec, edition_date))
+    svg = vlc.vegalite_to_svg(fixed_today(spec, report_date))
     return vlc.svg_to_png(plain_towns(svg), scale=PNG_SCALE)
 
 
@@ -1111,12 +1111,12 @@ def save_image_spec(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path) -> 
     return info
 
 
-def draw_saved_images(folder: Path, edition_date: str) -> int:
+def draw_saved_images(folder: Path, report_date: str) -> int:
     """Draw a PNG beside each image spec in a folder (`save_image_spec`).
 
     Args:
         folder: The folder.
-        edition_date: The newest edition's ISO date, for "today".
+        report_date: The newest report's ISO date, for "today".
 
     Returns:
         How many images were drawn.
@@ -1124,7 +1124,7 @@ def draw_saved_images(folder: Path, edition_date: str) -> int:
     specs = sorted(folder.glob(f"*{IMAGE_SPEC}"))
     for path in specs:
         png = path.with_name(path.name.removesuffix(IMAGE_SPEC) + ".png")
-        write_if_changed(png, draw_png(json.loads(path.read_text(encoding="utf-8")), edition_date))
+        write_if_changed(png, draw_png(json.loads(path.read_text(encoding="utf-8")), report_date))
     return len(specs)
 
 
@@ -1177,13 +1177,13 @@ def write_if_changed(path: Path, data: bytes) -> None:
 
 
 def write_charts(folder: Path, ctx: ChartContext, extra: list[tuple] | None = None) -> list[ChartInfo]:
-    """Write every chart that has data for the charted edition.
+    """Write every chart that has data for the charted report.
 
     Files of charts that no longer apply (such as "changes" when a
-    previous edition is removed) are deleted.
+    previous report is removed) are deleted.
 
     Args:
-        folder: Output folder for this edition's charts.
+        folder: Output folder for this report's charts.
         ctx: Chart context.
         extra: Charts built elsewhere, such as the newsletter's calendar,
             as (chart, words) or (chart, words, image chart); written
@@ -1196,7 +1196,7 @@ def write_charts(folder: Path, ctx: ChartContext, extra: list[tuple] | None = No
     for built in [*(extra or []), *(build(ctx) for build in CHARTS.values())]:
         if built:
             chart, info, *image = built
-            written.append(save(chart, info, folder, ctx.edition.edition_date, ctx.table_url(), *image))
+            written.append(save(chart, info, folder, ctx.report.report_date, ctx.table_url(), *image))
     keep = {p for info in written for p in info.files.values()}
     for stale in folder.glob("*.*") if folder.exists() else []:
         if stale not in keep:
@@ -1214,15 +1214,15 @@ IFRAME_EXTRA_HEIGHT = 240
 """Room for the title, subtitle, panel headers, and padding above the rows."""
 
 
-def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
-    """The charts section of an edition's site page.
+def site_markdown(charts: list[ChartInfo], report_id: str) -> str:
+    """The charts section of a report's site page.
 
     Each chart is embedded interactively, with its title for screen
     readers and its numbers in a collapsed list underneath.
 
     Args:
-        charts: Charts for the edition.
-        edition_id: The edition, for file paths.
+        charts: Charts for the report.
+        report_id: The report, for file paths.
 
     Returns:
         Markdown with embedded HTML.
@@ -1231,17 +1231,17 @@ def site_markdown(charts: list[ChartInfo], edition_id: str) -> str:
         return ""
     lines = ["## Charts", ""]
     for c in charts:
-        lines += [f"### {c.title}", "", *chart_embed(c, edition_id)]
+        lines += [f"### {c.title}", "", *chart_embed(c, report_id)]
     return "\n".join(lines)
 
 
-def chart_embed(chart: ChartInfo, edition_id: str, groups: dict[str, list[str]] | None = None) -> list[str]:
+def chart_embed(chart: ChartInfo, report_id: str, groups: dict[str, list[str]] | None = None) -> list[str]:
     """One chart on a site page: interactive, then its numbers in a collapsed list and a link to the image.
 
     Args:
         chart: The chart.
-        edition_id: The folder under `docs/charts/` holding it: an edition,
-            or "companies" for business timelines.
+        report_id: The folder under `site/charts/` holding it: a report,
+            or "businesses" for business timelines.
         groups: The numbers grouped under headings, such as years, to list
             instead of `chart.lines`.
 
@@ -1251,7 +1251,7 @@ def chart_embed(chart: ChartInfo, edition_id: str, groups: dict[str, list[str]] 
     page = render(
         "chart/embed.html",
         title=chart.title,
-        src=f"../charts/{edition_id}/{chart.name}",
+        src=f"../charts/{report_id}/{chart.name}",
         height=max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT,
         width="" if chart.fluid else "max-width:720px",
         lines=chart.lines,

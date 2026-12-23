@@ -1,0 +1,42 @@
+---
+title: "At Home"
+---
+
+# At Home
+
+[All business profiles](./) · [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/site/businesses/at-home.md)
+
+## Key facts
+
+- **Status:** No longer on the state's list. Last listed in the report of January 22, 2025
+- **Industry:** Retail
+- **Where:** Syracuse, Onondaga County
+- **Listed in:** 2 reports, December 19, 2024 to January 22, 2025
+
+## Latest entry
+
+*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-at-home). Later reports no longer list it.*
+
+> Home décor superstore **At Home** located at Destiny USA mall in Syracuse (Onondaga County) closed on August 1, 2024.
+
+## Timeline
+
+<iframe src="../charts/businesses/at-home.html" title="At Home: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+
+<details><summary>Show the numbers in this chart</summary>
+<ul><li><strong>2024</strong><ul><li>August 1, 2024: Closed.</li></ul></li></ul>
+</details>
+
+[Chart image](../charts/businesses/at-home.png)
+
+## History
+
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-at-home)
+
+No change.
+
+### [Report of December 19, 2024](../reports/2024-12-19.html#entry-at-home)
+
+Listed under "Layoffs, Closings".
+
+> Home décor superstore At Home located at Destiny USA mall in Syracuse (Onondaga County) closed on August 1, 2024.
