@@ -564,7 +564,12 @@ def fade(color: str, amount: float = PAST_FADE) -> str:
 
 
 def calendar_chart(
-    rows: list[dict], start: str, end: str, title: str, subtitle: str, interactive: bool = False
+    rows: list[dict],
+    window: tuple[str, str],
+    title: str,
+    subtitle: str,
+    interactive: bool = False,
+    lanes: list[str] | None = None,
 ) -> tuple[alt.TopLevelMixin, ChartInfo]:
     """One calendar of dated items, in titled groups (job fairs, hiring, layoffs, projects), with a today line.
 
@@ -589,21 +594,25 @@ def calendar_chart(
             (a business's timeline, where a date moved more than once). A
             row with "reported" gives no date of its own and sits on its
             report's date, drawn as a ring. Rows are drawn in the order given.
-        start: First day shown when the chart opens, ISO.
-        end: Last day shown when the chart opens, ISO.
+        window: First and last day shown when the chart opens, ISO.
         title: Takeaway title.
         subtitle: What is shown.
         interactive: Let readers drag the dates sideways and zoom with the
             scroll wheel or a pinch (the website's version). Marks outside
             the dates shown are hidden.
+        lanes: Every group title that could appear, in order, so a group
+            keeps its color from report to report. Defaults to the groups
+            in rows, in order.
 
     Returns:
         The chart and its words.
     """
-    lanes = list(dict.fromkeys(r["lane"] for r in rows))
+    start, end = window
+    present = list(dict.fromkeys(r["lane"] for r in rows))
+    colored = list(dict.fromkeys([*(lanes or []), *present]))
     data = [{**r, "order": n, "text": short_months(r["when"]) + (f" · {r['status']}" if r["status"] else "")}
             for n, r in enumerate(rows)]  # fmt: skip
-    layers = _calendar_layers(lanes, start, end, interactive)
+    layers = _calendar_layers(colored, start, end, interactive)
     if interactive:
         layers = layers.add_params(alt.selection_interval(bind="scales", encodings=["x"], name="move"))
     reports = list(dict.fromkeys(r["was_report"] for r in rows if r.get("ghost")))
@@ -614,10 +623,10 @@ def calendar_chart(
         key.append(REPORTED_KEY)
     # A business's timeline has one untitled group: no group title, so the rows sit closer to the title.
     header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=18,
-                        labelFontWeight=700, labelPadding=6) if any(lanes) else None  # fmt: skip
+                        labelFontWeight=700, labelPadding=6) if any(present) else None  # fmt: skip
     offset = FIRST_SECTION_GAP if header else UNTITLED_GAP
     chart = (
-        layers.facet(row=alt.Row("lane:N", sort=lanes, header=header), data=alt.Data(values=data),
+        layers.facet(row=alt.Row("lane:N", sort=present, header=header), data=alt.Data(values=data),
                      spacing=SECTION_GAP)
         .resolve_scale(y="independent")
         .resolve_axis(x="independent")
