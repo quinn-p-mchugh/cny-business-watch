@@ -363,14 +363,13 @@ class LineStyle:
             quote += full_entry_link(item, quote)
         update = self.updates.text.get(e.key, "") if item.status == "updated" else ""
         parts = [update] if update else []
-        parts += _since_sentence(item)
         figs = figures(e, fields)
         if figs:
             text = "; ".join(figs)
             parts.append(text[:1].upper() + text[1:] + ".")
         parts += _extras(e, fields, " ".join([*parts, quote]), self.as_of, self.grace_days)
         anchor = f'<span id="{entry_anchor(e)}"></span>' if self.full else ""
-        return _with_quote(f"- {anchor}{_head(item, self.marks, show_status)}", parts, quote)
+        return _with_quote(f"- {anchor}{_head(item, self.marks, show_status)}", parts, quote, _since_note(item))
 
 
 def line(item: Item, fields: tuple[str, ...], as_of: str) -> str:
@@ -387,31 +386,36 @@ def line(item: Item, fields: tuple[str, ...], as_of: str) -> str:
     return LineStyle(as_of).line(item, fields)
 
 
-def _since_sentence(item: Item) -> list[str]:
-    """For an unchanged business, the sentence naming the report it has been unchanged since.
+def _since_note(item: Item) -> str:
+    """For an unchanged business, a note naming the report it has been unchanged since.
 
     Args:
         item: The item.
 
     Returns:
-        ["Unchanged since the report of December 19, 2024."], or [] when the
+        "*(Unchanged since the report of December 19, 2024)*", or "" when the
         business is not unchanged or its history is not known.
     """
-    return [say("unchanged_since", date=long_date(item.since))] if item.since else []
+    return say("unchanged_since", date=long_date(item.since)) if item.since else ""
 
 
-def _with_quote(head: str, parts: list[str], sentence: str) -> str:
+def _with_quote(head: str, parts: list[str], sentence: str, note: str = "") -> str:
     """A list line, then the report's sentence as a quote inside the same list item.
 
     Args:
         head: The line's start, such as "- **Carvana (Cicero)**".
         parts: Sentences after the head.
         sentence: The report's words, quoted under the line.
+        note: A note on its own line right under the line, in the same
+            paragraph (a hard line break: two spaces, which both GitHub and
+            the site's kramdown read), or "" for none.
 
     Returns:
         The list item, with the quote indented inside it.
     """
     first = head + (": " + " ".join(parts) if parts else "")
+    if note:
+        first += f"  \n  {note}"
     return f"{first}\n\n  > {sentence}"
 
 
@@ -684,13 +688,12 @@ def brief_bullet(
     """
     figs = figures(item.entry, fields, 1)[:2]
     parts = [update] if update else []
-    parts += _since_sentence(item)
     if figs:
         text = "; ".join(figs)
         parts.append(text[:1].upper() + text[1:] + ".")
     sentence = short_sentence(item.entry, BRIEF_SENTENCE_CHARS)
     sentence += full_entry_link(item, sentence)
-    return _with_quote(f"- **{label}:** {_head(item, marks, show_status)}", parts, sentence)
+    return _with_quote(f"- **{label}:** {_head(item, marks, show_status)}", parts, sentence, _since_note(item))
 
 
 def report_gap(previous: Report | None, current: Report, gap_days: int) -> int:

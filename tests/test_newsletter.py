@@ -832,5 +832,7 @@ def test_unchanged_businesses_say_since_when_newest_first():
         "**🟰 Unchanged:** Recent (Salina, since November 23, 2026), Old (Clay, since December 19, 2024)."
     ]
     full = status_lines(items, (), LineStyle("2026-12-14", StatusMarks(), Updates(), full=True), compare=True)
-    assert "**Old (Clay)**: Unchanged since the report of December 19, 2024.\n\n  > Old will open in Clay." in full[-1]
+    # On its own line under the business (two spaces: a line break), in parentheses and italics.
+    note = "**Old (Clay)**  \n  *(Unchanged since the report of December 19, 2024)*\n\n  > Old will open in Clay."
+    assert note in full[-1]
     assert Item(old, "new", tracks["OLD"]).since == ""  # only unchanged businesses get a date
