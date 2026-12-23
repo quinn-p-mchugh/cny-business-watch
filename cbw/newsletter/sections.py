@@ -34,19 +34,13 @@ def promises_section(inp: NewsletterInput, settings: Settings) -> list[str]:
         return []
     today = date.fromisoformat(inp.report.report_date)
     horizon = (today + timedelta(days=p.upcoming_days)).isoformat()
-    dated = [e for e in inp.report.entries if e.expected_date]
-    upcoming = sorted(
-        (
-            e
-            for e in dated
-            if today.isoformat() <= e.expected_date and earliest_date(e.expected_when, e.expected_date) <= horizon
-        ),
-        key=lambda e: e.expected_date,
-    )
-    overdue = sorted(
-        (e for e in dated if is_overdue(e.expected_date, today.isoformat(), p.grace_days)),
-        key=lambda e: e.expected_date,
-    )
+    dated = [(e.expected_date, e.expected_when or "", e) for e in inp.report.entries if e.expected_date]
+    upcoming = [
+        e
+        for due, when, e in sorted(dated, key=lambda d: d[0])
+        if today.isoformat() <= due and earliest_date(when, due) <= horizon
+    ]
+    overdue = [e for due, _, e in sorted(dated, key=lambda d: d[0]) if is_overdue(due, today.isoformat(), p.grace_days)]
     overdue = overdue if p.max_overdue else []
     if not upcoming and not overdue:
         return []
@@ -84,7 +78,7 @@ UPCOMING_WORDS = {"closed": "Closing", "laid_off": "Layoffs"}
 """What a future date marks on an entry whose stage says it already closed or laid people off."""
 
 
-def future_mark(stage: str) -> str:
+def future_mark(stage: str | None) -> str:
     """What a date still ahead marks on an entry at a stage, in a word or two.
 
     A future date on an entry whose stage says it already happened

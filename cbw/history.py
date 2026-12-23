@@ -44,10 +44,10 @@ class HistoryRow:
     key: str
     business: str
     section: str
-    stage: str
+    stage: str | None
     category: str
-    town: str
-    county: str
+    town: str | None
+    county: str | None
     addresses: str
     first_seen: str
     last_seen: str
@@ -55,8 +55,8 @@ class HistoryRow:
     reports: int
     workers_affected: int | str
     jobs_new: int | str
-    expected_date: str
-    reason: str
+    expected_date: str | None
+    reason: str | None
     warn_notice: bool
     text: str
 
@@ -116,7 +116,7 @@ def build_history(reports: list[Report]) -> list[HistoryRow]:
                 text=e.text,
             )
         )
-    return sorted(rows, key=lambda r: (r.section, r.key, r.town))
+    return sorted(rows, key=lambda r: (r.section, r.key, r.town or ""))
 
 
 def write_history_csv(rows: list[HistoryRow], path: Path) -> None:

@@ -22,7 +22,21 @@ from markupsafe import Markup
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 """The folder holding every page template."""
 
+
+def _blank_if_none(value: Any) -> Any:
+    """Print a missing data value, stored as None, as nothing rather than "None".
+
+    Args:
+        value: A value a template prints.
+
+    Returns:
+        "" for None, else the value.
+    """
+    return "" if value is None else value
+
+
 _ENV = Environment(
+    finalize=_blank_if_none,
     loader=FileSystemLoader(TEMPLATES),
     autoescape=select_autoescape(["html", "xml"]),
     undefined=StrictUndefined,
@@ -30,7 +44,7 @@ _ENV = Environment(
     lstrip_blocks=True,
     keep_trailing_newline=True,
 )
-"""One environment for every template. A missing value is an error, not a blank."""
+"""One environment for every template. An undefined name is an error, not a blank; a None value prints as nothing."""
 
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 """A Markdown link to a web address: "[words](https://...)"."""
