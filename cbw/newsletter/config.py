@@ -236,7 +236,8 @@ class Audience:
         max_listed: Most unchanged businesses per subsection (named in one
             line, or given full lines on a first report); 0 uses the
             newsletter's `max_listed`.
-        recent_only: Leave out entries whose latest mentioned year is older
+        recent_only: Leave out entries whose latest mentioned year (or, with
+            no year, the report they have been unchanged since) is older
             than `[charts] recent_years` allows (old news DOL still carries).
         useful_for: Who the section helps most, shown in italics under its heading.
         stages: Only entries at these stages (see `config/events.toml`); empty for any.

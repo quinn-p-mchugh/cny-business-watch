@@ -180,7 +180,8 @@ calendar_days_ahead = 365
 megaproject_jobs = 5000
 # Jobs figures count only from items that mention a year this recent
 # (1 means this year or last), so old news the report still carries
-# doesn't inflate them.
+# doesn't inflate them. An item that mentions no year is dated by the
+# report it has been unchanged since.
 recent_years = 1
 
 [charts.calendar_groups]

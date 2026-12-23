@@ -4,7 +4,7 @@ import json
 
 import pytest
 import vl_convert as vlc
-from conftest import make_edition, make_entry
+from conftest import ROOT, make_edition, make_entry
 
 from cbw.charts import (
     CHARTS,
@@ -180,3 +180,27 @@ def test_calendar_names_are_bold_and_towns_plain():
         '<text font-weight="bold" xml:space="preserve">Aquarium<tspan font-weight="normal"> (Syracuse)</tspan></text>'
         '<text font-weight="bold">Impel</text><text>Oct</text>'
     )
+
+
+def test_an_entry_with_no_year_is_dated_by_the_report_it_has_been_unchanged_since():
+    entry = make_entry("A", "A plans a store in Clay.")  # no year in the text
+    assert is_recent(entry, 2026, 1)  # new or updated in this report
+    assert is_recent(entry, 2026, 1, "2025-01-22")
+    assert not is_recent(entry, 2026, 1, "2024-12-19")
+    dated = make_entry("B", "B opened in March 2026.")
+    assert is_recent(dated, 2026, 1, "2024-12-19")  # a year in the text wins
+
+
+def test_reprinted_entries_with_jobs_leave_the_jobs_totals():
+    # Five entries with jobs figures and no year read the same in every report from December 19, 2024
+    # to December 14, 2026, so they count as old news, like entries that mention an old year.
+    from cbw.parse import parse_pdf
+
+    editions = [
+        parse_pdf(ROOT / "archive" / f"{d}.pdf") for d in ("2024-12-19", "2025-01-22", "2026-11-23", "2026-12-14")
+    ]
+    ctx = ChartContext(editions, compare_editions(editions[-2], editions[-1]))
+    old = {e.key for e in filter_jobs(ctx, editions[-1].entries).old}
+    reprinted = {"CLINTON DITCH CO OPERATIVE CO", "DALDROP SBB", "ISPICE", "LOTTE GLOBAL", "PORT OF OSWEGO"}
+    assert reprinted <= old
+    assert len(old) == 7  # and the 2 that mention a year before 2025

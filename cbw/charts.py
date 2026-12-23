@@ -25,7 +25,8 @@ Honest-scale rules for jobs figures:
 
 - Only entries whose latest mentioned year is recent count toward jobs
   totals, so old news DOL still carries (a 2022 hiring item) does not
-  inflate them.
+  inflate them. An entry with no year is dated by the report it has been
+  unchanged since (see `is_recent`).
 - Projects above `megaproject_jobs` are left out of jobs bars and named in
   the subtitle, so one project does not flatten every other bar.
 """
@@ -47,6 +48,7 @@ import vl_convert as vlc
 
 from cbw.compare import Comparison
 from cbw.dates import latest_year
+from cbw.knowledge import track_companies
 from cbw.models import Edition, Entry, Section
 from cbw.prose import display_name, long_date, short_months
 from cbw.templates import render
@@ -302,19 +304,26 @@ def _business(entries: list[Entry]) -> list[Entry]:
     return [e for e in entries if e.section is not Section.LABOR_DISPUTES]
 
 
-def is_recent(entry: Entry, edition_year: int, recent_years: int) -> bool:
+def is_recent(entry: Entry, edition_year: int, recent_years: int, unchanged_since: str = "") -> bool:
     """Check whether an entry is current news rather than an old item still carried.
+
+    An entry is dated by the latest year it mentions. One that mentions no
+    year is dated by the report it has been unchanged since
+    (`Track.unchanged_since`), so an entry DOL reprints word for word for
+    years becomes old news too; a new or updated one counts as this year's.
 
     Args:
         entry: An entry.
         edition_year: The edition's year.
         recent_years: How many years back still counts as recent.
+        unchanged_since: Date (ISO) of the report it has been unchanged
+            since, or "" when it is new or updated in this edition.
 
     Returns:
-        True if the entry mentions no year or a recent one.
+        True if the entry's year is recent.
     """
-    year = latest_year(entry.text)
-    return year is None or year >= edition_year - recent_years
+    year = latest_year(entry.text) or (int(unchanged_since[:4]) if unchanged_since else edition_year)
+    return year >= edition_year - recent_years
 
 
 def jobs_added(entry: Entry) -> int:
@@ -378,6 +387,19 @@ class JobsFilter:
         return note[:1].upper() + note[1:]
 
 
+def unchanged_since(editions: list[Edition]) -> dict[str, str]:
+    """For each entry of the last edition, the report it has been unchanged since (`Track.unchanged_since`).
+
+    Args:
+        editions: Editions up to the charted one, oldest first.
+
+    Returns:
+        Date (ISO) by entry key; "" for entries new or updated in the last edition.
+    """
+    last = editions[-1].edition_id if editions else ""
+    return {t.latest.key: t.unchanged_since for t in track_companies(editions) if t.last_seen == last}
+
+
 def filter_jobs(ctx: ChartContext, entries: list[Entry]) -> JobsFilter:
     """Split entries into those whose jobs figures count and those left out.
 
@@ -389,7 +411,12 @@ def filter_jobs(ctx: ChartContext, entries: list[Entry]) -> JobsFilter:
         The split.
     """
     year = ctx.today.year
-    old = [e for e in entries if not is_recent(e, year, ctx.recent_years) and (jobs_added(e) or jobs_lost(e))]
+    since = unchanged_since(ctx.editions)
+    old = [
+        e
+        for e in entries
+        if not is_recent(e, year, ctx.recent_years, since.get(e.key, "")) and (jobs_added(e) or jobs_lost(e))
+    ]
     big = [e for e in entries if e not in old and jobs_added(e) > ctx.megaproject_jobs]
     counted = [e for e in entries if e not in old and e not in big]
     return JobsFilter(counted, big, old)

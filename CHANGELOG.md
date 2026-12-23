@@ -4,6 +4,7 @@
 
 ### Added
 
+- Entries DOL reprints word for word for years now count as old news. An entry that mentions no year is dated by the report it has been unchanged since, not treated as current. In the December 14, 2026 report, 15 entries unchanged since December 19, 2024 become old news. 8 of them (such as Ispice, Hannaford, and Lotte Global) leave "Hiring now" and "Projects and construction" and move to the full report's "Everything else in this report", and the 5 with jobs figures leave the jobs chart (`is_recent` in `cbw/charts.py`).
 - "Unchanged since" dates. DOL sometimes reprints an entry word for word for years: American Freight's two closings have read the same since December 19, 2024. Each unchanged business now says the report where a fact last changed, or that first listed it: "(Clay, since December 19, 2024)" in the newsletter's "🟰 Unchanged" line, "Unchanged since the report of December 19, 2024." on its line in the full report and "In 60 seconds", and an "Unchanged since" key fact on its page. Unchanged businesses are ordered most recently changed first, so the `max_listed` cap cuts the stalest first (`Track.unchanged_since` in `cbw/knowledge.py`).
 - An About page (`docs/about.md`): where the information comes from, how a report becomes the site's pages, how it's checked, how AI was used, and how to report a mistake.
 

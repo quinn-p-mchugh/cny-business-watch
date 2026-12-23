@@ -522,8 +522,9 @@ def candidates(inp: NewsletterInput, audience: Audience, settings: Settings, upd
         Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key))
         for e in edition.entries
         if matches(as_placed(e, updates), audience, settings)
-        and (not audience.recent_only or is_recent(e, year, settings.charts.recent_years))
     ]
+    if audience.recent_only:
+        items = [i for i in items if is_recent(i.entry, year, settings.charts.recent_years, i.since)]
     return [i for i in items if in_window(i, audience, edition.edition_date)]
 
 
