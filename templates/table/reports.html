@@ -3,6 +3,8 @@
 
   Values filled in by cbw/table.py (reports_page), besides base.html's:
     years     the year filter's choices, newest first
+    first     the first report's date (ISO), the earliest the date range can start
+    last      the latest report's date (ISO), the latest the date range can end
     rows      each report, newest first:
                 .attrs     data attributes the page's script filters and sorts on
                 .name      the report page's title ("Report of December 14, 2026")
@@ -35,6 +37,8 @@ the report before it.{% endblock %}
 {% endblock %}
 {% block filters %}
 <label>Year<select name="year">{{ options(years) }}</select></label>
+<label>From<input type="date" name="from" min="{{ first }}" max="{{ last }}"></label>
+<label>To<input type="date" name="to" min="{{ first }}" max="{{ last }}"></label>
 {% endblock %}
 {% block caption %}Every report this site has saved.{% endblock %}
 {% block headers -%}

@@ -375,6 +375,8 @@ def reports_page(site: SiteInfo, rows: list[ReportRow], footer: str = "") -> str
         rows=data,
         footer=footer,
         years=sorted({r["attrs"]["data-year"] for r in data}, reverse=True),
+        first=min((r.edition.edition_date for r in rows), default=""),
+        last=max((r.edition.edition_date for r in rows), default=""),
         notes=[r for r in data if r["left_out"]],
     )
 

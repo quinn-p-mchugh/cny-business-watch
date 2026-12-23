@@ -188,6 +188,8 @@ Use the column buttons to sort.</caption>
   const body = document.querySelector("tbody");
   const filters = ["kind", "category", "county", "town", "stage", "theme", "status", "year"]
     .filter(f => form[f]);
+  // A date range, where the page has one: ISO dates compare as text.
+  const ranges = [["from", (d, v) => d >= v], ["to", (d, v) => d <= v]].filter(([f]) => form[f]);
   let sort = "";
   function apply() {
     const q = form.q ? form.q.value.trim().toLowerCase() : "";
@@ -195,7 +197,8 @@ Use the column buttons to sort.</caption>
     for (const row of rows) {
       const ok = (!q || (row.textContent + " " + (row.dataset.text || "")).toLowerCase().includes(q))
         && filters.every(f => !form[f].value || form[f].value.split("|").includes(row.dataset[f]))
-        && (!form.pay || !form.pay.checked || row.dataset.pay === "yes");
+        && (!form.pay || !form.pay.checked || row.dataset.pay === "yes")
+        && ranges.every(([f, inside]) => !form[f].value || inside(row.dataset.date, form[f].value));
       row.hidden = !ok;
       if (ok) shown++;
     }
@@ -204,6 +207,7 @@ Use the column buttons to sort.</caption>
     if (q) params.set("q", form.q.value.trim());
     for (const f of filters) if (form[f].value) params.set(f, form[f].value);
     if (form.pay && form.pay.checked) params.set("pay", "yes");
+    for (const [f] of ranges) if (form[f].value) params.set(f, form[f].value);
     if (sort) params.set("sort", sort);
     const query = params.toString();
     history.replaceState(null, "", query ? "?" + query : location.pathname);
@@ -241,6 +245,7 @@ Use the column buttons to sort.</caption>
     if (v) form[f].value = v;
   }
   if (form.pay) form.pay.checked = given.get("pay") === "yes";
+  for (const [f] of ranges) if (/^\d{4}-\d{2}-\d{2}$/.test(given.get(f) || "")) form[f].value = given.get(f);
   const wanted = /^(company|kind|stage|category|jobs|date|first|last|listed|new|updated|removed|added|lost)-(asc|desc)$/.exec(given.get("sort") || "");
   if (wanted) sortBy(wanted[1], wanted[2] === "asc");
   form.addEventListener("input", apply);

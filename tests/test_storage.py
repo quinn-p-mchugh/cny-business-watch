@@ -106,6 +106,7 @@ def test_all_reports_table_lists_newest_first_with_what_changed():
     assert '<tr data-date="2024-11-23" data-year="2024" data-listed="104"><th' in page  # first report sorts last
     assert page.count("<td>No earlier report</td>") == 5
     assert '<option value="2026">2026</option><option value="2024">2024</option>' in page
+    assert '<input type="date" name="from" min="2024-11-23" max="2026-12-17">' in page
     assert '<button type="button" data-key="added" data-numeric>New jobs announced</button>' in page
     assert "<li>Report of December 17, 2026: Projects over 5,000 jobs (Micron) left out.</li>" in page
     assert "older items" not in page  # the first report's columns aren't counted, so nothing is left out of them
