@@ -48,8 +48,8 @@
 {# Under the "Never confirmed" label in "Off the list". Leave the macro empty for no line. #}
 {% macro dropped_note() %}The last report still listed these as not yet done.{% endmacro %}
 {# Businesses that left the report, in two groups. #}
-{% macro never_confirmed() %}Never confirmed{% endmacro %}
-{% macro happened() %}Happened, or old news{% endmacro %}
+{% macro never_confirmed() %}❓ Never confirmed{% endmacro %}
+{% macro happened() %}🗄️ Happened, or old news{% endmacro %}
 {#
   One business that left: stage is its last stage in lowercase ("" for none), due its expected date or "",
   successor the business now mentioning it, or "".

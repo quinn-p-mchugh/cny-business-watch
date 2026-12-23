@@ -217,7 +217,8 @@ grace_days = 14
 #
 # [[audience.group]] blocks split a section into subsections, in order. Each
 # item goes under the first group it fits; items that fit none are left out.
-#   title       the subsection heading; {days} becomes past_days
+#   title       the subsection heading, starting with its emoji so it reads
+#               like the statuses; {days} becomes past_days
 #   phrases     only items whose text has one of these phrases (case ignored)
 #   stages      only items at these stages
 #   fact_kinds  only items with one of these kinds of figures
@@ -295,11 +296,11 @@ table_views = [
 ]
 
 [[audience.group]]
-title = "Open now"
+title = "✅ Open now"
 stages = ["opened", "expanding", "completed"]
 
 [[audience.group]]
-title = "Opening soon"
+title = "🔜 Opening soon"
 stages = ["opening_soon"]
 
 [[audience]]
@@ -317,11 +318,11 @@ recent_only = true
 table_views = [{ label = "Layoffs and closings, newest first", kind = "Closing", sort = "date-desc" }]
 
 [[audience.group]]
-title = "Layoffs"
+title = "📉 Layoffs"
 stages = ["laid_off"]
 
 [[audience.group]]
-title = "Closings"
+title = "🚪 Closings"
 stages = ["closing", "closed"]
 
 [[audience]]
@@ -343,9 +344,9 @@ table_views = [
 ]
 
 [[audience.group]]
-title = "Approved or under construction"
+title = "🏗️ Approved or under construction"
 stages = ["approved", "under_construction"]
 
 [[audience.group]]
-title = "Proposed or planned (watch for hearings)"
+title = "📝 Proposed or planned (watch for hearings)"
 stages = ["proposed", "planned"]

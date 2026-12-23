@@ -402,11 +402,20 @@ class LineStyle:
         return anchor + _head(item, self.marks, show_status), parts, quote
 
 
+FOLD_STYLE = "margin: 0 0 0.75em 2em"
+"""A fold's indent and the space under it, as a bullet has on the website."""
+
+SUMMARY_STYLE = "list-style-position: outside"
+"""Hangs a fold's arrow outside its text, like a bullet."""
+
+
 def fold(summary: str, body: list[str]) -> str:
     """A line that opens to more, as an HTML `<details>` block the website's Markdown reader fills in.
 
     `markdown="span"` and `markdown="1"` tell kramdown, which GitHub Pages
-    uses, to read the Markdown inside the HTML.
+    uses, to read the Markdown inside the HTML. The styles indent the
+    block and space it like a bullet, with the arrow hanging outside the
+    text, so a line that wraps lines up under the name, as a bullet's does.
 
     Args:
         summary: The line always shown, in Markdown.
@@ -416,7 +425,10 @@ def fold(summary: str, body: list[str]) -> str:
         The block, ending with a blank line.
     """
     inside = "\n\n".join(body)
-    return f'<details markdown="1"><summary markdown="span">{summary}</summary>\n\n{inside}\n\n</details>\n'
+    return (
+        f'<details markdown="1" style="{FOLD_STYLE}">'
+        f'<summary markdown="span" style="{SUMMARY_STYLE}">{summary}</summary>\n\n{inside}\n\n</details>\n'
+    )
 
 
 def line(item: Item, fields: tuple[str, ...], as_of: str) -> str:

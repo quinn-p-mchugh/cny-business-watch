@@ -5,6 +5,9 @@
   state's report. Move the line to move that part, or delete it to leave the part out. A part with
   nothing to show this time prints nothing.
 
+  To give a part your own heading, name it: {{ part("calendar", heading="Timeline") }}. The charts
+  get short headings this way, since each image carries its full title.
+
   To put your words under a part's heading, wrap them like this:
       {% call part("cutting") %}
       Your words.
@@ -52,24 +55,21 @@
 {% if previous %}[Previous report: {{ previous.date }}]({{ previous.page }}) · {% endif %}[All reports](./){% if next %} · [Next report: {{ next.date }}]({{ next.page }}){% endif +%}
 {% endif %}
 
-*Who's hiring, expanding, laying off, or closing in Central New York, and what changed since the state's last report. This covers the state's report of {{ date }}.*
+{# The intro. The newsletter's link goes to the report page, since a jump link inside an email doesn't work everywhere. #}
+*The New York State Department of Labor regularly reports on Central New York businesses that are hiring, growing, closing, or laying people off. {% if full %}This page{% else %}This newsletter{% endif %} sorts the {{ date }} report by kind of news and shows what changed since the one before. New here? See [How this works]({% if full %}#how-this-works{% else %}{{ report_url }}#how-this-works{% endif %}).*
 {% if survey_url %}
 
 *Two minutes to help: [tell us what would make this more useful to you]({{ survey_url }}).*
 {% endif %}
 
-{% if full %}
-
-[What New, Updated, and Off the list mean](#how-this-works)
-{% endif %}
 
 {{ on_this_page }}
 {{ part("brief") }}
-{{ part("calendar") }}
+{{ part("calendar", heading="Timeline") }}
 {% if not full %}
 {{ part("promises") }}
 {% else %}
-{{ part("businesses") }}
+{{ part("businesses", heading="By the numbers") }}
 {% endif %}
 {% call part("hiring") %}
 *Businesses with jobs you can apply for now. Useful if you're looking for work.*

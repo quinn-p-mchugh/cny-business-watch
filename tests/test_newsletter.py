@@ -17,6 +17,10 @@ from cbw.site import SiteInfo
 
 SETTINGS = load_settings(ROOT / "config" / "newsletter.toml")
 BANNED = SETTINGS.banned_phrases
+OPEN_FOLD = (
+    '<details markdown="1" style="margin: 0 0 0.75em 2em">'
+    '<summary markdown="span" style="list-style-position: outside">'
+)  # a folded line on the website, indented and spaced like a bullet
 
 
 def test_settings_load_every_audience():
@@ -102,7 +106,8 @@ def newsletter_input(nov2026):
 def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
-    assert "This covers the state's report of November 23, 2026." in text
+    intro = "This newsletter sorts the November 23, 2026 report by kind of news"
+    assert intro in text and "New here? See [How this works](report#how-this-works)." in text
     assert "## How this works" in text and "- **🔄 Updated**: a fact changed" in text
     assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc. (Clay)**: 9,000 direct jobs" in text
     opening = "- **Opening:** **Saab (DeWitt)**: Employs 650; $51 million U.S. Navy radar contract."
@@ -251,10 +256,10 @@ def test_calendar_in_draft_and_the_rest_in_the_gallery(nov2026, tmp_path, monkey
     charts = write_charts(folder, ChartContext([nov2026], compare_reports(None, nov2026)), [cal])
     inp = replace(inp, charts=charts)
     text, _ = render_newsletter(inp, SETTINGS)
-    assert "## What's happening when: job fairs, hiring, layoffs, and projects" in text
+    assert "## Timeline\n\n![What's happening when: job fairs, hiring, layoffs, and projects." in text  # short heading
     assert "site/charts/2026-11-23/calendar.png" in text and "businesses.png" not in text
     assert "The same items are listed in the sections below.](" in text  # short alt text
-    assert text.index("## In 60 seconds") < text.index("## What's happening when") < text.index("## Hiring now")
+    assert text.index("## In 60 seconds") < text.index("## Timeline") < text.index("## Hiring now")
     gallery = chart_gallery(inp, SETTINGS)
     assert "Name: `businesses`" in gallery and "`calendar`" not in gallery
     assert gallery.count("Alt text: ") == len(charts) - 1
@@ -348,7 +353,7 @@ def test_building_section_skips_contracts_and_sales(nov2026, monkeypatch):
     text, _ = render_newsletter(newsletter_input(nov2026), SETTINGS)
     building = text[text.index("## Projects and construction") : text.index("## Other news")]
     assert "Lotte" not in building and "SRC" not in building
-    assert "### Approved or under construction" in building
+    assert "### 🏗️ Approved or under construction" in building
     assert "Next step: Cor will apply for site approval of the hotel later in 2025." in building
 
 
@@ -439,13 +444,13 @@ def test_layoffs_and_closings_split_with_no_cutoff(nov2026, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     text, _ = render_newsletter(newsletter_input(nov2026), full_report_settings(SETTINGS))
     section = text[text.index("## Layoffs and closings") : text.index("## Projects and construction")]
-    layoffs = section[section.index("### Layoffs") : section.index("### Closings")]
-    closings = section[section.index("### Closings") :]
+    layoffs = section[section.index("### 📉 Layoffs") : section.index("### 🚪 Closings")]
+    closings = section[section.index("### 🚪 Closings") :]
     assert "**Novanta Corporation (North Syracuse)**" in layoffs  # upcoming
     assert "**Piedmont Airlines (Syracuse)**" in layoffs and "**FedEx (North Syracuse)**" in layoffs
     assert "**Fulton Thermal Corp. (Pulaski)**" in layoffs  # May 2025: no 90-day cutoff any more
     assert "**Maurer Funeral Home (Baldwinsville)**" in closings and "**CountryMax (Cicero)**" in closings
-    assert "Rapid Response team" in section[: section.index("### Layoffs")]  # the help note stays with layoffs
+    assert "Rapid Response team" in section[: section.index("### 📉 Layoffs")]  # the help note stays with layoffs
     # A passed date shows on its own line, even though the quote gives it; the old list of passed dates is gone.
     assert "**Crunch Fitness (DeWitt)**: Was expected September 18, 2026; no update in the report yet." in closings
     assert "Promised dates that have passed" not in text
@@ -504,7 +509,7 @@ def test_changes_are_named_in_their_section_and_wording_only_edits_are_counted(m
     assert "**🔄 Updated**\n\n" + change in brief
     assert "- **Other news:** **Onsemi**" in brief  # new, and fits no section
     assert "*1 more business had wording changes only." in brief
-    soon = text[text.index("### Opening soon") : text.index("## Other news")]
+    soon = text[text.index("### 🔜 Opening soon") : text.index("## Other news")]
     assert f"**🔄 Updated**\n\n- **[Pickle]({page}/pickle.html)**: Expected" in soon  # under its own section
     assert "**🟰 Unchanged:** Cafe." in text  # a wording-only edit is not listed as a change
     assert "Also changed" not in text
@@ -517,14 +522,14 @@ def test_off_the_list_names_what_left():
     inp = pickle_input()
     page = "https://o.github.io/r/businesses"
     dropped = "\n".join(dropped_section(inp, SETTINGS))
-    assert dropped.startswith("## ➖ Off the list\n\n**Never confirmed**\n\n")
+    assert dropped.startswith("## ➖ Off the list\n\n**❓ Never confirmed**\n\n")
     assert "- **Baghdad**: last listed as opening soon, expected January 30, 2024." in dropped
-    assert f"**Happened, or old news:** [Nexgen]({page}/nexgen.html)." in dropped  # names only in the newsletter
+    assert f"**🗄️ Happened, or old news:** [Nexgen]({page}/nexgen.html)." in dropped  # names only in the newsletter
     full = "\n".join(dropped_section(inp, full_report_settings(SETTINGS)))
     summary = f"**[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**.</summary>"
-    assert f'<details markdown="1"><summary markdown="span">{summary}\n\n> Nexgen closed its plant.' in full
+    assert f"{OPEN_FOLD}{summary}\n\n> Nexgen closed its plant." in full
     # On the website a fold has no space under it, so the title after one gets some.
-    assert '<p style="margin-top: 1em"><strong>Happened, or old news</strong></p>' in full
+    assert '<p style="margin-top: 1em"><strong>🗄️ Happened, or old news</strong></p>' in full
 
 
 def test_old_news_names_are_cut_at_max_dropped():
@@ -543,7 +548,7 @@ def test_old_news_names_are_cut_at_max_dropped():
     inp = NewsletterInput(new, old, compare_reports(old, new), {}, SiteInfo("o/r"), "report", "pdf")
     settings = replace(SETTINGS, changes=replace(SETTINGS.changes, max_dropped=2))
     text = "\n".join(dropped_section(inp, settings))
-    assert "**Happened, or old news:** Alpha, Beta, and 1 more in [the full report](report)." in text
+    assert "**🗄️ Happened, or old news:** Alpha, Beta, and 1 more in [the full report](report)." in text
     full = "\n".join(dropped_section(inp, full_report_settings(settings)))
     assert "Gamma" in full  # the full report lists every one
 
@@ -585,7 +590,7 @@ def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
     assert status_lines(items, (), style_, compare=False)[0] == "- **C (Salina)**\n\n  > C is open."
     full = status_lines(items, (), LineStyle("2026-11-23", StatusMarks(), updates, full=True), compare=True)
     # The report folds an unchanged business to one line that opens to the report's words.
-    folded = '<details markdown="1"><summary markdown="span"><span id="entry-c"></span>**C (Salina)**</summary>'
+    folded = OPEN_FOLD + '<span id="entry-c"></span>**C (Salina)**</summary>'
     assert folded + "\n\n> C is open.\n\n</details>\n" in full
 
 
@@ -611,11 +616,11 @@ def test_limits_apply_per_status_and_finished_projects_move_to_openings():
     )
     found = blocks(items, audience, SETTINGS, "2026-11-23", updates)
     assert [(b.title, [i.entry.key for i in b.items], b.hidden) for b in found] == [
-        ("Proposed or planned (watch for hearings)", ["N1", "U1", "L1"], 2),
+        ("📝 Proposed or planned (watch for hearings)", ["N1", "U1", "L1"], 2),
     ]
     # A project that just finished is listed where finished things are, as an update.
     found = blocks([Item(done, "updated")], by_id["openings"], SETTINGS, "2026-11-23", updates)
-    assert [(b.title, [i.entry.key for i in b.items]) for b in found] == [("Open now", ["DONE"])]
+    assert [(b.title, [i.entry.key for i in b.items]) for b in found] == [("✅ Open now", ["DONE"])]
 
 
 def test_pitch_only_at_the_end(nov2026, monkeypatch):
@@ -719,6 +724,7 @@ def test_report_lists_each_current_entry_once_and_leaves_old_news_to_the_table(n
         left_out += [entry.key] * (count == 0)
     assert left_out == ["FELIX SCHOELLER NORTH AMERICA", "HART LYMAN COS", "THE CASTLE", "TRAMMELL CROW CO"]
     assert "## Everything else in this report" not in report
+    assert "This page sorts the November 23, 2026 report" in report and "[How this works](#how-this-works)" in report
     assert "Browse the table" not in report
     projects = report[report.index("## Projects and construction") :]
     assert projects.split("\n")[4].startswith("**Search and sort these in a table:** [Approved or under construction]")

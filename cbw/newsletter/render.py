@@ -267,17 +267,22 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
     listed: set[str] = set()
     updates = find_updates(inp, settings.changes.redline)
 
-    def part(name: str, caller: Callable[[], str] | None = None) -> str:
+    def part(name: str, heading: str = "", caller: Callable[[], str] | None = None) -> str:
         """One part, with the template's words for it under its heading.
 
         Args:
             name: The part's name.
+            heading: The template's heading for the part, in place of the
+                code's, such as a short one above a chart whose image
+                carries its full title.
             caller: The words between `{% call part(...) %}` and `{% endcall %}`, if any.
 
         Returns:
             The part's Markdown, or "" when it has nothing to show.
         """
         lines = _part(name, inp, settings, writer, listed, updates)
+        if lines and heading:
+            lines = [f"## {heading}", *lines[1:]]
         note = caller().strip() if caller else ""
         if lines and note:
             lines = [*lines[:2], note, "", *lines[2:]]
