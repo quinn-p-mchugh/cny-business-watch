@@ -31,7 +31,7 @@ from typing import TYPE_CHECKING, Any
 from cbw.changes import DONE_STAGES, change_text, largest_phrase, word_diff
 from cbw.compare import compare_editions, same_text
 from cbw.events import stage_label
-from cbw.models import Edition, Entry, Section
+from cbw.models import Edition, Entry
 from cbw.prose import (
     WARN_NOTE,
     bold_name,
@@ -158,13 +158,6 @@ def track_companies(editions: list[Edition]) -> list[Track]:
     return tracks
 
 
-SECTION_PLAIN = {
-    Section.EXPANSIONS: "openings and expansions",
-    Section.LAYOFFS: "layoffs and closings",
-    Section.LABOR_DISPUTES: "strikes and union activity",
-}
-"""The report's sections in plain words."""
-
 Link = Callable[[Edition], str]
 """Returns the address of an edition's page, or "" for no link."""
 
@@ -223,7 +216,7 @@ def change_summary(before: Entry, now: Entry) -> str:
     """
     if same_text(before.text, now.text):
         return "No change."
-    moved = "" if before.section is now.section else f"Moved to {SECTION_PLAIN[now.section]}. "
+    moved = "" if before.section is now.section else f"Moved to {now.section.quoted}. "
     return moved + (change_text(before, now) or "Only the wording changed. No dates, figures, or stages changed.")
 
 
@@ -264,7 +257,7 @@ def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> di
         "heading": edition_heading(now.edition),
         "url": _entry_link(link, now),
         "first": before is None,
-        "section": SECTION_PLAIN[e.section],
+        "section": e.section.quoted,
         "text": text,
     }
     if before is not None:

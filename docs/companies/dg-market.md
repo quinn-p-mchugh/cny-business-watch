@@ -38,7 +38,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-dg-market)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > DG Market, operated by Dollar General stores, opened at 401 W. Seneca Turnpike in Syracuse (Onondaga County) on April 15, 2024. The store employs 10 to 15 people. Another DG Market opened in February 2024 at 2711 S. Salina Street in Syracuse (Onondaga County). The stores include produce, meats, refrigerated and frozen food, dairy products, and Dollar General's general merchandise.
 

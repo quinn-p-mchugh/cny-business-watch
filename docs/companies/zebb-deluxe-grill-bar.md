@@ -37,7 +37,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-zebb-deluxe-grill-bar)
 
-Listed under layoffs and closings.
+Listed under "Layoffs, Closings".
 
 > Zebb's Deluxe Grill & Bar restaurant in Mattydale (Onondaga County) closed on October 13, 2024. The restaurant employed over 30 people.
 

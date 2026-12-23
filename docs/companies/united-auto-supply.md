@@ -38,7 +38,7 @@ No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-united-auto-supply)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > United Auto Supply completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site.
 

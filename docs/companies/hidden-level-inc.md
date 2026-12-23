@@ -47,7 +47,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-hidden-level-inc)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Hidden Level Inc. is planning a $45 million expansion with a new headquarters building in Syracuse's (Onondaga County) Inner Harbor area. The new building would include space for offices, manufacturing, engineering and labs, warehousing, and testing chambers. Construction on the new headquarters should begin in March 2025 and by completed by November 2026. The expansion will lead to 100 more jobs over the next five years. The company develops and makes sensors for detecting drones. The company is asking the Syracuse Industrial Development Agency for more than $2 million in tax breaks for the project.
 

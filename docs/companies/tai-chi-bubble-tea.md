@@ -37,7 +37,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-tai-chi-bubble-tea)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Tai Chi Bubble Tea café will open in the Marshall's Plaza in DeWitt (Onondaga County). The new shop will sell bubble tea, ramen, Poke and rice bowls, smoothies and more.
 

@@ -37,7 +37,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-warby-parker)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Warby Parker will open a store in the Towne Center at Fayetteville (Onondaga County) in early 2025. The company manufactures and sells prescription eyewear and contact lenses.
 

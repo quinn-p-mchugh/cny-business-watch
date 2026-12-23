@@ -30,6 +30,11 @@ class Section(str, Enum):
         """Human-readable section title used in reports."""
         return SECTION_TITLES[self]
 
+    @property
+    def quoted(self) -> str:
+        """The section title in double quotes, for naming it in a sentence."""
+        return f'"{self.title}"'
+
 
 SECTION_TITLES: dict[Section, str] = {
     Section.EXPANSIONS: "Expansions, Openings, Recalls",

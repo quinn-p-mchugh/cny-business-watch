@@ -39,7 +39,7 @@ No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-fedex)
 
-Listed under layoffs and closings.
+Listed under "Layoffs, Closings".
 
 > FedEx filed a WARN notice with the state due to the closing of its shipping center at 6313 Running Ridge Road in North Syracuse (Onondaga County) between August 3, 2026 and August 28, 2026. Twenty-two workers are impacted at the site. The business is offering impacted employees severance packages or chances to relocate in the company. The company is in the process of consolidating and restructuring its business.
 
