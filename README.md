@@ -187,7 +187,7 @@ Every chart is made for every edition and shown on the site. The draft includes 
 
 Ten other charts were removed in December 2026 to keep the product small. Ideas for new charts are tracked as GitHub issues labeled `idea`.
 
-**Honest scales.** The report rarely names job types and often gives no jobs figure, so jobs charts say "as stated". Projects above `megaproject_jobs` (Micron's 9,000) are left out of jobs bars and named in the subtitle, and entries whose latest year is older than `recent_years` (old news DOL still carries) do not count toward jobs.
+**Honest scales.** The report rarely names job types and often gives no jobs figure, so jobs charts say "as stated". Projects above `megaproject_jobs` (Micron's 9,000) are left out of jobs bars and named in the subtitle, and entries whose latest year is older than `recent_years` (old news DOL still carries) do not count toward jobs. An entry that mentions no year is dated by the report it has been unchanged since, so one DOL reprints word for word for years counts as old news too: in the December 14, 2026 report, 15 entries unchanged since December 19, 2024, such as Ispice and Hannaford. The same rule keeps old news out of sections with `recent_only`.
 
 **Accessibility.** Charts are made with [Altair](https://altair-viz.github.io/) (Vega-Lite) and saved in `docs/charts/<edition>/` as a PNG, an interactive page, and JSON:
 

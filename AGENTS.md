@@ -89,7 +89,7 @@ The first version restated DOL's report as one long list. Readers already have t
 - **Cut noise.** These are **house rules**:
   - Count something as updated only when a fact changed: stage, date, jobs, workers, pay, money, WARN notice, or section. Wording-only edits are counted, not listed.
   - Fold businesses with no change into one line of names.
-  - Leave out old news. Entries whose latest year is older than `[charts] recent_years` stay out of totals and the calendar.
+  - Leave out old news. Entries whose latest year is older than `[charts] recent_years` stay out of totals and the calendar. An entry with no year is dated by the report it has been unchanged since.
   - Call a date passed only after `[promises] grace_days`.
   - Treat the same name in a different town as a different business.
 - **One source for every number.** The newsletter, the full report, and the charts must never disagree. Each number comes from one function: "updated" from `Comparison.updated` in `cbw/compare.py`, field changes from `cbw/changes.py`. Kent Beck's design rules include "no duplicated logic" ([Martin Fowler](https://martinfowler.com/bliki/BeckDesignRules.html)). The full report is the newsletter with `full_report_settings` (`cbw/newsletter/config.py`). Apart from navigation, it differs only in showing every entry, full quotes, and extra charts.
