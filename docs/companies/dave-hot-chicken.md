@@ -22,7 +22,7 @@ title: "Dave's Hot Chicken"
 
 ## Timeline
 
-<iframe src="../charts/companies/dave-hot-chicken.html" title="Dave's Hot Chicken: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/dave-hot-chicken.html" title="Dave&#39;s Hot Chicken: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2024</strong><ul><li>March 1, 2024: Opening soon.</li></ul></li></ul>

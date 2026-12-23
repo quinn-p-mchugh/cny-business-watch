@@ -71,7 +71,7 @@ flowchart TB
         subgraph repo["Repository files"]
             direction LR
             archive[("archive/<br/>DOL's PDFs")]:::store
-            config[("config/, newsletter.toml,<br/>prompts/<br/>plain-text settings")]:::store
+            config[("config/, newsletter.toml,<br/>prompts/, templates/<br/>plain-text settings")]:::store
             data[("data/<br/>parsed editions,<br/>knowledge graph")]:::store
             docs[("docs/<br/>the website: reports, charts,<br/>table, profiles, CSV, RSS")]:::store
             drafts[("newsletter/<br/>drafts")]:::store
@@ -102,7 +102,7 @@ In words:
 - **Watch DOL report** (`.github/workflows/watch.yml`) runs the `pipeline.py` command line: `inbox` and `fetch` to archive a new PDF, `build` to re-parse every edition and rewrite the data and site, and `newsletter` to write the draft. It commits the results and opens issues.
 - **Publish site** (`.github/workflows/pages.yml`) deploys `docs/` to GitHub Pages after each watch run.
 - **CI** (`.github/workflows/ci.yml`) runs the tests and lint on every pull request.
-- **The repository** is the only storage. `archive/` holds DOL's PDFs, the source of everything else. `data/` and `docs/` are rebuilt from the PDFs on every build. `config/`, `newsletter.toml`, and `prompts/` are plain-text settings anyone can edit on GitHub.
+- **The repository** is the only storage. `archive/` holds DOL's PDFs, the source of everything else. `data/` and `docs/` are rebuilt from the PDFs on every build. `config/`, `newsletter.toml`, `prompts/`, and `templates/` are plain-text settings anyone can edit on GitHub.
 
 ## What the newsletter contains
 
@@ -202,13 +202,13 @@ Substack may not carry images over when you paste. If a chart is missing, drag i
 
 **The calendar** marks a date that moved since the previous report with a gray dashed outline at the old date and an arrow to the new one, and says "moved, was summer 2026". It shows a dashed line for today. On the site that is the reader's own date; in a newsletter image it is the report's date.
 
-**Home page.** `docs/index.md` (`write_home` in `cbw/site.py`, filled by `home_info` in `pipeline.py`) is written in the maintainer's voice. It opens with what the site is (`HOME_HEADLINE`, `HOME_SUBHEAD`) and a short intro: what the Department of Labor's report is, what makes it hard to follow, and what this site does about it, with the number of businesses tracked and in the latest report, then a link to the latest report. "Find what you need" gives one line of links per task: looking for work, researching a business, tracking layoffs and closings, following the local economy, and using the data. Then how to get each new report (`subscribe_url`), "How it's made" (`HOME_HOW_MADE`: the source, the accuracy check, and how AI was and wasn't used), the maintainer's signed note (`HOME_ORIGIN`), "Acknowledgements" (`HOME_THANKS`: the state office that prepares the report), and every report.
+**Home page.** `docs/index.md` (`templates/home.md`, filled in by `write_home` in `cbw/site.py` with numbers from `home_info` in `pipeline.py`) is written in the maintainer's voice. It opens with what the site is (the headline and the line under it) and a short intro: what the Department of Labor's report is, what makes it hard to follow, and what this site does about it, with the number of businesses tracked and in the latest report, then a link to the latest report. "Find what you need" gives one line of links per task: looking for work, researching a business, tracking layoffs and closings, following the local economy, and using the data. Then how to get each new report (`subscribe_url`), "How it's made" (the source, the accuracy check, and how AI was and wasn't used), the maintainer's signed note ("Why I built this"), "Acknowledgements" (the state office that prepares the report), and every report.
 
-**About page.** `docs/about.md` (`about_markdown` in `cbw/site.py`) explains where the information comes from, how a report becomes the site's pages, how it's checked, how AI was used, and how to report a mistake. The thresholds it quotes come from `cbw/checks.py`, so the page can't drift from the checks.
+**About page.** `docs/about.md` (`templates/about.md`, filled in by `about_markdown` in `cbw/site.py`) explains where the information comes from, how a report becomes the site's pages, how it's checked, how AI was used, and how to report a mistake. The thresholds it quotes come from `cbw/checks.py`, so the page can't drift from the checks.
 
 **Searchable table.** Each edition gets `docs/tables/<edition>.html`: every entry, searchable and filterable by type, industry, county, town, stage, reason given, "since the report of" the previous report's date, and "pay stated", and sortable by employer, type, stage, industry, jobs, or date. Filters and sort order are kept in the link (for example `?category=Manufacturing&kind=Opening&sort=jobs-desc`), so a filtered view can be shared or bookmarked. A filter in the link can name several values joined by `|` (`?stage=Proposed|Planned`), which matches any of them. Employer names link to their profiles. It works with a keyboard and screen reader and needs no outside scripts. The newsletter footer links to it. Both tables say that the industry is our best guess from the report's wording, since DOL gives none.
 
-**Business profiles.** `docs/companies/<company>.html` (`company_profile` in `cbw/knowledge.py`) opens with links to every profile and to the page as plain text, then, top to bottom:
+**Business profiles.** `docs/companies/<company>.html` (`templates/business/page.md`, filled in by `company_profile` in `cbw/knowledge.py`) opens with links to every profile and to the page as plain text, then, top to bottom:
 
 - **Description**, when the maintainer has written one in `config/business_metadata.toml`, with a link to its source. DOL's report says what a business is doing, not what it is, so most pages have none.
 - **Key facts**: status (the stage, with the next date while it is still ahead, or that the business is off the list), industry, town and county, address, which reports list it, and whether a WARN notice was filed.
@@ -228,6 +228,7 @@ Everything below is plain text. Edit it on GitHub and the next run uses it.
 |---|---|
 | `newsletter.toml` | Name, tagline, footer, the note on who makes it (`[pitch]`, also the site footer), survey link, counties, items per section, subsections, which parts and charts appear and in what order, what each line shows, strikethrough for changes, AI settings, tone, banned phrases, allowed names |
 | `prompts/*.md` | What the AI is asked to write. `system.md` holds the rules for every paragraph. |
+| `templates/` | The website's wording and layout: the home and About pages, business pages, the searchable tables, chart pages, the feed, and `llms.txt`. [templates/README.md](templates/README.md) says which file is which page. |
 | `config/facts.toml` | Which nouns and verbs make a number a jobs figure, money, pay, square feet, and so on |
 | `config/categories.toml` | Industry categories and their keywords |
 | `config/events.toml` | Stages (proposed, opened, closing, and so on), the words that start a stated reason, and reason themes |

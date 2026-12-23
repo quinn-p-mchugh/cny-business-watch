@@ -21,7 +21,7 @@ title: "St. Joseph's Hospital Health Center"
 
 ## Timeline
 
-<iframe src="../charts/companies/st-joseph-hospital-health-center.html" title="St. Joseph's Hospital Health Center: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/st-joseph-hospital-health-center.html" title="St. Joseph&#39;s Hospital Health Center: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2023</strong><ul><li>December 2023: Opening soon, seven additional new hires.</li></ul></li></ul>

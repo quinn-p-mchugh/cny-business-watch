@@ -22,7 +22,7 @@ title: "Tully's Tenders"
 
 ## Timeline
 
-<iframe src="../charts/companies/tully-tenders.html" title="Tully's Tenders: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/tully-tenders.html" title="Tully&#39;s Tenders: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2026</strong><ul><li>June 16, 2026: Opened.</li></ul></li></ul>

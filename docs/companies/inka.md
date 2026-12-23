@@ -22,7 +22,7 @@ title: "Inka's"
 
 ## Timeline
 
-<iframe src="../charts/companies/inka.html" title="Inka's: what happened when" width="100%" height="300" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/inka.html" title="Inka&#39;s: what happened when" width="100%" height="300" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2024</strong><ul><li>November 2024: Opened.</li><li>October 14, 2024: Opening soon.</li></ul></li></ul>

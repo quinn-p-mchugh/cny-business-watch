@@ -1,0 +1,33 @@
+# Page templates
+
+The wording and layout of the website's pages. Edit a file here to change what a page says or how it's laid out; no Python needed. `python pipeline.py build` fills them in and writes `docs/`.
+
+They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/). Ordinary text is printed as it is. A few marks are Jinja's:
+
+- `{{ latest_date }}` is a value the code fills in, such as a date or a count. The comment at the top of each file lists its values and what each one means.
+- `{% if subscribe_url %} ... {% endif %}` prints the text between only when the value isn't empty. `{% for report in reports %} ... {% endfor %}` repeats it for each item.
+- `{# ... #}` is a note for editors. It never reaches the page.
+
+| File | Page |
+|---|---|
+| `home.md` | The home page, `docs/index.md` |
+| `about.md` | The About page, `docs/about.md` |
+| `links.md` | Outside links the home and About pages share |
+| `edition.md` | The frame around each report's page, `docs/editions/<date>.md`. The report itself is the newsletter's code (`cbw/newsletter/`), so the two can't disagree. |
+| `business/page.md` | Each business's page, `docs/companies/<slug>.md` |
+| `business/index.md` | The plain list of business pages that `llms.txt` points to |
+| `table/edition.html`, `table/companies.html` | The searchable tables of one report and of every business; both share `table/base.html`, `table/macros.html`, `table/table.css`, and `table/table.js` |
+| `chart/page.html` | Each interactive chart, with `chart/chart.css` and `chart/chart.js` |
+| `chart/embed.html` | A chart in a page: the frame, its numbers, and the image link |
+| `feed.xml` | The RSS feed |
+| `llms.txt` | The index of data files for AI tools |
+| `footer.html` | The footer on every page. Its words are `[pitch] site` in `newsletter.toml`. |
+| `jekyll/default.html` | The page layout GitHub Pages wraps every Markdown page in. It's written in Jekyll's own template language and copied as it is. |
+
+What stays in the code: every number, date, and link, the sentences built from the report's facts (such as "Expected date moved from ~~March 2027~~ to **April 2027**"), and the words that also appear in the newsletter. Those come from one function each, so the site and the newsletter can't disagree (see AGENTS.md, "One source for every number").
+
+Things to know:
+
+- In `.html` and `.xml` files, values are escaped, so a business name with `&` or `<` can't break the page. A value marked `| safe` is HTML the code already built.
+- In `home.md`, the two spaces at the end of the lines of the office's address are line breaks. Keep them.
+- The rules in AGENTS.md, "Writing that gets published", apply here too: no em dashes, curly apostrophes, or ellipsis characters, and the serial comma. The tests check the built pages.

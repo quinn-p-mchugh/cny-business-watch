@@ -22,7 +22,7 @@ title: "Cliff's Local Market"
 
 ## Timeline
 
-<iframe src="../charts/companies/cliff-local-market.html" title="Cliff's Local Market: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/cliff-local-market.html" title="Cliff&#39;s Local Market: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2024</strong><ul><li>August 13, 2024: Opened.</li></ul></li></ul>

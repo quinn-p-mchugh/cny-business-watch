@@ -1,0 +1,39 @@
+{#
+  One report's searchable table, docs/tables/<date>.html. The layout is in base.html.
+
+  Values filled in by cbw/table.py, besides base.html's:
+    date         the report's date, written out ("December 14, 2026")
+    report_page  link to the report's page
+    report_name  the report's page title ("Report of December 14, 2026")
+    since        the previous report's date, written out, or "" (no status filter on a first report)
+    statuses     the status filter's choices ("New", "Updated", "Listed")
+    rows         each entry: .attrs, .name, .profile, .kind, .what, .roles, .reason, .stage, .category,
+                 .place, .jobs, .pay, .date
+#}
+{% extends "table/base.html" %}
+{% from "table/macros.html" import header, options, row_start %}
+{% block title %}Every business in the report of {{ date }}{% endblock %}
+{% block nav %}<a href="{{ report_page }}#charts">Back to the charts</a> ·
+<a href="{{ report_page }}">{{ report_name }}</a> ·
+<a href="../companies/">All business profiles</a>{% endblock %}
+{% block intro %}Every opening and closing in the New York State Department of Labor's report of
+{{ date }}.
+Search, filter, and sort to find the employers that matter to you. Figures are as the report states them;
+many entries give none.{% endblock %}
+{% block status_filter %}
+{% if statuses %}
+<label>Since the {% if since %}report of {{ since }}{% else %}previous report{% endif %}<select name="status">{{ options(statuses) }}</select></label>
+{% endif %}
+{% endblock %}
+{% block caption %}Entries in the report of {{ date }}.{% endblock %}
+{% block headers -%}
+{{ header("Business", "company") }}{{ header("Type", "kind") }}{{ header("What is happening") }}
+{{- header("Stage", "stage") }}{{ header("Industry", "category") }}{{ header("Place") }}
+{{- header("Jobs (as stated)", "jobs") }}{{ header("Pay") }}{{ header("Date", "date") }}
+{%- endblock %}
+{% block row -%}
+{{ row_start(row) }}<td>{{ row.kind }}</td><td class="what">{{ row.what }}
+{%- if row.roles %} <span class="note">Roles: {{ row.roles }}.</span>{% endif %}
+{%- if row.reason %} <span class="note">{{ row.reason }}.</span>{% endif -%}
+</td><td>{{ row.stage }}</td><td>{{ row.category }}</td><td>{{ row.place }}</td><td class="num">{{ row.jobs }}</td><td>{{ row.pay }}</td><td>{{ row.date }}</td></tr>
+{%- endblock %}

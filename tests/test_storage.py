@@ -124,7 +124,7 @@ def test_scanned_pdf_is_named_as_such(tmp_path):
 
 
 def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
-    from cbw.site import HOME_HEADLINE, Home
+    from cbw.site import Home
 
     eds = [make_edition("2026-11-23", [])]
     home = Home(
@@ -134,7 +134,7 @@ def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
     )
     index = index_markdown(SiteInfo("owner/repo"), eds, home)
     order = [
-        HOME_HEADLINE,
+        "**See which Central New York businesses are hiring, expanding, cutting jobs, or closing.**",
         "**[Read the November 23, 2026 report](editions/2026-11-23.html)**",
         "## Find what you need",
         "## Get each new report",

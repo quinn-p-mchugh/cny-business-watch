@@ -1,0 +1,14 @@
+{#
+  The RSS 2.0 feed, docs/feed.xml, newest report first.
+
+  Values filled in by cbw/site.py:
+    site_title, site_description, site_url
+    built    the latest report's date, in RSS's date format
+    items    each report: .title, .link, .summary
+#}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>{{ site_title }}</title><link>{{ site_url }}/</link><description>{{ site_description }}</description><lastBuildDate>{{ built }}</lastBuildDate>
+{%- for item in items -%}
+<item><title>{{ item.title }}</title><link>{{ item.link }}</link><guid>{{ item.link }}</guid><description>{{ item.summary }}</description></item>
+{%- endfor -%}
+</channel></rss>

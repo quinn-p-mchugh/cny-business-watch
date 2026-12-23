@@ -21,7 +21,7 @@ title: "Zebb's Deluxe Grill & Bar"
 
 ## Timeline
 
-<iframe src="../charts/companies/zebb-deluxe-grill-bar.html" title="Zebb's Deluxe Grill & Bar: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
+<iframe src="../charts/companies/zebb-deluxe-grill-bar.html" title="Zebb&#39;s Deluxe Grill &amp; Bar: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show the numbers in this chart</summary>
 <ul><li><strong>2024</strong><ul><li>October 13, 2024: Closed, 30 workers affected.</li></ul></li></ul>
