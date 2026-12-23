@@ -104,7 +104,7 @@ def base_key(key: str) -> str:
         key: An entry key.
 
     Returns:
-        The company part of the key.
+        The business part of the key.
 
     Examples:
         >>> base_key("DUNKIN #2")

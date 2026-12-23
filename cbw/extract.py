@@ -204,25 +204,6 @@ def words_to_number(words: list[str]) -> int | None:
     return total + current
 
 
-def word_to_int(token: str) -> int | None:
-    """Convert a numeral or a single number word to an int.
-
-    Args:
-        token: For example "45", "1,300", "eight", or "forty-nine".
-
-    Returns:
-        The number, or None if the token is not a number.
-
-    Examples:
-        >>> word_to_int("forty-nine")
-        49
-    """
-    t = token.lower().replace(",", "")
-    if t.isdigit():
-        return int(t)
-    return words_to_number([t])
-
-
 def _letters(token: str) -> str:
     """Return only the ASCII letters in a token.
 

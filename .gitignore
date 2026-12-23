@@ -233,4 +233,4 @@ backfill-downloads/
 # Business timeline images: drawn by `python pipeline.py images` when the
 # site is published (.github/workflows/pages.yml), so the repository does
 # not keep a new copy of each one with every report.
-site/charts/companies/*.png
+site/charts/businesses/*.png

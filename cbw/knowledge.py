@@ -193,7 +193,7 @@ def _entry_link(link: Link, appearance: Appearance) -> str:
 
     Args:
         link: Address of each report's page.
-        appearance: The company in one report.
+        appearance: The business in one report.
 
     Returns:
         The address with the entry's anchor.
@@ -785,7 +785,7 @@ def write_knowledge(root: Path, site: SiteInfo, reports: list[Report]) -> list[T
         reports: Reports that passed the sanity checks, oldest first.
 
     Returns:
-        The company tracks, for the newsletter.
+        The business tracks, for the newsletter.
     """
     tracks = track_businesses(reports)
     latest = reports[-1].report_id

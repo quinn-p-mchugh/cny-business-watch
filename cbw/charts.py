@@ -1189,8 +1189,8 @@ def write_if_changed(path: Path, data: bytes) -> None:
 def write_charts(folder: Path, ctx: ChartContext, extra: list[tuple] | None = None) -> list[ChartInfo]:
     """Write every chart that has data for the charted report.
 
-    Files of charts that no longer apply (such as "changes" when a
-    previous report is removed) are deleted.
+    Files of charts that no longer apply, such as a chart with no data
+    for this report, are deleted.
 
     Args:
         folder: Output folder for this report's charts.
