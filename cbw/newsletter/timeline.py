@@ -164,6 +164,22 @@ def section_items(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     return pairs
 
 
+def lane_order(settings: Settings) -> list[str]:
+    """Every row group the calendar can show, in order, so each keeps its color from report to report.
+
+    A `[charts] calendar_groups` group with a section's calendar title joins
+    that section's group.
+
+    Args:
+        settings: Newsletter settings.
+
+    Returns:
+        Group titles: events, each section, each calendar group, then `OTHER_LANE`.
+    """
+    sections = [audience.calendar_label or audience.title for audience in settings.audiences]
+    return list(dict.fromkeys([settings.events.title, *sections, *settings.charts.calendar_groups, OTHER_LANE]))
+
+
 def other_lane(stage: str, groups: dict[str, tuple[str, ...]]) -> str:
     """The row group for an entry no section shows, by its stage.
 
@@ -479,10 +495,11 @@ def calendar(
     if not everything:
         return None
     period = f"{long_date(first)} to {long_date(last)}"
-    site = calendar_chart(everything, first, last, TITLE, f"From {period}", True)
+    lanes = lane_order(settings)
+    site = calendar_chart(everything, (first, last), TITLE, f"From {period}", True, lanes)
     site[1].notes = later_notes(everything, last)
     shown = image_rows(everything, first, last)
-    image = calendar_chart(shown, first, last, TITLE, f"From {period}", False) if shown else None
+    image = calendar_chart(shown, (first, last), TITLE, f"From {period}", False, lanes) if shown else None
     return site[0], site[1], image[0] if image else None
 
 
@@ -609,6 +626,6 @@ def business_chart(rows: list[dict], name: str, as_of: str) -> tuple[alt.TopLeve
     final = int(max(last, as_of[:4]))
     room = max(1, math.ceil((final - int(first) + 1) * LABEL_ROOM))
     start, end = f"{first}-01-01", f"{final + room}-12-31"
-    site, info = calendar_chart(rows, start, end, title, subtitle, True)
-    image, _ = calendar_chart(rows, start, end, title, subtitle, False)
+    site, info = calendar_chart(rows, (start, end), title, subtitle, True)
+    image, _ = calendar_chart(rows, (start, end), title, subtitle, False)
     return site, info, image

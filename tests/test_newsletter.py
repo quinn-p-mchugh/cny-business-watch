@@ -279,9 +279,9 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     keys = {r["description"] for r in rows}
     assert len(keys) == len(rows) and len({r["label"] for r in rows}) == len(rows)  # each business once
     lanes = {r["lane"] for r in rows}
-    assert "Other openings and expansions" in lanes  # entries no section shows
+    assert {"Hiring, openings, and expansions", "Layoffs and closings"} <= lanes  # one group per kind of news
     seven = next(r for r in rows if r["label"] == "7 Brew (Oswego)")  # the town goes with the name
-    assert (seven["lane"], seven["when"]) == ("Other openings and expansions", "Opened: September 14, 2026")
+    assert (seven["lane"], seven["when"]) == ("Hiring, openings, and expansions", "Opened: September 14, 2026")
     assert min(r["end"] for r in rows) >= first  # rows ending before the window would show no mark
     assert max(r["end"] for r in rows) > last  # later dates stay, for dragging forward
     shown = image_rows(rows, first, last)
@@ -734,6 +734,28 @@ def test_a_passed_milestone_is_not_a_changed_date():
     assert [(d.was, d.now) for d in deltas(old, later)] == [("November 2026", "June 2027")]  # same milestone
 
 
+def test_calendar_groups_join_sections_and_keep_their_colors(nov2026):
+    from cbw.charts import LANE_COLORS, SECONDARY_INK
+    from cbw.newsletter.digest import find_updates
+    from cbw.newsletter.timeline import calendar, lane_order
+
+    order = lane_order(SETTINGS)
+    assert order == [
+        "Job fairs and other events",
+        "Hiring, openings, and expansions",
+        "Layoffs and closings",
+        "Projects",
+        "Other projects",
+        "Contracts, funding, and sales",
+        "Other news with a date",
+    ]  # a calendar group named like a section joins it
+    inp = newsletter_input(nov2026)
+    chart, _, _ = calendar(inp, SETTINGS, find_updates(inp, True))
+    spec = str(chart.to_dict())
+    assert f"'domain': {order}, 'range': {list(LANE_COLORS[: len(order)])}" in spec
+    assert LANE_COLORS[order.index("Other projects")] == SECONDARY_INK  # same color whichever groups appear
+
+
 def test_calendar_draws_a_year_as_the_whole_year(nov2026):
     """ "In 2025" and "by 2025" are bars over all of 2025, not dots on December 31, which would read as exact days."""
     from cbw.newsletter.config import full_report_settings
@@ -780,4 +802,5 @@ def test_calendar_shows_where_a_moved_date_was(nov2026):
     spec = str(chart.to_dict())
     assert "Gray dashed outline and arrow: the date in the report of Jun 1, 2026, and where it moved." in spec
     assert "'strokeDash': [4, 3]" in spec and "triangle-right" in spec
-    assert "Hiring and new jobs: Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026." in info.lines
+    line = "Hiring, openings, and expansions: Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026."
+    assert line in info.lines
