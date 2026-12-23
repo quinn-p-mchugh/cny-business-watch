@@ -27,7 +27,7 @@ title: "FedEx"
 <iframe src="../charts/businesses/fedex.html" title="FedEx: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show this chart as a list</summary>
-<ul><li><strong>2026</strong><ul><li>August 28, 2026: Layoffs, 22 workers affected.</li></ul></li></ul>
+<ul><li><strong>2026</strong><ul><li>Between August 3, 2026 and August 28, 2026: Layoffs, 22 workers affected.</li></ul></li></ul>
 </details>
 
 ## History

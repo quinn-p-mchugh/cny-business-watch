@@ -36,7 +36,7 @@ Types are JSON types. A missing value is always `null`, never `""` or `0`; a lis
 | `town` | string or null | Town, village, city, or hamlet named with that county |
 | `addresses` | list of strings | Street addresses as printed |
 | `category` | string | Industry, from `config/categories.toml`; `Other` when nothing matches |
-| `expected_date` | string or null | The promised date to watch, picked from `dates`: the first promise still ahead of the report's date, else the last one. Last day of its period (ISO): "spring 2027" is `2027-06-20`, "by 2025" is `2025-12-31` |
+| `expected_date` | string or null | The promised date to watch, picked from `dates`: the first promise still ahead of the report's date. When all have passed, the last one in the entry's first sentence, which names what the entry is about, else the last one. Last day of its period (ISO): "spring 2027" is `2027-06-20`, "by 2025" is `2025-12-31` |
 | `expected_when` | string or null | That promise as printed, such as `spring 2027` |
 | `event_date` | string or null | Last day of the first month-and-year date in the entry, past or future (ISO): "laid off on May 8, 2025" is `2025-05-08` |
 | `event_when` | string or null | That date as printed |
@@ -56,9 +56,9 @@ Types are JSON types. A missing value is always `null`, never `""` or `0`; a lis
 | Field | Type | Meaning |
 |---|---|---|
 | `kind` | string | `promise` when the sentence says something will happen by then, else `stated`. Future wording such as "will", "plans to", or "would" must come before the date, or the date must open the sentence with that wording later in the same clause ("By June 2027, about 3,000 construction workers will be on site"). Reported speech such as "was announced" promises nothing. |
-| `when` | string | The date as printed, such as `spring 2027` or `May 8, 2025` |
-| `date` | string | Last day of the period (ISO): "spring 2027" is `2027-06-20`, "March 2025" is `2025-03-31`, "in 2030" is `2030-12-31` |
-| `start` | string | First day the period could arrive (ISO): "spring 2027" is `2027-03-20`, "March 2025" is `2025-03-01`. The same as `date` for a full date or a year. |
+| `when` | string | The date as printed, such as `spring 2027` or `May 8, 2025`. A span is one date: `between March 31, 2027 and April 14, 2027` |
+| `date` | string | Last day of the period (ISO): "spring 2027" is `2027-06-20`, "March 2025" is `2025-03-31`, "in 2030" is `2030-12-31`, "between March 9 and 23, 2025" is `2025-03-23` |
+| `start` | string | First day the period could arrive (ISO): "spring 2027" is `2027-03-20`, "March 2025" is `2025-03-01`, "between March 9 and 23, 2025" is `2025-03-09`. The same as `date` for a full date or a year. |
 | `sentence` | string | The sentence the date is in |
 
 ### Fact fields

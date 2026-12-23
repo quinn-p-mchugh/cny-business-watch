@@ -41,6 +41,16 @@ DATE_PATTERN = re.compile(
 )
 """Dates like "June 22, 2026", "March 2025", "spring 2027", "by 2025"."""
 
+_ANY_DATE = re.sub(r"\(\?P<\w+>", "(?:", DATE_PATTERN.pattern)
+RANGE_PATTERN = re.compile(
+    rf"\bbetween\s+(?:{_ANY_DATE})\s+and\s+(?:{_ANY_DATE})"
+    r"|\bbetween\s+(?P<month>"
+    + "|".join(MONTHS)
+    + r")\s+(?P<day1>\d{1,2})\s+and\s+(?P<day2>\d{1,2}),\s+(?P<year>20\d\d)",
+    re.IGNORECASE,
+)
+"""One span of time: "between March 31, 2027 and April 14, 2027", "between March 9 and 23, 2025"."""
+
 _SENTENCE_BREAK = re.compile(r"(?<=[a-z0-9)][.!?])\s+(?=[A-Z])")
 
 
@@ -74,6 +84,41 @@ def period_end(match: re.Match[str]) -> date | None:
     return None
 
 
+def range_bounds(when: str) -> tuple[str, str] | None:
+    """The first and last day of a span such as "between March 9 and 23, 2025".
+
+    Args:
+        when: A date as printed.
+
+    Returns:
+        (start, end), ISO, or None when `when` is not a span.
+
+    Examples:
+        >>> range_bounds("between March 9 and 23, 2025")
+        ('2025-03-09', '2025-03-23')
+        >>> range_bounds("between March 31, 2027 and April 14, 2027")
+        ('2027-03-31', '2027-04-14')
+        >>> range_bounds("March 31, 2027") is None
+        True
+    """
+    span = RANGE_PATTERN.fullmatch(when)
+    if not span:
+        return None
+    try:
+        if span.group("month"):
+            year, month = int(span.group("year")), MONTHS[span.group("month").lower()]
+            return date(year, month, int(span.group("day1"))).isoformat(), date(
+                year, month, int(span.group("day2"))
+            ).isoformat()
+        first, last = DATE_PATTERN.finditer(when)
+    except ValueError:
+        return None
+    first_end, last_end = period_end(first), period_end(last)
+    if not first_end or not last_end:
+        return None
+    return earliest_date(first.group(0), first_end.isoformat()), last_end.isoformat()
+
+
 def earliest_date(when: str, end: str) -> str:
     """The first day a promised period could arrive, for "is it coming up soon?".
 
@@ -98,6 +143,9 @@ def earliest_date(when: str, end: str) -> str:
         >>> earliest_date("by the end of 2026", "2026-12-31")
         '2026-12-31'
     """
+    span = range_bounds(when)
+    if span:
+        return span[0]
     match = DATE_PATTERN.search(when)
     if not match or not end:
         return end
@@ -190,8 +238,12 @@ def promised_date(text: str, as_of: date | None = None) -> tuple[str, str]:
     Uses the same rules as `is_stale`: future wording, then a date after it,
     outside reported speech. An entry often gives several milestones
     ("construction should begin in March 2025 and be completed by November
-    2026"). The next one still ahead of `as_of` is the date to watch; if all
-    have passed, the last one is the promise most recently missed. Without
+    2026"). The next one still ahead of `as_of` is the date to watch. If all
+    have passed, the missed promise is the last one in the entry's first
+    sentence, which names what the entry is about ("will open a primary
+    care clinic on March 2, 2026"); a later sentence's date is often for
+    something added on ("In Summer 2026, the facility plans to add ...").
+    With no promise in the first sentence, it is the last one. Without
     `as_of`, the first promise is returned.
 
     Args:
@@ -210,14 +262,21 @@ def promised_date(text: str, as_of: date | None = None) -> tuple[str, str]:
         ('2026-11-30', 'November 2026')
         >>> promised_date(text, date(2027, 1, 1))
         ('2026-11-30', 'November 2026')
+        >>> clinic = "The clinic will open on March 2, 2026. In summer 2026, it plans to add specialty hours."
+        >>> promised_date(clinic, date(2026, 12, 14))
+        ('2026-03-02', 'March 2, 2026')
     """
-    found = list(promises(text))
+    found = [m for m in date_mentions(text) if m.kind == "promise"]
     if not found:
         return "", ""
     if as_of is None:
-        return found[0]
-    ahead = [p for p in found if p[0] >= as_of.isoformat()]
-    return ahead[0] if ahead else found[-1]
+        return found[0].date, found[0].when
+    ahead = [m for m in found if m.date >= as_of.isoformat()]
+    if ahead:
+        return ahead[0].date, ahead[0].when
+    first = split_sentences(text)[0]
+    missed = ([m for m in found if m.sentence == first] or found)[-1]
+    return missed.date, missed.when
 
 
 def promises(text: str) -> Iterator[tuple[str, str]]:
@@ -252,13 +311,43 @@ def date_mentions(text: str) -> list[DateMention]:
     """
     found = []
     for sentence in split_sentences(text):
-        for match in DATE_PATTERN.finditer(sentence):
-            end = period_end(match)
+        for match in _dates_in(sentence):
+            end = _last_day(match)
             if end:
                 kind = "promise" if is_promise(sentence, match) else "stated"
-                when, iso = match.group(0), end.isoformat()
-                found.append(DateMention(kind, when, iso, earliest_date(when, iso), sentence))
+                when = match.group(0)
+                found.append(DateMention(kind, when, end, earliest_date(when, end), sentence))
     return found
+
+
+def _last_day(match: re.Match[str]) -> str:
+    """The last day a date or span from `_dates_in` covers.
+
+    Args:
+        match: A `RANGE_PATTERN` or `DATE_PATTERN` match.
+
+    Returns:
+        The day, ISO, or "" when it is not a real date.
+    """
+    span = range_bounds(match.group(0))
+    if span:
+        return span[1]
+    end = period_end(match) if match.re is DATE_PATTERN else None
+    return end.isoformat() if end else ""
+
+
+def _dates_in(sentence: str) -> list[re.Match[str]]:
+    """A sentence's dates in order, a span ("between March 9 and 23, 2025") as one.
+
+    Args:
+        sentence: One sentence.
+
+    Returns:
+        `RANGE_PATTERN` and `DATE_PATTERN` matches, none inside another.
+    """
+    spans = list(RANGE_PATTERN.finditer(sentence))
+    inside = [m for m in DATE_PATTERN.finditer(sentence) if not any(r.start() <= m.start() < r.end() for r in spans)]
+    return sorted([*spans, *inside], key=lambda m: m.start())
 
 
 def is_promise(sentence: str, match: re.Match[str]) -> bool:

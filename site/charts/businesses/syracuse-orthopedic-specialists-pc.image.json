@@ -51,21 +51,20 @@
     "lane": "",
     "name": "Syracuse Orthopedic Specialists, PC",
     "place": "East Syracuse",
-    "start": "2024-12-19",
-    "end": "2024-12-19",
-    "exact": true,
+    "start": "2025-03-09",
+    "end": "2025-03-23",
+    "exact": false,
     "what": "Layoffs",
-    "date": "Reported December 19, 2024",
-    "dated": "Layoffs: Reported December 19, 2024",
-    "when": "Reported December 19, 2024",
+    "date": "Between March 9 and 23, 2025",
+    "dated": "Layoffs: Between March 9 and 23, 2025",
+    "when": "Between March 9 and 23, 2025",
     "status": "",
     "href": "",
-    "description": "Syracuse Orthopedic Specialists, PC (East Syracuse), Layoffs: Reported December 19, 2024.",
-    "reported": true,
+    "description": "Syracuse Orthopedic Specialists, PC (East Syracuse), Layoffs: Between March 9 and 23, 2025.",
     "report": "2024-12-19",
     "label": "Layoffs",
     "order": 0,
-    "text": "Reported Dec 19, 2024"
+    "text": "Between Mar 9 and 23, 2025"
    }
   ]
  },
@@ -97,8 +96,8 @@
       "field": "today",
       "scale": {
        "domain": [
-        "2024-01-01",
-        "2028-12-31"
+        "2025-01-01",
+        "2027-12-31"
        ]
       },
       "type": "temporal"
@@ -155,8 +154,8 @@
       "field": "was_start",
       "scale": {
        "domain": [
-        "2024-01-01",
-        "2028-12-31"
+        "2025-01-01",
+        "2027-12-31"
        ]
       },
       "title": null,
@@ -232,8 +231,8 @@
       "field": "was_start",
       "scale": {
        "domain": [
-        "2024-01-01",
-        "2028-12-31"
+        "2025-01-01",
+        "2027-12-31"
        ]
       },
       "title": null,
@@ -458,8 +457,8 @@
       "field": "start",
       "scale": {
        "domain": [
-        "2024-01-01",
-        "2028-12-31"
+        "2025-01-01",
+        "2027-12-31"
        ]
       },
       "title": null,
@@ -560,8 +559,8 @@
       "field": "start",
       "scale": {
        "domain": [
-        "2024-01-01",
-        "2028-12-31"
+        "2025-01-01",
+        "2027-12-31"
        ]
       },
       "title": null,
@@ -647,8 +646,8 @@
       "field": "start",
       "scale": {
        "domain": [
-        "2024-01-01",
-        "2028-12-31"
+        "2025-01-01",
+        "2027-12-31"
        ]
       },
       "title": null,
@@ -720,8 +719,8 @@
       "field": "end",
       "scale": {
        "domain": [
-        "2024-01-01",
-        "2028-12-31"
+        "2025-01-01",
+        "2027-12-31"
        ]
       },
       "type": "temporal"
@@ -759,7 +758,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2024. Syracuse Orthopedic Specialists, PC (East Syracuse), Layoffs: Reported December 19, 2024.",
+ "description": "Calendar: each change in the state's reports, 2025. Syracuse Orthopedic Specialists, PC (East Syracuse), Layoffs: Between March 9 and 23, 2025.",
  "resolve": {
   "axis": {
    "x": "independent"
@@ -773,9 +772,8 @@
   "text": "Syracuse Orthopedic Specialists, PC: what happened when",
   "offset": 12,
   "subtitle": [
-   "Each change in the state's reports, 2024",
-   "Dashed line: today. Faded marks have passed. Bars are seasons, months, years, or deadlines; dots are exact days.",
-   "Rings: no date given; placed on the date of the report that gave the news."
+   "Each change in the state's reports, 2025",
+   "Dashed line: today. Faded marks have passed. Bars are seasons, months, years, or deadlines; dots are exact days."
   ]
  },
  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json"

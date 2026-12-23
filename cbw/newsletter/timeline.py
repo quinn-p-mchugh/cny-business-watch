@@ -72,8 +72,8 @@ def item_span(item: Item, as_of: str) -> tuple[str, str, str]:
         when = e.expected_when
     elif e.event_date == end and e.event_when:
         when = e.event_when
-    else:
-        when = long_date(end)
+    else:  # a span such as "between August 3 and August 28" ends on its last day
+        when = next((m.when for m in e.dates if m.date == end), long_date(end))
     return span_start(when, end, as_of), end, when[:1].upper() + when[1:]
 
 
@@ -476,7 +476,7 @@ def with_promises(rows: list[dict], pairs: list[tuple], inp: NewsletterInput, se
     for row in rows:
         entry = inp.report.by_key()[row["key"]]
         if row["lane"] != events:
-            groups.append(_share_labels([row, *_extras(row, entry, as_of, first)]))
+            groups.append(_share_labels([row, *_extras(row, entry, as_of, first)], first))
             continue
         groups.append([row])
         if any(m.kind == "promise" for m in entry.dates):
@@ -488,7 +488,7 @@ def with_promises(rows: list[dict], pairs: list[tuple], inp: NewsletterInput, se
             span = item_span(item, as_of)
             if span[1]:
                 main = make_row(lane, item, span, date_marks(entry, span, as_of))
-                groups.append(_share_labels([main, *_extras(main, entry, as_of, first, skip=row["end"])]))
+                groups.append(_share_labels([main, *_extras(main, entry, as_of, first, skip=row["end"])], first))
     order = lane_order(settings)
     groups.sort(key=lambda g: (order.index(g[0]["lane"]) if g[0]["lane"] in order else len(order), g[0]["end"]))
     return [r for g in groups for r in g]
@@ -501,17 +501,21 @@ Closer labels would print over each other, so the two share one label:
 "Layoffs: March 31, 2027 and April 14, 2027"."""
 
 
-def _share_labels(group: list[dict]) -> list[dict]:
+def _share_labels(group: list[dict], first: str) -> list[dict]:
     """Give marks too close for a label each one label, after the last of them.
+
+    Rows that end before the window are left alone: `site_rows` drops them,
+    and a label joined onto them would be lost.
 
     Args:
         group: A business's row and its extras (see `with_promises`).
+        first: The window's first day, ISO.
 
     Returns:
         The same rows; a row whose label moved on has "when" "", so it draws none.
     """
     labeled = None
-    for row in sorted(group, key=lambda r: r["start"]):
+    for row in sorted((r for r in group if r["end"] >= first), key=lambda r: r["start"]):
         gap = (date.fromisoformat(row["start"]) - date.fromisoformat(labeled["end"])).days if labeled else None
         if labeled is not None and gap is not None and gap < LABEL_GAP_DAYS:
             # The joined label moves to the later mark, so it starts clear of both marks.

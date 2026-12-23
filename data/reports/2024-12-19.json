@@ -5048,11 +5048,19 @@
     "5719 and 5786 Widewaters Parkway"
    ],
    "category": "Other",
-   "expected_date": null,
-   "expected_when": null,
+   "expected_date": "2025-03-23",
+   "expected_when": "between March 9 and 23, 2025",
    "event_date": null,
    "event_when": null,
-   "dates": [],
+   "dates": [
+    {
+     "kind": "promise",
+     "when": "between March 9 and 23, 2025",
+     "date": "2025-03-23",
+     "start": "2025-03-09",
+     "sentence": "The layoffs will occur between March 9 and 23, 2025."
+    }
+   ],
    "facts": [
     {
      "kind": "jobs_lost",

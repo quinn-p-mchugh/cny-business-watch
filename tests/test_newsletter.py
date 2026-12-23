@@ -327,7 +327,9 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
         r for r in shown if r["label"] == "Trader Joe's (Camillus)"
     )  # "by the end of 2026": a deadline, not a day
     assert (joes["start"], joes["end"], joes["exact"]) == ("2026-11-23", "2026-12-31", False)
-    assert next(r for r in shown if r["label"] == "FedEx (North Syracuse)")["exact"]
+    assert [(r["start"], r["end"], r["exact"]) for r in shown if r["label"] == "FedEx (North Syracuse)"] == [
+        ("2026-08-25", "2026-08-28", False)  # "between August 3 and August 28", cut to the window
+    ]
     later = {**rows[0], "start": "2028-03-20", "end": "2028-06-20", "date": "Spring 2028", "what": "Planned",
              "lane": "Projects", "place": "Clay", "status": ""}  # fmt: skip
     notes = later_notes([*rows, later], last)  # soonest first: Micron's 2030, 2033, and 2041 come after
