@@ -7,6 +7,8 @@ import re
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from cbw.models import DateMention
+
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
@@ -235,16 +237,38 @@ def promises(text: str) -> Iterator[tuple[str, str]]:
     Yields:
         tuple[str, str]: The period's last day as an ISO date, and the date as printed.
     """
+    for mention in date_mentions(text):
+        if mention.kind == "promise":
+            yield mention.date, mention.when
+
+
+def date_mentions(text: str) -> list[DateMention]:
+    """Every date in an entry, in the order written, each marked as a promise or not.
+
+    A date is a promise when its sentence has future wording before it
+    and is not reported speech, the same rule `is_stale` uses.
+
+    Args:
+        text: Entry text.
+
+    Returns:
+        The dates.
+
+    Examples:
+        >>> found = date_mentions("Work began in March 2025. It will open in spring 2027.")
+        >>> [(m.kind, m.when, m.date, m.start) for m in found]
+        [('stated', 'March 2025', '2025-03-31', '2025-03-01'), ('promise', 'spring 2027', '2027-06-20', '2027-03-20')]
+    """
+    found = []
     for sentence in split_sentences(text):
-        if REPORTED_SPEECH.search(sentence):
-            continue
-        cue = FUTURE_CUES.search(sentence)
-        if not cue:
-            continue
-        for match in DATE_PATTERN.finditer(sentence, cue.start()):
+        cue = None if REPORTED_SPEECH.search(sentence) else FUTURE_CUES.search(sentence)
+        for match in DATE_PATTERN.finditer(sentence):
             end = period_end(match)
             if end:
-                yield end.isoformat(), match.group(0)
+                kind = "promise" if cue and match.start() >= cue.start() else "stated"
+                when, iso = match.group(0), end.isoformat()
+                found.append(DateMention(kind, when, iso, earliest_date(when, iso), sentence))
+    return found
 
 
 def stale_sentences(text: str, as_of: date) -> list[str]:
@@ -264,14 +288,14 @@ OVERDUE_GRACE_DAYS = 14
 """Days after a promised date before it counts as passed with no news (`[promises] grace_days`)."""
 
 
-def is_overdue(due: str, as_of: str, grace_days: int = OVERDUE_GRACE_DAYS) -> bool:
+def is_overdue(due: str | None, as_of: str, grace_days: int = OVERDUE_GRACE_DAYS) -> bool:
     """Whether a promised date passed more than `grace_days` before the report.
 
     A date a few days before the report is usually just news the report
     has not caught up with yet, not a broken promise.
 
     Args:
-        due: The promised date, ISO, or "".
+        due: The promised date, ISO, or None.
         as_of: The report's date, ISO.
         grace_days: Days of grace after the promised date.
 
@@ -282,4 +306,6 @@ def is_overdue(due: str, as_of: str, grace_days: int = OVERDUE_GRACE_DAYS) -> bo
         >>> is_overdue("2026-11-18", "2026-11-23"), is_overdue("2026-10-01", "2026-11-23")
         (False, True)
     """
-    return bool(due) and due < (date.fromisoformat(as_of) - timedelta(days=grace_days)).isoformat()
+    if not due:
+        return False
+    return due < (date.fromisoformat(as_of) - timedelta(days=grace_days)).isoformat()

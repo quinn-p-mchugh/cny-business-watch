@@ -10,56 +10,68 @@ Every value is pulled from the wording of NYS DOL's *Central New York Expansions
 
 One file per report. The report id is the "Latest update on" date, with `-2`, `-3`, and so on for same-day reissues.
 
-| Field | Meaning |
-|---|---|
-| `report_id` | File name, usually the update date, such as `2026-11-23` |
-| `report_date` | The "Latest update on" date (ISO) |
-| `report_month` | Report label, such as `November 2026` |
-| `pages` | Pages in the PDF |
-| `labor_disputes_note` | Text under Labor Disputes that names no business, such as `None to report.` |
-| `warnings` | Parser warnings |
-| `entries` | The entries, in reading order (below) |
+Types are JSON types. A missing value is always `null`, never `""` or `0`; a list with nothing in it is `[]`. Dates are ISO strings, such as `2026-11-23`.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `report_id` | string | File name, usually the update date, such as `2026-11-23` |
+| `report_date` | string | The "Latest update on" date (ISO) |
+| `report_month` | string | Report label, such as `November 2026` |
+| `pages` | integer | Pages in the PDF |
+| `labor_disputes_note` | string or null | Text under Labor Disputes that names no business, such as `None to report.` |
+| `warnings` | list of strings | Parser warnings |
+| `entries` | list of entries | The entries, in reading order (below) |
 
 ### Entry fields
 
-| Field | Meaning |
-|---|---|
-| `key` | Matching key from the name as printed, such as `TRADER JOE`. Repeated names get ` #2`. Name corrections never change it, so matching and profile addresses stay stable. |
-| `business` | Business name to show: as printed, unless `config/names.toml` corrects it |
-| `name_as_printed` | Business name exactly as the report prints it |
-| `section` | `expansions`, `layoffs`, or `labor_disputes` |
-| `text` | The whole entry, with quotes straightened |
-| `county` | First of the five counties named, or empty |
-| `town` | Town, village, city, or hamlet named with that county, or empty |
-| `addresses` | Street addresses as printed |
-| `category` | Industry, from `config/categories.toml`; `Other` when nothing matches |
-| `expected_date` | Last day of the first promised period (ISO): "spring 2027" is `2027-06-20`, "by 2025" is `2025-12-31` |
-| `expected_when` | That promise as printed, such as `spring 2027` |
-| `event_date` | Last day of the first month-and-year date in the entry, past or future (ISO): "laid off on May 8, 2025" is `2025-05-08` |
-| `event_when` | That date as printed |
-| `facts` | Every number in the entry (below) |
-| `stage` | What is happening, from `config/events.toml`: `proposed`, `planned`, `approved`, `under_construction`, `opening_soon`, `opened`, `completed`, `acquired`, `funded`, `expanding`, `hiring`, `closing`, `closed`, `laid_off`, or empty |
-| `reason` | The reason given, from "due to", "because of", and similar words, such as `due to recent tariffs` |
-| `reason_theme` | The reason's broad theme, such as `Tariffs and trade` |
-| `workers_affected` | Layoff entries only: the first jobs-lost figure, else the first count of current staff |
-| `job_mentions`, `money_mentions`, `wage_mentions` | Phrases of the jobs, money, and pay facts |
-| `warn_notice` | `true` if the entry mentions a WARN notice (New York's advance notice of large layoffs and closings) |
-| `union` | Union named, such as `Teamsters Local 1149` |
-| `stale_flags` | Sentences that promise something by a date before the report's date |
-| `low_confidence` | `true` when no business name was found |
+| Field | Type | Meaning |
+|---|---|---|
+| `key` | string | Matching key from the name as printed, such as `TRADER JOE`. Repeated names get ` #2`. Name corrections never change it, so matching and profile addresses stay stable. |
+| `business` | string | Business name to show: as printed, unless `config/names.toml` corrects it |
+| `name_as_printed` | string | Business name exactly as the report prints it |
+| `section` | string | `expansions`, `layoffs`, or `labor_disputes` |
+| `text` | string | The whole entry, with quotes straightened |
+| `county` | string or null | First of the five counties named |
+| `town` | string or null | Town, village, city, or hamlet named with that county |
+| `addresses` | list of strings | Street addresses as printed |
+| `category` | string | Industry, from `config/categories.toml`; `Other` when nothing matches |
+| `expected_date` | string or null | The promised date to watch, picked from `dates`: the first promise still ahead of the report's date, else the last one. Last day of its period (ISO): "spring 2027" is `2027-06-20`, "by 2025" is `2025-12-31` |
+| `expected_when` | string or null | That promise as printed, such as `spring 2027` |
+| `event_date` | string or null | Last day of the first month-and-year date in the entry, past or future (ISO): "laid off on May 8, 2025" is `2025-05-08` |
+| `event_when` | string or null | That date as printed |
+| `dates` | list of dates | Every date in the entry, in reading order (below) |
+| `facts` | list of facts | Every number in the entry (below) |
+| `stage` | string or null | What is happening, from `config/events.toml`: `proposed`, `planned`, `approved`, `under_construction`, `opening_soon`, `opened`, `completed`, `acquired`, `funded`, `expanding`, `hiring`, `closing`, `closed`, or `laid_off` |
+| `reason` | string or null | The reason given, from "due to", "because of", and similar words, such as `due to recent tariffs` |
+| `reason_theme` | string or null | The reason's broad theme, such as `Tariffs and trade` |
+| `workers_affected` | integer or null | Layoff entries only: the first jobs-lost figure, else the first count of current staff |
+| `warn_notice` | boolean | `true` if the entry mentions a WARN notice (New York's advance notice of large layoffs and closings) |
+| `union` | string or null | Union named, such as `Teamsters Local 1149` |
+| `stale_flags` | list of strings | Sentences that promise something by a date before the report's date |
+| `low_confidence` | boolean | `true` when no business name was found |
+
+### Date fields
+
+| Field | Type | Meaning |
+|---|---|---|
+| `kind` | string | `promise` when the sentence says something will happen by then (future wording such as "will" or "plans to" comes before the date, and the sentence is not reported speech such as "was announced"), else `stated` |
+| `when` | string | The date as printed, such as `spring 2027` or `May 8, 2025` |
+| `date` | string | Last day of the period (ISO): "spring 2027" is `2027-06-20`, "March 2025" is `2025-03-31`, "in 2030" is `2030-12-31` |
+| `start` | string | First day the period could arrive (ISO): "spring 2027" is `2027-03-20`, "March 2025" is `2025-03-01`. The same as `date` for a full date or a year. |
+| `sentence` | string | The sentence the date is in |
 
 ### Fact fields
 
-| Field | Meaning |
-|---|---|
-| `kind` | What the number is (below) |
-| `value` | The number. Dollar amounts are in dollars: "$13 million" is `13000000`. Empty for vague amounts such as "hundreds of jobs". |
-| `value_max` | Upper end of a range: "80 to 100 workers" has `value` 80 and `value_max` 100 |
-| `qualifier` | Words before the number, such as `at least`, `about`, `up to`, `an additional` |
-| `unit` | The counted noun's dictionary form (`worker`), or `USD`, or the quantity kind |
-| `verb` | Dictionary form of the verb governing the number (`hire`, `lay`, `employ`) |
-| `phrase` | The words as printed, such as `at least 20 new jobs` |
-| `sentence` | The sentence the number is in |
+| Field | Type | Meaning |
+|---|---|---|
+| `kind` | string | What the number is (below) |
+| `value` | number or null | The number. Dollar amounts are in dollars: "$13 million" is `13000000`. `null` for vague amounts such as "hundreds of jobs". |
+| `value_max` | number or null | Upper end of a range: "80 to 100 workers" has `value` 80 and `value_max` 100 |
+| `qualifier` | string or null | Words before the number, such as `at least`, `about`, `up to`, `an additional` |
+| `unit` | string or null | The counted noun's dictionary form (`worker`), or `USD`, or the quantity kind |
+| `verb` | string or null | Dictionary form of the verb governing the number (`hire`, `lay`, `employ`) |
+| `phrase` | string | The words as printed, such as `at least 20 new jobs` |
+| `sentence` | string | The sentence the number is in |
 
 ### Fact kinds
 
@@ -85,6 +97,8 @@ Street numbers, years, days of the month, times, route and union-local numbers, 
 ## `site/data/entries.csv`
 
 One row per business ever listed, built from every report. Values come from the latest report the business appears in.
+
+CSV has no types: every value is text. A missing value is an empty cell, and `in_latest` and `warn_notice` are `True` or `False`.
 
 | Column | Meaning |
 |---|---|

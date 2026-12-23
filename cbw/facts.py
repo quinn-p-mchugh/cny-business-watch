@@ -390,7 +390,7 @@ def is_future(verb: Token) -> bool:
     return verb.dep_ == "xcomp" and verb.head.lemma_.lower() in FUTURE_HEADS
 
 
-def jobs_kind(noun: Token | None, verb: Token | None, qualifier: str, section: Section, rules: Rules) -> str:
+def jobs_kind(noun: Token | None, verb: Token | None, qualifier: str | None, section: Section, rules: Rules) -> str:
     """Decide what kind of jobs figure a number is.
 
     Args:
@@ -569,8 +569,8 @@ def _classify_count(doc: Doc, span: NumberSpan, fact: Fact, section: Section, ru
     noun = counted_noun(span.anchor)
     kind = noun_kind(noun, rules)
     verb = governing_verb(noun if noun is not None else span.anchor)
-    fact.verb = verb.lemma_.lower() if verb is not None else ""
-    fact.unit = noun.lemma_.lower() if noun is not None else ""
+    fact.verb = verb.lemma_.lower() if verb is not None else None
+    fact.unit = noun.lemma_.lower() if noun is not None else None
     if kind == "jobs" and is_size_modifier(doc, span, noun):
         fact.kind = "jobs_existing"
     elif kind == "jobs" or (kind is None and _is_people_object(noun or span.anchor, verb, rules)):
