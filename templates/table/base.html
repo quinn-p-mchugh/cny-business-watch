@@ -1,6 +1,6 @@
 {#
-  The layout the searchable tables share: docs/tables/<date>.html (edition.html),
-  docs/companies/index.html (companies.html), and docs/editions/index.html (reports.html).
+  The layout the searchable tables share: site/tables/<date>.html (report.html),
+  site/businesses/index.html (businesses.html), and site/reports/index.html (reports.html).
   Each fills in the blocks below. The reports table replaces the business filters with its own.
   The page is self-contained: its style (table.css) and script (table.js) are written into it.
 
@@ -9,7 +9,7 @@
     count      how many rows
     filters    choices for each filter, drawn from the rows: .kinds, .categories, .counties, .towns, .stages, .themes
     pay_filter whether to offer the "Pay stated" filter
-    rows       the rows: see edition.html and companies.html
+    rows       the rows: see report.html and businesses.html
     footer     the site footer's HTML, or "" (written as it is, not escaped)
 #}
 {% from "table/macros.html" import options %}

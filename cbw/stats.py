@@ -1,11 +1,11 @@
-"""Summary counts for one edition."""
+"""Summary counts for one report."""
 
 from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
 
-from cbw.models import Edition, Section
+from cbw.models import Report, Section
 
 NO_COUNTY = "Not stated"
 """County label for entries that name none."""
@@ -46,43 +46,43 @@ class EditionStats:
         return self.entries_by_section.get(section, 0)
 
 
-def edition_stats(edition: Edition) -> EditionStats:
-    """Compute summary counts for an edition.
+def report_stats(report: Report) -> EditionStats:
+    """Compute summary counts for a report.
 
     Args:
-        edition: A parsed edition.
+        report: A parsed report.
 
     Returns:
         Its counts.
     """
-    layoffs = edition.in_section(Section.LAYOFFS)
+    layoffs = report.in_section(Section.LAYOFFS)
     with_number = [e for e in layoffs if e.workers_affected]
     return EditionStats(
-        entries_by_section=dict(Counter(e.section for e in edition.entries)),
-        entries_by_county=dict(Counter((e.section, e.county or NO_COUNTY) for e in edition.entries)),
+        entries_by_section=dict(Counter(e.section for e in report.entries)),
+        entries_by_county=dict(Counter((e.section, e.county or NO_COUNTY) for e in report.entries)),
         layoff_workers_stated=sum(e.workers_affected or 0 for e in with_number),
         layoff_entries_with_number=len(with_number),
         layoff_entries=len(layoffs),
         warn_notices=sum(1 for e in layoffs if e.warn_notice),
-        stale_entries=sum(1 for e in edition.entries if e.stale_flags),
+        stale_entries=sum(1 for e in report.entries if e.stale_flags),
     )
 
 
 def one_line_summary(
-    edition: Edition, added: int | None = None, removed: int | None = None, updated: int | None = None
+    report: Report, added: int | None = None, removed: int | None = None, updated: int | None = None
 ) -> str:
-    """Describe an edition in one sentence, for the RSS feed.
+    """Describe a report in one sentence, for the RSS feed.
 
     Args:
-        edition: A parsed edition.
-        added: New entries since the previous edition, if compared.
+        report: A parsed report.
+        added: New entries since the previous report, if compared.
         removed: Removed entries, if compared.
         updated: Entries with a changed fact (`Comparison.updated`), if compared.
 
     Returns:
         A short summary sentence.
     """
-    s = edition_stats(edition)
+    s = report_stats(report)
     text = (
         f"{s.count(Section.EXPANSIONS)} expansion and {s.count(Section.LAYOFFS)} layoff entries; "
         f"{s.layoff_workers_stated} workers affected as stated."

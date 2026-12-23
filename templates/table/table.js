@@ -50,7 +50,7 @@
   for (const f of filters) {
     if (!given.get(f)) continue;
     // A link can ask for several values at once ("Approved|Planned"), as the
-    // report's sections do. Values this edition doesn't have are dropped, and
+    // report's sections do. Values this report doesn't have are dropped, and
     // the list gets a choice for the rest, such as "Approved or Planned".
     const known = Array.from(form[f].options).map(o => o.value);
     const parts = given.get(f).split("|").filter(p => known.includes(p));
@@ -63,7 +63,7 @@
   }
   if (form.pay) form.pay.checked = given.get("pay") === "yes";
   for (const [f] of ranges) if (/^\d{4}-\d{2}-\d{2}$/.test(given.get(f) || "")) form[f].value = given.get(f);
-  const wanted = /^(company|kind|stage|category|jobs|date|first|last|listed|new|updated|removed|added|lost)-(asc|desc)$/.exec(given.get("sort") || "");
+  const wanted = /^(business|kind|stage|category|jobs|date|first|last|listed|new|updated|removed|added|lost)-(asc|desc)$/.exec(given.get("sort") || "");
   if (wanted) sortBy(wanted[1], wanted[2] === "asc");
   form.addEventListener("input", apply);
   form.addEventListener("submit", e => e.preventDefault());

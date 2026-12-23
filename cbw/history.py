@@ -1,4 +1,4 @@
-"""Track every entry across all editions and write `entries.csv`."""
+"""Track every entry across all reports and write `entries.csv`."""
 
 from __future__ import annotations
 
@@ -6,33 +6,33 @@ import csv
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from cbw.knowledge import track_companies
-from cbw.models import Edition, Entry
+from cbw.knowledge import track_businesses
+from cbw.models import Entry, Report
 
 CSV_COLUMNS = [
-    "key", "company", "section", "stage", "category", "town", "county", "addresses", "first_seen", "last_seen",
-    "in_latest", "editions", "workers_affected", "jobs_new", "expected_date", "reason", "warn_notice", "text",
+    "key", "business", "section", "stage", "category", "town", "county", "addresses", "first_seen", "last_seen",
+    "in_latest", "reports", "workers_affected", "jobs_new", "expected_date", "reason", "warn_notice", "text",
 ]  # fmt: skip
 """Column order of `entries.csv`."""
 
 
 @dataclass
 class HistoryRow:
-    """One business's history across editions.
+    """One business's history across reports.
 
     Attributes:
         key: Entry key.
-        company: Name as printed in the latest edition that has it, with straight apostrophes.
-        section: Section value in that edition.
-        stage: Stage id in that edition.
-        category: Industry category in that edition.
-        town: Town in that edition.
-        county: County in that edition.
+        business: Name as printed in the latest report that has it, with straight apostrophes.
+        section: Section value in that report.
+        stage: Stage id in that report.
+        category: Industry category in that report.
+        town: Town in that report.
+        county: County in that report.
         addresses: Street addresses, separated by "; ".
-        first_seen: Id of the first edition with the entry.
-        last_seen: Id of the last edition with the entry.
-        in_latest: Whether the latest edition has the entry.
-        editions: Number of editions with the entry.
+        first_seen: Id of the first report with the entry.
+        last_seen: Id of the last report with the entry.
+        in_latest: Whether the latest report has the entry.
+        reports: Number of reports with the entry.
         workers_affected: Latest stated count, or "" if none.
         jobs_new: Largest new-jobs figure in the latest text, or "" if none.
         expected_date: Latest promised date (ISO), or "".
@@ -42,7 +42,7 @@ class HistoryRow:
     """
 
     key: str
-    company: str
+    business: str
     section: str
     stage: str
     category: str
@@ -52,7 +52,7 @@ class HistoryRow:
     first_seen: str
     last_seen: str
     in_latest: bool
-    editions: int
+    reports: int
     workers_affected: int | str
     jobs_new: int | str
     expected_date: str
@@ -77,27 +77,27 @@ def largest_new_jobs(entry: Entry) -> int | str:
     return int(max(values)) if values else ""
 
 
-def build_history(editions: list[Edition]) -> list[HistoryRow]:
-    """Build one row per business seen in any edition.
+def build_history(reports: list[Report]) -> list[HistoryRow]:
+    """Build one row per business seen in any report.
 
-    Businesses are grouped by `track_companies`, as on the website, so the
+    Businesses are grouped by `track_businesses`, as on the website, so the
     same name in a different town is a different row, and a renamed entry
     stays one row.
 
     Args:
-        editions: Editions in chronological order.
+        reports: Reports in chronological order.
 
     Returns:
         Rows sorted by section, then key, then town.
     """
-    latest = editions[-1].edition_id if editions else ""
+    latest = reports[-1].report_id if reports else ""
     rows = []
-    for track in track_companies(editions):
+    for track in track_businesses(reports):
         e = track.latest
         rows.append(
             HistoryRow(
                 key=e.key,
-                company=e.company.replace("’", "'"),
+                business=e.business.replace("’", "'"),
                 section=e.section.value,
                 stage=e.stage,
                 category=e.category,
@@ -107,7 +107,7 @@ def build_history(editions: list[Edition]) -> list[HistoryRow]:
                 first_seen=track.first_seen,
                 last_seen=track.last_seen,
                 in_latest=track.last_seen == latest,
-                editions=len(track.appearances),
+                reports=len(track.appearances),
                 workers_affected=e.workers_affected or "",
                 jobs_new=largest_new_jobs(e),
                 expected_date=e.expected_date,

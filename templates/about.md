@@ -1,5 +1,5 @@
 {#
-  The About page, docs/about.md. Written in the maintainer's voice (AGENTS.md allows first person here).
+  The About page, site/about.md. Written in the maintainer's voice (AGENTS.md allows first person here).
 
   Values filled in by cbw/site.py:
     site_title         the site's name
@@ -19,7 +19,7 @@ title: "How {{ site_title }} works"
 
 Everything here comes from one source: the report on business expansions, contractions, and labor disputes in Central New York that the New York State Department of Labor's Division of Policy, Strategy & Research prepares. The state posts it on [the Department of Labor's page for the report]({{ links.dol_report }}). Each new report replaces the last one there.
 
-The site checks that page every weekday afternoon and evening. When a new report appears, it saves the PDF and rebuilds every page. You can find each saved PDF on [the page of all reports](editions/).
+The site checks that page every weekday afternoon and evening. When a new report appears, it saves the PDF and rebuilds every page. You can find each saved PDF on [the page of all reports](reports/).
 
 ## How a report becomes these pages
 

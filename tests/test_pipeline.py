@@ -89,9 +89,9 @@ def built(tmp_path_factory):
     """Run `build` and `newsletter` in a fresh folder holding only the inputs a run reads, recording file opens."""
     global opened  # noqa: PLW0603
     root = tmp_path_factory.mktemp("repo")
-    for name in ("archive", "prompts"):
+    for name in ("archive", "config/prompts"):
         shutil.copytree(ROOT / name, root / name)
-    shutil.copy(ROOT / "newsletter.toml", root)
+    shutil.copy(ROOT / "config" / "newsletter.toml", root / "config")
     record_open.roots = (root.resolve(), ROOT)
     if not getattr(sys, "_cbw_hook", False):  # an audit hook cannot be removed, so add it once
         sys.addaudithook(record_open)
@@ -111,13 +111,13 @@ def built(tmp_path_factory):
     return root, draft, trace
 
 
-@pytest.mark.parametrize("folder", ["docs", "data", "newsletter"])
+@pytest.mark.parametrize("folder", ["site", "data", "newsletter"])
 def test_a_fresh_run_reproduces_the_committed_output(built, folder):
     """If this fails, the code changed the output: run `build` and `newsletter`, and commit what they write."""
     root, _, _ = built
     made, committed = text_files(root / folder), text_files(ROOT / folder) - {Path("DATA.md")}  # written by hand
     if folder == "newsletter":
-        # A run drafts only the newest edition; drafts of earlier editions stay committed.
+        # A run drafts only the newest report; drafts of earlier reports stay committed.
         assert made <= committed, f"Draft not committed: {sorted(map(str, made - committed))}"
     else:
         assert made == committed
@@ -125,7 +125,7 @@ def test_a_fresh_run_reproduces_the_committed_output(built, folder):
     assert not differ, f"Rebuild and commit: {differ[:10]}"
 
 
-def test_newsletter_drafts_the_latest_edition_and_says_why_ai_is_off(built):
+def test_newsletter_drafts_the_latest_report_and_says_why_ai_is_off(built):
     root, draft, _ = built
     assert draft == root / "newsletter" / f"{archived_pdfs(ROOT / 'archive')[-1].stem}.md"
     assert "AI paragraphs are turned off in newsletter.toml." in (root / "newsletter-notes.md").read_text()

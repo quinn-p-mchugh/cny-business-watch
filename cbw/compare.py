@@ -1,12 +1,12 @@
-"""Compare two editions entry by entry.
+"""Compare two reports entry by entry.
 
-Entries are matched in three passes, so a reworded company name or a
+Entries are matched in three passes, so a reworded business name or a
 reordered pair of same-name entries is reported as "changed" rather than
 as one removal plus one addition:
 
 1. Same key and same text.
-2. Same company (key without its " #2" suffix), most similar text first.
-3. Different company name but nearly the same text (a rename).
+2. Same business (key without its " #2" suffix), most similar text first.
+3. Different business name but nearly the same text (a rename).
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import re
 from dataclasses import dataclass, field
 
 from cbw.changes import deltas
-from cbw.models import Edition, Entry
+from cbw.models import Entry, Report
 
 RENAME_MIN_SIMILARITY = 0.6
 """Texts at least this similar (0 to 1) count as the same entry under a new name."""
@@ -26,12 +26,12 @@ _DUPLICATE_SUFFIX = re.compile(r" #\d+$")
 
 @dataclass
 class Comparison:
-    """How one edition differs from the previous one.
+    """How one report differs from the previous one.
 
     Attributes:
-        baseline: True when there is no previous edition.
-        added: Current keys with no match in the previous edition.
-        removed: Previous keys with no match in the current edition.
+        baseline: True when there is no previous report.
+        added: Current keys with no match in the previous report.
+        removed: Previous keys with no match in the current report.
         changed: Current keys whose text changed, for any reason.
         updated: Current keys where a fact changed (stage, promised date,
             jobs, workers affected, pay, dollar figure, WARN notice or
@@ -135,8 +135,8 @@ def other_site(new: Entry, old: Entry) -> bool:
     then "Chick-fil-A, proposed in Fairmount" is two restaurants.
 
     Args:
-        new: An entry in the current edition.
-        old: An entry in the previous edition.
+        new: An entry in the current report.
+        old: An entry in the previous report.
 
     Returns:
         True when both name a town and the towns differ.
@@ -154,8 +154,8 @@ def match_entries(old: list[Entry], new: list[Entry]) -> dict[str, str]:
     """Pair current entries with previous ones.
 
     Args:
-        old: Previous edition's entries.
-        new: Current edition's entries.
+        old: Previous report's entries.
+        new: Current report's entries.
 
     Returns:
         Current key to previous key, for every entry that has a match.
@@ -173,26 +173,26 @@ def match_entries(old: list[Entry], new: list[Entry]) -> dict[str, str]:
         return [e for e in new if e.key not in matches], [e for e in old if e.key not in used]
 
     rest_new, rest_old = unmatched()
-    same_company = [
+    same_business = [
         (n, o) for n in rest_new for o in rest_old if base_key(n.key) == base_key(o.key) and not other_site(n, o)
     ]
-    _greedy_pairs([(similarity(n.text, o.text), n.key, o.key) for n, o in same_company], matches)
+    _greedy_pairs([(similarity(n.text, o.text), n.key, o.key) for n, o in same_business], matches)
     rest_new, rest_old = unmatched()
     scored = [(similarity(n.text, o.text), n.key, o.key) for n in rest_new for o in rest_old if not other_site(n, o)]
     _greedy_pairs([c for c in scored if c[0] >= RENAME_MIN_SIMILARITY], matches)
     return matches
 
 
-def compare_editions(previous: Edition | None, current: Edition) -> Comparison:
+def compare_reports(previous: Report | None, current: Report) -> Comparison:
     """Match entries and classify each difference.
 
     Args:
-        previous: The earlier edition, or None for the first edition.
-        current: The edition to describe.
+        previous: The earlier report, or None for the first report.
+        current: The report to describe.
 
     Returns:
-        The comparison. Lists keep the current edition's reading order
-        (removed keys keep the previous edition's order).
+        The comparison. Lists keep the current report's reading order
+        (removed keys keep the previous report's order).
     """
     if previous is None:
         return Comparison(baseline=True, added=[e.key for e in current.entries])

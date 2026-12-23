@@ -27,7 +27,7 @@ SENTENCE_ENDINGS = (".", "!", "?", "”", '"', ")")
 """An entry that does not end with one of these continues in the next paragraph."""
 
 FALLBACK_NAME_LENGTH = 40
-"""Characters of text used as a name when no company name is found."""
+"""Characters of text used as a name when no business name is found."""
 
 
 @dataclass
@@ -35,8 +35,8 @@ class SplitResult:
     """Output of `split_entries`.
 
     Attributes:
-        entries: Entries with key, company, section, and raw text set.
-        labor_disputes_note: Text under Labor Disputes that names no company.
+        entries: Entries with key, business, section, and raw text set.
+        labor_disputes_note: Text under Labor Disputes that names no business.
         warnings: Problems worth showing to a reader.
     """
 
@@ -94,7 +94,7 @@ def continues_previous(previous: Entry | None, paragraph: str, section: Section)
 
 
 def unique_key(key: str, seen: dict[str, int]) -> str:
-    """Make a key unique within one edition by adding " #2", " #3", and so on.
+    """Make a key unique within one report by adding " #2", " #3", and so on.
 
     Args:
         key: The company key.
@@ -116,19 +116,19 @@ def new_entry(paragraph: str, section: Section, seen: dict[str, int]) -> Entry:
         seen: Key counts for `unique_key`; updated in place.
 
     Returns:
-        A new entry. `low_confidence` is set when no company name is found.
+        A new entry. `low_confidence` is set when no business name is found.
     """
-    printed = extract.find_company(paragraph)
+    printed = extract.find_business(paragraph)
     low_confidence = not printed
     if low_confidence:
         printed = paragraph[:FALLBACK_NAME_LENGTH]
     # The key comes from the name as printed, so adding a correction to
     # config/names.toml later changes only how the name is shown: matching
-    # across editions and profile page addresses stay the same.
-    key = unique_key(extract.company_key(printed), seen)
+    # across reports and profile page addresses stay the same.
+    key = unique_key(extract.business_key(printed), seen)
     return Entry(
         key=key,
-        company=extract.tidy_name(printed),
+        business=extract.tidy_name(printed),
         name_as_printed=printed,
         section=section,
         text=paragraph,
@@ -165,12 +165,12 @@ def split_entries(paragraphs: list[str]) -> SplitResult:
         if previous is not None and continues_previous(previous, paragraph, section):
             previous.text = join_lines([previous.text, paragraph])
             continue
-        if section is Section.LABOR_DISPUTES and not extract.find_company(paragraph):
+        if section is Section.LABOR_DISPUTES and not extract.find_business(paragraph):
             result.labor_disputes_note = (result.labor_disputes_note + " " + paragraph).strip()
             continue
         entry = new_entry(paragraph, section, seen)
         if entry.low_confidence:
-            result.warnings.append(f"No company name found: {paragraph[:60]!r}")
+            result.warnings.append(f"No business name found: {paragraph[:60]!r}")
         result.entries.append(entry)
     return result
 
@@ -180,7 +180,7 @@ def enrich(entry: Entry, as_of: date) -> None:
 
     Args:
         entry: An entry with `text` set.
-        as_of: The edition's update date, for stale-date checks and the next promised date.
+        as_of: The report's update date, for stale-date checks and the next promised date.
     """
     entry.text = extract.normalize(entry.text)
     entry.county = extract.find_county(entry.text)
@@ -190,7 +190,7 @@ def enrich(entry: Entry, as_of: date) -> None:
     entry.category = categorize(entry.text)
     entry.expected_date, entry.expected_when = promised_date(entry.text, as_of)
     entry.event_date, entry.event_when = event_date(entry.text)
-    entry.facts = extract_facts(entry.text, entry.section, entry.name_as_printed or entry.company)
+    entry.facts = extract_facts(entry.text, entry.section, entry.name_as_printed or entry.business)
     entry.stage = stage_of(entry.text, entry.section)
     entry.reason = find_reason(entry.text)
     entry.reason_theme = reason_theme(entry.reason)

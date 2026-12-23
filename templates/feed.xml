@@ -1,5 +1,5 @@
 {#
-  The RSS 2.0 feed, docs/feed.xml, newest report first.
+  The RSS 2.0 feed, site/feed.xml, newest report first.
 
   Values filled in by cbw/site.py:
     site_title, site_description, site_url

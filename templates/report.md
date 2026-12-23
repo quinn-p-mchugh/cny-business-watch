@@ -1,0 +1,16 @@
+{#
+  One report's page, site/reports/<date>.md.
+
+  Values filled in by cbw/site.py:
+    title    the page's title ("Report of December 14, 2026")
+    body     the report, in Markdown (cbw/newsletter, with the full report's settings)
+    extras   Markdown added after the report, such as the charts, or ""
+#}
+---
+title: "{{ title }}"
+---
+
+{{ body }}
+
+{{ extras }}
+[All reports](./)

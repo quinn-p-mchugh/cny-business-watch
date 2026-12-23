@@ -1,5 +1,5 @@
 {#
-  The home page, docs/index.md. Written in the maintainer's voice (AGENTS.md allows first person here).
+  The home page, site/index.md. Written in the maintainer's voice (AGENTS.md allows first person here).
 
   Values filled in by cbw/site.py:
     site_title      the site's name
@@ -32,10 +32,10 @@ So I made it easier to keep up with. I save each report here, compare it with th
 
 {% set jobs = [section("Hiring now", "Businesses hiring now"), section("Jobs announced, hiring later", "Businesses with jobs announced, hiring later")] | select | join(" · ") %}
 - **Looking for work:** {{ jobs or latest_report }}
-- **Researching a business:** [A page for every business](companies/)
+- **Researching a business:** [A page for every business](businesses/)
 - **Tracking layoffs and closings:** {{ section("Layoffs", "Layoffs in the latest report") or latest_report }}
 - **Following the local economy:** {{ latest_report }}
-- **Reading past reports:** [All reports, with what changed in each](editions/)
+- **Reading past reports:** [All reports, with what changed in each](reports/)
 - **Using the data:** [Download every business as a spreadsheet (CSV file)](data/entries.csv) · [The code on GitHub](https://github.com/{{ repo }})
 
 ## Get each new report

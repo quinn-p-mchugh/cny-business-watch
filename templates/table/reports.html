@@ -1,5 +1,5 @@
 {#
-  The table of all reports, docs/editions/index.html. The layout is in base.html.
+  The table of all reports, site/reports/index.html. The layout is in base.html.
 
   Values filled in by cbw/table.py (reports_page), besides base.html's:
     years     the year filter's choices, newest first
@@ -21,12 +21,12 @@
 {% from "table/macros.html" import header, options, row_start %}
 {% block title %}All reports{% endblock %}
 {% block nav %}<a href="../">Back to the home page</a> ·
-<a href="../companies/">All business profiles</a>{% endblock %}
+<a href="../businesses/">All business profiles</a>{% endblock %}
 {% block intro %}The New York State Department of Labor puts out a new report every few weeks. Each one
 replaces the last on the state's website, so this site saves every one. Each row says what changed since
 the report before it.{% endblock %}
 {% block intro_note %}To follow one business from report to report, use
-<a href="../companies/">the table of every business</a>.{% endblock %}
+<a href="../businesses/">the table of every business</a>.{% endblock %}
 {% block before_form %}
 <ul>
 <li><strong>New</strong>: businesses that weren't in the report before.</li>

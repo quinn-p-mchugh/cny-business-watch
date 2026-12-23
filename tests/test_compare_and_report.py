@@ -1,11 +1,11 @@
 import os
 from pathlib import Path
 
-from conftest import make_edition, make_entry
+from conftest import make_entry, make_report
 
 from cbw.changes import word_diff
-from cbw.compare import compare_editions, same_text
-from cbw.knowledge import track_companies
+from cbw.compare import compare_reports, same_text
+from cbw.knowledge import track_businesses
 from cbw.models import Section
 from cbw.newsletter.config import load_settings
 from cbw.newsletter.render import NewsletterInput, render_newsletter, render_report
@@ -13,15 +13,15 @@ from cbw.site import SiteInfo
 
 GOLDEN = Path(__file__).parent / "golden" / "2026-11-23.md"
 SITE = SiteInfo("quinn-p-mchugh/cny-business-watch")
-SETTINGS = load_settings(Path(__file__).parent.parent / "newsletter.toml")
+SETTINGS = load_settings(Path(__file__).parent.parent / "config" / "newsletter.toml")
 
 
-def two_editions():
-    old = make_edition(
+def two_reports():
+    old = make_report(
         "2026-11-23",
         [make_entry("A", "A will open in 2027."), make_entry("B", "B opened."), make_entry("C", "C closed.")],
     )
-    new = make_edition(
+    new = make_report(
         "2026-12-17",
         [
             make_entry("A", "A will open in March 2027."),
@@ -37,14 +37,14 @@ def test_same_text_ignores_whitespace():
 
 
 def test_compare_baseline():
-    _, new = two_editions()
-    cmp = compare_editions(None, new)
+    _, new = two_reports()
+    cmp = compare_reports(None, new)
     assert cmp.baseline and cmp.added == ["A", "C", "D"]
 
 
 def test_compare_classifies_changes():
-    old, new = two_editions()
-    cmp = compare_editions(old, new)
+    old, new = two_reports()
+    cmp = compare_reports(old, new)
     assert (cmp.added, cmp.removed, cmp.changed, cmp.moved) == (["D"], ["B"], ["A"], ["C"])
     assert (cmp.updated, cmp.reworded) == (["C"], ["A"])  # C moved section (a fact); A only reworded
 
@@ -57,15 +57,15 @@ def test_word_diff():
     )
 
 
-def report_input(new, old=None):
-    tracks = {t.latest.key: t for t in track_companies([e for e in (old, new) if e])}
-    return NewsletterInput(new, old, compare_editions(old, new), tracks, SITE, "report", "pdf")
+def full_report_input(new, old=None):
+    tracks = {t.latest.key: t for t in track_businesses([e for e in (old, new) if e])}
+    return NewsletterInput(new, old, compare_reports(old, new), tracks, SITE, "report", "pdf")
 
 
 def test_report_is_the_newsletter_with_every_entry(monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    old, new = two_editions()
-    inp = report_input(new, old)
+    old, new = two_reports()
+    inp = full_report_input(new, old)
     report = render_report(inp, SETTINGS)
     newsletter, _ = render_newsletter(inp, SETTINGS)
     counts = "Since the state's report of November 23, 2026, 1 business is **🆕 New**, 1 is **🔄 Updated**"
@@ -84,7 +84,7 @@ def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
     To accept an intended change, run with UPDATE_GOLDEN=1 and review the diff.
     """
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    report = render_report(report_input(nov2026), SETTINGS)
+    report = render_report(full_report_input(nov2026), SETTINGS)
     if os.environ.get("UPDATE_GOLDEN"):
         GOLDEN.write_text(report, encoding="utf-8")
     assert report == GOLDEN.read_text(encoding="utf-8")
@@ -92,9 +92,7 @@ def test_baseline_report_matches_golden_file(nov2026, monkeypatch):
 
 
 def test_entries_in_different_towns_are_different_sites():
-    old = make_edition("2026-11-23", [make_entry("CHICK-FIL-A", "CHICK-FIL-A approved in DeWitt.", town="DeWitt")])
-    new = make_edition(
-        "2026-12-17", [make_entry("CHICK-FIL-A", "CHICK-FIL-A proposed in Fairmount.", town="Fairmount")]
-    )
-    cmp = compare_editions(old, new)
+    old = make_report("2026-11-23", [make_entry("CHICK-FIL-A", "CHICK-FIL-A approved in DeWitt.", town="DeWitt")])
+    new = make_report("2026-12-17", [make_entry("CHICK-FIL-A", "CHICK-FIL-A proposed in Fairmount.", town="Fairmount")])
+    cmp = compare_reports(old, new)
     assert (cmp.added, cmp.removed, cmp.updated) == (["CHICK-FIL-A"], ["CHICK-FIL-A"], [])

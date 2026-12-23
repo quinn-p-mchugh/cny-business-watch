@@ -3,7 +3,7 @@
 # DOL's report says what a business is doing, not what it is. Add a short
 # description here when it helps readers, with a link to where it comes
 # from. Each table is a business page's slug: the file name under
-# docs/companies/ without ".md". Both fields are optional; a business with
+# site/businesses/ without ".md". Both fields are optional; a business with
 # no description shows none.
 #
 # [micron-technology-inc]

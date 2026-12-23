@@ -1,6 +1,0 @@
-title: CNY Business Watch
-description: >-
-  See which Central New York businesses are hiring, expanding, cutting jobs, or closing, and what changed since the state's last report.
-theme: jekyll-theme-primer
-exclude:
-  - companies/index.md

@@ -35,9 +35,9 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 - `cbw/`: the pipeline, one module per job. [ARCHITECTURE.md](ARCHITECTURE.md) lists every module and the data passed between them.
 - `cbw/newsletter/`: the newsletter and the full report, drawn by the same code.
 - `templates/`: the wording and layout of the website and the newsletter, as Jinja templates that `cbw/templates.py` fills in. Edit a page's words there, not in Python. [templates/README.md](templates/README.md) says which file is which page.
-- `config/*.toml`: words and places the parser uses. `newsletter.toml`: limits, labels, section order, and windows. [CONTRIBUTING.md](CONTRIBUTING.md) says which file fixes which symptom.
-- `archive/`: DOL's PDFs, one per edition. `inbox/`: new PDFs waiting to be processed.
-- `docs/` and `newsletter/`: written by the pipeline. Do not edit them by hand; change the code or config and rebuild.
+- `config/*.toml`: words and places the parser uses. `config/newsletter.toml`: limits, labels, section order, and windows. `config/prompts/`: what the AI is asked to write. [CONTRIBUTING.md](CONTRIBUTING.md) says which file fixes which symptom.
+- `archive/`: DOL's PDFs, one per report. `inbox/`: new PDFs waiting to be processed.
+- `site/` (the website) and `newsletter/`: written by the pipeline. Do not edit them by hand; change the code or config and rebuild. The one exception is `site/DATA.md`, which is written by hand.
 - `tests/golden/`: the expected full report. `tests/test_docstrings.py`: fails on a function or class without a docstring.
 
 ## Boundaries
@@ -53,7 +53,7 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 - Any change to what readers see: wording, labels, headings, sections, order, or chart design. Give the reason and the evidence with the proposal.
 - A new dependency or tool. Dependencies live in `pyproject.toml`; `requirements.txt` is generated from it (CONTRIBUTING.md, "Upgrading dependencies"). Never edit it by hand.
 - Changing a lint limit, a test's expectation, or the golden file beyond what the task asked for.
-- Merging to `main`, which publishes `docs/` to the website.
+- Merging to `main`, which publishes `site/` to the website.
 
 **Never**
 - Commit secrets. `OPENROUTER_API_KEY` is a GitHub Actions secret. "Never commit secrets" was the most common helpful rule in GitHub's study.
@@ -93,15 +93,15 @@ The first version restated DOL's report as one long list. Readers already have t
   - Call a date passed only after `[promises] grace_days`.
   - Treat the same name in a different town as a different business.
 - **One source for every number.** The newsletter, the full report, and the charts must never disagree. Each number comes from one function: "updated" from `Comparison.updated` in `cbw/compare.py`, field changes from `cbw/changes.py`. Kent Beck's design rules include "no duplicated logic" ([Martin Fowler](https://martinfowler.com/bliki/BeckDesignRules.html)). The full report is the newsletter with `full_report_settings` (`cbw/newsletter/config.py`). Apart from navigation, it differs only in showing every entry, full quotes, and extra charts.
-- **Settings, not code, for editorial choices.** Limits (per status: `max_new`, `max_updated`, `max_listed`), windows, labels, and section order live in `newsletter.toml`. **House rule.**
+- **Settings, not code, for editorial choices.** Limits (per status: `max_new`, `max_updated`, `max_listed`), windows, labels, and section order live in `config/newsletter.toml`. **House rule.**
 
 ## Writing that gets published
 
 This covers the newsletter, the report, business pages, and chart text.
 
-- **Start from what the reader needs. House rule.** Treat the maintainer's notes as background, not as copy to repeat. This is a free public service, so do not write like a company selling software.
-- **Use plain words. House rule.** No jargon or idioms, such as "bet on employers" or "sizing up a business".
-- **Keep the words already agreed. House rule.** Write "business", not "company" or "employer", in new text readers see. Names in code and addresses, such as `docs/companies/`, stay as they are. So do DOL's quotes.
+- **Start from what the reader needs. House rule.** Treat the maintainer's notes as background, not as copy to repeat. This is a free public service, so do not write like a business selling software.
+- **Use plain words. House rule.** No jargon or idioms, such as "bet on businesses" or "sizing up a business".
+- **Keep the words already agreed. House rule.** Write "business", not "company" or "employer", and "report", not "edition", everywhere: text readers see, names in code, data fields, and file and web addresses, such as `site/businesses/`. The only exceptions are DOL's quotes and proper names, such as "Oswego Beverage Company".
 - **Publish only claims you have checked. House rule.** This matters most for claims about accuracy, coverage, and how AI is used.
 - **Labels say exactly what they mean.** Headings and labels describe their topic or purpose ([WCAG 2.4.6](https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html)).
   - Name the report by its date: "compared with the report of January 22, 2025", not "the report" or "last time".
@@ -125,7 +125,7 @@ This covers the newsletter, the report, business pages, and chart text.
 - **Two-part text alternative.** Give every chart a short alt text and a long text version of its data ([W3C, complex images](https://www.w3.org/WAI/tutorials/images/complex/)). `ChartInfo` in `cbw/charts.py` carries both.
 - **3:1 contrast.** Marks needed to read a chart need 3:1 contrast against the background, unless text labels give the same information ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)). The closings orange, `#e5652a`, is 3.37:1 against white.
 - **Desaturate context.** Emphasize what readers care about and desaturate the rest ([Datawrapper](https://www.datawrapper.de/blog/emphasize-with-color-in-data-visualizations)). On the calendar, items ahead are full color and past items have a faded fill with a full-color outline.
-- **One window, two views.** The calendar opens on a window set in `newsletter.toml`: 90 days back and 365 ahead. Entries dated before it are left out of both. The website version scrolls forward beyond it; the newsletter image lists later items as text under it. **House rule.**
+- **One window, two views.** The calendar opens on a window set in `config/newsletter.toml`: 90 days back and 365 ahead. Entries dated before it are left out of both. The website version scrolls forward beyond it; the newsletter image lists later items as text under it. **House rule.**
 
 ## Code
 
@@ -138,7 +138,7 @@ This covers the newsletter, the report, business pages, and chart text.
 - **Fix the cause, then apply the fix everywhere it belongs. House rule.** Change the shared function or style, not one copy of it.
 - **Match the method to the number of cases. House rule.** A few exceptions go in a short list, as business names do in `config/names.toml`. A general method is for cases that keep growing. A fix must not change past reports by accident, so rebuild and read what moved.
 - **No duplicated logic** ([Beck's design rules](https://martinfowler.com/bliki/BeckDesignRules.html)). Before writing a helper, search `cbw/` for one that already does the job.
-- **Grounded or flagged. House rule.** Each extracted figure and date must appear in its paragraph (`ungrounded`, `cbw/checks.py`, tested on every edition). Our labels around them aren't checked. `review_notes` flags a date or dollar figure picked from several. Fix wrong figures in the parsing code; use `config/*.toml` only for what parsing can't infer, like capitalization.
+- **Grounded or flagged. House rule.** Each extracted figure and date must appear in its paragraph (`ungrounded`, `cbw/checks.py`, tested on every report). Our labels around them aren't checked. `review_notes` flags a date or dollar figure picked from several. Fix wrong figures in the parsing code; use `config/*.toml` only for what parsing can't infer, like capitalization.
 - **Pin a fix with a test** that fails before the fix and passes after it. For a parser or data fix, add a regression test with counts checked by hand against the PDF (CONTRIBUTING.md, "When the parser breaks").
 
 ## More sources

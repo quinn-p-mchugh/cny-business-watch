@@ -1,4 +1,4 @@
-"""Download the current edition from DOL's report page."""
+"""Download the current report from DOL's report page."""
 
 from __future__ import annotations
 
@@ -114,7 +114,7 @@ def find_pdf_link(html: str, base_url: str) -> str | None:
 
 
 def download_current(url: str = REPORT_PAGE) -> Response:
-    """Download the current edition's PDF.
+    """Download the current report's PDF.
 
     Args:
         url: The report page.

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All reports</title>
+<style>
+/* Always light, to match the report pages and charts it is opened from. */
+:root { color-scheme: light; --surface: #ffffff; --plane: #f9f9f9; --ink: #191919; --ink-2: #555555;
+  --line: #e7e7e7; --accent: #1b64be; --focus: #1b64be; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--plane); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.6rem; margin: 0.5rem 0; }
+a { color: var(--accent); }
+form { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; background: var(--surface);
+  padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+label { display: flex; flex-direction: column; font-size: 0.9rem; color: var(--ink-2); gap: 4px; }
+label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); }
+input, select, button { font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--ink-2); border-radius: 6px; padding: 6px 8px; min-height: 44px; }
+input[type=checkbox] { min-height: auto; width: 20px; height: 20px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#count { font-weight: 600; margin: 12px 0; }
+.wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; min-width: 960px; }
+caption { text-align: left; padding: 12px; color: var(--ink-2); }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); }
+thead th { position: sticky; top: 0; background: var(--surface); border-top: 0; white-space: nowrap; }
+thead button { border: 0; background: none; padding: 0; min-height: auto; font-weight: 700; cursor: pointer; }
+thead button::after { content: " \2195"; color: var(--ink-2); }
+th[aria-sort=ascending] button::after { content: " \2191"; }
+th[aria-sort=descending] button::after { content: " \2193"; }
+tbody th { font-weight: 700; }
+td.num { white-space: nowrap; }
+td.what { min-width: 22rem; }
+.note { color: var(--ink-2); }
+@media (forced-colors: active) { thead button::after { color: CanvasText; } }
+</style>
+</head>
+<body>
+<main>
+<p><a href="../">Back to the home page</a> ·
+<a href="../businesses/">All business profiles</a></p>
+<h1>All reports</h1>
+<p>The New York State Department of Labor puts out a new report every few weeks. Each one
+replaces the last on the state's website, so this site saves every one. Each row says what changed since
+the report before it.
+To follow one business from report to report, use
+<a href="../businesses/">the table of every business</a>.</p>
+<ul>
+<li><strong>New</strong>: businesses that weren't in the report before.</li>
+<li><strong>Updated</strong>: businesses where a fact changed, such as a date, a job count, or a project's stage.</li>
+<li><strong>Off the list</strong>: businesses the state stopped listing. That usually means it's old news, not that plans fell through.</li>
+<li><strong>New jobs announced</strong> and <strong>Workers affected by new layoffs</strong>: the numbers given for the new businesses, added up. Businesses that give no number count as zero.</li>
+</ul>
+<form id="filters" role="search" aria-label="Filter reports">
+<label>Year<select name="year"><option value="">All</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option></select></label>
+<label>From<input type="date" name="from" min="2024-12-19" max="2026-12-14"></label>
+<label>To<input type="date" name="to" min="2024-12-19" max="2026-12-14"></label>
+<button type="reset">Clear filters</button>
+</form>
+<p id="count" role="status" aria-live="polite" data-noun="reports">4 reports</p>
+<div class="wrap" role="region" aria-labelledby="caption" tabindex="0">
+<table>
+<caption id="caption">Every report this site has saved.
+Use the column buttons to sort.</caption>
+<thead><tr><th scope="col"><button type="button" data-key="date">Report</button></th><th scope="col"><button type="button" data-key="listed" data-numeric>Businesses listed</button></th><th scope="col"><button type="button" data-key="new" data-numeric>New</button></th><th scope="col"><button type="button" data-key="updated" data-numeric>Updated</button></th><th scope="col"><button type="button" data-key="removed" data-numeric>Off the list</button></th><th scope="col"><button type="button" data-key="added" data-numeric>New jobs announced</button></th><th scope="col"><button type="button" data-key="lost" data-numeric>Workers affected by new layoffs</button></th><th scope="col">Searchable table</th><th scope="col">State&#39;s PDF</th></tr></thead>
+<tbody>
+<tr data-date="2026-12-14" data-year="2026" data-listed="102" data-new="1" data-updated="3" data-removed="3" data-added="0" data-lost="0"><th scope="row"><a href="2026-12-14.html">Report of December 14, 2026</a></th><td class="num">102</td><td class="num">1</td><td class="num">3</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td><a href="../tables/2026-12-14.html">Table of December 14, 2026</a></td><td><a href="https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-12-14.pdf">PDF of December 14, 2026</a></td></tr>
+<tr data-date="2026-11-23" data-year="2026" data-listed="104" data-new="68" data-updated="6" data-removed="73" data-added="1318" data-lost="358"><th scope="row"><a href="2026-11-23.html">Report of November 23, 2026</a></th><td class="num">104</td><td class="num">68</td><td class="num">6</td><td class="num">73</td><td class="num">1,318</td><td class="num">358</td><td><a href="../tables/2026-11-23.html">Table of November 23, 2026</a></td><td><a href="https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2026-11-23.pdf">PDF of November 23, 2026</a></td></tr>
+<tr data-date="2025-01-22" data-year="2025" data-listed="109" data-new="7" data-updated="2" data-removed="5" data-added="324" data-lost="0"><th scope="row"><a href="2025-01-22.html">Report of January 22, 2025</a></th><td class="num">109</td><td class="num">7</td><td class="num">2</td><td class="num">5</td><td class="num">324</td><td class="num">0</td><td><a href="../tables/2025-01-22.html">Table of January 22, 2025</a></td><td><a href="https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2025-01-22.pdf">PDF of January 22, 2025</a></td></tr>
+<tr data-date="2024-12-19" data-year="2024" data-listed="107"><th scope="row"><a href="2024-12-19.html">Report of December 19, 2024</a></th><td class="num">107</td><td>No earlier report</td><td>No earlier report</td><td>No earlier report</td><td>No earlier report</td><td>No earlier report</td><td><a href="../tables/2024-12-19.html">Table of December 19, 2024</a></td><td><a href="https://github.com/quinn-p-mchugh/cny-business-watch/raw/main/archive/2024-12-19.pdf">PDF of December 19, 2024</a></td></tr>
+</tbody>
+</table>
+</div>
+<footer class="site-pitch" style="border-top:1px solid #d0d7de;margin-top:3em;padding-top:1em;font-size:0.9em;color:#57606a"><p>CNY Business Watch is built and maintained for free by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. <a href="https://quinnmakesmaps.com">Learn more about Quinn's work</a> or <a href="https://cal.com/quinnm">book a free 15-minute chat</a>.</p></footer>
+</main>
+<script>
+(() => {
+  const form = document.getElementById("filters");
+  const rows = Array.from(document.querySelectorAll("tbody tr"));
+  const count = document.getElementById("count");
+  const body = document.querySelector("tbody");
+  const filters = ["kind", "category", "county", "town", "stage", "theme", "status", "year"]
+    .filter(f => form[f]);
+  // A date range, where the page has one: ISO dates compare as text.
+  const ranges = [["from", (d, v) => d >= v], ["to", (d, v) => d <= v]].filter(([f]) => form[f]);
+  let sort = "";
+  function apply() {
+    const q = form.q ? form.q.value.trim().toLowerCase() : "";
+    let shown = 0;
+    for (const row of rows) {
+      const ok = (!q || (row.textContent + " " + (row.dataset.text || "")).toLowerCase().includes(q))
+        && filters.every(f => !form[f].value || form[f].value.split("|").includes(row.dataset[f]))
+        && (!form.pay || !form.pay.checked || row.dataset.pay === "yes")
+        && ranges.every(([f, inside]) => !form[f].value || inside(row.dataset.date, form[f].value));
+      row.hidden = !ok;
+      if (ok) shown++;
+    }
+    count.textContent = shown + " of " + rows.length + " " + count.dataset.noun + " shown";
+    const params = new URLSearchParams();
+    if (q) params.set("q", form.q.value.trim());
+    for (const f of filters) if (form[f].value) params.set(f, form[f].value);
+    if (form.pay && form.pay.checked) params.set("pay", "yes");
+    for (const [f] of ranges) if (form[f].value) params.set(f, form[f].value);
+    if (sort) params.set("sort", sort);
+    const query = params.toString();
+    history.replaceState(null, "", query ? "?" + query : location.pathname);
+  }
+  function sortBy(key, asc) {
+    const th = document.querySelector('thead button[data-key="' + key + '"]').closest("th");
+    document.querySelectorAll("thead th").forEach(h => h.removeAttribute("aria-sort"));
+    th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+    const numeric = "numeric" in th.querySelector("button").dataset;
+    rows.sort((a, b) => {
+      const x = a.dataset[key] || "", y = b.dataset[key] || "";
+      if (!x && y) return 1;
+      if (x && !y) return -1;
+      const c = numeric ? Number(x) - Number(y) : x.localeCompare(y);
+      return asc ? c : -c;
+    });
+    rows.forEach(r => body.appendChild(r));
+    sort = key + (asc ? "-asc" : "-desc");
+  }
+  // Filters and sort can come from the link, so charts can open a filtered view.
+  const given = new URLSearchParams(location.search);
+  if (form.q && given.get("q")) form.q.value = given.get("q");
+  for (const f of filters) {
+    if (!given.get(f)) continue;
+    // A link can ask for several values at once ("Approved|Planned"), as the
+    // report's sections do. Values this report doesn't have are dropped, and
+    // the list gets a choice for the rest, such as "Approved or Planned".
+    const known = Array.from(form[f].options).map(o => o.value);
+    const parts = given.get(f).split("|").filter(p => known.includes(p));
+    const v = parts.join("|");
+    if (parts.length > 1 && !known.includes(v)) {
+      const last = parts.pop();
+      form[f].add(new Option(parts.join(", ") + (parts.length > 1 ? ", or " : " or ") + last, v));
+    }
+    if (v) form[f].value = v;
+  }
+  if (form.pay) form.pay.checked = given.get("pay") === "yes";
+  for (const [f] of ranges) if (/^\d{4}-\d{2}-\d{2}$/.test(given.get(f) || "")) form[f].value = given.get(f);
+  const wanted = /^(business|kind|stage|category|jobs|date|first|last|listed|new|updated|removed|added|lost)-(asc|desc)$/.exec(given.get("sort") || "");
+  if (wanted) sortBy(wanted[1], wanted[2] === "asc");
+  form.addEventListener("input", apply);
+  form.addEventListener("submit", e => e.preventDefault());
+  form.addEventListener("reset", () => setTimeout(apply));
+  for (const button of document.querySelectorAll("thead button")) {
+    button.addEventListener("click", () => {
+      const asc = button.closest("th").getAttribute("aria-sort") !== "ascending";
+      sortBy(button.dataset.key, asc);
+      apply();
+    });
+  }
+  form.addEventListener("reset", () => { sort = ""; });
+  apply();
+})();
+</script>
+</body>
+</html>

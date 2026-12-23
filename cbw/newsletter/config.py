@@ -230,7 +230,7 @@ class Audience:
         categories: Entries must be in one of these categories; empty for any.
         fields: What each list line shows, in order.
         rank_by: How entries are ordered, largest first.
-        prompt: Prompt template file, relative to the repository root.
+        prompt: Prompt template file, relative to the folder holding `newsletter.toml`.
         max_new: Most new businesses per subsection; 0 uses the newsletter's `max_new`.
         max_updated: Most updated businesses per subsection; 0 uses the newsletter's `max_updated`.
         max_listed: Most unchanged businesses per subsection (named in one
@@ -445,14 +445,14 @@ class Settings:
     """Everything in `newsletter.toml`.
 
     Attributes:
-        root: Repository root, for resolving prompt files.
+        folder: The folder holding `newsletter.toml`, for resolving prompt files.
         name: Newsletter name.
         tagline: One-line description.
         counties: Counties to include; empty for all.
         max_new: Most new businesses per subsection.
         max_updated: Most updated businesses per subsection.
         max_listed: Most unchanged businesses per subsection.
-        repeat_companies: Whether a company may be listed under several audiences.
+        repeat_businesses: Whether a business may be listed under several audiences.
         footer: Closing text; "{site_url}" is filled in.
         subscribe_line: Optional line after the footer.
         subscribe_url: Where readers sign up by email; the website links to it. "" for none.
@@ -482,14 +482,14 @@ class Settings:
             (see `full_report_settings`).
     """
 
-    root: Path
+    folder: Path
     name: str
     tagline: str
     counties: tuple[str, ...]
     max_new: int
     max_updated: int
     max_listed: int
-    repeat_companies: bool
+    repeat_businesses: bool
     footer: str
     subscribe_line: str
     subscribe_url: str
@@ -516,12 +516,12 @@ class Settings:
         """Read a prompt template.
 
         Args:
-            relative: Path relative to the repository root.
+            relative: Path relative to the folder holding `newsletter.toml`.
 
         Returns:
             The template text.
         """
-        return (self.root / relative).read_text(encoding="utf-8")
+        return (self.folder / relative).read_text(encoding="utf-8")
 
 
 NO_LIMIT = 1_000_000
@@ -550,7 +550,7 @@ def full_report_settings(settings: Settings) -> Settings:
     return replace(
         settings,
         full=True,
-        repeat_companies=False,  # each entry once, so each line's anchor id is unique
+        repeat_businesses=False,  # each entry once, so each line's anchor id is unique
         max_new=NO_LIMIT,
         max_updated=NO_LIMIT,
         max_listed=NO_LIMIT,
@@ -643,14 +643,14 @@ def load_settings(path: Path) -> Settings:
     llm = LlmSettings(**llm_fields)
     audiences = tuple(a for a in (_audience(r) for r in raw.get("audience", [])) if a.enabled)
     return Settings(
-        root=path.parent,
+        folder=path.parent,
         name=news["name"],
         tagline=news.get("tagline", ""),
         counties=tuple(news.get("counties", [])),
         max_new=news.get("max_new", 10),
         max_updated=news.get("max_updated", 5),
         max_listed=news.get("max_listed", 8),
-        repeat_companies=news.get("repeat_companies", False),
+        repeat_businesses=news.get("repeat_businesses", False),
         footer=news.get("footer", ""),
         subscribe_line=news.get("subscribe_line", ""),
         subscribe_url=news.get("subscribe_url", ""),

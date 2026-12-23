@@ -4,14 +4,14 @@
 Usage:
     python pipeline.py fetch   # download DOL's current PDF; archive it if new
     python pipeline.py inbox   # move PDFs dropped in inbox/ into archive/
-    python pipeline.py build   # parse every archived edition; write data/ and docs/
-    python pipeline.py newsletter [--edition ID]   # write newsletter/<ID>.md (default: latest)
+    python pipeline.py build   # parse every archived report; write data/ and site/
+    python pipeline.py newsletter [--report ID]   # write newsletter/<ID>.md (default: latest)
 
 `fetch` and `inbox` set the GitHub Actions step outputs `new` ("true" or
-"false") and `editions` (space-separated new edition ids).
+"false") and `reports` (space-separated new report ids).
 
 Any command that finds something a person should look at (a rejected
-upload, a PDF that will not parse, an edition that fails the sanity checks)
+upload, a PDF that will not parse, a report that fails the sanity checks)
 writes it to `problems.md` and sets the step output `problems=true`; the
 workflow turns that file into an issue.
 
@@ -31,12 +31,13 @@ from pathlib import Path
 
 from cbw.archive import archive_pdf, archived_pdfs
 from cbw.charts import VENDOR_DIR, ChartContext, draw_saved_images, new_jobs, site_markdown, write_charts
-from cbw.checks import edition_problems, review_notes
-from cbw.compare import compare_editions
+from cbw.checks import report_problems, review_notes
+from cbw.compare import compare_reports
 from cbw.fetch import download_current
 from cbw.history import build_history, write_history_csv
-from cbw.knowledge import BUSINESS_CHARTS, profile_slugs, track_companies, write_knowledge
-from cbw.models import Edition
+from cbw.knowledge import BUSINESS_CHARTS, profile_slugs, track_businesses, write_knowledge
+from cbw.maintainers import maintainer_notes
+from cbw.models import Report
 from cbw.newsletter.config import Settings, load_settings
 from cbw.newsletter.digest import find_updates
 from cbw.newsletter.render import (
@@ -50,10 +51,9 @@ from cbw.newsletter.render import (
 )
 from cbw.newsletter.timeline import calendar
 from cbw.parse import NotTheReportError, parse_pdf
-from cbw.report import maintainer_notes
 from cbw.site import Home, SiteInfo, footer_html, write_home, write_layout, write_site
 from cbw.stats import one_line_summary
-from cbw.table import ReportRow, write_companies_table, write_reports_table, write_table
+from cbw.table import ReportRow, write_businesses_table, write_reports_table, write_table
 
 DEFAULT_REPO = "quinn-p-mchugh/cny-business-watch"
 """Used when not running in GitHub Actions, which sets GITHUB_REPOSITORY."""
@@ -71,7 +71,7 @@ class Paths:
 
     @property
     def archive(self) -> Path:
-        """Archived edition PDFs."""
+        """Archived report PDFs."""
         return self.root / "archive"
 
     @property
@@ -81,7 +81,7 @@ class Paths:
 
     @property
     def data(self) -> Path:
-        """Parsed editions and the history CSV."""
+        """Parsed reports and the history CSV."""
         return self.root / "data"
 
     @property
@@ -91,12 +91,12 @@ class Paths:
 
     @property
     def charts(self) -> Path:
-        """Chart images, interactive pages, and specs, one folder per edition."""
-        return self.root / "docs" / "charts"
+        """Chart images, interactive pages, and specs, one folder per report."""
+        return self.root / "site" / "charts"
 
     @property
     def newsletter(self) -> Path:
-        """Newsletter drafts, one per edition."""
+        """Newsletter drafts, one per report."""
         return self.root / "newsletter"
 
     @property
@@ -110,7 +110,7 @@ class Paths:
         return self.root / "problems.md"
 
 
-def report_problems(paths: Paths, problems: list[str]) -> None:
+def log_problems(paths: Paths, problems: list[str]) -> None:
     """Write problems for the workflow to turn into an issue, and print them.
 
     Args:
@@ -141,17 +141,17 @@ def set_github_output(**values: str) -> None:
 
 
 def cmd_fetch(paths: Paths) -> list[str]:
-    """Download the current edition and archive it if new.
+    """Download the current report and archive it if new.
 
     Args:
         paths: Repository folders.
 
     Returns:
-        New edition ids (zero or one).
+        New report ids (zero or one).
     """
     pdf = download_current()
-    edition_id = archive_pdf(pdf.body, pdf.url, paths.archive)
-    return [edition_id] if edition_id else []
+    report_id = archive_pdf(pdf.body, pdf.url, paths.archive)
+    return [report_id] if report_id else []
 
 
 def inbox_pdfs(inbox: Path) -> list[Path]:
@@ -176,57 +176,57 @@ def cmd_inbox(paths: Paths) -> list[str]:
         paths: Repository folders.
 
     Returns:
-        New edition ids.
+        New report ids.
     """
     new: list[str] = []
     problems: list[str] = []
     for pdf in inbox_pdfs(paths.inbox):
         try:
-            edition_id = archive_pdf(pdf.read_bytes(), f"inbox/{pdf.name}", paths.archive)
+            report_id = archive_pdf(pdf.read_bytes(), f"inbox/{pdf.name}", paths.archive)
         except NotTheReportError as e:
             paths.rejected.mkdir(parents=True, exist_ok=True)
             pdf.rename(paths.rejected / pdf.name)
             problems.append(f"Upload `inbox/{pdf.name}` was rejected and moved to `inbox/rejected/`: {e}")
             continue
         pdf.unlink()
-        if edition_id:
-            new.append(edition_id)
-    report_problems(paths, problems)
+        if report_id:
+            new.append(report_id)
+    log_problems(paths, problems)
     return new
 
 
-def parse_archive(paths: Paths) -> tuple[list[Edition], list[str]]:
+def parse_archive(paths: Paths) -> tuple[list[Report], list[str]]:
     """Parse every archived PDF and save each as JSON.
 
     Each PDF is parsed on its own, so one that fails does not stop the
-    others. Editions that fail `edition_problems` are saved as JSON but
+    others. Reports that fail `report_problems` are saved as JSON but
     not returned, so they never reach a report or the newsletter.
 
     Args:
         paths: Repository folders.
 
     Returns:
-        Editions that passed, oldest first, and problems found.
+        Reports that passed, oldest first, and problems found.
     """
-    out_dir = paths.data / "editions"
+    out_dir = paths.data / "reports"
     out_dir.mkdir(parents=True, exist_ok=True)
-    editions: list[Edition] = []
+    reports: list[Report] = []
     problems: list[str] = []
     for pdf in archived_pdfs(paths.archive):
         try:
-            edition = parse_pdf(pdf)
+            report = parse_pdf(pdf)
         except Exception as e:  # any parser failure is reported, not fatal
             problems.append(f"`archive/{pdf.name}` could not be parsed: {type(e).__name__}: {e}")
             continue
-        (out_dir / f"{edition.edition_id}.json").write_text(
-            json.dumps(edition.to_dict(), indent=1, ensure_ascii=False), encoding="utf-8"
+        (out_dir / f"{report.report_id}.json").write_text(
+            json.dumps(report.to_dict(), indent=1, ensure_ascii=False), encoding="utf-8"
         )
-        found = edition_problems(edition)
+        found = report_problems(report)
         if found:
-            problems += [f"Edition {edition.edition_id} held back: {p}" for p in found]
+            problems += [f"Report {report.report_id} held back: {p}" for p in found]
             continue
-        editions.append(edition)
-    return editions, problems
+        reports.append(report)
+    return reports, problems
 
 
 def cmd_images(paths: Paths) -> None:
@@ -238,19 +238,19 @@ def cmd_images(paths: Paths) -> None:
     Args:
         paths: Repository folders.
     """
-    saved = sorted((paths.data / "editions").glob("*.json"))
+    saved = sorted((paths.data / "reports").glob("*.json"))
     if not saved:
-        print("No saved editions yet; run build first.")
+        print("No saved reports yet; run build first.")
         return
-    latest = json.loads(saved[-1].read_text(encoding="utf-8"))["edition_date"]
+    latest = json.loads(saved[-1].read_text(encoding="utf-8"))["report_date"]
     count = draw_saved_images(paths.charts / BUSINESS_CHARTS, latest)
     print(f"Drew {count} business timeline image(s).")
 
 
-def edition_input(
-    paths: Paths, site: SiteInfo, settings: Settings, editions: list[Edition], index: int, slugs: dict
+def report_input(
+    paths: Paths, site: SiteInfo, settings: Settings, reports: list[Report], index: int, slugs: dict
 ) -> NewsletterInput:
-    """Write an edition's charts, including the newsletter's calendar, and return its newsletter input.
+    """Write a report's charts, including the newsletter's calendar, and return its newsletter input.
 
     The newsletter and the full report both start here, so they show the
     same charts from the same data.
@@ -259,70 +259,70 @@ def edition_input(
         paths: Repository folders.
         site: Site locations.
         settings: Newsletter settings.
-        editions: Publishable editions, oldest first.
-        index: Which edition.
-        slugs: Company page slugs by edition id, then entry key.
+        reports: Publishable reports, oldest first.
+        index: Which report.
+        slugs: Business page slugs by report id, then entry key.
 
     Returns:
         The newsletter input, with its charts.
     """
-    edition_id = editions[index].edition_id
-    inp = newsletter_input(site, editions, index, [], slugs)
+    report_id = reports[index].report_id
+    inp = newsletter_input(site, reports, index, [], slugs)
     cal = calendar(inp, settings, find_updates(inp, settings.changes.redline))
-    ctx = chart_context(editions[: index + 1], settings, slugs.get(edition_id, {}))
-    charts = write_charts(paths.charts / edition_id, ctx, [cal] if cal else [])
+    ctx = chart_context(reports[: index + 1], settings, slugs.get(report_id, {}))
+    charts = write_charts(paths.charts / report_id, ctx, [cal] if cal else [])
     return replace(inp, charts=charts)
 
 
-def newsletter_input(site: SiteInfo, editions: list[Edition], index: int, charts: list, slugs: dict) -> NewsletterInput:
-    """Everything the newsletter and the full report are built from, for one edition.
+def newsletter_input(site: SiteInfo, reports: list[Report], index: int, charts: list, slugs: dict) -> NewsletterInput:
+    """Everything the newsletter and the full report are built from, for one report.
 
-    Both use this, so they always describe an edition from the same data.
+    Both use this, so they always describe a report from the same data.
 
     Args:
         site: Site locations.
-        editions: Publishable editions, oldest first.
-        index: Which edition.
+        reports: Publishable reports, oldest first.
+        index: Which report.
         charts: Charts written for it.
-        slugs: Company page slugs by edition id, then entry key (see `profile_slugs`).
+        slugs: Business page slugs by report id, then entry key (see `profile_slugs`).
 
     Returns:
         The input.
     """
-    edition = editions[index]
-    previous = editions[index - 1] if index else None
-    target = edition.edition_id
-    tracks = {t.latest.key: t for t in track_companies(editions[: index + 1]) if t.last_seen == target}
+    report = reports[index]
+    previous = reports[index - 1] if index else None
+    target = report.report_id
+    tracks = {t.latest.key: t for t in track_businesses(reports[: index + 1]) if t.last_seen == target}
     return NewsletterInput(
-        edition=edition,
+        report=report,
         previous=previous,
-        comparison=compare_editions(previous, edition),
+        comparison=compare_reports(previous, report),
         tracks=tracks,
         site=site,
-        report_url=f"{site.url}/editions/{target}.html",
+        report_url=f"{site.url}/reports/{target}.html",
         pdf_url=site.pdf_url(target),
         charts=charts,
-        next_edition=editions[index + 1] if index + 1 < len(editions) else None,
+        next_report=reports[index + 1] if index + 1 < len(reports) else None,
         profiles=slugs.get(target, {}),
-        previous_profiles=slugs.get(previous.edition_id, {}) if previous else {},
+        previous_profiles=slugs.get(previous.report_id, {}) if previous else {},
     )
 
 
 def remove_orphans(paths: Paths) -> None:
-    """Delete derived files for editions no longer in the archive.
+    """Delete derived files for reports no longer in the archive.
 
     Newsletter drafts are kept: they record what was sent. Business
-    timeline charts are not per edition; `write_knowledge` keeps them.
+    timeline charts are not per report; `write_knowledge` keeps them.
 
     Args:
         paths: Repository folders.
     """
     archived = {p.stem for p in archived_pdfs(paths.archive)}
     derived = [
-        *(paths.data / "editions").glob("*.json"),
-        *(paths.root / "docs" / "editions").glob("*.md"),
-        *(paths.root / "docs" / "tables").glob("*.html"),
-        *(paths.root / "docs" / "maintainers").glob("*.md"),
+        *(paths.data / "reports").glob("*.json"),
+        *(paths.root / "site" / "reports").glob("*.md"),
+        *(paths.root / "site" / "tables").glob("*.html"),
+        *(paths.root / "site" / "maintainers").glob("*.md"),
     ]
     for folder in paths.charts.glob("*") if paths.charts.exists() else []:
         if folder.is_dir() and folder.name not in archived and folder.name not in (VENDOR_DIR, BUSINESS_CHARTS):
@@ -334,21 +334,21 @@ def remove_orphans(paths: Paths) -> None:
             path.unlink()
 
 
-def chart_context(editions: list[Edition], settings: Settings, profiles: dict[str, str] | None = None) -> ChartContext:
-    """Set up charts for the last of `editions`.
+def chart_context(reports: list[Report], settings: Settings, profiles: dict[str, str] | None = None) -> ChartContext:
+    """Set up charts for the last of `reports`.
 
     Args:
-        editions: Editions up to and including the one charted, oldest first.
+        reports: Reports up to and including the one charted, oldest first.
         settings: Newsletter settings, for the chart filters.
-        profiles: Entry key to company profile slug, for drill-down links.
+        profiles: Entry key to business profile slug, for drill-down links.
 
     Returns:
         The chart context.
     """
-    previous = editions[-2] if len(editions) > 1 else None
+    previous = reports[-2] if len(reports) > 1 else None
     return ChartContext(
-        editions=editions,
-        comparison=compare_editions(previous, editions[-1]),
+        reports=reports,
+        comparison=compare_reports(previous, reports[-1]),
         megaproject_jobs=settings.charts.megaproject_jobs,
         recent_years=settings.charts.recent_years,
         upcoming_days=settings.promises.upcoming_days,
@@ -356,18 +356,18 @@ def chart_context(editions: list[Edition], settings: Settings, profiles: dict[st
     )
 
 
-def build_edition(
-    paths: Paths, site: SiteInfo, settings: Settings, editions: list[Edition], index: int, slugs: dict
+def build_report(
+    paths: Paths, site: SiteInfo, settings: Settings, reports: list[Report], index: int, slugs: dict
 ) -> tuple[str, str, str, ReportRow]:
-    """Write one edition's table, charts, and maintainers' notes, and render its report page.
+    """Write one report's table, charts, and maintainers' notes, and render its report page.
 
     Args:
         paths: Repository folders.
         site: Site locations.
         settings: Newsletter settings.
-        editions: Publishable editions, oldest first.
-        index: Which edition.
-        slugs: Company page slugs by edition id, then entry key.
+        reports: Publishable reports, oldest first.
+        index: Which report.
+        slugs: Business page slugs by report id, then entry key.
 
     Returns:
         (report Markdown, one-line summary for the feed, Markdown to add
@@ -375,44 +375,44 @@ def build_edition(
         show in place, and the maintainers' notes link; its line on the
         table of all reports).
     """
-    ed = editions[index]
-    inp = edition_input(paths, site, settings, editions, index, slugs)
+    ed = reports[index]
+    inp = report_input(paths, site, settings, reports, index, slugs)
     footer = footer_html(settings.pitch.site)
-    since = inp.previous.edition_date if inp.previous else ""
-    write_table(paths.root / "docs", ed, inp.comparison, slugs.get(ed.edition_id, {}), footer, since)
+    since = inp.previous.report_date if inp.previous else ""
+    write_table(paths.root / "site", ed, inp.comparison, slugs.get(ed.report_id, {}), footer, since)
     c = inp.comparison
     counts = (None, None, None) if c.baseline else (len(c.added), len(c.removed), len(c.updated))
-    maintainers = paths.root / "docs" / "maintainers"
+    maintainers = paths.root / "site" / "maintainers"
     maintainers.mkdir(parents=True, exist_ok=True)
-    (maintainers / f"{ed.edition_id}.md").write_text(maintainer_notes(ed), encoding="utf-8")
+    (maintainers / f"{ed.report_id}.md").write_text(maintainer_notes(ed), encoding="utf-8")
     shown = {
         chart.name for chart in chosen_charts(inp, settings)
     }  # in the report already, where the newsletter has them
     more_charts = [chart for chart in inp.charts if chart.name not in shown]
-    notes = f"\n*For maintainers: [parser checks for this report](../maintainers/{ed.edition_id}.html).*\n"
-    extra = site_markdown(more_charts, ed.edition_id) + notes  # the footer already links the table
-    row = ReportRow(ed, len(inp.tracks), c, new_jobs(chart_context(editions[: index + 1], settings)))
+    notes = f"\n*For maintainers: [parser checks for this report](../maintainers/{ed.report_id}.html).*\n"
+    extra = site_markdown(more_charts, ed.report_id) + notes  # the footer already links the table
+    row = ReportRow(ed, len(inp.tracks), c, new_jobs(chart_context(reports[: index + 1], settings)))
     return render_report(inp, settings), one_line_summary(ed, *counts), extra, row
 
 
-def home_info(settings: Settings, site: SiteInfo, editions: list[Edition]) -> Home:
+def home_info(settings: Settings, site: SiteInfo, reports: list[Report]) -> Home:
     """What the home page says about the businesses and the latest report.
 
-    Counts come from `track_companies` and the newsletter's input, as
+    Counts come from `track_businesses` and the newsletter's input, as
     everywhere else, so the home page and the report never disagree.
 
     Args:
         settings: Newsletter settings, for section headings.
         site: Site locations.
-        editions: Publishable editions, oldest first.
+        reports: Publishable reports, oldest first.
 
     Returns:
         The home page's summary.
     """
-    inp = newsletter_input(site, editions, len(editions) - 1, [], {})
+    inp = newsletter_input(site, reports, len(reports) - 1, [], {})
     titles = [a.title for a in settings.audiences] + [g.title for a in settings.audiences for g in a.groups]
     return Home(
-        tracked=len(track_companies(editions)),
+        tracked=len(track_businesses(reports)),
         listed=len(inp.tracks),
         anchors=tuple((t, heading_id(t)) for t in titles),
     )
@@ -426,54 +426,54 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
         site: Site locations.
     """
     remove_orphans(paths)
-    editions, problems = parse_archive(paths)
-    report_problems(paths, problems)
-    if not editions:
-        print("No archived editions yet.")
+    reports, problems = parse_archive(paths)
+    log_problems(paths, problems)
+    if not reports:
+        print("No archived reports yet.")
         return
-    write_history_csv(build_history(editions), paths.root / "docs" / "data" / "entries.csv")
-    settings = load_settings(paths.root / "newsletter.toml")
+    write_history_csv(build_history(reports), paths.root / "site" / "data" / "entries.csv")
+    settings = load_settings(paths.root / "config" / "newsletter.toml")
     site = replace(site, subscribe_url=settings.subscribe_url)
-    tracks = write_knowledge(paths.root, site, editions)
-    write_companies_table(paths.root / "docs", tracks, editions[-1].edition_id, footer_html(settings.pitch.site))
+    tracks = write_knowledge(paths.root, site, reports)
+    write_businesses_table(paths.root / "site", tracks, reports[-1].report_id, footer_html(settings.pitch.site))
     slugs = profile_slugs(tracks)
-    reports, summaries, extras, rows = {}, {}, {}, []
-    for i, ed in enumerate(editions):
-        reports[ed.edition_id], summaries[ed.edition_id], extras[ed.edition_id], row = build_edition(
-            paths, site, settings, editions, i, slugs
+    pages, summaries, extras, rows = {}, {}, {}, []
+    for i, ed in enumerate(reports):
+        pages[ed.report_id], summaries[ed.report_id], extras[ed.report_id], row = build_report(
+            paths, site, settings, reports, i, slugs
         )
         rows.append(row)
-    write_site(paths.root, site, editions, reports, summaries, extras)
-    write_reports_table(paths.root / "docs", site, rows, footer_html(settings.pitch.site))
-    write_home(paths.root / "docs", site, editions, home_info(settings, site, editions))
-    write_layout(paths.root / "docs", settings.pitch.site)
-    print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
+    write_site(paths.root, site, reports, pages, summaries, extras)
+    write_reports_table(paths.root / "site", site, rows, footer_html(settings.pitch.site))
+    write_home(paths.root / "site", site, reports, home_info(settings, site, reports))
+    write_layout(paths.root / "site", settings.pitch.site)
+    print(f"Built {len(reports)} report(s); latest {reports[-1].report_id}.")
 
 
-def cmd_newsletter(paths: Paths, site: SiteInfo, edition_id: str | None) -> Path | None:
-    """Write the newsletter draft for one edition.
+def cmd_newsletter(paths: Paths, site: SiteInfo, report_id: str | None) -> Path | None:
+    """Write the newsletter draft for one report.
 
     Args:
         paths: Repository folders.
         site: Site locations.
-        edition_id: The edition, or None for the latest.
+        report_id: The report, or None for the latest.
 
     Returns:
-        The draft's path, or None if the edition is missing or held back.
+        The draft's path, or None if the report is missing or held back.
     """
-    editions, problems = parse_archive(paths)
-    report_problems(paths, problems)
-    ids = [e.edition_id for e in editions]
-    target = edition_id or (ids[-1] if ids else None)
+    reports, problems = parse_archive(paths)
+    log_problems(paths, problems)
+    ids = [e.report_id for e in reports]
+    target = report_id or (ids[-1] if ids else None)
     if target not in ids:
-        print(f"No publishable edition {target!r}; no newsletter written.")
+        print(f"No publishable report {target!r}; no newsletter written.")
         return None
     index = ids.index(target)
-    settings = load_settings(paths.root / "newsletter.toml")
-    slugs = profile_slugs(track_companies(editions))
-    inp = edition_input(paths, site, settings, editions, index, slugs)
+    settings = load_settings(paths.root / "config" / "newsletter.toml")
+    slugs = profile_slugs(track_businesses(reports))
+    inp = report_input(paths, site, settings, reports, index, slugs)
     text, notes = render_newsletter(inp, settings)
-    notes += review_notes(inp.edition, text)
+    notes += review_notes(inp.report, text)
     out = paths.newsletter / f"{target}.md"
     write_newsletter(out, text)
     gallery = chart_gallery(inp, settings)
@@ -497,7 +497,7 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = argparse.ArgumentParser(description="CNY Business Watch pipeline.")
     parser.add_argument("command", choices=["fetch", "inbox", "build", "newsletter", "images"])
-    parser.add_argument("--edition", help="Edition id for `newsletter` (default: the latest).")
+    parser.add_argument("--report", help="Report id for `newsletter` (default: the latest).")
     args = parser.parse_args(argv)
     paths = Paths(Path(__file__).resolve().parent)
     site = SiteInfo(os.environ.get("GITHUB_REPOSITORY", DEFAULT_REPO))
@@ -505,13 +505,13 @@ def main(argv: list[str] | None = None) -> int:
         cmd_build(paths, site)
         return 0
     if args.command == "newsletter":
-        cmd_newsletter(paths, site, args.edition)
+        cmd_newsletter(paths, site, args.report)
         return 0
     if args.command == "images":
         cmd_images(paths)
         return 0
     new = cmd_fetch(paths) if args.command == "fetch" else cmd_inbox(paths)
-    set_github_output(new="true" if new else "false", editions=" ".join(new))
+    set_github_output(new="true" if new else "false", reports=" ".join(new))
     return 0
 
 
