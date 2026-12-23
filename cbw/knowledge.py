@@ -768,7 +768,9 @@ def write_timelines(folder: Path, tracks: list[Track], as_of: str) -> dict[str, 
 
     charts = {}
     for track, chart, info, image in timeline_charts(tracks, as_of):
-        charts[track.slug] = save_image_spec(image, save_page(chart, info, folder, as_of), folder)
+        # The same code draws every timeline, so the schema check is left to a test (`test_knowledge.py`).
+        page = save_page(chart, info, folder, as_of, validate=False)
+        charts[track.slug] = save_image_spec(image, page, folder, validate=False)
     keep = {f"{slug}{end}" for slug in charts for end in (".html", ".png", IMAGE_SPEC)}
     for stale in folder.glob("*.*"):
         if stale.name not in keep:

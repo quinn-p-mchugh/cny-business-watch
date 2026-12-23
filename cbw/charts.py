@@ -1046,7 +1046,9 @@ def save(
     return save_image(image or chart, info, folder, report_date)
 
 
-def save_page(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, as_of: str, table_url: str = "") -> ChartInfo:
+def save_page(
+    chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, as_of: str, table_url: str = "", validate: bool = True
+) -> ChartInfo:
     """Write a chart's interactive HTML page.
 
     Args:
@@ -1055,12 +1057,15 @@ def save_page(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, as_of: st
         folder: Output folder, one level under `site/charts/`; created if missing.
         as_of: The date of the report the data comes from, ISO.
         table_url: Link to the business table, for the page's hint; "" for none.
+        validate: Check the spec against the Vega-Lite schema (`to_dict`).
+            Charts drawn many times by the same code, like business
+            timelines, skip it; a test checks one of them.
 
     Returns:
         `info`, with its page and spec set.
     """
     folder.mkdir(parents=True, exist_ok=True)
-    info.spec = chart.properties(description=info.alt).to_dict()
+    info.spec = chart.properties(description=info.alt).to_dict(validate=validate)
     library = f"../{VENDOR_DIR}/{vendor_script(folder.parent)}"
     info.files["html"] = folder / f"{info.name}.html"
     write_if_changed(info.files["html"], chart_page(info.spec, info, library, table_url, as_of).encode("utf-8"))
@@ -1103,20 +1108,21 @@ IMAGE_SPEC = ".image.json"
 """Ending of a chart's saved image spec, drawn later by `draw_saved_images`."""
 
 
-def save_image_spec(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path) -> ChartInfo:
+def save_image_spec(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, validate: bool = True) -> ChartInfo:
     """Save the spec of a chart's image, to draw it later without building the chart again.
 
     Args:
         chart: The chart to draw.
         info: Its words; `files["json"]` is filled in.
         folder: Output folder; created if missing.
+        validate: Check the spec against the Vega-Lite schema, as in `save_page`.
 
     Returns:
         `info`, with its saved spec set.
     """
     folder.mkdir(parents=True, exist_ok=True)
     info.files["json"] = folder / f"{info.name}{IMAGE_SPEC}"
-    spec = chart.properties(description=info.alt).to_dict()
+    spec = chart.properties(description=info.alt).to_dict(validate=validate)
     write_if_changed(info.files["json"], (json.dumps(spec, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
     return info
 
