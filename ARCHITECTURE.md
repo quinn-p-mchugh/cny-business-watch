@@ -40,7 +40,7 @@ flowchart TB
     end
 
     subgraph publish["5 · Publish"]
-        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable table<br/>history.py · entries.csv<br/>site.py · home page, About, all reports, RSS<br/>knowledge.py · profiles, graph, llms.txt<br/>templates.py · fills in templates/<br/>prose.py · plain-English names, dates, pay"]
+        outputs["writes docs/ and data/:<br/>report.py · maintainers' notes<br/>charts.py · charts with drill-down<br/>table.py · searchable tables<br/>history.py · entries.csv<br/>site.py · home page, About, RSS<br/>knowledge.py · profiles, graph, llms.txt<br/>templates.py · fills in templates/<br/>prose.py · plain-English names, dates, pay"]
     end
 
     subgraph letter["6 · Newsletter"]
@@ -97,10 +97,10 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/report.py` | Maintainers' notes per report: unlabeled numbers and parser warnings |
 | `cbw/changes.py` | What changed in a business between two reports, fact by fact, in plain words; word-level diffs |
 | `cbw/history.py` | `docs/data/entries.csv` across all editions, one row per business from `track_companies` |
-| `cbw/site.py` | GitHub Pages home page (`write_home`), About page (`about_markdown`), page of all reports (`write_reports_page`), and RSS feed |
+| `cbw/site.py` | GitHub Pages home page (`write_home`), About page (`about_markdown`), and RSS feed |
 | `cbw/templates.py` | Fills in the templates in `templates/` (`render`), and gives the newsletter its fixed sentences (`say`, from `templates/newsletter/sentences.md`); the wording and layout of every page and of the newsletter live there |
 | `cbw/charts.py` | Accessible charts (the calendar and `employers`) with drill-down links: PNG and interactive HTML |
-| `cbw/table.py` | Searchable, sortable table of every entry per edition, and of every business across editions (the company profiles' index) |
+| `cbw/table.py` | Searchable, sortable table of every entry per edition, of every business across editions (the company profiles' index), and of all reports (`write_reports_table`) |
 | `cbw/knowledge.py` | Company histories, profile pages (description, key facts, latest entry, timeline, history), graph, and `llms.txt` |
 | `cbw/newsletter/config.py` | Reads and checks `newsletter.toml` |
 | `cbw/newsletter/select.py` | Picks, ranks (`Ranker`), and formats each audience's entries |

@@ -80,12 +80,12 @@ def test_site_index_and_feed():
     assert "<title>Report of December 17, 2026</title>" in feed
 
 
-def test_all_reports_page_lists_newest_first_with_what_changed():
+def test_all_reports_table_lists_newest_first_with_what_changed():
     from cbw.charts import NewJobs
     from cbw.compare import Comparison
-    from cbw.site import ReportRow, reports_markdown
+    from cbw.table import ReportRow, reports_page
 
-    first, second = make_edition("2026-11-23", []), make_edition("2026-12-17", [])
+    first, second = make_edition("2024-11-23", []), make_edition("2026-12-17", [])
     rows = [
         ReportRow(first, 104, Comparison(baseline=True), NewJobs(0, 0, "3 older items left out")),
         ReportRow(
@@ -95,13 +95,22 @@ def test_all_reports_page_lists_newest_first_with_what_changed():
             NewJobs(1318, 358, "Projects over 5,000 jobs (Micron) left out"),
         ),
     ]
-    page = reports_markdown(SiteInfo("owner/repo"), rows)
-    assert page.index("[Report of December 17, 2026](2026-12-17.html)") < page.index("[Report of November 23, 2026]")
-    assert "| 1,250 | 2 | 1 | 3 | 1,318 | 358 | [Table of December 17, 2026](../tables/2026-12-17.html) |" in page
-    assert "| 104 | No earlier report | No earlier report |" in page
-    assert "- Report of December 17, 2026: Projects over 5,000 jobs (Micron) left out." in page
+    page = reports_page(SiteInfo("owner/repo"), rows)
+    newest = '<a href="2026-12-17.html">Report of December 17, 2026</a>'
+    assert page.index(newest) < page.index('<a href="2024-11-23.html">Report of November 23, 2024</a>')
+    assert (
+        '<tr data-date="2026-12-17" data-year="2026" data-listed="1250" data-new="2" data-updated="1" '
+        'data-removed="3" data-added="1318" data-lost="358">' in page
+    )
+    assert '<td class="num">1,250</td><td class="num">2</td>' in page
+    assert '<tr data-date="2024-11-23" data-year="2024" data-listed="104"><th' in page  # first report sorts last
+    assert page.count("<td>No earlier report</td>") == 5
+    assert '<option value="2026">2026</option><option value="2024">2024</option>' in page
+    assert '<button type="button" data-key="added" data-numeric>New jobs announced</button>' in page
+    assert "<li>Report of December 17, 2026: Projects over 5,000 jobs (Micron) left out.</li>" in page
     assert "older items" not in page  # the first report's columns aren't counted, so nothing is left out of them
     assert "https://github.com/owner/repo/raw/main/archive/2026-12-17.pdf" in page
+    assert 'name="q"' not in page and 'name="kind"' not in page  # no business filters on a table of reports
 
 
 def test_same_text_with_different_bytes_is_not_a_new_edition(tmp_path):

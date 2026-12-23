@@ -13,14 +13,13 @@ They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/
 | `home.md` | The home page, `docs/index.md` |
 | `about.md` | The About page, `docs/about.md` |
 | `links.md` | Outside links the home and About pages share |
-| `reports.md` | The page of all reports, `docs/editions/index.md`: one row per report with what changed in it |
 | `edition.md` | The frame around each report's page, `docs/editions/<date>.md`. The report itself is the newsletter, drawn by the same code and the `newsletter/` templates, so the two can't disagree. |
 | `newsletter/top.md`, `newsletter/bottom.md` | The top of the newsletter and of each report page (title, links to other reports, tagline) and the end (sources, links, the AI note) |
 | `newsletter/sentences.md` | The newsletter's fixed sentences and headings, one macro each, such as "In 60 seconds", the counts since the last report, "Coming up", and the dropped list. Section titles and notes are in `newsletter.toml`. |
 | `newsletter/charts.md` | Chart images in the newsletter, and the list of extra charts written beside each draft (`newsletter/<date>-charts.md`) |
 | `business/page.md` | Each business's page, `docs/companies/<slug>.md` |
 | `business/index.md` | The plain list of business pages that `llms.txt` points to |
-| `table/edition.html`, `table/companies.html` | The searchable tables of one report and of every business; both share `table/base.html`, `table/macros.html`, `table/table.css`, and `table/table.js` |
+| `table/edition.html`, `table/companies.html`, `table/reports.html` | The searchable tables of one report, of every business, and of all reports (`docs/editions/index.html`); all share `table/base.html`, `table/macros.html`, `table/table.css`, and `table/table.js` |
 | `chart/page.html` | Each interactive chart, with `chart/chart.css` and `chart/chart.js` |
 | `chart/embed.html` | A chart in a page: the frame, its numbers, and the image link |
 | `feed.xml` | The RSS feed |

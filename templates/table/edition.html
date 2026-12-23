@@ -29,7 +29,7 @@ many entries give none.{% endblock %}
 {% block headers -%}
 {{ header("Business", "company") }}{{ header("Type", "kind") }}{{ header("What is happening") }}
 {{- header("Stage", "stage") }}{{ header("Industry", "category") }}{{ header("Place") }}
-{{- header("Jobs (as stated)", "jobs") }}{{ header("Pay") }}{{ header("Date", "date") }}
+{{- header("Jobs (as stated)", "jobs", numeric=true) }}{{ header("Pay") }}{{ header("Date", "date") }}
 {%- endblock %}
 {% block row -%}
 {{ row_start(row) }}<td>{{ row.kind }}</td><td class="what">{{ row.what }}

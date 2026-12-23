@@ -1,6 +1,7 @@
 {#
-  The layout both searchable tables share: docs/tables/<date>.html (edition.html) and
-  docs/companies/index.html (companies.html). Each fills in the blocks below.
+  The layout the searchable tables share: docs/tables/<date>.html (edition.html),
+  docs/companies/index.html (companies.html), and docs/editions/index.html (reports.html).
+  Each fills in the blocks below. The reports table replaces the business filters with its own.
   The page is self-contained: its style (table.css) and script (table.js) are written into it.
 
   Values filled in by cbw/table.py:
@@ -26,8 +27,10 @@
 <p>{% block nav %}{% endblock %}</p>
 <h1>{{ self.title() }}</h1>
 <p>{% block intro %}{% endblock +%}
-Industry is our best guess from the report's wording; the Department of Labor does not give one.</p>
+{% block intro_note %}Industry is our best guess from the report's wording; the Department of Labor does not give one.{% endblock %}</p>
+{% block before_form %}{% endblock %}
 <form id="filters" role="search" aria-label="Filter {{ noun }}">
+{% block filters %}
 <label>Search<input type="search" name="q" placeholder="Name, town, words in the entry"></label>
 <label>Type<select name="kind">{{ options(filters.kinds) }}</select></label>
 <label>Industry<select name="category">{{ options(filters.categories) }}</select></label>
@@ -39,6 +42,7 @@ Industry is our best guess from the report's wording; the Department of Labor do
 {% if pay_filter %}
 <label class="check"><input type="checkbox" name="pay"> Pay stated</label>
 {% endif %}
+{% endblock %}
 <button type="reset">Clear filters</button>
 </form>
 <p id="count" role="status" aria-live="polite" data-noun="{{ noun }}">{{ count }} {{ noun }}</p>
@@ -55,6 +59,7 @@ Use the column buttons to sort.</caption>
 </tbody>
 </table>
 </div>
+{% block after_table %}{% endblock %}
 {% if footer %}
 {{ footer | safe }}
 {% endif %}
