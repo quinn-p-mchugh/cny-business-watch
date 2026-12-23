@@ -4,6 +4,7 @@
 
 ### Added
 
+- "Unchanged since" dates. DOL sometimes reprints an entry word for word for years: American Freight's two closings have read the same since December 19, 2024. Each unchanged business now says the report where a fact last changed, or that first listed it: "(Clay, since December 19, 2024)" in the newsletter's "🟰 Unchanged" line, "Unchanged since the report of December 19, 2024." on its line in the full report and "In 60 seconds", and an "Unchanged since" key fact on its page. Unchanged businesses are ordered most recently changed first, so the `max_listed` cap cuts the stalest first (`Track.unchanged_since` in `cbw/knowledge.py`).
 - An About page (`docs/about.md`): where the information comes from, how a report becomes the site's pages, how it's checked, how AI was used, and how to report a mistake.
 
 - A timeline on every business page, drawn by the report calendar's code: each report where a fact changed, with dots and bars for the dates the report gives and a ring on the report's date when it gives none. A promised date that moved more than once shows the whole chain of earlier dates as gray dashed outlines with arrows (the Aquarium's opening: summer 2026, then fall 2026, then December 18, 2026). It can be dragged and zoomed, and its list, by year and newest first, is folded under "Show the numbers in this chart" (`business_rows` and `business_chart` in `cbw/newsletter/timeline.py`).

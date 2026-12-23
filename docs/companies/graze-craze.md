@@ -13,6 +13,7 @@ title: "Graze Craze"
 - **Where:** Clay, Onondaga County
 - **Address:** 4599 State Route 31
 - **Listed in:** 3 reports, January 22, 2025 to December 14, 2026
+- **Unchanged since:** the report of January 22, 2025
 
 ## Latest entry
 

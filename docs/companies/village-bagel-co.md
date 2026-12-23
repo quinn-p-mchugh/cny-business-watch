@@ -13,6 +13,7 @@ title: "Village Bagel Co."
 - **Where:** Baldwinsville, Onondaga County
 - **Address:** 24 E. Genesee Street
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

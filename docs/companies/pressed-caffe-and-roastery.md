@@ -13,6 +13,7 @@ title: "Pressed Caffe and Roastery"
 - **Where:** Solvay, Onondaga County
 - **Address:** 1625 Milton Avenue
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
+- **Unchanged since:** the report of November 23, 2026
 
 ## Latest entry
 

@@ -804,3 +804,30 @@ def test_calendar_shows_where_a_moved_date_was(nov2026):
     assert "'strokeDash': [4, 3]" in spec and "triangle-right" in spec
     line = "Hiring, openings, and expansions: Aquarium (Syracuse), Proposed: Fall 2026, moved, was summer 2026."
     assert line in info.lines
+
+
+def test_unchanged_businesses_say_since_when_newest_first():
+    from conftest import make_edition, make_entry
+
+    from cbw.knowledge import track_companies
+    from cbw.newsletter.config import StatusMarks
+    from cbw.newsletter.digest import LineStyle, Updates, status_lines
+    from cbw.newsletter.select import Item
+
+    old = make_entry("OLD", "OLD will open in Clay.", town="Clay")
+    recent = make_entry("RECENT", "RECENT will open in Salina.", town="Salina")
+    editions = [
+        make_edition("2024-12-19", [old]),
+        make_edition("2026-11-23", [old, recent]),
+        make_edition("2026-12-14", [old, recent]),
+    ]
+    tracks = {t.latest.key: t for t in track_companies(editions)}
+    items = [Item(e, "listed", tracks[e.key]) for e in (old, recent)]
+    items.sort(key=lambda i: i.since_order)  # as `_ordered` and the full report's last list do
+    style = LineStyle("2026-12-14", StatusMarks(), Updates())
+    assert status_lines(items, (), style, compare=True) == [
+        "**🟰 Unchanged:** Recent (Salina, since November 23, 2026), Old (Clay, since December 19, 2024)."
+    ]
+    full = status_lines(items, (), LineStyle("2026-12-14", StatusMarks(), Updates(), full=True), compare=True)
+    assert "**Old (Clay)**: Unchanged since the report of December 19, 2024.\n\n  > Old will open in Clay." in full[-1]
+    assert Item(old, "new", tracks["OLD"]).since == ""  # only unchanged businesses get a date

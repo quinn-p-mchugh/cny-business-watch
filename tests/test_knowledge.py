@@ -7,7 +7,15 @@ import pytest
 from conftest import ROOT, make_edition, make_entry
 
 from cbw.changes import change_text
-from cbw.knowledge import change_summary, graph, llms_txt, slugify, track_companies, write_knowledge
+from cbw.knowledge import (
+    change_summary,
+    company_profile,
+    graph,
+    llms_txt,
+    slugify,
+    track_companies,
+    write_knowledge,
+)
 from cbw.models import Section
 from cbw.site import SiteInfo
 
@@ -270,3 +278,35 @@ def test_section_names_are_quoted_as_dol_prints_them():
     assert change_text(before, now) == (
         'Moved in the report from ~~"Expansions, Openings, Recalls"~~ to **"Layoffs, Closings"**.'
     )
+
+
+def test_unchanged_since_is_the_report_where_a_fact_last_changed(four_reports):
+    # Checked by hand against the PDFs: DOL printed the American Freight paragraph word for word in all
+    # four reports, and first listed Byrne Dairy in Cortlandville on January 22, 2025.
+    tracks = {t.latest.key: t for t in track_companies(four_reports) if t.last_seen == "2026-12-14"}
+    assert tracks["AMERICAN FREIGHT FURNITURE AND MATTRESS"].unchanged_since == "2024-12-19"
+    assert tracks["BYRNE DAIRY"].unchanged_since == "2025-01-22"
+    page = company_profile(tracks["AMERICAN FREIGHT FURNITURE AND MATTRESS"], "2026-12-14")
+    assert "- **Unchanged since:** the report of December 19, 2024\n" in page
+
+
+def test_unchanged_since_skips_wording_edits_and_resets_on_a_fact():
+    text = "ACME will open a store in Cicero (Onondaga County) in March 2027."
+    entries = [
+        make_entry("ACME", text, expected_when="March 2027"),
+        make_entry("ACME", text.replace("a store", "a new store"), expected_when="March 2027"),  # wording only
+        make_entry("ACME", text.replace("March", "April"), expected_when="April 2027"),  # a fact changed
+        make_entry("ACME", text.replace("March", "April"), expected_when="April 2027"),
+    ]
+    dates = ["2026-09-01", "2026-10-01", "2026-11-01", "2026-12-01"]
+    editions = [make_edition(d, [e]) for d, e in zip(dates, entries, strict=True)]
+    (track,) = track_companies(editions[:2])
+    assert track.unchanged_since == "2026-09-01"
+    (track,) = track_companies(editions)
+    assert track.unchanged_since == "2026-11-01"
+    assert "Unchanged since" in company_profile(track, "2026-12-01")
+    (track,) = track_companies(editions[:3])  # changed in the latest report: no date
+    assert track.unchanged_since == ""
+    assert "Unchanged since" not in company_profile(track, "2026-11-01")
+    (track,) = track_companies(editions[:1])  # first listed in the latest report
+    assert track.unchanged_since == ""

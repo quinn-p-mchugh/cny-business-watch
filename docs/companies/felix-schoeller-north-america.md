@@ -12,6 +12,7 @@ title: "Felix Schoeller North America"
 - **Industry:** Manufacturing
 - **Where:** Pulaski, Oswego County
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
+- **Unchanged since:** the report of December 19, 2024
 
 ## Latest entry
 
