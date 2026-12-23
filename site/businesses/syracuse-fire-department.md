@@ -23,11 +23,9 @@ title: "Syracuse Fire Department"
 
 <iframe src="../charts/businesses/syracuse-fire-department.html" title="Syracuse Fire Department: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>September 5, 2024: Funding or contract, nearly $7.6 million grant, up to 20 new firefighters.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/syracuse-fire-department.png)
 
 ## History
 

@@ -23,10 +23,8 @@ title: "Athleta"
 
 <iframe src="../charts/businesses/athleta.html" title="Athleta: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Opened.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/athleta.png)
 
 Listed only in [teport of December 19, 2024](../reports/2024-12-19.html#entry-athleta).

@@ -24,11 +24,9 @@ title: "Stout Beard Brewing Co."
 
 <iframe src="../charts/businesses/stout-beard-brewing-co.html" title="Stout Beard Brewing Co.: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>November 24, 2024: Closing.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/stout-beard-brewing-co.png)
 
 ## History
 

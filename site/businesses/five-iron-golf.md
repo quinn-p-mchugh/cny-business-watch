@@ -24,11 +24,9 @@ title: "Five Iron Golf"
 
 <iframe src="../charts/businesses/five-iron-golf.html" title="Five Iron Golf: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>February 16, 2026: Opened.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/five-iron-golf.png)
 
 ## History
 

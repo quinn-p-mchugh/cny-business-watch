@@ -24,10 +24,8 @@ title: "Spaghetti Warehouse"
 
 <iframe src="../charts/businesses/spaghetti-warehouse.html" title="Spaghetti Warehouse: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>December 31, 2025: Closed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/spaghetti-warehouse.png)
 
 Listed only in [teport of November 23, 2026](../reports/2026-11-23.html#entry-spaghetti-warehouse).

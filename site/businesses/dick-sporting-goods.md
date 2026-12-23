@@ -24,11 +24,9 @@ title: "Dick's Sporting Goods"
 
 <iframe src="../charts/businesses/dick-sporting-goods.html" title="Dick&#39;s Sporting Goods: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>January 2026: Closed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/dick-sporting-goods.png)
 
 ## History
 

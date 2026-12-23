@@ -24,11 +24,9 @@ title: "JMA Wireless"
 
 <iframe src="../charts/businesses/jma-wireless.html" title="JMA Wireless: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>July 2026: Planned, nearly $44 million federal grant, 40 more jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/jma-wireless.png)
 
 ## History
 

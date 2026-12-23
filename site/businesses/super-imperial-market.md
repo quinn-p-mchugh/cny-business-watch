@@ -24,11 +24,9 @@ title: "Super Imperial Market"
 
 <iframe src="../charts/businesses/super-imperial-market.html" title="Super Imperial Market: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2027</strong><ul><li>Spring 2027: Opening soon, around 35 employees.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/super-imperial-market.png)
 
 ## History
 

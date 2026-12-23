@@ -24,11 +24,9 @@ title: "Planet Fitness"
 
 <iframe src="../charts/businesses/planet-fitness.html" title="Planet Fitness: what happened when" width="100%" height="300" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>November 23, 2026: Opened.</li><li>October 2026: Opening soon.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/planet-fitness.png)
 
 ## History
 

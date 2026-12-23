@@ -44,6 +44,7 @@
 
 ### Changed
 
+- Less to read around each chart on the site. The two lists under a chart, "Show the numbers in this chart" and "Show the businesses behind each bar or point", gave the same businesses and figures, so they are now one, "Show this chart as a list", with each business's name linked to its page. It is still the chart's long text version and still gives keyboard users the chart's links (`linked_lines` in `cbw/charts.py`). Names cut short on the chart are whole in the list.
 - A missing value in `data/reports/*.json` is now always `null`. Text fields such as `town`, `stage`, `expected_date`, and a fact's `qualifier` used to be `""`, while numbers were `null`, so readers had to check two ways. `site/DATA.md` gives each field's type and says which can be `null`, and `tests/test_data_docs.py` fails when it and `cbw/models.py` disagree. Pages and the newsletter are unchanged.
 - One word for each thing, everywhere: "business", never "company" or "employer", and "report", never "edition". This covers code names, data fields, files, folders, and web addresses, as well as what readers see. DOL's own words and proper names, such as Oswego Beverage Company, stay as printed. Breaking changes for anyone who used the old addresses or fields:
   - Business pages moved from `companies/` to `businesses/`, and their timelines from `charts/companies/` to `charts/businesses/`.
@@ -114,6 +115,7 @@
 
 ### Removed
 
+- The "Chart image" link under each chart on the site. The chart's menu already saves it as PNG or SVG, and without JavaScript the page shows the image.
 - `job_mentions`, `money_mentions`, and `wage_mentions` from each entry in `data/reports/*.json`. They copied the `phrase` of the jobs, money, and pay facts already in `facts`, and nothing read them. They came in with `facts` on December 1, 2026, and one chart read `job_mentions` for a while.
 - The first newsletter design's parts: "The short version", the intro, "At a glance", top stories, themes, "How to read this", the all-sections `audiences` part, and the compact "list" line style. The current layout used none of them. Their settings (`[intro]`, `[stories]`, `[themes]`, `[how_to_read]`, `max_figures`, an audience's `style`, each stage's `headline` in `config/events.toml`) and prompts (`intro.md`, `story.md`, `themes.md`) are gone too, about 150 statements in all. Output is unchanged.
 - The June, August, and October 2024 editions from `archive/`. They were photocopier scans with no text, so they could not be parsed.
@@ -122,7 +124,9 @@
 ### Fixed
 
 - Promised dates the finder missed: "would" now counts as future wording ("The last (fourth) fabrication facility would be completed in 2041"), and so does a date that opens the sentence before "will" ("By June 2027, about 3,000 construction workers will be on site"), but not one followed by "and" ("In 2025, Micron hired Gilbane Co., and they will hire"). Crunch Fitness's September 18, 2026 closing now counts as passed with no news, and Oswego Health Medical Practice's last missed date is now summer 2026 instead of March 2, 2026 (`is_promise` in `cbw/dates.py`).
-
+- "On this page" on report pages showed as a wide, mostly blank box on phones, because GitHub Pages read its "|" separators as a table. The links are now separated by "·".
+- Chart titles and the calendar's key no longer run off the right edge on narrow screens ("Drag or scroll to see l..."); they wrap to the window.
+- Business timelines no longer leave a band of empty space under the chart. The frame was sized from a guess; it now fits the chart once it is drawn.
 - Business pages no longer give an event's place as the business's address. Micron's page showed Embassy Suites, where Bechtel held a job fair, and I-81's showed the CNY Works Career Center, where its job fair was held. An address in a sentence about a job fair or other event is now left out of the business's addresses. The words that mark an event (`[events] keywords`) moved from `newsletter.toml` to `config/events.toml`, so the parser and the newsletter's "Job fairs and other events" share one list.
 - A street name no longer stops at its first street word: Burlington's address was "5671 Circle" and is now "5671 Circle Drive East".
 - The labor disputes section's title is now "Labor Disputes/Union Activity", as DOL prints it, without spaces around the slash. A test checks that every section title matches DOL's heading.

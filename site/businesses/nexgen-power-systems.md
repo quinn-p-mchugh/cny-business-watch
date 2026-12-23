@@ -23,10 +23,8 @@ title: "Nexgen Power Systems"
 
 <iframe src="../charts/businesses/nexgen-power-systems.html" title="Nexgen Power Systems: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2023</strong><ul><li>December 2023: Closed.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/nexgen-power-systems.png)
 
 Listed only in [teport of December 19, 2024](../reports/2024-12-19.html#entry-nexgen-power-systems).

@@ -662,7 +662,7 @@ def test_report_order_contents_and_table_views(nov2026, monkeypatch):
     assert order[order.index("changes") + 1] == "rest" and "rest" not in report_order(SETTINGS)
     assert report_order(replace(full, order=("brief", "promises")))[-1] == "rest"
     lines = ["intro", "## One", "## Two, too", "## Three"]
-    assert with_contents(lines)[1] == "**On this page:** [One](#one) | [Two, too](#two-too) | [Three](#three)"
+    assert with_contents(lines)[1] == "**On this page:** [One](#one) · [Two, too](#two-too) · [Three](#three)"
     inp = newsletter_input(nov2026)
     hiring, building = (next(a for a in full.audiences if a.id == i) for i in ("hiring", "building"))
     assert table_views_line(hiring.table_views, inp, SETTINGS) == []  # the newsletter has no table links

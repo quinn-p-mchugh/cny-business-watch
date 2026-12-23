@@ -24,11 +24,9 @@ title: "Cayuga Milk Ingredients"
 
 <iframe src="../charts/businesses/cayuga-milk-ingredients.html" title="Cayuga Milk Ingredients: what happened when" width="100%" height="300" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>Reported November 23, 2026: Completed, $150 million expansion project, 74 new jobs, pay of $70,000 a year.</li></ul></li><li><strong>2023</strong><ul><li>Spring 2023: Planned, $150 million expansion project, more than 400 construction jobs, pay of $70,000 a year.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/cayuga-milk-ingredients.png)
 
 ## History
 

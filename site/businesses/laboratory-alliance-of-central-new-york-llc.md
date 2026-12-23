@@ -26,11 +26,9 @@ title: "Laboratory Alliance of Central New York, LLC"
 
 <iframe src="../charts/businesses/laboratory-alliance-of-central-new-york-llc.html" title="Laboratory Alliance of Central New York, LLC: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2026</strong><ul><li>March 16, 2026: Layoffs, 45 workers affected.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/laboratory-alliance-of-central-new-york-llc.png)
 
 ## History
 

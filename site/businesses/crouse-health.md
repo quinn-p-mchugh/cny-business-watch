@@ -24,11 +24,9 @@ title: "Crouse Health"
 
 <iframe src="../charts/businesses/crouse-health.html" title="Crouse Health: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2024</strong><ul><li>In 2024: Opening soon, 50 new people.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/crouse-health.png)
 
 ## History
 

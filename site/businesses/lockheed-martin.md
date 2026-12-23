@@ -24,11 +24,9 @@ title: "Lockheed Martin"
 
 <iframe src="../charts/businesses/lockheed-martin.html" title="Lockheed Martin: what happened when" width="100%" height="300" style="border:0;" loading="lazy"></iframe>
 
-<details><summary>Show the numbers in this chart</summary>
+<details><summary>Show this chart as a list</summary>
 <ul><li><strong>2025</strong><ul><li>February 7, 2025: Funding or contract, up to $1.36 billion, at least 70 jobs.</li></ul></li><li><strong>2024</strong><ul><li>March 27, 2024: Funding or contract, $276 million, about 100 jobs.</li></ul></li></ul>
 </details>
-
-[Chart image](../charts/businesses/lockheed-martin.png)
 
 ## History
 
