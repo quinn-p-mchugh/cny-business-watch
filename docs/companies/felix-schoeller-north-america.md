@@ -45,7 +45,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-felix-schoeller-north-america)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Felix Schoeller North America invested more than $20 million in a new coating operation in Pulaski (Oswego County). The company secured a payment-in-lieu of taxes agreement from the County of Oswego Industrial Development Agency for the project. The tax agreement will help support the creation of 30 new jobs and retain 145 existing positions over the next 5 years. Construction and equipment installation for the project was completed in November 2023. The business is a manufacturer of specialty papers and engineered products.
 

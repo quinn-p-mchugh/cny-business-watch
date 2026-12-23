@@ -48,7 +48,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-ttm-technologies)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > TTM Technologies is planning a $130 million expansion to build a new plant next to its existing manufacturing plant at 6635 Kirkville Road in DeWitt (Onondaga County) that will add 400 new jobs. The expansion will allow the company to produce cutting-edge printed circuit boards that will be used by the U.S. military. TTM will hire a variety of manufacturing and engineering jobs in the new plant. The new jobs will range from production operators to engineers paying from $53,000 to $112,000 a year. The company broke ground on the expansion in 2024 and want to begin production by 2025. The company currently employs 600 local workers. New York State will provide the company with up to $17 million in tax credits from the Excelsior Jobs program. Empire State Development plans to award the company a $5 million grant from the Upstate Revitalization Initiative to reimburse them for some equipment costs. The company will also receive a $30 million grant from the U.S. Department of Defense for the expansion.
 

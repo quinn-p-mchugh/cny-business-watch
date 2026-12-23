@@ -38,7 +38,7 @@ No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-zerrillo-gardens)
 
-Listed under layoffs and closings.
+Listed under "Layoffs, Closings".
 
 > Zerrillo Gardens nursery at 7581 East Taft Road in East Syracuse (Onondaga County) will close its 21 greenhouses in mid-July 2026, due to the retirement of its owners. At its busiest time, the nursery operates with 10 staff members.
 

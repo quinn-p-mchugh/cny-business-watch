@@ -39,7 +39,7 @@ Expected date moved from ~~November 2024~~ to **January 9, 2025**.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-erie-canal-pickleball-center)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Work is ongoing at the new Erie Canal Pickleball Center in DeWitt (Onondaga County). It will open in early November 2024 in the DeWitt Town Center. The facility will include nine indoor pickleball courts, a full-service restaurant and bar. Twenty people will be hired for full- and part-time jobs.
 

@@ -38,7 +38,7 @@ No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-gradiant-corp)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Gradiant Corp. has opened a new office in downtown Syracuse (Onondaga County) at 250 S. Clinton Street. The company deploys machines, such as an advanced membrane system, to purify and recycle water for semiconductor fabs and data centers. The company will have 75 employees in Syracuse by spring 2027. Positions at the company include technical sales, engineers and operations staff.
 

@@ -37,7 +37,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-loud-pack-exotics)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Loud Pack Exotics, a recreational cannabis retail shop, opened on April 13, 2024, in DeWitt (Onondaga County). The shop employs 25 people.
 

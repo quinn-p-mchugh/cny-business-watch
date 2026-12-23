@@ -38,7 +38,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-skaneateles-lodge)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Developer Norm Swanson is proposing to build an 88-room Hilton Brand hotel called Skaneateles Lodge at 1046 Old Seneca Turnpike in the town of Skaneateles. He is seeking $1.2 million in tax breaks for the project. The hotel is scheduled to open in fall 2023. It would open with 34 full-time or full-time equivalent jobs, including managerial, service, and clerical positions. By the third year of operation, it would have 49 jobs.
 

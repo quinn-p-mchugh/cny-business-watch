@@ -37,7 +37,7 @@ No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-continuum-partners)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Denver-based Continuum Partners and a group of Syracuse builders have been selected to redevelop the closed ShoppingTown Mall in DeWitt (Onondaga County). The Syracuse builders include Sposato Cos., Hayner Hoyt Construction and Dalpos Architects. The developers propose to turn the old mall into a walkable mixed-use neighborhood with housing, shops, restaurants, public gathering places, hospitality offerings, and a technology and office campus.
 

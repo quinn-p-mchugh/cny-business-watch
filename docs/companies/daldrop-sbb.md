@@ -47,7 +47,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-daldrop-sbb)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Daldrop SBB, a cleanroom manufacturer for pharmaceutical industries, is building a new manufacturing facility at the L. Michael Treadwell Oswego County Industrial Park in Schroeppel (Oswego County). The German company has operations in both Salina and DeWitt (Onondaga County). They plan to consolidate those operations into the new site when it is complete later in 2023. Empire State Development is offering the company a grant and an Excelsior jobs program incentive. The firm is committed to adding at last 20 new jobs.
 

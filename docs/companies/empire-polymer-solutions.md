@@ -45,7 +45,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-empire-polymer-solutions)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Empire Polymer Solutions in Van Buren (Onondaga County) plans to increase its employment from 30 to 70 people by 2025. The company recycles used industrial and consumer plastic products. Entry-level wages for production workers at the facility start at $16.50 an hour.
 

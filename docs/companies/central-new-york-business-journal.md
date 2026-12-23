@@ -36,7 +36,7 @@ No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-central-new-york-business-journal)
 
-Listed under layoffs and closings.
+Listed under "Layoffs, Closings".
 
 > The Central New York Business Journal ceased its business news operations with its final weekly January 26, 2026, issue. The business employed around 12 workers.
 

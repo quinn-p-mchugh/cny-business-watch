@@ -38,6 +38,7 @@
 
 ### Changed
 
+- Business pages name the report's section in quotes, in DOL's own heading words: 'Listed under "Layoffs, Closings".' instead of "Listed under layoffs and closings." A business that moves between sections reads 'Moved to "Layoffs, Closings".', and the newsletter's change line quotes both headings.
 - A business's timeline puts every change on one timeline, with no section title such as "Openings and expansions" over it. Each bar's label already names the stage, and the title only took up room. A business listed in both sections would now share one timeline too. The report calendar keeps its section titles, since there they group many businesses.
 - The website's wording and layout moved out of the Python code into Jinja templates in `templates/`: the home and About pages, each report page's frame, business pages, the plain list of business pages, the searchable tables, chart pages, chart frames, the feed, the footer, the page layout, and `llms.txt`. A new `cbw/templates.py` fills them in. Python still works out every number, date, link, and sentence built from the report's facts. The pages say the same thing as before; `templates/README.md` says which file is which page. `jinja2`, already installed for Altair, is now a direct dependency.
 - The newsletter's fixed wording moved into templates too, in `templates/newsletter/`: the top and the end of the newsletter and of each report page, chart images, and the sentences and headings the sections reuse ("In 60 seconds", "Coming up", the counts, the dropped list). `cbw/newsletter/` fills in the values. The newsletter and the report pages say the same thing as before.
@@ -98,6 +99,8 @@
 
 ### Fixed
 
+- The labor disputes section's title is now "Labor Disputes/Union Activity", as DOL prints it, without spaces around the slash. A test checks that every section title matches DOL's heading.
+- A change line for a business that moved between sections read "Moved in the report moved from ...". It now reads "Moved in the report from ...".
 - A chart frame's title on a business page or report page now escapes `&` ("Barnes &amp; Noble" in the HTML), as HTML requires. It was written as it was.
 - CI no longer fails on CVE-2026-137940. It is in Pillow's `ImageMath`, which nothing here uses, and has no fixed release yet. The ignore and when to remove it are in CONTRIBUTING.md, "Known vulnerabilities".
 - ARCHITECTURE.md had drifted from the code: it left out `cbw/models.py`, the `updated` and `reworded` fields of a comparison, `newsletter.toml` feeding `build`, `table.py` using the newsletter's wording code, and `inbox/` in what a run commits. The Level 3 diagram now also names `changes.py`, `prose.py`, `timeline.py`, and `plain.py`.

@@ -37,7 +37,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-wells-college)
 
-Listed under layoffs and closings.
+Listed under "Layoffs, Closings".
 
 > Wells College in Aurora (Cayuga County) closed at the end of the spring 2024 semester due to financial issues and declining enrollment.
 

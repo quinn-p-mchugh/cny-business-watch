@@ -47,7 +47,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-ispice)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > At least 350 new jobs will be coming to the City of Cortland (Cortland County) over the next five years as Ispice, a leading company in processing, supplying, and importing spices, will move into the former Voyant manufacturing facility.
 

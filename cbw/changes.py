@@ -90,7 +90,7 @@ def deltas(old: Entry, new: Entry) -> list[Delta]:
     """
     found: list[Delta] = []
     if old.section is not new.section:
-        found.append(Delta("section", old.section.title, new.section.title))
+        found.append(Delta("section", old.section.quoted, new.section.quoted))
     if old.stage and new.stage and old.stage != new.stage:
         found.append(Delta("stage", stage_label(old.stage), stage_label(new.stage)))
     done = new.stage in DONE_STAGES and old.stage != new.stage
@@ -278,10 +278,10 @@ def delta_text(delta: Delta, old: Entry, redline: bool = True, new: Entry | None
     label = LABELS[delta.field]
     if not delta.was:
         return f"{label[:1].upper() + label[1:]} now given: {delta.now}"
-    verb = "moved" if delta.field in ("date", "section") else "changed"
+    verb = {"date": " moved", "section": ""}.get(delta.field, " changed")  # the section label has its verb
     if delta.field == "stage":
         return f"Stage changed {_from_to(delta.was.lower(), delta.now.lower(), redline)}"
-    return f"{label[:1].upper() + label[1:]} {verb} {_from_to(delta.was, delta.now, redline)}"
+    return f"{label[:1].upper() + label[1:]}{verb} {_from_to(delta.was, delta.now, redline)}"
 
 
 def change_text(old: Entry, new: Entry, redline: bool = True, limit: int = 2) -> str:

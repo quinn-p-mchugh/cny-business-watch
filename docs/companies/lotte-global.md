@@ -45,7 +45,7 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-lotte-global)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Lotte Global, a South Korean conglomerate, has bought the Bristol Myers Squibb pharmaceutical plant in East Syracuse (Onondaga County) for $160 million. Lotte will add about 70 jobs to the plant's 450-person workforce and invest $77 million to expand its manufacturing capacity. Lotte plans to make the East Syracuse site its North American headquarters for its new biologics business. Biologics are pharmaceutical drugs made from living organisms.
 
