@@ -13,13 +13,13 @@ title: "Hannaford"
 - **Where:** Fayetteville, Onondaga County
 - **Address:** 547 E. Genesee Street
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
-- **Unchanged since:** the report of December 19, 2024
+- **Unchanged since:** The report of December 19, 2024
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-hannaford), the latest.*
 
-> A 56,000 square-foot **Hannaford** supermarket is being proposed at 547 E. Genesee Street in Fayetteville (Onondaga County).
+> "A 56,000 square-foot **Hannaford** supermarket is being proposed at 547 E. Genesee Street in Fayetteville (Onondaga County)."
 
 ## Timeline
 
@@ -47,4 +47,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> A 56,000 square-foot Hannaford supermarket is being proposed at 547 E. Genesee Street in Fayetteville (Onondaga County).
+> "A 56,000 square-foot Hannaford supermarket is being proposed at 547 E. Genesee Street in Fayetteville (Onondaga County)."

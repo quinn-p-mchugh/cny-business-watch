@@ -17,7 +17,7 @@ title: "Heidelberg Material's Jamesville Quarry"
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-heidelberg-material-jamesville-quarry), the latest.*
 
-> **Heidelberg Material's Jamesville Quarry** (Onondaga County) has doubled employment to 80 this year as it supplies crushed limestone to Micron Technology's semiconductor fabrication site and to other local Syracuse area projects like the I-81 road construction project and the aquarium.
+> "**Heidelberg Material's Jamesville Quarry** (Onondaga County) has doubled employment to 80 this year as it supplies crushed limestone to Micron Technology's semiconductor fabrication site and to other local Syracuse area projects like the I-81 road construction project and the aquarium."
 
 ## Timeline
 

@@ -18,14 +18,14 @@ title: "Trader Joe's"
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-trader-joe), the latest.*
 
-> A new **Trader Joe's** grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) on December 8, 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays.
+> "A new **Trader Joe's** grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) on December 8, 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays."
 
 ## Timeline
 
 <iframe src="../charts/businesses/trader-joe.html" title="Trader Joe&#39;s: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show this chart as a list</summary>
-<ul><li><strong>2026</strong><ul><li>December 8, 2026: Opening soon, pay of $18 to $21 an hour, plus an additional $10 an hour for working on Sundays. Earlier dates: by the end of 2026 (report of November 23, 2026).</li></ul></li></ul>
+<ul><li><strong>2026</strong><ul><li>December 8, 2026: Opening soon, pay of $18 to $21 an hour, plus an additional $10 an hour for working on Sundays. Earlier dates: By the end of 2026 (report of November 23, 2026).</li></ul></li></ul>
 </details>
 
 ## History
@@ -34,10 +34,10 @@ title: "Trader Joe's"
 
 Expected date moved from ~~by the end of 2026~~ to **December 8, 2026**.
 
-> A new Trader Joe's grocery store ... Fair Plaza in Camillus (Onondaga County) ~~by the end of~~ **on December 8,** 2026. The company has started hiring ... an hour for working on Sundays.
+> "A new Trader Joe's grocery store ... Fair Plaza in Camillus (Onondaga County) ~~by the end of~~ **on December 8,** 2026. The company has started hiring ... an hour for working on Sundays."
 
 ### [Report of November 23, 2026](../reports/2026-11-23.html#entry-trader-joe)
 
 Listed under "Expansions, Openings, Recalls".
 
-> A new Trader Joe's grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) by the end of 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays.
+> "A new Trader Joe's grocery store will open at 3515 W. Genesee Street in the Fairmount Fair Plaza in Camillus (Onondaga County) by the end of 2026. The company has started hiring crew members and assistant managers. Crew members will start at $18 to $21 an hour with an additional $10 an hour for working on Sundays."

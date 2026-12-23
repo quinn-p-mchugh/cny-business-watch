@@ -18,7 +18,7 @@ from cbw.events import stage_label
 from cbw.knowledge import Track
 from cbw.models import Entry, Report, Section
 from cbw.newsletter.select import context_sentence, named_roles
-from cbw.prose import display_name, long_date, readable_text, report_name, where
+from cbw.prose import display_name, long_date, quoted, readable_text, report_name, upper_first, where
 from cbw.site import SiteInfo
 from cbw.templates import render
 
@@ -120,8 +120,8 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
         "name": display_name(entry.business),
         "profile": profile,
         "kind": kind,
-        "what": readable_text(context_sentence(entry), entry),
-        "roles": "; ".join(named_roles(entry)),
+        "what": quoted(readable_text(context_sentence(entry), entry)),
+        "roles": upper_first("; ".join(named_roles(entry))),
         "reason": (entry.reason or "")[:1].upper() + (entry.reason or "")[1:],
         "stage": stage_label(entry.stage),
         "category": entry.category,

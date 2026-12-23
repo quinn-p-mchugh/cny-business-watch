@@ -470,7 +470,6 @@ def _info(name: str, title: str, subtitle: str, lines: list[str], audience: str,
         The chart's words.
     """
     first_line = subtitle.split("\n")[0].rstrip(".")
-    first_line = first_line[:1].lower() + first_line[1:]  # keep month and place names capitalized
     alt_text = f"{form}: {first_line}. " + " ".join(lines)
     return ChartInfo(name, title, alt_text, lines, audience)
 

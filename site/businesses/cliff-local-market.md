@@ -18,7 +18,7 @@ title: "Cliff's Local Market"
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-cliff-local-market). Later reports no longer list it.*
 
-> **Cliff's Local Market** convenience store opened on August 13, 2024, at 260 NY 104 in Oswego (Oswego County).
+> "**Cliff's Local Market** convenience store opened on August 13, 2024, at 260 NY 104 in Oswego (Oswego County)."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Cliff's Local Market convenience store opened on August 13, 2024, at 260 NY 104 in Oswego (Oswego County).
+> "Cliff's Local Market convenience store opened on August 13, 2024, at 260 NY 104 in Oswego (Oswego County)."

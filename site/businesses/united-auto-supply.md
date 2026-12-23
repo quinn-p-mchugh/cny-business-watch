@@ -13,13 +13,13 @@ title: "United Auto Supply"
 - **Where:** Geddes, Onondaga County
 - **Address:** 1200 State Fair Blvd.
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-united-auto-supply), the latest.*
 
-> **United Auto Supply** completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site.
+> "**United Auto Supply** completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> United Auto Supply completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site.
+> "United Auto Supply completed a $20 million expansion at its distribution operations in Ranalli Industrial Park at 1200 State Fair Blvd. in Geddes (Onondaga County) that created 100 new jobs. The auto parts distributor/retailer received $1.5 million in tax exemptions from the Onondaga County Industrial Development Agency for the project. The company currently employs 600 people at the site."

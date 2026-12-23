@@ -13,13 +13,13 @@ title: "Burlington Stores Inc."
 - **Where:** Cicero, Onondaga County
 - **Address:** 5671 Circle Drive East
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-burlington-stores-inc), the latest.*
 
-> Discount retailer **Burlington Stores Inc.** plans to open a new location in the TL shopping plaza at 5671 Circle Drive East in Cicero (Onondaga County) on September 18, 2026.
+> "Discount retailer **Burlington Stores Inc.** plans to open a new location in the TL shopping plaza at 5671 Circle Drive East in Cicero (Onondaga County) on September 18, 2026."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Discount retailer Burlington Stores Inc. plans to open a new location in the TL shopping plaza at 5671 Circle Drive East in Cicero (Onondaga County) on September 18, 2026.
+> "Discount retailer Burlington Stores Inc. plans to open a new location in the TL shopping plaza at 5671 Circle Drive East in Cicero (Onondaga County) on September 18, 2026."

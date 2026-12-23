@@ -12,13 +12,13 @@ title: "Popeyes"
 - **Industry:** Food and drink
 - **Where:** Auburn, Cayuga County
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
-- **Unchanged since:** the report of December 19, 2024
+- **Unchanged since:** The report of December 19, 2024
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-popeyes), the latest.*
 
-> Developer Liberty Restaurants wants to build a **Popeyes** restaurant on Grant Avenue in Auburn (Cayuga County).
+> "Developer Liberty Restaurants wants to build a **Popeyes** restaurant on Grant Avenue in Auburn (Cayuga County)."
 
 ## Timeline
 
@@ -46,4 +46,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Developer Liberty Restaurants wants to build a Popeyes restaurant on Grant Avenue in Auburn (Cayuga County).
+> "Developer Liberty Restaurants wants to build a Popeyes restaurant on Grant Avenue in Auburn (Cayuga County)."

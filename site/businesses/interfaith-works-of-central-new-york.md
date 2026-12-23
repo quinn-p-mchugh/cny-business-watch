@@ -12,13 +12,13 @@ title: "Interfaith Works of Central New York"
 - **Industry:** Nonprofit and social services
 - **Where:** Syracuse, Onondaga County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-interfaith-works-of-central-new-york), the latest.*
 
-> **Interfaith Works of Central New York** has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation. The nonprofit agency helps refugees start a new life in Syracuse.
+> "**Interfaith Works of Central New York** has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation. The nonprofit agency helps refugees start a new life in Syracuse."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> Interfaith Works of Central New York has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation. The nonprofit agency helps refugees start a new life in Syracuse.
+> "Interfaith Works of Central New York has laid off 19 employees due to cuts in federal government aid for refugee resettlement programs across the nation. The nonprofit agency helps refugees start a new life in Syracuse."

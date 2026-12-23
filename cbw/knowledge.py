@@ -39,8 +39,10 @@ from cbw.prose import (
     entry_anchor,
     long_date,
     pay_phrase,
+    quoted,
     readable_text,
     report_name,
+    upper_first,
 )
 from cbw.site import SITE_DESCRIPTION, SITE_TITLE, SiteInfo
 from cbw.templates import render
@@ -250,7 +252,7 @@ def latest_entry(track: Track, latest_report: str, link: Link) -> dict:
         "report": long_date(last.report.report_date),
         "url": _entry_link(link, last),
         "still_listed": track.last_seen == latest_report,
-        "quote": bold_name(readable_text(last.entry.text, last.entry), last.entry),
+        "quote": quoted(bold_name(readable_text(last.entry.text, last.entry), last.entry)),
     }
 
 
@@ -272,11 +274,11 @@ def _history_entry(before: Appearance | None, now: Appearance, link: Link) -> di
         "url": _entry_link(link, now),
         "first": before is None,
         "section": e.section.quoted,
-        "text": text,
+        "text": quoted(text),
     }
     if before is not None:
         found["change"] = change(before, now)
-        found["diff"] = word_diff(readable_text(before.entry.text, before.entry), text)
+        found["diff"] = quoted(word_diff(readable_text(before.entry.text, before.entry), text))
     return found
 
 
@@ -352,14 +354,14 @@ def _timeline_line(row: dict, entry: Entry) -> str:
 
     Returns:
         The sentence, such as "In 2030: Opening soon, $100 billion over 20
-        years, 9,000 direct jobs. Earlier dates: in 2025 (report of December
+        years, 9,000 direct jobs. Earlier dates: In 2025 (report of December
         19, 2024)."
     """
     figures = _figures(entry)
     line = f"{row['date']}: {row['what']}{f', {figures}' if figures else ''}."
     moves = row.get("moves", [])
     if moves:
-        line += " Earlier dates: " + "; ".join(f"{was} (report of {when})" for was, when in moves) + "."
+        line += " Earlier dates: " + upper_first("; ".join(f"{was} (report of {when})" for was, when in moves)) + "."
     return line
 
 

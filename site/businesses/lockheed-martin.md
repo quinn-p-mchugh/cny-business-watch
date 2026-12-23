@@ -12,13 +12,13 @@ title: "Lockheed Martin"
 - **Industry:** Manufacturing
 - **Where:** Salina, Onondaga County
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-lockheed-martin), the latest.*
 
-> It was reported on February 7, 2025, that the U.S. Navy has awarded **Lockheed Martin**'s plant in Salina (Onondaga County) a contract worth up to $1.36 billion to produce an electronic warfare system for most of the nation's fleet of submarines. The new defense contract helps to preserve 200 jobs. The company is seeking to fill at least 70 jobs this year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs. The local plant currently employs 2,670 people.
+> "It was reported on February 7, 2025, that the U.S. Navy has awarded **Lockheed Martin**'s plant in Salina (Onondaga County) a contract worth up to $1.36 billion to produce an electronic warfare system for most of the nation's fleet of submarines. The new defense contract helps to preserve 200 jobs. The company is seeking to fill at least 70 jobs this year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs. The local plant currently employs 2,670 people."
 
 ## Timeline
 
@@ -38,7 +38,7 @@ No change.
 
 Jobs changed from ~~about 100 jobs~~ to **at least 70 jobs**; dollar figure changed from ~~$276 million~~ to **up to $1.36 billion**.
 
-> It was reported on ~~March 27, 2024,~~ **February 7, 2025,** that the U.S. ~~Air Force~~ **Navy** has awarded Lockheed Martin's plant in Salina (Onondaga County) **a contract worth up to $1.36 billion to produce** an ~~initial contract~~ **electronic warfare system for most** of ~~$276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3).~~ **the nation's fleet of submarines.** The new defense contract ~~is not expected~~ **helps** to ~~lead to any immediate new hiring, but the~~ **preserve 200 jobs. The** company is ~~still~~ seeking to fill ~~about 100~~ **at least 70** jobs this ~~year.~~ **year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs.** The local plant currently employs ~~about 2,600 employees and contractors.~~ **2,670 people.**
+> "It was reported on ~~March 27, 2024,~~ **February 7, 2025,** that the U.S. ~~Air Force~~ **Navy** has awarded Lockheed Martin's plant in Salina (Onondaga County) **a contract worth up to $1.36 billion to produce** an ~~initial contract~~ **electronic warfare system for most** of ~~$276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3).~~ **the nation's fleet of submarines.** The new defense contract ~~is not expected~~ **helps** to ~~lead to any immediate new hiring, but the~~ **preserve 200 jobs. The** company is ~~still~~ seeking to fill ~~about 100~~ **at least 70** jobs this ~~year.~~ **year, including open positions for hardware, systems and software engineers, assembly technicians and other manufacturing jobs.** The local plant currently employs ~~about 2,600 employees and contractors.~~ **2,670 people.**"
 
 ### [Report of January 22, 2025](../reports/2025-01-22.html#entry-lockheed-martin)
 
@@ -48,4 +48,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> It was reported on March 27, 2024, that the U.S. Air Force has awarded Lockheed Martin's plant in Salina (Onondaga County) an initial contract of $276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3). The new defense contract is not expected to lead to any immediate new hiring, but the company is still seeking to fill about 100 jobs this year. The local plant currently employs about 2,600 employees and contractors.
+> "It was reported on March 27, 2024, that the U.S. Air Force has awarded Lockheed Martin's plant in Salina (Onondaga County) an initial contract of $276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3). The new defense contract is not expected to lead to any immediate new hiring, but the company is still seeking to fill about 100 jobs this year. The local plant currently employs about 2,600 employees and contractors."

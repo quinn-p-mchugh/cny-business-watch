@@ -13,13 +13,13 @@ title: "Rescue Mission"
 - **Where:** Syracuse, Onondaga County
 - **Address:** 120 Seymour Street
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-rescue-mission), the latest.*
 
-> The **Rescue Mission** will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County). It will contain retail shops, storage space and offices. The project will create 10 to 14 new jobs. The new building should be completed by December 2026. The Rescue Mission provides emergency shelter, meals, housing, job training and mental health services. It also runs thrift shops across the Central New York region.
+> "The **Rescue Mission** will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County). It will contain retail shops, storage space and offices. The project will create 10 to 14 new jobs. The new building should be completed by December 2026. The Rescue Mission provides emergency shelter, meals, housing, job training and mental health services. It also runs thrift shops across the Central New York region."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> The Rescue Mission will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County). It will contain retail shops, storage space and offices. The project will create 10 to 14 new jobs. The new building should be completed by December 2026. The Rescue Mission provides emergency shelter, meals, housing, job training and mental health services. It also runs thrift shops across the Central New York region.
+> "The Rescue Mission will build an $11 million Mission Exchange Building at 120 Seymour Street in Syracuse (Onondaga County). It will contain retail shops, storage space and offices. The project will create 10 to 14 new jobs. The new building should be completed by December 2026. The Rescue Mission provides emergency shelter, meals, housing, job training and mental health services. It also runs thrift shops across the Central New York region."

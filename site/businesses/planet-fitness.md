@@ -18,7 +18,7 @@ title: "Planet Fitness"
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-planet-fitness), the latest.*
 
-> **Planet Fitness** opened a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) on November 23, 2026.
+> "**Planet Fitness** opened a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) on November 23, 2026."
 
 ## Timeline
 
@@ -34,10 +34,10 @@ title: "Planet Fitness"
 
 Went from opening soon (expected October 2026) to open on November 23, 2026.
 
-> Planet Fitness ~~plans to open~~ **opened** a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) ~~at the end of October~~ **on November 23,** 2026.
+> "Planet Fitness ~~plans to open~~ **opened** a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) ~~at the end of October~~ **on November 23,** 2026."
 
 ### [Report of November 23, 2026](../reports/2026-11-23.html#entry-planet-fitness)
 
 Listed under "Expansions, Openings, Recalls".
 
-> Planet Fitness plans to open a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) at the end of October 2026.
+> "Planet Fitness plans to open a new gym location at 5301 W. Genesee Street in the Camillus Commons plaza (Onondaga County) at the end of October 2026."

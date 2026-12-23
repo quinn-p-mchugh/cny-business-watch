@@ -13,13 +13,13 @@ title: "Crunch Fitness"
 - **Where:** DeWitt, Onondaga County
 - **Address:** 3179 Erie Boulevard
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-crunch-fitness), the latest.*
 
-> On September 18, 2026, **Crunch Fitness** will close its gym location in the DeWitt Town Center at 3179 Erie Boulevard (Onondaga County).
+> "On September 18, 2026, **Crunch Fitness** will close its gym location in the DeWitt Town Center at 3179 Erie Boulevard (Onondaga County)."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> On September 18, 2026, Crunch Fitness will close its gym location in the DeWitt Town Center at 3179 Erie Boulevard (Onondaga County).
+> "On September 18, 2026, Crunch Fitness will close its gym location in the DeWitt Town Center at 3179 Erie Boulevard (Onondaga County)."

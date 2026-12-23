@@ -59,10 +59,10 @@ title: "{{ page_title }}"
 {% endif %}
 - **Listed in:** {% if facts.reports.count > 1 %}{{ facts.reports.count }} reports, {{ facts.reports.first }} to {{ facts.reports.last }}{% else %}1 report, {{ facts.reports.first }}{% endif +%}
 {% if facts.unchanged_since %}
-- **Unchanged since:** the report of {{ facts.unchanged_since }}
+- **Unchanged since:** The report of {{ facts.unchanged_since }}
 {% endif %}
 {% if facts.warn %}
-- **WARN notice filed:** yes ({{ facts.warn_note }})
+- **WARN notice filed:** Yes ({{ facts.warn_note }})
 {% endif %}
 
 ## Latest entry

@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 
 from cbw.models import Report
-from cbw.prose import long_date, name_and_place, readable_text
+from cbw.prose import long_date, name_and_place, quoted, readable_text
 
 LOW_CONFIDENCE_PREVIEW = 80
 
@@ -41,7 +41,7 @@ def section_unclassified(report: Report) -> list[str]:
         sentence = readable_text(f.sentence, e)
         quote = _bold_phrase(sentence, f.phrase)
         head = name_and_place(e) + ("" if quote != sentence else f': "{f.phrase}"')  # not found: name it here
-        lines += [f"- {head}", "", f"  > {quote}", ""]
+        lines += [f"- {head}", "", f"  > {quoted(quote)}", ""]
     return lines
 
 
