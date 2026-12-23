@@ -139,6 +139,8 @@
 
 ### Fixed
 
+- "Search and sort these in a table" showed as a boxed table on report pages when a section had two or more links, because GitHub Pages read the "|" between them as a table. They are now separated by "·", as "On this page" is.
+- On report pages, "Happened, or old news" under Off the list sat right under the folded line above it. It now has space above it.
 - "On this page" links now make heading ids the way GitHub Pages does, so a heading that starts with an emoji, such as "➖ Off the list", links right (`heading_id` in `cbw/newsletter/render.py`).
 - Promised dates the finder missed: "would" now counts as future wording ("The last (fourth) fabrication facility would be completed in 2041"), and so does a date that opens the sentence before "will" ("By June 2027, about 3,000 construction workers will be on site"), but not one followed by "and" ("In 2025, Micron hired Gilbane Co., and they will hire"). Crunch Fitness's September 18, 2026 closing now counts as passed with no news, and Oswego Health Medical Practice's last missed date is now summer 2026 instead of March 2, 2026 (`is_promise` in `cbw/dates.py`).
 - "On this page" on report pages showed as a wide, mostly blank box on phones, because GitHub Pages read its "|" separators as a table. The links are now separated by "·".

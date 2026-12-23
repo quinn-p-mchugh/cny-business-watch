@@ -789,7 +789,8 @@ def table_views_line(views: tuple[TableView, ...], inp: NewsletterInput, setting
         return []
     table = f"../tables/{inp.report.report_id}.html"
     links = [f"[{v.label}]({table}?{urlencode(v.query)})" for v in views]
-    return [f"**{settings.table_views_label}** " + " | ".join(links), ""]
+    # Joined with " · ", not "|", which the website reads as a table.
+    return [f"**{settings.table_views_label}** " + " · ".join(links), ""]
 
 
 def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[str]:
@@ -1086,7 +1087,10 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
             lines += [say("dropped_names", title=title, names=names, hidden=hidden, url=inp.report_url), ""]
         elif group:
             note = say("dropped_note") if pending else ""
-            lines += [f"**{title}**", "", *([note, ""] if note else [])]
+            after_folds = settings.full and not pending and any(is_pending(e) for e in gone)
+            # A fold has no space under it on the website, so a title right after folds gets its own.
+            heading = f'<p style="margin-top: 1em"><strong>{title}</strong></p>' if after_folds else f"**{title}**"
+            lines += [heading, "", *([note, ""] if note else [])]
             for e in group[: cfg.max_dropped]:
                 text = _dropped_line(inp, e, pending)
                 # The full report's line opens to the entry's last paragraph.

@@ -523,6 +523,8 @@ def test_off_the_list_names_what_left():
     full = "\n".join(dropped_section(inp, full_report_settings(SETTINGS)))
     summary = f"**[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**.</summary>"
     assert f'<details markdown="1"><summary markdown="span">{summary}\n\n> Nexgen closed its plant.' in full
+    # On the website a fold has no space under it, so the title after one gets some.
+    assert '<p style="margin-top: 1em"><strong>Happened, or old news</strong></p>' in full
 
 
 def test_old_news_names_are_cut_at_max_dropped():
@@ -696,7 +698,9 @@ def test_report_order_contents_and_table_views(nov2026):
     inp = newsletter_input(nov2026)
     hiring, building = (next(a for a in full.audiences if a.id == i) for i in ("hiring", "building"))
     assert table_views_line(hiring.table_views, inp, SETTINGS) == []  # the newsletter has no table links
-    assert "](../tables/2026-11-23.html?kind=Opening&pay=yes)" in table_views_line(hiring.table_views, inp, full)[0]
+    views = table_views_line(hiring.table_views, inp, full)[0]
+    assert "](../tables/2026-11-23.html?kind=Opening&pay=yes)" in views
+    assert ") · [" in views and " | " not in views  # GitHub Pages reads "|" as a table
     # Several stages are joined with "|" (encoded), which the table reads as "any of these".
     assert "stage=Proposed%7CPlanned)" in table_views_line(building.table_views, inp, full)[0]
 
