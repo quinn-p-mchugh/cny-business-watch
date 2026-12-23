@@ -4,7 +4,7 @@
 
 ### Added
 
-- Links to one place on a report or business page. Every section heading and every business's line on a report page, and every heading on a business page, gets a small "Copy link" mark that copies that place's address. To keep pages uncluttered, it shows only when the pointer is over the line, when it has keyboard focus, or after a tap on the line on a touch screen. A link to a folded line opens the fold, and the place linked to is highlighted. The script is written into the page layout (`templates/jekyll/default.html`), not loaded from another server. Businesses "Off the list" get anchors too.
+- Links to one place on a report or business page. Every section heading and every business's line on a report page, and every heading on a business page, gets a small link icon that copies that place's address. Its tip says "Copy link to section" or "Copy link to entry", then "Link copied". To keep pages uncluttered, it shows only when the pointer is over the line, when it has keyboard focus, or after a tap on the line on a touch screen. A link to a folded line opens the fold, and the place linked to is highlighted. The script is written into the page layout (`templates/jekyll/default.html`), not loaded from another server. Businesses "Off the list" get anchors too.
 
 - A `business_id` on each entry in `data/reports/*.json`, and as the first column of `site/data/entries.csv`: the business's id across every report, the same as its page's address (`trader-joe` for `site/businesses/trader-joe.html`). Following a business from report to report used to mean matching names and texts again; now it is one lookup. Keys alone can't do it: Starbucks entries take " #2" and " #3" in different orders from report to report.
 
