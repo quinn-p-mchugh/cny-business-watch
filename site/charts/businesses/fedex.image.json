@@ -51,20 +51,20 @@
     "lane": "",
     "name": "FedEx",
     "place": "North Syracuse",
-    "start": "2026-08-28",
+    "start": "2026-08-03",
     "end": "2026-08-28",
-    "exact": true,
+    "exact": false,
     "what": "Layoffs",
-    "date": "August 28, 2026",
-    "dated": "Layoffs: August 28, 2026",
-    "when": "August 28, 2026",
+    "date": "Between August 3, 2026 and August 28, 2026",
+    "dated": "Layoffs: Between August 3, 2026 and August 28, 2026",
+    "when": "Between August 3, 2026 and August 28, 2026",
     "status": "",
     "href": "",
-    "description": "FedEx (North Syracuse), Layoffs: August 28, 2026.",
+    "description": "FedEx (North Syracuse), Layoffs: Between August 3, 2026 and August 28, 2026.",
     "report": "2026-11-23",
     "label": "Layoffs",
     "order": 0,
-    "text": "Aug 28, 2026"
+    "text": "Between Aug 3, 2026 and Aug 28, 2026"
    }
   ]
  },
@@ -758,7 +758,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2026. FedEx (North Syracuse), Layoffs: August 28, 2026.",
+ "description": "Calendar: each change in the state's reports, 2026. FedEx (North Syracuse), Layoffs: Between August 3, 2026 and August 28, 2026.",
  "resolve": {
   "axis": {
    "x": "independent"

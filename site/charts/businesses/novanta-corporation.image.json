@@ -52,19 +52,19 @@
     "name": "Novanta Corporation",
     "place": "North Syracuse",
     "start": "2027-03-31",
-    "end": "2027-03-31",
-    "exact": true,
+    "end": "2027-04-14",
+    "exact": false,
     "what": "Layoffs",
-    "date": "March 31, 2027",
-    "dated": "Layoffs: March 31, 2027",
-    "when": "March 31, 2027",
+    "date": "Between March 31, 2027 and April 14, 2027",
+    "dated": "Layoffs: Between March 31, 2027 and April 14, 2027",
+    "when": "Between March 31, 2027 and April 14, 2027",
     "status": "",
     "href": "",
-    "description": "Novanta Corporation (North Syracuse), Layoffs: March 31, 2027.",
+    "description": "Novanta Corporation (North Syracuse), Layoffs: Between March 31, 2027 and April 14, 2027.",
     "report": "2026-11-23",
     "label": "Layoffs",
     "order": 0,
-    "text": "Mar 31, 2027"
+    "text": "Between Mar 31, 2027 and Apr 14, 2027"
    }
   ]
  },
@@ -758,7 +758,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2027. Novanta Corporation (North Syracuse), Layoffs: March 31, 2027.",
+ "description": "Calendar: each change in the state's reports, 2027. Novanta Corporation (North Syracuse), Layoffs: Between March 31, 2027 and April 14, 2027.",
  "resolve": {
   "axis": {
    "x": "independent"

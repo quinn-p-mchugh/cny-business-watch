@@ -4,7 +4,15 @@ from pathlib import Path
 
 import pytest
 
-from cbw.dates import DATE_PATTERN, date_mentions, is_stale, period_end, split_sentences, stale_sentences
+from cbw.dates import (
+    DATE_PATTERN,
+    date_mentions,
+    is_stale,
+    period_end,
+    promised_date,
+    split_sentences,
+    stale_sentences,
+)
 from cbw.models import Report
 
 AS_OF = date(2026, 11, 23)
@@ -79,3 +87,32 @@ def test_every_date_is_kept():
         ("promise", "June 2027"),
     ]
     assert micron.dates == date_mentions(micron.text)
+
+
+@pytest.mark.parametrize(
+    ("sentence", "span"),
+    [
+        # Novanta, December 14, 2026: one layoff period, not two dates.
+        (
+            "Forty-nine workers will be impacted between March 31, 2027 and April 14, 2027.",
+            ("2027-03-31", "2027-04-14"),
+        ),
+        # Syracuse Orthopedic Specialists, December 19, 2024: read as no date at all before.
+        ("The layoffs will occur between March 9 and 23, 2025.", ("2025-03-09", "2025-03-23")),
+    ],
+)
+def test_a_span_is_one_date(sentence, span):
+    """ "Between ... and ..." is one span, which counts as missed only after its last day."""
+    (mention,) = date_mentions(sentence)
+    assert (mention.kind, mention.start, mention.date) == ("promise", *span)
+    assert promised_date(sentence, date(2027, 4, 1)) == (mention.date, mention.when)
+    assert not is_stale(sentence, date.fromisoformat(span[1]))
+
+
+def test_a_passed_promise_is_the_first_sentences():
+    """Oswego Health, December 14, 2026: the opening was missed, not the specialty hours added later."""
+    text = (
+        "OSWEGO HEALTH MEDICAL PRACTICE will open a primary care clinic on March 2, 2026, at 3448 State Route 31 "
+        "in Baldwinsville (Onondaga County). In Summer 2026, the facility plans to add rotating specialty care hours."
+    )
+    assert promised_date(text, date(2026, 12, 14)) == ("2026-03-02", "March 2, 2026")

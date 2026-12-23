@@ -2664,8 +2664,8 @@
     "3448 State Route 31"
    ],
    "category": "Health care",
-   "expected_date": "2026-09-22",
-   "expected_when": "Summer 2026",
+   "expected_date": "2026-03-02",
+   "expected_when": "March 2, 2026",
    "event_date": "2026-03-02",
    "event_when": "March 2, 2026",
    "dates": [
@@ -4682,16 +4682,9 @@
    "dates": [
     {
      "kind": "stated",
-     "when": "August 3, 2026",
-     "date": "2026-08-03",
-     "start": "2026-08-03",
-     "sentence": "FEDEX filed a WARN notice with the state due to the closing of its shipping center at 6313 Running Ridge Road in North Syracuse (Onondaga County) between August 3, 2026 and August 28, 2026."
-    },
-    {
-     "kind": "stated",
-     "when": "August 28, 2026",
+     "when": "between August 3, 2026 and August 28, 2026",
      "date": "2026-08-28",
-     "start": "2026-08-28",
+     "start": "2026-08-03",
      "sentence": "FEDEX filed a WARN notice with the state due to the closing of its shipping center at 6313 Running Ridge Road in North Syracuse (Onondaga County) between August 3, 2026 and August 28, 2026."
     }
    ],
@@ -5042,23 +5035,16 @@
     "7279 William Barry Boulevard"
    ],
    "category": "Manufacturing",
-   "expected_date": "2027-03-31",
-   "expected_when": "March 31, 2027",
+   "expected_date": "2027-04-14",
+   "expected_when": "between March 31, 2027 and April 14, 2027",
    "event_date": "2027-03-31",
    "event_when": "March 31, 2027",
    "dates": [
     {
      "kind": "promise",
-     "when": "March 31, 2027",
-     "date": "2027-03-31",
-     "start": "2027-03-31",
-     "sentence": "Forty-nine workers will be impacted between March 31, 2027 and April 14, 2027."
-    },
-    {
-     "kind": "promise",
-     "when": "April 14, 2027",
+     "when": "between March 31, 2027 and April 14, 2027",
      "date": "2027-04-14",
-     "start": "2027-04-14",
+     "start": "2027-03-31",
      "sentence": "Forty-nine workers will be impacted between March 31, 2027 and April 14, 2027."
     }
    ],

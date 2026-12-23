@@ -27,7 +27,7 @@ title: "Novanta Corporation"
 <iframe src="../charts/businesses/novanta-corporation.html" title="Novanta Corporation: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show this chart as a list</summary>
-<ul><li><strong>2027</strong><ul><li>March 31, 2027: Layoffs, 49 workers affected.</li></ul></li></ul>
+<ul><li><strong>2027</strong><ul><li>Between March 31, 2027 and April 14, 2027: Layoffs, 49 workers affected.</li></ul></li></ul>
 </details>
 
 ## History

@@ -26,7 +26,7 @@ title: "Syracuse Orthopedic Specialists, PC"
 <iframe src="../charts/businesses/syracuse-orthopedic-specialists-pc.html" title="Syracuse Orthopedic Specialists, PC: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
 <details><summary>Show this chart as a list</summary>
-<ul><li><strong>2024</strong><ul><li>Reported December 19, 2024: Layoffs, 66 workers affected.</li></ul></li></ul>
+<ul><li><strong>2025</strong><ul><li>Between March 9 and 23, 2025: Layoffs, 66 workers affected.</li></ul></li></ul>
 </details>
 
 ## History

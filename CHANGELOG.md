@@ -143,11 +143,14 @@
 
 ### Fixed
 
+- A layoff "between March 31, 2027 and April 14, 2027" is now one span, not two dates. The calendar draws one bar for it, the report and business pages say "Between March 31, 2027 and April 14, 2027", and it counts as passed only after April 14. Novanta and FedEx change. Syracuse Orthopedic Specialists' "between March 9 and 23, 2025" was read as no date at all and now has one (`RANGE_PATTERN` in `cbw/dates.py`).
+- When every date an entry promises has passed, the missed one is now the last in its first sentence, which names what the entry is about. Oswego Health Medical Practice "was expected March 2, 2026", the clinic's opening, not summer 2026, when it planned to add specialty hours. No other entry changes (`promised_date` in `cbw/dates.py`).
+
 - `.gitignore` ignored business timeline images under `site/charts/companies/`, the folder before the rename to `site/charts/businesses/`. Running `python pipeline.py images` locally left about 180 PNGs ready to be committed by accident.
 - "Search and sort these in a table" showed as a boxed table on report pages when a section had two or more links, because GitHub Pages read the "|" between them as a table. They are now separated by "·", as "On this page" is.
 - On report pages, "Happened, or old news" under Off the list sat right under the folded line above it. It now has space above it.
 - "On this page" links now make heading ids the way GitHub Pages does, so a heading that starts with an emoji, such as "➖ Off the list", links right (`heading_id` in `cbw/newsletter/render.py`).
-- Promised dates the finder missed: "would" now counts as future wording ("The last (fourth) fabrication facility would be completed in 2041"), and so does a date that opens the sentence before "will" ("By June 2027, about 3,000 construction workers will be on site"), but not one followed by "and" ("In 2025, Micron hired Gilbane Co., and they will hire"). Crunch Fitness's September 18, 2026 closing now counts as passed with no news, and Oswego Health Medical Practice's last missed date is now summer 2026 instead of March 2, 2026 (`is_promise` in `cbw/dates.py`).
+- Promised dates the finder missed: "would" now counts as future wording ("The last (fourth) fabrication facility would be completed in 2041"), and so does a date that opens the sentence before "will" ("By June 2027, about 3,000 construction workers will be on site"), but not one followed by "and" ("In 2025, Micron hired Gilbane Co., and they will hire"). Crunch Fitness's September 18, 2026 closing now counts as passed with no news (`is_promise` in `cbw/dates.py`).
 - "On this page" on report pages showed as a wide, mostly blank box on phones, because GitHub Pages read its "|" separators as a table. The links are now separated by "·".
 - Chart titles and the calendar's key no longer run off the right edge on narrow screens ("Drag or scroll to see l..."); they wrap to the window.
 - Business timelines no longer leave a band of empty space under the chart. The frame was sized from a guess; it now fits the chart once it is drawn.
