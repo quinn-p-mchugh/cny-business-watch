@@ -17,7 +17,7 @@ title: "Starbucks, North Syracuse"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-starbucks), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-starbucks-2), the latest.*
 
 > A **Starbucks** coffee shop with a drive-thru is being proposed at 5357 W. Taft Road in North Syracuse (Onondaga County). North Syracuse village planners are reviewing the site plan.
 
@@ -31,15 +31,15 @@ title: "Starbucks, North Syracuse"
 
 ## History
 
-### [Report of December 14, 2026](../reports/2026-12-14.html#entry-starbucks)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-starbucks-2)
 
 No change.
 
-### [Report of November 23, 2026](../reports/2026-11-23.html#entry-starbucks)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-starbucks-2)
 
 No change.
 
-### [Report of January 22, 2025](../reports/2025-01-22.html#entry-starbucks-3)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-starbucks-2)
 
 No change.
 

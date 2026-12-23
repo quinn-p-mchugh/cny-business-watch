@@ -529,7 +529,8 @@ def test_off_the_list_names_what_left():
     assert f"**🗄️ Happened, or old news:** [Nexgen]({page}/nexgen.html)." in dropped  # names only in the newsletter
     full = "\n".join(dropped_section(inp, full_report_settings(SETTINGS)))
     summary = f"**[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**.</summary>"
-    assert f"{OPEN_FOLD}{summary}\n\n> Nexgen closed its plant." in full
+    # The full report anchors each line that left, so a link can point to it.
+    assert f'{OPEN_FOLD}<span id="entry-nexgen"></span>{summary}\n\n> Nexgen closed its plant.' in full
     # On the website a fold has no space under it, so the title after one gets some.
     assert '<p style="margin-top: 1em"><strong>🗄️ Happened, or old news</strong></p>' in full
 
@@ -702,6 +703,12 @@ def test_report_order_contents_and_table_views(nov2026):
     contents = "**On this page:** [One](#one) · [Two, too](#two-too) · [Three](#three)"
     assert with_contents(page, True) == f"intro\n\n{contents}\n\n## One\n\n## Two, too\n## Three\n"
     assert with_contents(page, False) == "intro\n\n## One\n\n## Two, too\n## Three\n"
+    # Headings that start with an emoji get ids without kramdown's leading "-", and the links use them.
+    emoji = f"{CONTENTS_MARK}\n## One\n\n### ✅ Open now\n\n## Two\n\n## ➖ Off the list\n"
+    with_ids = with_contents(emoji, True)
+    assert "### ✅ Open now {#open-now}\n" in with_ids and "## ➖ Off the list {#off-the-list}\n" in with_ids
+    assert "[➖ Off the list](#off-the-list)" in with_ids and "## One\n" in with_ids  # plain headings stay as they are
+    assert "{#" not in with_contents(emoji, False)  # the newsletter is pasted elsewhere, which doesn't read {#id}
     inp = newsletter_input(nov2026)
     hiring, building = (next(a for a in full.audiences if a.id == i) for i in ("hiring", "building"))
     assert table_views_line(hiring.table_views, inp, SETTINGS) == []  # the newsletter has no table links

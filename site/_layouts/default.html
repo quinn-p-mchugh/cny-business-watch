@@ -19,5 +19,77 @@
 
       {% include pitch.html %}
     </div>
+    {% if page.url contains '/reports/' or page.url contains '/businesses/' %}
+    {% comment %}
+      Links to one place on a report or business page. Each section heading and each business's line
+      (marked by an empty <span id="entry-...">) gets a "Copy link" mark that copies the address of that
+      place. A link to a line inside a closed fold opens the fold, and the place linked to is highlighted.
+      To keep the page uncluttered, a mark shows only when the pointer is over its line, when it has
+      keyboard focus, or after a tap on its line. Written here, not loaded from another server.
+    {% endcomment %}
+    <style>
+      .copy-link { margin-left: 0.4em; font-size: 0.8em; font-weight: normal; color: #57606a; white-space: nowrap; opacity: 0; }
+      .copy-link:focus, .has-link:hover .copy-link, .has-link.tapped .copy-link { opacity: 1; }
+      .linked { background-color: #fff8c5; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+    <script>
+      (function () {
+        var status = document.createElement("p");
+        status.className = "visually-hidden";
+        status.setAttribute("role", "status");
+        document.body.appendChild(status);
+
+        function address(id) {
+          return location.href.split("#")[0] + "#" + id;
+        }
+
+        function copy(event) {
+          var mark = event.currentTarget;
+          var id = mark.getAttribute("href").slice(1);
+          if (!navigator.clipboard) return; // the mark is a link: the address bar shows the address to copy
+          event.preventDefault();
+          navigator.clipboard.writeText(address(id)).then(function () {
+            history.replaceState(null, "", "#" + id);
+            mark.textContent = "Link copied";
+            status.textContent = "Link copied";
+            setTimeout(function () { mark.textContent = "Copy link"; status.textContent = ""; }, 2000);
+          }, function () { location.hash = id; });
+        }
+
+        var places = document.querySelectorAll(".markdown-body h2[id], .markdown-body h3[id], .markdown-body span[id^='entry-']");
+        Array.prototype.forEach.call(places, function (place) {
+          var line = place.tagName === "SPAN" ? place.parentNode : place;
+          var name = place.tagName === "SPAN" ? (line.querySelector("strong") || line).textContent : place.textContent;
+          var mark = document.createElement("a");
+          mark.className = "copy-link";
+          mark.href = "#" + place.id;
+          mark.textContent = "Copy link";
+          mark.setAttribute("aria-label", "Copy link to " + name.trim());
+          mark.addEventListener("click", copy);
+          line.appendChild(mark);
+          line.classList.add("has-link");
+          line.addEventListener("click", function () { // a touch screen has no hover: a tap shows the mark
+            var shown = document.querySelector(".tapped");
+            if (shown) shown.classList.remove("tapped");
+            line.classList.add("tapped");
+          });
+        });
+
+        function showLinked() {
+          var old = document.querySelector(".linked");
+          if (old) old.classList.remove("linked");
+          var place = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (!place) return;
+          var fold = place.closest("details");
+          if (fold) fold.open = true;
+          (place.closest("li, details") || place).classList.add("linked");
+          place.scrollIntoView();
+        }
+        showLinked();
+        window.addEventListener("hashchange", showLinked);
+      })();
+    </script>
+    {% endif %}
   </body>
 </html>

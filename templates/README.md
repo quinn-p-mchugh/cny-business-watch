@@ -26,7 +26,7 @@ They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/
 | `feed.xml` | The RSS feed |
 | `llms.txt` | The index of data files for AI tools |
 | `footer.html` | The footer on every page. Links in it can be written the Markdown way. |
-| `jekyll/default.html` | The page layout GitHub Pages wraps every Markdown page in. It's written in Jekyll's own template language and copied as it is. |
+| `jekyll/default.html` | The page layout GitHub Pages wraps every Markdown page in, and, on report and business pages, the script that adds a "Copy link" mark to each heading and business's line and opens a fold when a link points into it. It's written in Jekyll's own template language and copied as it is. |
 
 What stays in the code: every number, date, and link, the sentences built from the report's facts (such as "Expected date moved from ~~March 2027~~ to **April 2027**"), and the sentences built from each business's facts in the newsletter (pay, jobs, stage). Those come from one function each, so the site and the newsletter can't disagree (see AGENTS.md, "One source for every number").
 
