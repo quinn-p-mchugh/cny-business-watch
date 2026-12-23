@@ -43,6 +43,8 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 **Always**
 - Run the checks above, and show their output.
+- Fix plain errors within the task without asking. Bring judgment calls to the maintainer.
+- Read the full diff after a merge, a conflict, or a scripted edit. A script once emptied CHANGELOG.md, and it reached `main`.
 - If output changes, run `build` and `newsletter`, and commit the regenerated files with the code. `tests/test_pipeline.py` fails until you do.
 - Update README.md, ARCHITECTURE.md, and CHANGELOG.md in the same change when behavior changes. `tests/test_pipeline.py` fails when ARCHITECTURE.md's module list or "Files each module opens" table disagrees with the code; fix the doc it names, and check the Level 3 diagram still matches. Keep the changelog for people, grouped as Added, Changed, and Fixed under an Unreleased heading ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
@@ -50,10 +52,11 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 - Any change to what readers see: wording, labels, headings, sections, order, or chart design. Give the reason and the evidence with the proposal.
 - A new dependency or tool. Dependencies live in `pyproject.toml`; `requirements.txt` is generated from it (CONTRIBUTING.md, "Upgrading dependencies"). Never edit it by hand.
 - Changing a lint limit, a test's expectation, or the golden file beyond what the task asked for.
-- Merging to `main`.
+- Merging to `main`, which publishes `docs/` to the website.
 
 **Never**
 - Commit secrets. `OPENROUTER_API_KEY` is a GitHub Actions secret. "Never commit secrets" was the most common helpful rule in GitHub's study.
+- Commit personal data, such as a reader's email address or survey answer. Git history keeps what a later commit deletes.
 - Reword a quote from DOL's report. Quotes are word for word.
 - Skip, disable, or loosen a test to get a green run.
 - Update the golden file without reading its diff.
@@ -62,20 +65,26 @@ UPDATE_GOLDEN=1 python -m pytest -q tests/test_compare_and_report.py
 
 These come from mistakes made earlier in this project. **House rules.**
 
+- **Do the main goal first.** Before finishing, reread the original request and check the result against it.
+- **Confirm words with two meanings before building.** "Launch issue" once meant a GitHub issue, and a newsletter issue was built. If the risk is small, say which meaning you used and continue.
 - **Answer every question asked.** Before moving on, check that each question in the maintainer's message has an answer. Do not fold an answer into the end of a long reply.
 - **When asked for the best approach, recommend one.** Give the recommendation, the sources, and what it costs. Do not hand back a menu of options.
 - **Give context for every proposal.** Say what problem it solves and how you know, so the maintainer can decide without asking.
 - **Push back** when a request has a weakness, with the reason and a source, then do what the maintainer decides.
+- **Say what you removed and why,** including copy, files, and features.
+- **Look for what exists before building.** Search this repository, then maintained libraries, then published standards. Build from scratch only after saying why those do not fit.
 - **Do the smallest change that solves the problem.** Avoid unrelated cleanups in a behavior change. Add a dependency only if it clearly pays for itself and is actively maintained (see the [OpenSSF Scorecard "Maintained" check](https://github.com/ossf/scorecard/blob/main/docs/checks.md)). An unmaintained docstring checker was turned down for this reason.
-- **Show evidence, not claims.** Report the command you ran and its output, or a screenshot ([Claude Code best practices](https://code.claude.com/docs/en/best-practices)). Read the rebuilt newsletter, not just the test results. For the interactive calendar, click a name, a bar, a dot, and a date label in a browser and check each opens the company page. Earlier, chart links were reported as working when they were not.
+- **Verify claims at the primary source.** Link it, and say when you are unsure. Before saying something does not exist, check the official docs or source code, and say where you looked.
+- **Show evidence, not claims.** Report the command you ran and its output, or a screenshot ([Claude Code best practices](https://code.claude.com/docs/en/best-practices)). Read the rebuilt newsletter, not just the test results. For the interactive calendar, click a name, a bar, a dot, and a date label in a browser and check each opens the business's page. Earlier, chart links were reported as working when they were not. After a merge, open the live page: GitHub Pages once ran a quote into the line above it, because it reads Markdown differently from GitHub.
 
 ## What makes the newsletter and report useful
 
 The first version restated DOL's report as one long list. Readers already have that report, so it added little. These rules exist to prevent that.
 
 - **Lead with what changed.** The value is in the change since the last report, not the current state. Put the most important information first ([NN/g, inverted pyramid](https://www.nngroup.com/articles/inverted-pyramid/)). Each line says what changed ("Went from planned to open on June 22, 2026") before the background.
-- **Summary first, details on request.** "In 60 seconds" leads to the sections, and each name links to its company page ([NN/g, progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/)).
+- **Summary first, details on request.** "In 60 seconds" leads to the sections, and each name links to its page ([NN/g, progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/)).
 - **Orient new readers.** Explain what a number or status means before using it, as "How this works" does for New, Updated, and Off the list. "The first rule of plain language is: write for your audience" ([digital.gov](https://digital.gov/guides/plain-language)).
+- **Tie each feature to a need.** Name the question a chart, column, or section answers for a reader. If another one already answers it, leave it out. Twelve charts were once cut to a few. **House rule.**
 - **Cut noise.** These are **house rules**:
   - Count something as updated only when a fact changed: stage, date, jobs, workers, pay, money, WARN notice, or section. Wording-only edits are counted, not listed.
   - Fold businesses with no change into one line of names.
@@ -87,8 +96,12 @@ The first version restated DOL's report as one long list. Readers already have t
 
 ## Writing that gets published
 
-This covers the newsletter, the report, company pages, and chart text.
+This covers the newsletter, the report, business pages, and chart text.
 
+- **Start from what the reader needs. House rule.** Treat the maintainer's notes as background, not as copy to repeat. This is a free public service, so do not write like a company selling software.
+- **Use plain words. House rule.** No jargon or idioms, such as "bet on employers" or "sizing up a business".
+- **Keep the words already agreed. House rule.** Write "business", not "company" or "employer", in new text readers see. Names in code and addresses, such as `docs/companies/`, stay as they are. So do DOL's quotes.
+- **Publish only claims you have checked. House rule.** This matters most for claims about accuracy, coverage, and how AI is used.
 - **Labels say exactly what they mean.** Headings and labels describe their topic or purpose ([WCAG 2.4.6](https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html)).
   - Name the report by its date: "compared with the report of January 22, 2025", not "the report" or "last time".
   - Avoid catch-all labels like "Other dated items", "Facts", or a bare "Now open". Group items and say what each date marks ("Opened: September 14, 2026").
@@ -121,47 +134,16 @@ This covers the newsletter, the report, company pages, and chart text.
   - `pydoclint` checks that the sections match the signature;
   - `tests/test_docstrings.py` currently requires a docstring on every function and class.
 - **Prefer small, focused functions** ([Google Python Style Guide, 3.18](https://google.github.io/styleguide/pyguide.html#318-function-length)). Here `ruff` fails a function with more than 25 statements, 6 arguments, or a complexity above 8 (`pyproject.toml`). Split at a natural seam instead of raising the limit.
+- **Fix the cause, then apply the fix everywhere it belongs. House rule.** Change the shared function or style, not one copy of it.
+- **Match the method to the number of cases. House rule.** A few exceptions go in a short list, as business names do in `config/names.toml`. A general method is for cases that keep growing. A fix must not change past reports by accident, so rebuild and read what moved.
 - **No duplicated logic** ([Beck's design rules](https://martinfowler.com/bliki/BeckDesignRules.html)). Before writing a helper, search `cbw/` for one that already does the job.
 - **Grounded or flagged. House rule.** Each extracted figure and date must appear in its paragraph (`ungrounded`, `cbw/checks.py`, tested on every edition). Our labels around them aren't checked. `review_notes` flags a date or dollar figure picked from several. Fix wrong figures in the parsing code; use `config/*.toml` only for what parsing can't infer, like capitalization.
-- **Pin a fix with a test.** For a parser or data fix, add a regression test with counts checked by hand against the PDF (CONTRIBUTING.md, "When the parser breaks").
+- **Pin a fix with a test** that fails before the fix and passes after it. For a parser or data fix, add a regression test with counts checked by hand against the PDF (CONTRIBUTING.md, "When the parser breaks").
 
-## Sources
+## More sources
 
-For people and agents checking where a rule comes from.
+Rules above link their sources. These shaped the file as a whole.
 
-**Writing AGENTS.md**
-- [AGENTS.md format](https://agents.md/)
-- [GitHub: how to write a great AGENTS.md, lessons from over 2,500 repositories](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/)
 - [Claude Code docs: CLAUDE.md and AGENTS.md](https://code.claude.com/docs/en/memory)
 - [Anthropic: using CLAUDE.md files](https://www.claude.com/blog/using-claude-md-files)
-- [Claude Code best practices](https://code.claude.com/docs/en/best-practices)
-
-**Example AGENTS.md files from Python projects**
-- [apache/airflow](https://github.com/apache/airflow/blob/main/AGENTS.md)
-- [openai/openai-agents-python](https://github.com/openai/openai-agents-python/blob/main/AGENTS.md)
-- [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai/blob/main/AGENTS.md)
-- [temporalio/sdk-python](https://github.com/temporalio/sdk-python/blob/main/AGENTS.md)
-
-**Content and UX**
-- [NN/g: inverted pyramid](https://www.nngroup.com/articles/inverted-pyramid/)
-- [NN/g: progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/)
-- [NN/g: consistency and standards](https://www.nngroup.com/articles/consistency-and-standards/)
-- [digital.gov: plain language guide](https://digital.gov/guides/plain-language)
-- [digital.gov: clear, short writing](https://digital.gov/guides/plain-language/writing/clear-short)
-- [APA Style: serial comma](https://apastyle.apa.org/style-grammar-guidelines/punctuation/serial-comma)
-- [GOV.UK A to Z style guide (dates)](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/)
-
-**Accessibility and charts**
-- [WCAG 2.1, 1.4.1 Use of color](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html)
-- [WCAG 2.1, 1.4.11 Non-text contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)
-- [WCAG 2.1, 2.4.4 Link purpose](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html)
-- [WCAG 2.1, 2.4.6 Headings and labels](https://www.w3.org/WAI/WCAG21/Understanding/headings-and-labels.html)
-- [W3C: complex images](https://www.w3.org/WAI/tutorials/images/complex/)
-- [Datawrapper: emphasize with color](https://www.datawrapper.de/blog/emphasize-with-color-in-data-visualizations)
-
-**Code and maintenance**
-- [Google Python Style Guide, 3.8 Comments and docstrings](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings)
-- [Google Python Style Guide, 3.18 Function length](https://google.github.io/styleguide/pyguide.html#318-function-length)
-- [Martin Fowler: Beck design rules](https://martinfowler.com/bliki/BeckDesignRules.html)
-- [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
-- [OpenSSF Scorecard checks ("Maintained")](https://github.com/ossf/scorecard/blob/main/docs/checks.md)
+- Example files: [apache/airflow](https://github.com/apache/airflow/blob/main/AGENTS.md), [openai/openai-agents-python](https://github.com/openai/openai-agents-python/blob/main/AGENTS.md)
