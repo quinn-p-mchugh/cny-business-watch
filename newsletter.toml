@@ -191,7 +191,7 @@ recent_years = 1
 # readers see one group per kind of news, sorted by date.
 "Hiring, openings, and expansions" = ["opened", "opening_soon", "expanding", "hiring"]
 "Layoffs and closings" = ["closed", "closing", "laid_off"]
-"Other projects" = ["proposed", "planned", "approved", "under_construction", "completed"]
+"Projects" = ["proposed", "planned", "approved", "under_construction", "completed"]
 "Contracts, funding, and sales" = ["funded", "acquired"]
 
 [events]

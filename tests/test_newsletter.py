@@ -294,9 +294,9 @@ def test_calendar_holds_every_dated_entry_and_the_image_its_window(nov2026):
     assert (joes["start"], joes["end"], joes["exact"]) == ("2026-11-23", "2026-12-31", False)
     assert next(r for r in shown if r["label"] == "FedEx (North Syracuse)")["exact"]
     later = {**rows[0], "start": "2028-03-20", "end": "2028-06-20", "date": "Spring 2028", "what": "Planned",
-             "lane": "Other projects", "place": "Clay", "status": ""}  # fmt: skip
+             "lane": "Projects", "place": "Clay", "status": ""}  # fmt: skip
     assert later_notes([*rows, later], last)[-2].startswith("- **Spring 2028:** ")
-    assert later_notes([*rows, later], last)[-2].endswith(" (Clay), planned (other projects).")
+    assert later_notes([*rows, later], last)[-2].endswith(" (Clay), planned (projects).")
     assert later_notes(rows, "2099-01-01") == []
 
 
@@ -735,7 +735,7 @@ def test_a_passed_milestone_is_not_a_changed_date():
 
 
 def test_calendar_groups_join_sections_and_keep_their_colors(nov2026):
-    from cbw.charts import LANE_COLORS, SECONDARY_INK
+    from cbw.charts import CLOSINGS_COLOR, LANE_COLORS
     from cbw.newsletter.digest import find_updates
     from cbw.newsletter.timeline import calendar, lane_order
 
@@ -745,7 +745,6 @@ def test_calendar_groups_join_sections_and_keep_their_colors(nov2026):
         "Hiring, openings, and expansions",
         "Layoffs and closings",
         "Projects",
-        "Other projects",
         "Contracts, funding, and sales",
         "Other news with a date",
     ]  # a calendar group named like a section joins it
@@ -753,7 +752,7 @@ def test_calendar_groups_join_sections_and_keep_their_colors(nov2026):
     chart, _, _ = calendar(inp, SETTINGS, find_updates(inp, True))
     spec = str(chart.to_dict())
     assert f"'domain': {order}, 'range': {list(LANE_COLORS[: len(order)])}" in spec
-    assert LANE_COLORS[order.index("Other projects")] == SECONDARY_INK  # same color whichever groups appear
+    assert LANE_COLORS[order.index("Layoffs and closings")] == CLOSINGS_COLOR  # same color whichever groups appear
 
 
 def test_calendar_draws_a_year_as_the_whole_year(nov2026):
