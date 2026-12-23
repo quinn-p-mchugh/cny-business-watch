@@ -49,5 +49,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > Discount furniture and mattress chain American Freight Furniture and Mattress is going out of business and closing two local Onondaga County stores. The stores are located at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East in Syracuse. The closings are due to "sustained inflation and macroeconomic challenges facing the large durable goods sector."
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -41,5 +41,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > Hidden Fish sushi restaurant opened on March 19, 2024, at 7 Fennell Street in Skaneateles (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

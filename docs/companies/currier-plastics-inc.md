@@ -40,5 +40,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > Plastics products maker Currier Plastics Inc. has purchased another building in Cayuga County on Crane Brook Drive in Aurelius. The company will add 50 jobs at the location over the next two to three years. Construction work on the site should be completed in the first quarter of 2023. Currier currently employs 260 workers.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

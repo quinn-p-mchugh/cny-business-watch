@@ -50,5 +50,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > At least 350 new jobs will be coming to the City of Cortland (Cortland County) over the next five years as Ispice, a leading company in processing, supplying, and importing spices, will move into the former Voyant manufacturing facility.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

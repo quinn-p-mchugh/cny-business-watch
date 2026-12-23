@@ -41,5 +41,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > Small craft brewery Stout Beard Brewing Co. at 715 Old Liverpool Road in Liverpool (Onondaga County) will close on November 24, 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

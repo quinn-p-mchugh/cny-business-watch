@@ -43,5 +43,3 @@ Only the wording changed. No dates, figures, or stages changed.
 Listed under "Expansions, Openings, Recalls".
 
 > Tropical Smoothie CAFÉ opened two more locations in the Syracuse area. A new location opened at 5308 W. Genesee Street in Camillus (Onondaga County) on November 7, 2024. The other location in a new plaza opening at the corner of Erie Boulevard East and Bridge Street in DeWitt (Onondaga County) opened on December 18, 2024. The café offers smoothies, wraps, sandwiches, and flatbreads.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

@@ -31,5 +31,3 @@ title: "Spaghetti Warehouse"
 [Chart image](../charts/companies/spaghetti-warehouse.png)
 
 Listed only in [teport of November 23, 2026](../editions/2026-11-23.html#entry-spaghetti-warehouse).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

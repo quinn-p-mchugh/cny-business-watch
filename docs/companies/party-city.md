@@ -40,5 +40,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > A Party City costume and party supply store in the Northern Lights Plaza in Salina (Onondaga County) will close on January 16, 2025.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

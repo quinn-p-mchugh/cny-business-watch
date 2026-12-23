@@ -40,5 +40,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > The Forever 21 clothing and accessories store at Destiny USA mall in Syracuse (Onondaga County) closed on March 31, 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

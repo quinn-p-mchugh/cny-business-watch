@@ -40,5 +40,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > Fayette's will open an ice cream and frozen yogurt shop in the Towne Center at Fayetteville (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

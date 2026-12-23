@@ -49,5 +49,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > Developer Strategic Domains LLC plans to open a craft brewery called Oswego Beer Project at 246 W. Seneca Street in the City of Oswego (Oswego County). Empire State Development has awarded the project $500,000 in state grants and tax credits.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

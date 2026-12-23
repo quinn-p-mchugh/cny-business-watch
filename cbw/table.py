@@ -85,7 +85,7 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
 
     Args:
         entry: An entry.
-        status: "New", "Updated", or "Listed" since the last edition; on the
+        status: "New", "Updated", or "Unchanged" since the last edition; on the
             companies table, "Still listed" or "Off the list"; or "".
         profile: Link to the employer's profile page, or "".
         listing: When the business was first and last listed, for the
@@ -134,7 +134,7 @@ def row_data(entry: Entry, status: str = "", profile: str = "", listing: Listing
 
 
 def entry_statuses(edition: Edition, comparison: Comparison | None) -> dict[str, str]:
-    """Each entry's status since the last edition: "New", "Updated", or "Listed".
+    """Each entry's status since the last edition: "New", "Updated", or "Unchanged".
 
     Args:
         edition: The edition.
@@ -146,7 +146,7 @@ def entry_statuses(edition: Edition, comparison: Comparison | None) -> dict[str,
     if comparison is None or comparison.baseline:
         return {}
     added, changed = set(comparison.added), set(comparison.updated)
-    return {e.key: "New" if e.key in added else "Updated" if e.key in changed else "Listed" for e in edition.entries}
+    return {e.key: "New" if e.key in added else "Updated" if e.key in changed else "Unchanged" for e in edition.entries}
 
 
 def _filters(entries: list[Entry]) -> dict[str, list[str]]:
@@ -208,7 +208,7 @@ def table_page(
         report_page=back_link,
         report_name=report_name(edition),
         since=long_date(since) if since else "",
-        statuses=["New", "Updated", "Listed"] if statuses else [],
+        statuses=["New", "Updated", "Unchanged"] if statuses else [],
     )
 
 

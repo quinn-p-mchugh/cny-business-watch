@@ -50,5 +50,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > The Port of Oswego (Oswego County) will use a $4 million federal grant for improvements to rail infrastructure and to buy new cargo-handling equipment. The funding is from the Economic Development Administration (EDA). The upgrades will lead to 19 new jobs, increased export capacity, and better access to global markets for local businesses. The port will also receive more than $11 million in federal funding to help it become a portal for Micron Technology's planned computer chipmaking plant in Clay (Onondaga County). The money would be used to build a climate-controlled warehouse that could temporarily store temperature-sensitive materials like chemicals and gasses used in the chipmaking process. The port could also be used to bring in machinery that is pressurized and cannot be put on an airplane.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

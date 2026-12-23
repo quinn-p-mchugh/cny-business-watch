@@ -40,5 +40,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > J. Crew Factory discount outlet clothing store opened at the beginning of August 2024 in the Marshall's Plaza in DeWitt (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

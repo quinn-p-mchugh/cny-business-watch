@@ -41,5 +41,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > On September 18, 2026, Crunch Fitness will close its gym location in the DeWitt Town Center at 3179 Erie Boulevard (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

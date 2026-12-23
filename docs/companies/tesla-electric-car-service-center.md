@@ -49,5 +49,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > The first electric vehicle-only service center in Onondaga County, Tesla Electric Car Service Center, is located at 5427 North Burdick Street in the town of Manlius.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

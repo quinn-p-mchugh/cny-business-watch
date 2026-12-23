@@ -41,5 +41,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > Dave's Hot Chicken will open a restaurant at 7915 Brewerton Road (Route 11) in Cicero (Onondaga County) on March 1, 2024. The franchise specializes in Nashville hot chicken tenders and sliders.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

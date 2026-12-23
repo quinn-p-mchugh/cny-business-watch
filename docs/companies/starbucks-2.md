@@ -49,5 +49,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > A Starbucks coffee shop with a drive-thru is being proposed at 5357 W. Taft Road in North Syracuse (Onondaga County). North Syracuse village planners are reviewing the site plan.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

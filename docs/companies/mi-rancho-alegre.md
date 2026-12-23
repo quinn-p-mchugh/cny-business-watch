@@ -41,5 +41,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > Mi Rancho Alegre Mexican restaurant opened in October 2026 at 7991 Route 31 in Bridgeport (Onondaga County). The restaurant features tacos, chimichangas, enchiladas, quesadillas, and specialty drinks, among other offerings.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

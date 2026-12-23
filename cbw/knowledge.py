@@ -520,18 +520,21 @@ def company_profile(
     """
     options = options or PageOptions()
     first = track.appearances[0]
-    return render(
-        "business/page.md",
-        page_title=options.page_title,
-        title=options.title or display_name(track.latest.company),
-        top=options.top,
-        description=description(track.slug),
-        facts=key_facts(track, latest_edition),
-        latest=latest_entry(track, latest_edition, link),
-        timeline=timeline(track, options.chart),
-        history=history(track, link) if len(track.appearances) > 1 else [],
-        only={"heading": edition_heading(first.edition), "url": _entry_link(link, first)},
-    )
+    return (
+        render(
+            "business/page.md",
+            page_title=options.page_title,
+            title=options.title or display_name(track.latest.company),
+            top=options.top,
+            description=description(track.slug),
+            facts=key_facts(track, latest_edition),
+            latest=latest_entry(track, latest_edition, link),
+            timeline=timeline(track, options.chart),
+            history=history(track, link) if len(track.appearances) > 1 else [],
+            only={"heading": edition_heading(first.edition), "url": _entry_link(link, first)},
+        ).rstrip("\n")
+        + "\n"
+    )  # the history's last entry leaves a blank line; the file ends with one newline
 
 
 def _node(nodes: dict[str, dict], kind: str, label: str, **attrs: object) -> str:

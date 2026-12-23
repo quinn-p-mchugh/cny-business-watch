@@ -40,5 +40,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > The Oxbow Hill Solar project by Cypress Creek Renewables has received its final siting permit from the state. The project will install a 140-megawatt solar array at the Fenner Wind Farm in Madison County. The project will create 330 jobs during construction.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

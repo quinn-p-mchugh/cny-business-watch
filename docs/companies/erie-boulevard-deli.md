@@ -41,5 +41,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > Erie Boulevard Deli is being proposed at 3350 Erie Boulevard East in DeWitt (Onondaga County). The town of DeWitt Planning Board is now reviewing the site plan for the proposed take-out deli and small grocery and convenience store. After the project secures approvals, it plans to open before summer 2026.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

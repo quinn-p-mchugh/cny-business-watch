@@ -30,5 +30,3 @@ title: "Heidelberg Material's Jamesville Quarry"
 [Chart image](../charts/companies/heidelberg-material-jamesville-quarry.png)
 
 Listed only in [teport of December 14, 2026](../editions/2026-12-14.html#entry-heidelberg-material-jamesville-quarry).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

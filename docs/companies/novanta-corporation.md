@@ -42,5 +42,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > Manufacturer Novanta Corporation filed a WARN notice with the state due to the relocation of its business. Forty-nine workers will be impacted between March 31, 2027 and April 14, 2027. Novanta is located at 7279 William Barry Boulevard in North Syracuse (Onondaga County).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

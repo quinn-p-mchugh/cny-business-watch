@@ -41,5 +41,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > Steelmaker Crucible Industries, LLC is experiencing financial troubles. The company is looking into filing for Chapter 11 bankruptcy and finding a buyer for the company. If that is not successful, they would permanently close the company's entire facility at 575 State Fair Boulevard in Solvay (Onondaga County). The closure would begin on March 5, 2025, and terminations would occur through March 19, 2025. The plant employs 158 workers.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

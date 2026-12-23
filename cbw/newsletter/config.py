@@ -170,11 +170,11 @@ class StatusMarks:
     new: str = "🆕"
     updated: str = "🔄"
     dropped: str = "➖"
-    listed: str = ""
+    listed: str = "🟰"
     style: str = "labels"
 
     def tag(self, status: str) -> str:
-        """The mark and word for a status: "🆕 New", "🔄 Updated", "➖ Off the list".
+        """The mark and word for a status: "🆕 New", "🔄 Updated", "➖ Off the list", "🟰 Unchanged".
 
         Args:
             status: "new", "updated", "dropped", or "listed".
@@ -186,7 +186,7 @@ class StatusMarks:
             "new": (self.new, "New"),
             "updated": (self.updated, "Updated"),
             "dropped": (self.dropped, "Off the list"),
-            "listed": (self.listed, "Still listed, no change"),
+            "listed": (self.listed, "Unchanged"),
         }[status]
         return f"{mark} {word}".strip()
 

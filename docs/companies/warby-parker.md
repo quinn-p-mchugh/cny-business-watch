@@ -40,5 +40,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > Warby Parker will open a store in the Towne Center at Fayetteville (Onondaga County) in early 2025. The company manufactures and sells prescription eyewear and contact lenses.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

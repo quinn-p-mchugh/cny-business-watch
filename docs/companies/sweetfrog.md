@@ -40,5 +40,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > sweetFrog frozen yogurt shop in the Towne Center in Fayetteville (Onondaga County) closed in February 2024 due to lack of product.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

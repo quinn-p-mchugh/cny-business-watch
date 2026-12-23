@@ -41,5 +41,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > The Whiskey Coop restaurant opened at 120 Walton Street in Syracuse's Armory Square (Onondaga County) on August 27, 2024. It is a "fried chicken and bourbon joint" that serves burgers too.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

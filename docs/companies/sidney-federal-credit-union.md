@@ -41,5 +41,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > Sidney Federal Credit Union plans on opening a branch office in late summer 2026 on the first floor of the Chimes Building at 500 S. Salina St. in downtown Syracuse (Onondaga County). Customers will be advised by certified financial counselors and three full-time staff members.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

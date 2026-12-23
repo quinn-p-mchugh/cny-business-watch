@@ -30,5 +30,3 @@ title: "Athleta"
 [Chart image](../charts/companies/athleta.png)
 
 Listed only in [teport of December 19, 2024](../editions/2024-12-19.html#entry-athleta).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

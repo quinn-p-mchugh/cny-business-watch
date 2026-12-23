@@ -41,5 +41,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > Outback Steakhouse restaurant at 3946 Route 31 in Clay (Onondaga County) closed on August 25, 2024, due to its lease expiring.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

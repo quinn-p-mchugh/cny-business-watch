@@ -40,5 +40,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > The Museum of Intrigue, an interactive mystery-solving escape room-like attraction, at Destiny USA mall in Syracuse (Onondaga County) will close on April 20, 2024.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

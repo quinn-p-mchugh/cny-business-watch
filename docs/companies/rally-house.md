@@ -40,5 +40,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > A Rally House sports apparel store will open at Destiny USA mall in Syracuse (Onondaga County) in late summer 2024. The store is currently hiring.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

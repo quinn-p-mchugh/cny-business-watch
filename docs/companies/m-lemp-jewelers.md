@@ -41,5 +41,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > M. Lemp Jewelers jewelry store at 300 S. Warren Street in downtown Syracuse (Onondaga County) is closing due to the retirement of its owner.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

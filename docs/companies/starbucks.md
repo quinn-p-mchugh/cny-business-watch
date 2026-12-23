@@ -41,5 +41,3 @@ No change.
 Listed under "Expansions, Openings, Recalls".
 
 > A Starbucks coffee shop is being proposed for the Camillus Commons Plaza at 5241 W. Genesee Street (Onondaga County). The town of Camillus planning board is reviewing the site plan.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

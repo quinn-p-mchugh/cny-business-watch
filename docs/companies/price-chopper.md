@@ -40,5 +40,3 @@ No change.
 Listed under "Layoffs, Closings".
 
 > The Price Chopper grocery store on Route 31 in Clay (Onondaga County) will close on April 19, 2024. Its 103 employees have been offered jobs at its other store locations.
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).

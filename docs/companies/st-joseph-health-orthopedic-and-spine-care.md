@@ -31,5 +31,3 @@ title: "St. Joseph's Health Orthopedic and Spine Care"
 [Chart image](../charts/companies/st-joseph-health-orthopedic-and-spine-care.png)
 
 Listed only in [teport of November 23, 2026](../editions/2026-11-23.html#entry-st-joseph-health-orthopedic-and-spine-care).
-
-Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
