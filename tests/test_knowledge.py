@@ -6,7 +6,8 @@ from dataclasses import replace
 import pytest
 from conftest import ROOT, make_edition, make_entry
 
-from cbw.knowledge import graph, llms_txt, slugify, track_companies, write_knowledge
+from cbw.changes import change_text
+from cbw.knowledge import change_summary, graph, llms_txt, slugify, track_companies, write_knowledge
 from cbw.models import Section
 from cbw.site import SiteInfo
 
@@ -147,7 +148,7 @@ def test_profile_order_latest_entry_and_history():
     assert "~~March~~ **April**" in history
     assert "Changed since" not in history and "What changed" not in history
     assert "### [Report of January 20, 2027](../editions/2027-01-20.html#entry-acme-inc)\n\nNo change.\n" in history
-    assert "Listed under openings and expansions.\n\n> Acme will open" in history  # the first report in full
+    assert 'Listed under "Expansions, Openings, Recalls".\n\n> Acme will open' in history  # the first report in full
     gone = company_profile(track, "2027-02-20")  # no longer listed: its last entry still shows
     assert "January 20, 2027. Later reports no longer list it.*" in gone
 
@@ -259,3 +260,13 @@ def test_timeline_chart_draws_the_whole_chain_of_moves(four_reports):
     assert ring[0]["reported"] and ring[0]["start"] == ring[0]["end"] == "2024-12-19"
     key = business_chart(ring, "TTM", "2026-12-14")[0].to_dict()["title"]["subtitle"]
     assert "Rings: no date given; placed on the date of the report that gave the news." in key
+
+
+def test_section_names_are_quoted_as_dol_prints_them():
+    """A move between sections names both in quotes, in DOL's own heading words."""
+    before = make_entry("acme", "Acme will open a store.")
+    now = make_entry("acme", "Acme will close its store.", section=Section.LAYOFFS)
+    assert change_summary(before, now).startswith('Moved to "Layoffs, Closings". ')
+    assert change_text(before, now) == (
+        'Moved in the report from ~~"Expansions, Openings, Recalls"~~ to **"Layoffs, Closings"**.'
+    )

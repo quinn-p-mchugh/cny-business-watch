@@ -37,6 +37,6 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-soccer-and-lacrosse-complex)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > It was reported on September 14, 2021, that Onondaga County Executive Ryan McMahon has proposed building a $25 million tournament-quality Soccer and Lacrosse Complex at Hopkins Road Park in Salina. Ten fields, including one indoors, would be built at the county-owned site. Youth teams from throughout the Northeast would be invited to tournaments at the complex. A management firm would be sought to run the facility. The County Legislature would need to approve the plan. A consultant predicted by the fourth year of operation, the facility could create the equivalent of 400 full-time direct and spin-off jobs.

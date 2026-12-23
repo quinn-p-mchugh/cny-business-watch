@@ -37,6 +37,6 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-syracuse-fire-department)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > On September 5, 2024, it was announced that the Federal Emergency Management Agency has awarded the Syracuse Fire Department (Onondaga County) a nearly $7.6 million grant to hire up to 20 new firefighters.

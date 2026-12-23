@@ -38,6 +38,6 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-nordstrom-rack)
 
-Listed under layoffs and closings.
+Listed under "Layoffs, Closings".
 
 > A WARN notice has been filed with the state for the Nordstrom Rack clothing store at Destiny USA mall in Syracuse (Onondaga County). The store will close on February 1, 2025, as its lease expires. Twenty employees will be impacted.

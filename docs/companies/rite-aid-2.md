@@ -38,6 +38,6 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-rite-aid-2)
 
-Listed under layoffs and closings.
+Listed under "Layoffs, Closings".
 
 > Rite Aid drugstore at 153 Grant Avenue in Auburn (Cayuga County) will close in 2024.

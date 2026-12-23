@@ -38,6 +38,6 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-o-reilly-auto-parts)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > National auto parts retailer O'Reilly Auto Parts opened a new store in the Empire Plaza at 3160 Erie Blvd. East in DeWitt (Onondaga County).

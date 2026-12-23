@@ -47,6 +47,6 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-lockheed-martin)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > It was reported on March 27, 2024, that the U.S. Air Force has awarded Lockheed Martin's plant in Salina (Onondaga County) an initial contract of $276 million to manufacture next generation radars for its Advanced Range Threat System (ARTS-V3). The new defense contract is not expected to lead to any immediate new hiring, but the company is still seeking to fill about 100 jobs this year. The local plant currently employs about 2,600 employees and contractors.

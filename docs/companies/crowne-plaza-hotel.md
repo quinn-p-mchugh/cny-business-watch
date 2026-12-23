@@ -37,6 +37,6 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-crowne-plaza-hotel)
 
-Listed under layoffs and closings.
+Listed under "Layoffs, Closings".
 
 > The Crowne Plaza Hotel in Syracuse (Onondaga County) has closed abruptly, displacing over 100 workers. There are plans to convert the hotel into apartments.

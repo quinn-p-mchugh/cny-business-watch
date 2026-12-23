@@ -37,6 +37,6 @@ No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-oxbow-hill-solar)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > The Oxbow Hill Solar project by Cypress Creek Renewables has received its final siting permit from the state. The project will install a 140-megawatt solar array at the Fenner Wind Farm in Madison County. The project will create 330 jobs during construction.

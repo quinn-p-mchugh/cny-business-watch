@@ -37,6 +37,6 @@ No change.
 
 ### [Report of November 23, 2026](../editions/2026-11-23.html#entry-schneider-packaging-equipment-co)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > New York State is giving Schneider Packaging Equipment Co. in Brewerton (Onondaga County) a $500,000 grant and $500,000 in Excelsior tax credits in return for the company relocating a production line from its sister plant in Quebec. The move will create 20 jobs at the company's plant on Guy Young Road in Brewerton. Schneider has designed and manufactured robotic packaging equipment in Onondaga County for 55 years and currently employs 145 people in Brewerton.

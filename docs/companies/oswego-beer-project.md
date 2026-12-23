@@ -46,6 +46,6 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-oswego-beer-project)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Developer Strategic Domains LLC plans to open a craft brewery called Oswego Beer Project at 246 W. Seneca Street in the City of Oswego (Oswego County). Empire State Development has awarded the project $500,000 in state grants and tax credits.

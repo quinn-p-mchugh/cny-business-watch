@@ -38,6 +38,6 @@ No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-livaway-suites)
 
-Listed under openings and expansions.
+Listed under "Expansions, Openings, Recalls".
 
 > Construction is underway on a Livaway Suites hotel at 6595 Thompson Road near Carrier Circle in DeWitt (Onondaga County). The 126-room extended-stay hotel is expected to open in spring 2025. The hotel brand caters to the temporary housing needs of traveling workers such as construction workers, traveling nurses, technology, and other contract staff.
