@@ -25,7 +25,7 @@
 {% macro gallery(charts) %}
 ## More charts you can add
 
-Copy a chart's image into the post. To make one permanent, add its name to `[charts] include` in `newsletter.toml`. When you paste an image into Substack, set its alt text to the line given.
+Copy a chart's image into the post. To make one permanent, place it in the newsletter in `templates/newsletter/layout.md`, as the calendar is. When you paste an image into Substack, set its alt text to the line given.
 
 {% for c in charts %}
 ### {{ c.title }}
