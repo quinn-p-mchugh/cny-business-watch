@@ -1059,7 +1059,7 @@ def save_page(
         table_url: Link to the business table, for the page's hint; "" for none.
         validate: Check the spec against the Vega-Lite schema (`to_dict`).
             Charts drawn many times by the same code, like business
-            timelines, skip it; a test checks one of them.
+            timelines, skip it; a test checks two of them.
 
     Returns:
         `info`, with its page and spec set.
