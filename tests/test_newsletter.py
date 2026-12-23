@@ -503,14 +503,14 @@ def test_old_news_names_are_cut_at_max_dropped():
             "labels",
             [
                 "**🆕 New**", "", "- **A (Clay)**\n\n  > A opened.", "", "**🔄 Updated**", "",
-                "- **B**: Now open.\n\n  > B opened.", "", "**Still listed, no change:** C (Salina).",
+                "- **B**: Now open.\n\n  > B opened.", "", "**🟰 Still listed, no change:** C (Salina).",
             ],
         ),
         (
             "bullets",
             [
                 "- **🆕 New**", "  - **A (Clay)**", "", "    > A opened.", "- **🔄 Updated**",
-                "  - **B**: Now open.", "", "    > B opened.", "- **Still listed, no change:** C (Salina).",
+                "  - **B**: Now open.", "", "    > B opened.", "- **🟰 Still listed, no change:** C (Salina).",
             ],
         ),
     ],

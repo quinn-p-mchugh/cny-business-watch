@@ -86,7 +86,7 @@ style = "labels"
 new = "🆕"
 updated = "🔄"
 dropped = "➖"
-listed = ""
+listed = "🟰"
 
 [brief]
 # "In 60 seconds": what changed since the last report, then the top item
