@@ -4,34 +4,48 @@ title: "Hidden Level Inc."
 
 # Hidden Level Inc.
 
-Listed in 4 reports since December 19, 2024. It is in the latest report.
+[All business profiles](./) · [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/hidden-level-inc.md)
 
-## At a glance
+## Key facts
 
-- **Now:** Planned.
-- **2024:** Planned: $45 million expansion, 100 more jobs, expected March 2025, reported December 2024.
+- **Status:** Planned
+- **Industry:** Manufacturing
+- **Where:** Syracuse, Onondaga County
+- **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-hidden-level-inc), the latest.*
 
+No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-hidden-level-inc).
+
 > **Hidden Level Inc.** is planning a $45 million expansion with a new headquarters building in Syracuse's (Onondaga County) Inner Harbor area. The new building would include space for offices, manufacturing, engineering and labs, warehousing, and testing chambers. Construction on the new headquarters should begin in March 2025 and be completed by November 2026. The expansion will lead to 100 more jobs over the next five years. The company develops and makes sensors for detecting drones. The company is asking the Syracuse Industrial Development Agency for more than $2 million in tax breaks for the project.
 
-## Key facts
+## Timeline
 
-- **Industry:** Manufacturing
-- **Where:** Syracuse, Onondaga County
-- **Part of the report:** Openings and expansions
-- **Stage:** Planned
-- **Expected:** November 2026
+<iframe src="../charts/companies/hidden-level-inc.html" title="Hidden Level Inc.: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-## Figures in the latest entry
+<details><summary>Show the numbers in this chart</summary>
+<ul><li><strong>2025</strong><ul><li>March 2025: Planned, $45 million expansion, 100 more jobs.</li></ul></li></ul>
+</details>
 
-- **Money:** $45 million expansion
-- **New jobs:** 100 more jobs
-- **Money:** more than $2 million in tax breaks
+[Chart image](../charts/companies/hidden-level-inc.png)
 
 ## History
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-hidden-level-inc)
+
+No change.
+
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-hidden-level-inc)
+
+Only the wording changed. No dates, figures, or stages changed.
+
+> Hidden Level Inc. is planning a ... should begin in March 2025 and ~~by~~ **be** completed by November 2026. The expansion ... in tax breaks for the project.
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-hidden-level-inc)
+
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-hidden-level-inc)
 
@@ -39,22 +53,4 @@ Listed under openings and expansions.
 
 > Hidden Level Inc. is planning a $45 million expansion with a new headquarters building in Syracuse's (Onondaga County) Inner Harbor area. The new building would include space for offices, manufacturing, engineering and labs, warehousing, and testing chambers. Construction on the new headquarters should begin in March 2025 and by completed by November 2026. The expansion will lead to 100 more jobs over the next five years. The company develops and makes sensors for detecting drones. The company is asking the Syracuse Industrial Development Agency for more than $2 million in tax breaks for the project.
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-hidden-level-inc)
-
-No change from the report before.
-
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-hidden-level-inc)
-
-What changed (removed words struck through, added words in bold):
-
-> Hidden Level Inc. is planning a ... should begin in March 2025 and ~~by~~ **be** completed by November 2026. The expansion ... in tax breaks for the project.
-
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-hidden-level-inc)
-
-No change from the report before.
-
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
-
-- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
-- [All business profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/hidden-level-inc.md)

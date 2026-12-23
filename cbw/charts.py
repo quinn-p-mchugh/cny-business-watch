@@ -48,7 +48,7 @@ import vl_convert as vlc
 from cbw.compare import Comparison
 from cbw.dates import latest_year
 from cbw.models import Edition, Entry, Section
-from cbw.prose import display_name, short_months
+from cbw.prose import display_name, long_date, short_months
 
 OPENINGS_COLOR = "#257de0"
 """Blue, categorical slot 1. 3.9:1 on white."""
@@ -418,13 +418,16 @@ def _moved_key(before: str, shape: str) -> str:
     """The key line for moved dates.
 
     Args:
-        before: The previous report's date in words.
+        before: The previous report's date in words, or "" when the old
+            dates come from several reports (a business's timeline).
         shape: What the old date is drawn as: "circle", or "outline" for the calendar's bars and dots.
 
     Returns:
         The line, such as "Gray dashed circle and arrow: the date in the report
         of Jan 22, 2025, and where it moved."
     """
+    if not before:
+        return f"Gray dashed {shape} and arrow: a date an earlier report gave, and where it moved."
     return f"Gray dashed {shape} and arrow: the date in the report of {short_months(before)}, and where it moved."
 
 
@@ -454,6 +457,9 @@ def _move_arrow(moved: alt.Chart, was: str, now: str, clip: dict[str, Any]) -> l
 
 TODAY_COLOR = "#767676"
 """Mid gray: 4.5:1 on white for the label, light enough that the line does not hide text it crosses."""
+
+REPORTED_KEY = "Rings: no date given; placed on the date of the report that gave the news."
+"""The key line for a business timeline's report-dated items."""
 
 
 def _employer_bars(
@@ -574,8 +580,11 @@ def calendar_chart(
             words), "status" ("" or words such as "new"), "href" (a link,
             or ""), and "description" (a sentence); a moved date adds
             "ghost", "was_start", "was_end", "was_exact", and "was_report"
-            (see `cbw.newsletter.timeline.with_move`). Rows are drawn in
-            the order given.
+            (see `cbw.newsletter.timeline.with_move`). A row with
+            "segment" draws only an earlier move of the row with its label
+            (a business's timeline, where a date moved more than once). A
+            row with "reported" gives no date of its own and sits on its
+            report's date, drawn as a ring. Rows are drawn in the order given.
         start: First day shown when the chart opens, ISO.
         end: Last day shown when the chart opens, ISO.
         title: Takeaway title.
@@ -593,8 +602,12 @@ def calendar_chart(
     layers = _calendar_layers(lanes, start, end, interactive)
     if interactive:
         layers = layers.add_params(alt.selection_interval(bind="scales", encodings=["x"], name="move"))
-    before = next((r["was_report"] for r in rows if r.get("ghost")), "")
-    key = [_calendar_key(interactive), *([_moved_key(before, "outline")] if before else [])]
+    reports = list(dict.fromkeys(r["was_report"] for r in rows if r.get("ghost")))
+    key = [_calendar_key(interactive)]
+    if reports:
+        key.append(_moved_key(reports[0] if len(reports) == 1 else "", "outline"))
+    if any(r.get("reported") for r in rows):
+        key.append(REPORTED_KEY)
     header = alt.Header(title=None, labelOrient="top", labelAnchor="start", labelAngle=0, labelFontSize=18,
                         labelFontWeight=700, labelPadding=6)  # fmt: skip
     chart = (
@@ -605,7 +618,7 @@ def calendar_chart(
         .properties(title=alt.TitleParams(title, subtitle=[short_months(subtitle), *key], offset=FIRST_SECTION_GAP))
         .configure(**_theme())
     )  # fmt: skip
-    lines = [f"{r['lane']}: {r['description']}" for r in rows]
+    lines = [f"{r['lane']}: {r['description']}" for r in rows if not r.get("segment")]
     info = _info("calendar", title, subtitle, lines, "Everyone", "Calendar")
     info.fluid = interactive
     return chart, info
@@ -653,16 +666,20 @@ def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) 
         )
     )
     clip: dict[str, Any] = {"clip": True} if interactive else {}
+    own = base.transform_filter("!datum.segment")  # a segment row draws only its move
     span = (
-        base.transform_filter("!datum.exact")
+        own.transform_filter("!datum.exact")
         .mark_bar(height=10, cornerRadius=5, strokeWidth=2, cursor="pointer", **clip)
         .encode(x=x, x2="end:T")
     )
-    dot = base.transform_filter("datum.exact").mark_point(
+    dot = own.transform_filter("datum.exact && !datum.reported").mark_point(
+        filled=True, size=100, strokeWidth=2, opacity=1, cursor="pointer", **clip
+    )
+    ring = own.transform_filter("datum.reported").mark_point(
         filled=True, size=100, strokeWidth=2, opacity=1, cursor="pointer", **clip
     )
     ink = {"fill": alt.value(INK), "stroke": alt.value(None)}  # labels in plain dark text, whatever the date
-    dates = base.mark_text(align="left", dx=9, fontSize=13, cursor="pointer", aria=False, **clip).encode(
+    dates = own.mark_text(align="left", dx=9, fontSize=13, cursor="pointer", aria=False, **clip).encode(
         x=alt.X("end:T", scale=scale), text="text:N", **ink, **_in_view(interactive)
     )
     # One rule per group: the group's rows collapse to one before "today" is added.
@@ -670,7 +687,8 @@ def _calendar_layers(lanes: list[str], start: str, end: str, interactive: bool) 
         color=TODAY_COLOR, strokeDash=[5, 4], strokeWidth=1.5, aria=False, **clip
     ).encode(x=alt.X("today:T", scale=scale))  # fmt: skip
     moves = _calendar_moves(base.transform_filter("datum.ghost"), scale, clip)
-    return alt.layer(today, *moves, span, dot.encode(x=x), dates).properties(
+    hollow = ring.encode(x=x, fill=alt.value(SURFACE))
+    return alt.layer(today, *moves, span, dot.encode(x=x), hollow, dates).properties(
         width=WIDTH - LABEL_WIDTH - 60, height=alt.Step(ROW_HEIGHT)
     )
 
@@ -866,17 +884,21 @@ def label_links(spec: dict) -> dict[str, str]:
     return {label: next(iter(hrefs)) for label, hrefs in links.items() if len(hrefs) == 1}
 
 
-def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str:
+def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str, as_of: str) -> str:
     """An interactive chart page that works offline and with assistive technology.
 
     Links in the chart open in the whole window, not inside the frame that
     embeds the page. Without JavaScript the page shows the PNG and its numbers.
+    A menu saves the chart as PNG or SVG; the drawing adds a line naming
+    the report the data comes from and the day it was viewed, so a saved
+    copy says when it was made, and the file name carries that day too.
 
     Args:
         spec: The Vega-Lite spec.
         info: The chart's words.
         library: Path from this page to the shared library.
-        table_url: Link to the employer table.
+        table_url: Link to the employer table, or "" for no hint below the chart.
+        as_of: The date of the report the data comes from, ISO.
 
     Returns:
         A complete HTML document.
@@ -892,7 +914,15 @@ def chart_page(spec: dict, info: ChartInfo, library: str, table_url: str) -> str
     spec_json = json.dumps(spec, ensure_ascii=False).replace("</", "<\\/")
     labels_json = json.dumps(label_links(spec), ensure_ascii=False).replace("</", "<\\/")
     town_json = json.dumps(TOWN_IN_LABEL.pattern)
-    embed = _fluid_embed(spec_json, info) if info.fluid else f"draw({spec_json});"
+    embed = _fluid_embed(spec_json, info) if info.fluid else f"draw(stamp({spec_json}));"
+    hint = (
+        f'<p class="hint">Select a bar or point to see those businesses.\n'
+        f'<a href="{e(table_url)}" target="_top">Open the full table</a>.</p>'
+        if table_url
+        else ""
+    )
+    image = f'<img src="{e(info.name)}.png" alt="{e(info.alt)}">'
+    source = json.dumps(f"Data from the report of {short_months(long_date(as_of))}")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -917,11 +947,10 @@ img {{ max-width: 100%; height: auto; }}
 </head>
 <body>
 <div id="chart" role="figure" aria-label="{e(info.title)}"></div>
-<p class="hint">Select a bar or point to see those businesses.
-<a href="{e(table_url)}" target="_top">Open the full table</a>.</p>
+{hint}
 {link_list}
 <div class="sr-only"><p>{e(info.title)}. In numbers:</p><ul>{numbers}</ul></div>
-<noscript><img src="{e(info.name)}.png" alt="{e(info.alt)}"></noscript>
+<noscript>{image}</noscript>
 <script src="{e(library)}"></script>
 <script>
 // Axis labels that name a business open its page too, like its bar or point.
@@ -956,10 +985,21 @@ function plainTowns() {{
   }}
 }}
 new MutationObserver(plainTowns).observe(box, {{childList: true, subtree: true, characterData: true}});
+// Name the report and the day viewed under the subtitle, so a saved copy says when it was made.
+const VIEWED = new Date();
+function stamp(spec) {{
+  const day = VIEWED.toLocaleDateString("en-US", {{month: "short", day: "numeric", year: "numeric"}});
+  const title = typeof spec.title === "object" ? spec.title : {{text: spec.title || ""}};
+  title.subtitle = [].concat(title.subtitle || [], {source} + ". Viewed " + day + ".");
+  spec.title = title;
+  return spec;
+}}
+// The file name ends with the reader's own date, as YYYY-MM-DD.
+const SAVED_AS = {json.dumps(info.name)} + "-" + VIEWED.toLocaleDateString("en-CA");
 function draw(spec) {{
-  return vegaEmbed("#chart", spec, {{renderer: "svg", actions: false, loader: {{target: "_top"}}}})
-    .catch(err => {{ document.getElementById("chart").innerHTML =
-      '<img src="{e(info.name)}.png" alt="{e(info.alt).replace("'", "&#39;")}">'; console.error(err); }});
+  return vegaEmbed("#chart", spec, {{renderer: "svg", loader: {{target: "_top"}}, downloadFileName: SAVED_AS,
+      actions: {{export: true, source: false, compiled: false, editor: false}}}})
+    .catch(err => {{ document.getElementById("chart").innerHTML = {json.dumps(image)}; console.error(err); }});
 }}
 {embed}
 </script>
@@ -982,7 +1022,7 @@ def _fluid_embed(spec_json: str, info: ChartInfo) -> str:
         JavaScript.
     """
     room = 2 * FLUID_MARGIN + FLUID_LABEL_ROOM
-    return f"""const spec = {spec_json};
+    return f"""const spec = stamp({spec_json});
 let shown = null;
 function fit() {{
   const view = spec.spec || spec;
@@ -1044,18 +1084,100 @@ def save(
     Returns:
         `info`, with `files` and `spec` set.
     """
+    save_page(chart, info, folder, edition_date, table_url)
+    return save_image(image or chart, info, folder, edition_date)
+
+
+def save_page(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, as_of: str, table_url: str = "") -> ChartInfo:
+    """Write a chart's interactive HTML page.
+
+    Args:
+        chart: The chart.
+        info: Its words; `files["html"]` and `spec` are filled in.
+        folder: Output folder, one level under `docs/charts/`; created if missing.
+        as_of: The date of the report the data comes from, ISO.
+        table_url: Link to the employer table, for the page's hint; "" for none.
+
+    Returns:
+        `info`, with its page and spec set.
+    """
     folder.mkdir(parents=True, exist_ok=True)
-    spec = chart.properties(description=info.alt).to_dict()
+    info.spec = chart.properties(description=info.alt).to_dict()
     library = f"../{VENDOR_DIR}/{vendor_script(folder.parent)}"
-    paths = {ext: folder / f"{info.name}.{ext}" for ext in ("png", "html")}
-    png_spec = spec if image is None else image.properties(description=info.alt).to_dict()
-    svg = vlc.vegalite_to_svg(fixed_today(png_spec, edition_date))
-    png = vlc.svg_to_png(plain_towns(svg), scale=PNG_SCALE)
-    write_if_changed(paths["png"], png)
-    write_if_changed(paths["html"], chart_page(spec, info, library, table_url).encode("utf-8"))
-    info.files.update(paths)
-    info.spec = spec
+    info.files["html"] = folder / f"{info.name}.html"
+    write_if_changed(info.files["html"], chart_page(info.spec, info, library, table_url, as_of).encode("utf-8"))
     return info
+
+
+def save_image(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path, edition_date: str) -> ChartInfo:
+    """Write a chart as a PNG, with "today" pinned to the edition's date (`fixed_today`).
+
+    Args:
+        chart: The chart to draw.
+        info: Its words, for the alt text and the file name; `files["png"]` is filled in.
+        folder: Output folder; created if missing.
+        edition_date: The edition's ISO date.
+
+    Returns:
+        `info`, with its image set.
+    """
+    folder.mkdir(parents=True, exist_ok=True)
+    info.files["png"] = folder / f"{info.name}.png"
+    write_if_changed(info.files["png"], draw_png(chart.properties(description=info.alt).to_dict(), edition_date))
+    return info
+
+
+def draw_png(spec: dict, edition_date: str) -> bytes:
+    """Draw a Vega-Lite spec as a PNG, with "today" pinned to the edition's date and towns in normal weight.
+
+    Args:
+        spec: The spec.
+        edition_date: The edition's ISO date.
+
+    Returns:
+        The PNG.
+    """
+    svg = vlc.vegalite_to_svg(fixed_today(spec, edition_date))
+    return vlc.svg_to_png(plain_towns(svg), scale=PNG_SCALE)
+
+
+IMAGE_SPEC = ".image.json"
+"""Ending of a chart's saved image spec, drawn later by `draw_saved_images`."""
+
+
+def save_image_spec(chart: alt.TopLevelMixin, info: ChartInfo, folder: Path) -> ChartInfo:
+    """Save the spec of a chart's image, to draw it later without building the chart again.
+
+    Args:
+        chart: The chart to draw.
+        info: Its words; `files["json"]` is filled in.
+        folder: Output folder; created if missing.
+
+    Returns:
+        `info`, with its saved spec set.
+    """
+    folder.mkdir(parents=True, exist_ok=True)
+    info.files["json"] = folder / f"{info.name}{IMAGE_SPEC}"
+    spec = chart.properties(description=info.alt).to_dict()
+    write_if_changed(info.files["json"], (json.dumps(spec, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    return info
+
+
+def draw_saved_images(folder: Path, edition_date: str) -> int:
+    """Draw a PNG beside each image spec in a folder (`save_image_spec`).
+
+    Args:
+        folder: The folder.
+        edition_date: The newest edition's ISO date, for "today".
+
+    Returns:
+        How many images were drawn.
+    """
+    specs = sorted(folder.glob(f"*{IMAGE_SPEC}"))
+    for path in specs:
+        png = path.with_name(path.name.removesuffix(IMAGE_SPEC) + ".png")
+        write_if_changed(png, draw_png(json.loads(path.read_text(encoding="utf-8")), edition_date))
+    return len(specs)
 
 
 def plain_towns(svg: str) -> str:
@@ -1174,12 +1296,27 @@ available to everyone (DAISY Knowledge Base, details element).
 """
 
 
-def chart_embed(chart: ChartInfo, edition_id: str) -> list[str]:
+def _list_items(lines: list[str]) -> str:
+    """Lines as HTML list items.
+
+    Args:
+        lines: Plain text lines.
+
+    Returns:
+        The `<li>` elements, escaped.
+    """
+    return "".join(f"<li>{html.escape(line)}</li>" for line in lines)
+
+
+def chart_embed(chart: ChartInfo, edition_id: str, groups: dict[str, list[str]] | None = None) -> list[str]:
     """One chart on a site page: interactive, then its numbers in a collapsed list and a link to the image.
 
     Args:
         chart: The chart.
-        edition_id: The edition, for file paths.
+        edition_id: The folder under `docs/charts/` holding it: an edition,
+            or "companies" for business timelines.
+        groups: The numbers grouped under headings, such as years, to list
+            instead of `chart.lines`.
 
     Returns:
         Markdown lines with embedded HTML.
@@ -1187,7 +1324,11 @@ def chart_embed(chart: ChartInfo, edition_id: str) -> list[str]:
     height = max(len(chart.lines), 1) * ROW_HEIGHT + IFRAME_EXTRA_HEIGHT
     prefix = f"../charts/{edition_id}/{chart.name}"
     width = "" if chart.fluid else "max-width:720px"
-    items = "".join(f"<li>{html.escape(line)}</li>" for line in chart.lines)
+    items = _list_items(chart.lines)
+    if groups is not None:
+        items = "".join(
+            f"<li><strong>{html.escape(h)}</strong><ul>{_list_items(g)}</ul></li>" for h, g in groups.items()
+        )
     return [
         f'<iframe src="{prefix}.html" title="{chart.title}" width="100%" height="{height}" '
         f'style="border:0;{width}" loading="lazy"></iframe>',

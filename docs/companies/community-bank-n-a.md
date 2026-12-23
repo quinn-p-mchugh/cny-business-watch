@@ -4,33 +4,49 @@ title: "Community Bank, N.A."
 
 # Community Bank, N.A.
 
-Listed in 4 reports since December 19, 2024. It is in the latest report.
+[All business profiles](./) · [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/community-bank-n-a.md)
 
-## At a glance
+## Key facts
 
-- **Now:** Opening soon.
-- **2024:** Opening soon, expected by the end of 2025, reported December 2024.
+- **Status:** Opening soon
+- **Industry:** Finance and professional services
+- **Where:** Syracuse, Onondaga County
+- **Address:** 109 South Warren Street; 7379 Oswego Road
+- **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../editions/2026-12-14.html#entry-community-bank-n-a), the latest.*
 
+No change from the [report of November 23, 2026](../editions/2026-11-23.html#entry-community-bank-n-a).
+
 > **Community Bank, N.A.**, will open four new bank branches in the Syracuse metro area by the end of 2025, including one in downtown Syracuse (Onondaga County). The first new branch opened at 109 South Warren Street in Hanover Square in downtown Syracuse (Onondaga County) on October 16, 2024. A new branch opened at 7379 Oswego Road in the town of Clay (Onondaga County) on May 22, 2025.
 
-## Key facts
+## Timeline
 
-- **Industry:** Finance and professional services
-- **Where:** Syracuse, Onondaga County
-- **Address:** 109 South Warren Street; 7379 Oswego Road
-- **Part of the report:** Openings and expansions
-- **Stage:** Opening soon
-- **Expected:** by the end of 2025
+<iframe src="../charts/companies/community-bank-n-a.html" title="Community Bank, N.A.: what happened when" width="100%" height="270" style="border:0;" loading="lazy"></iframe>
 
-## Figures in the latest entry
+<details><summary>Show the numbers in this chart</summary>
+<ul><li><strong>2025</strong><ul><li>By the end of 2025: Opening soon.</li></ul></li></ul>
+</details>
 
-- **Locations:** four new bank branches
+[Chart image](../charts/companies/community-bank-n-a.png)
 
 ## History
+
+### [Report of December 14, 2026](../editions/2026-12-14.html#entry-community-bank-n-a)
+
+No change.
+
+### [Report of November 23, 2026](../editions/2026-11-23.html#entry-community-bank-n-a)
+
+Only the wording changed. No dates, figures, or stages changed.
+
+> Community Bank, ~~N.A.~~ **N.A.,** will open four new bank branches ... (Onondaga County) on October 16, 2024. **A new branch opened at 7379 Oswego Road in the town of Clay (Onondaga County) on May 22, 2025.**
+
+### [Report of January 22, 2025](../editions/2025-01-22.html#entry-community-bank-n-a)
+
+No change.
 
 ### [Report of December 19, 2024](../editions/2024-12-19.html#entry-community-bank-n-a)
 
@@ -38,22 +54,4 @@ Listed under openings and expansions.
 
 > Community Bank, N.A. will open four new bank branches in the Syracuse metro area by the end of 2025, including one in downtown Syracuse (Onondaga County). The first new branch opened at 109 South Warren Street in Hanover Square in downtown Syracuse (Onondaga County) on October 16, 2024.
 
-### [Report of January 22, 2025](../editions/2025-01-22.html#entry-community-bank-n-a)
-
-No change from the report before.
-
-### [Report of November 23, 2026](../editions/2026-11-23.html#entry-community-bank-n-a)
-
-What changed (removed words struck through, added words in bold):
-
-> Community Bank, ~~N.A.~~ **N.A.,** will open four new bank branches ... (Onondaga County) on October 16, 2024. **A new branch opened at 7379 Oswego Road in the town of Clay (Onondaga County) on May 22, 2025.**
-
-### [Report of December 14, 2026](../editions/2026-12-14.html#entry-community-bank-n-a)
-
-No change from the report before.
-
 Source: the New York State Department of Labor's report on Central New York employers (Expansions, Contractions and Labor Disputes).
-
-- [Every business in the report of December 14, 2026](../tables/2026-12-14.html)
-- [All business profiles](./)
-- [This page as plain text](https://github.com/quinn-p-mchugh/cny-business-watch/blob/main/docs/companies/community-bank-n-a.md)
