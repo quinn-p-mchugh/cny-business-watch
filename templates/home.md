@@ -10,7 +10,6 @@
     tracked         businesses in any report (0 leaves out the counts)
     listed          businesses in the latest report
     sections        report section heading -> link to it on the latest report's page
-    reports         every report, newest first: .name, .page, .date, .pdf
 #}
 {% import "links.md" as links %}
 {% set latest_report = "[Report of " ~ latest_date ~ "](" ~ latest_page ~ ")" %}
@@ -36,6 +35,7 @@ So I made it easier to keep up with. I save each report here, compare it with th
 - **Researching a business:** [A page for every business](companies/)
 - **Tracking layoffs and closings:** {{ section("Layoffs", "Layoffs in the latest report") or latest_report }}
 - **Following the local economy:** {{ latest_report }}
+- **Reading past reports:** [All reports, with what changed in each](editions/)
 - **Using the data:** [Download every business as a spreadsheet (CSV file)](data/entries.csv) · [The code on GitHub](https://github.com/{{ repo }})
 
 ## Get each new report
@@ -76,9 +76,3 @@ Syracuse, NY 13202
 [Find the state's latest report and other Central New York job data]({{ links.dol_region }})
 
 CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor. Please send questions about this site to me, not to them. [How to report a mistake on this site](about.html#found-a-mistake)
-
-## Every report
-
-{% for report in reports %}
-- [{{ report.name }}]({{ report.page }}) ([the state's original PDF of {{ report.date }}]({{ report.pdf }}))
-{% endfor %}

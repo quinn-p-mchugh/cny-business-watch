@@ -13,6 +13,7 @@ They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/
 | `home.md` | The home page, `docs/index.md` |
 | `about.md` | The About page, `docs/about.md` |
 | `links.md` | Outside links the home and About pages share |
+| `reports.md` | The page of all reports, `docs/editions/index.md`: one row per report with what changed in it |
 | `edition.md` | The frame around each report's page, `docs/editions/<date>.md`. The report itself is the newsletter, drawn by the same code and the `newsletter/` templates, so the two can't disagree. |
 | `newsletter/top.md`, `newsletter/bottom.md` | The top of the newsletter and of each report page (title, links to other reports, tagline) and the end (sources, links, the AI note) |
 | `newsletter/sentences.md` | The newsletter's fixed sentences and headings, one macro each, such as "In 60 seconds", the counts since the last report, "Coming up", and the dropped list. Section titles and notes are in `newsletter.toml`. |

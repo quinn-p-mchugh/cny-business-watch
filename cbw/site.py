@@ -7,11 +7,16 @@ import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from cbw.checks import MAX_LOW_CONFIDENCE_SHARE, MIN_ENTRIES
 from cbw.models import Edition
 from cbw.prose import WARN_URL, long_date, report_name
 from cbw.templates import raw, render
+
+if TYPE_CHECKING:  # cbw.charts imports this module, through cbw.knowledge
+    from cbw.charts import NewJobs
+    from cbw.compare import Comparison
 
 SITE_TITLE = "CNY Business Watch"
 SITE_DESCRIPTION = (
@@ -145,15 +150,6 @@ def index_markdown(site: SiteInfo, editions: list[Edition], home: Home | None = 
     latest = editions[-1]
     home = home or Home()
     page = f"editions/{latest.edition_id}.html"
-    reports = [
-        {
-            "name": report_name(ed),
-            "page": f"editions/{ed.edition_id}.html",
-            "date": long_date(ed.edition_date),
-            "pdf": site.pdf_url(ed.edition_id),
-        }
-        for ed in reversed(editions)
-    ]
     return render(
         "home.md",
         site_title=SITE_TITLE,
@@ -164,8 +160,65 @@ def index_markdown(site: SiteInfo, editions: list[Edition], home: Home | None = 
         tracked=home.tracked,
         listed=home.listed,
         sections=_sections(home, page),
-        reports=reports,
     )
+
+
+@dataclass(frozen=True)
+class ReportRow:
+    """One report's line on the page of all reports.
+
+    Attributes:
+        edition: The edition.
+        listed: Businesses in the report, counted as on the home page.
+        comparison: The edition compared with the one before it.
+        jobs: Jobs figures of the businesses new in it.
+    """
+
+    edition: Edition
+    listed: int
+    comparison: Comparison
+    jobs: NewJobs
+
+
+def reports_markdown(site: SiteInfo, rows: list[ReportRow]) -> str:
+    """Build the page of all reports, `docs/editions/index.md`, from `templates/reports.md`.
+
+    Args:
+        site: Site locations.
+        rows: One per report, in any order; the page lists them newest first.
+
+    Returns:
+        Markdown for the page.
+    """
+    reports = []
+    for row in sorted(rows, key=lambda r: r.edition.edition_id, reverse=True):
+        ed, c = row.edition, row.comparison
+        counts = [] if c.baseline else [len(c.added), len(c.updated), len(c.removed), row.jobs.added, row.jobs.lost]
+        reports.append(
+            {
+                "name": report_name(ed),
+                "date": long_date(ed.edition_date),
+                "page": f"{ed.edition_id}.html",
+                "table": f"../tables/{ed.edition_id}.html",
+                "pdf": site.pdf_url(ed.edition_id),
+                "listed": f"{row.listed:,}",
+                "counts": [f"{n:,}" for n in counts],
+                "left_out": "" if c.baseline else row.jobs.note,
+            }
+        )
+    return render("reports.md", reports=reports)
+
+
+def write_reports_page(docs: Path, site: SiteInfo, rows: list[ReportRow]) -> None:
+    """Write the page of all reports, `docs/editions/index.md`.
+
+    Args:
+        docs: The `docs/` folder.
+        site: Site locations.
+        rows: One per report.
+    """
+    (docs / "editions").mkdir(parents=True, exist_ok=True)
+    (docs / "editions" / "index.md").write_text(reports_markdown(site, rows), encoding="utf-8")
 
 
 def about_markdown(site: SiteInfo) -> str:

@@ -30,7 +30,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from cbw.archive import archive_pdf, archived_pdfs
-from cbw.charts import VENDOR_DIR, ChartContext, draw_saved_images, site_markdown, write_charts
+from cbw.charts import VENDOR_DIR, ChartContext, draw_saved_images, new_jobs, site_markdown, write_charts
 from cbw.checks import edition_problems, review_notes
 from cbw.compare import compare_editions
 from cbw.fetch import download_current
@@ -51,7 +51,7 @@ from cbw.newsletter.render import (
 from cbw.newsletter.timeline import calendar
 from cbw.parse import NotTheReportError, parse_pdf
 from cbw.report import maintainer_notes
-from cbw.site import Home, SiteInfo, footer_html, write_home, write_layout, write_site
+from cbw.site import Home, ReportRow, SiteInfo, footer_html, write_home, write_layout, write_reports_page, write_site
 from cbw.stats import one_line_summary
 from cbw.table import write_companies_table, write_table
 
@@ -329,7 +329,7 @@ def remove_orphans(paths: Paths) -> None:
             print(f"Removing {folder.relative_to(paths.root)}: its PDF is no longer archived.")
             shutil.rmtree(folder)
     for path in derived:
-        if path.stem not in archived:
+        if path.stem not in archived and path.name != "index.md":  # editions/index.md is the page of all reports
             print(f"Removing {path.relative_to(paths.root)}: its PDF is no longer archived.")
             path.unlink()
 
@@ -358,7 +358,7 @@ def chart_context(editions: list[Edition], settings: Settings, profiles: dict[st
 
 def build_edition(
     paths: Paths, site: SiteInfo, settings: Settings, editions: list[Edition], index: int, slugs: dict
-) -> tuple[str, str, str]:
+) -> tuple[str, str, str, ReportRow]:
     """Write one edition's table, charts, and maintainers' notes, and render its report page.
 
     Args:
@@ -372,7 +372,8 @@ def build_edition(
     Returns:
         (report Markdown, one-line summary for the feed, Markdown to add
         after the report: the table link, the charts the report doesn't
-        show in place, and the maintainers' notes link).
+        show in place, and the maintainers' notes link; its line on the
+        page of all reports).
     """
     ed = editions[index]
     inp = edition_input(paths, site, settings, editions, index, slugs)
@@ -390,7 +391,8 @@ def build_edition(
     more_charts = [chart for chart in inp.charts if chart.name not in shown]
     notes = f"\n*For maintainers: [parser checks for this report](../maintainers/{ed.edition_id}.html).*\n"
     extra = site_markdown(more_charts, ed.edition_id) + notes  # the footer already links the table
-    return render_report(inp, settings), one_line_summary(ed, *counts), extra
+    row = ReportRow(ed, len(inp.tracks), c, new_jobs(chart_context(editions[: index + 1], settings)))
+    return render_report(inp, settings), one_line_summary(ed, *counts), extra, row
 
 
 def home_info(settings: Settings, site: SiteInfo, editions: list[Edition]) -> Home:
@@ -435,12 +437,14 @@ def cmd_build(paths: Paths, site: SiteInfo) -> None:
     tracks = write_knowledge(paths.root, site, editions)
     write_companies_table(paths.root / "docs", tracks, editions[-1].edition_id, footer_html(settings.pitch.site))
     slugs = profile_slugs(tracks)
-    reports, summaries, extras = {}, {}, {}
+    reports, summaries, extras, rows = {}, {}, {}, []
     for i, ed in enumerate(editions):
-        reports[ed.edition_id], summaries[ed.edition_id], extras[ed.edition_id] = build_edition(
+        reports[ed.edition_id], summaries[ed.edition_id], extras[ed.edition_id], row = build_edition(
             paths, site, settings, editions, i, slugs
         )
+        rows.append(row)
     write_site(paths.root, site, editions, reports, summaries, extras)
+    write_reports_page(paths.root / "docs", site, rows)
     write_home(paths.root / "docs", site, editions, home_info(settings, site, editions))
     write_layout(paths.root / "docs", settings.pitch.site)
     print(f"Built {len(editions)} edition(s); latest {editions[-1].edition_id}.")
