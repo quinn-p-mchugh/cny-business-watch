@@ -10,8 +10,9 @@ from cbw.knowledge import track_businesses
 from cbw.models import Entry, Report
 
 CSV_COLUMNS = [
-    "key", "business", "section", "stage", "category", "town", "county", "addresses", "first_seen", "last_seen",
-    "in_latest", "reports", "workers_affected", "jobs_new", "expected_date", "reason", "warn_notice", "text",
+    "business_id", "key", "business", "section", "stage", "category", "town", "county", "addresses", "first_seen",
+    "last_seen", "in_latest", "reports", "workers_affected", "jobs_new", "expected_date", "reason", "warn_notice",
+    "text",
 ]  # fmt: skip
 """Column order of `entries.csv`."""
 
@@ -21,6 +22,7 @@ class HistoryRow:
     """One business's history across reports.
 
     Attributes:
+        business_id: The business's id, as in each report's entries and its page's address.
         key: Entry key.
         business: Name as printed in the latest report that has it, with straight apostrophes.
         section: Section value in that report.
@@ -41,6 +43,7 @@ class HistoryRow:
         text: Latest text.
     """
 
+    business_id: str
     key: str
     business: str
     section: str
@@ -96,6 +99,7 @@ def build_history(reports: list[Report]) -> list[HistoryRow]:
         e = track.latest
         rows.append(
             HistoryRow(
+                business_id=track.slug,
                 key=e.key,
                 business=e.business.replace("’", "'"),
                 section=e.section.value,

@@ -165,6 +165,7 @@ classDiagram
     }
     class Entry {
         key: str
+        business_id: str
         business: str
         name_as_printed: str
         section: Section
@@ -245,7 +246,7 @@ classDiagram
 In words:
 
 - An **Report** is one parsed PDF. It holds **Entries**, one per business paragraph, each in a **Section** (expansions, layoffs, or labor disputes).
-- An **Entry** keeps its text and everything pulled from it. `business` is the name to show; `name_as_printed` is exactly what DOL printed, and the `key` comes from it, so name corrections never break matching or move a profile page.
+- An **Entry** keeps its text and everything pulled from it. `business` is the name to show; `name_as_printed` is exactly what DOL printed, and the `key` comes from it, so name corrections never break matching or move a profile page. `business_id` is the business's **Track** slug, set once the reports are linked, so the data names each business the same way in every report.
 - A **Fact** is one number with what it counts: a kind (new jobs, jobs lost, money, pay, square feet, ...), its value or range, and the phrase and sentence it came from.
 - A **DateMention** is one date in an entry: as printed, the first and last day of its period, the sentence, and whether it is a promise ("will open in spring 2027") or a date stated ("opened on May 8, 2025"). An entry's `expected_date` and `event_date` are the two dates the pipeline picks to show.
 - A missing value is `None`, which the JSON stores as `null`, never `""`. Templates print `None` as nothing.

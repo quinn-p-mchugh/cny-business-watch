@@ -287,13 +287,15 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str, grace_
         grace_days: Days after a promised date before it counts as passed.
 
     Returns:
-        Sentences such as "Reason given: a contract loss."
+        Sentences such as "Reason given: a contract loss." or "Was expected
+        March 2, 2026; no update in the report yet."
     """
     extra = []
     if "reason" in fields and entry.reason and entry.reason not in said:
         extra.append(say("reason", phrase=reason_phrase(entry.reason)))
-    if "expected" in fields and entry.expected_when and entry.expected_when not in said:
-        overdue = is_overdue(entry.expected_date, as_of, grace_days)
+    overdue = bool(entry.expected_when) and is_overdue(entry.expected_date, as_of, grace_days)
+    if "expected" in fields and entry.expected_when and (overdue or entry.expected_when not in said):
+        # A passed date is said even when the quote has it: that it passed is the news.
         extra.append(say("was_expected" if overdue else "expected", when=entry.expected_when))
     if "next_step" in fields:
         step = next_step(entry)

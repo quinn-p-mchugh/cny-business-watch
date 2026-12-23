@@ -25,7 +25,7 @@ from cbw.changes import date_moved, deltas, previous_promise
 from cbw.charts import calendar_chart
 from cbw.dates import DATE_PATTERN, earliest_date
 from cbw.events import stage_label
-from cbw.models import Entry
+from cbw.models import DateMention, Entry, Section
 from cbw.newsletter.config import full_report_settings
 from cbw.newsletter.digest import Updates, blocks, candidates
 from cbw.newsletter.sections import find_events, future_mark
@@ -438,11 +438,149 @@ def site_rows(inp: NewsletterInput, settings: Settings, updates: Updates) -> lis
         Rows, not clipped.
     """
     first, _ = window(inp, settings)
-    rows = dated_rows(all_pairs(inp, full_report_settings(settings), updates, True))
+    pairs = all_pairs(inp, full_report_settings(settings), updates, True)
+    rows = dated_rows(pairs)
+    rows = with_promises(rows, pairs, inp, settings)
     if inp.previous is not None:
         current, before = inp.report.by_key(), inp.previous.report_date
         rows = [with_move(r, current[r["key"]], updates.previous.get(r["key"]), before) for r in rows]
     return label_rows([r for r in rows if r["end"] >= first])
+
+
+def with_promises(rows: list[dict], pairs: list[tuple], inp: NewsletterInput, settings: Settings) -> list[dict]:
+    """Add each business's other promised dates, as marks on its own row.
+
+    A row shows one date per business. When the entry promises more
+    (Micron: "in 2030", "in 2033", "in 2041", "By June 2027"), each other
+    promise becomes an extra row with the same label, right after the
+    business's row, so it draws on the same line. Its sentence says what
+    the date is for, since the label alone cannot.
+
+    A job fair's row is about the fair, so a business shown only for its
+    fair gets its own row too, where the sections or `calendar_groups`
+    place it, to carry its promises.
+
+    Args:
+        rows: Rows from `dated_rows`, one per business.
+        pairs: The (lane, item, span, what) candidates `dated_rows` chose from.
+        inp: Newsletter input.
+        settings: Newsletter settings.
+
+    Returns:
+        The rows, each followed by its extras, groups in `lane_order`.
+    """
+    events, as_of = settings.events.title, inp.report.report_date
+    first, _ = window(inp, settings)
+    own = {pair[1].entry.key: pair for pair in reversed(pairs) if pair[0] != events}
+    groups = []
+    for row in rows:
+        entry = inp.report.by_key()[row["key"]]
+        if row["lane"] != events:
+            groups.append(_share_labels([row, *_extras(row, entry, as_of, first)]))
+            continue
+        groups.append([row])
+        if any(m.kind == "promise" for m in entry.dates):
+            lane, item = (
+                own[entry.key][:2]
+                if entry.key in own
+                else (other_lane(entry.stage, settings.charts.calendar_groups), _item(row, entry))
+            )
+            span = item_span(item, as_of)
+            if span[1]:
+                main = make_row(lane, item, span, date_marks(entry, span, as_of))
+                groups.append(_share_labels([main, *_extras(main, entry, as_of, first, skip=row["end"])]))
+    order = lane_order(settings)
+    groups.sort(key=lambda g: (order.index(g[0]["lane"]) if g[0]["lane"] in order else len(order), g[0]["end"]))
+    return [r for g in groups for r in g]
+
+
+LABEL_GAP_DAYS = 120
+"""Days a business's next mark must start after the last labeled one to get its own date label.
+
+Closer labels would print over each other, so the two share one label:
+"Layoffs: March 31, 2027 and April 14, 2027"."""
+
+
+def _share_labels(group: list[dict]) -> list[dict]:
+    """Give marks too close for a label each one label, after the last of them.
+
+    Args:
+        group: A business's row and its extras (see `with_promises`).
+
+    Returns:
+        The same rows; a row whose label moved on has "when" "", so it draws none.
+    """
+    labeled = None
+    for row in sorted(group, key=lambda r: r["start"]):
+        gap = (date.fromisoformat(row["start"]) - date.fromisoformat(labeled["end"])).days if labeled else None
+        if labeled is not None and gap is not None and gap < LABEL_GAP_DAYS:
+            # The joined label moves to the later mark, so it starts clear of both marks.
+            row["when"], row["status"] = f"{labeled['when']} and {row['date']}", labeled["status"]
+            labeled["when"], labeled["status"] = "", ""
+        labeled = row
+    return group
+
+
+def _item(row: dict, entry: Entry) -> Item:
+    """An item for a business shown only for its job fair, with the fair row's status and link.
+
+    Args:
+        row: The fair's row.
+        entry: The business's entry.
+
+    Returns:
+        The item.
+    """
+    return Item(entry, row["status"] or "listed", url=row["href"])
+
+
+def _extras(row: dict, entry: Entry, as_of: str, first: str, skip: str = "") -> list[dict]:
+    """Rows for an entry's promised dates other than its row's own, in the order written.
+
+    Dates that end before the calendar's window are left out, as `site_rows` leaves out rows.
+
+    Args:
+        row: The business's row.
+        entry: Its entry.
+        as_of: The report's date, ISO.
+        first: The window's first day, ISO.
+        skip: A date already drawn on another row, such as the business's job fair, ISO.
+
+    Returns:
+        The extra rows (see `promise_row`).
+    """
+    drawn, extras = {row["end"], skip}, []
+    for m in entry.dates:
+        if m.kind == "promise" and m.date not in drawn and m.date >= first:
+            drawn.add(m.date)
+            extras.append(promise_row(row, entry, m, as_of))
+    return extras
+
+
+def promise_row(row: dict, entry: Entry, mention: DateMention, as_of: str) -> dict:
+    """An extra row for one more promised date of a business, on the business's line.
+
+    Args:
+        row: The business's own row, from `make_row`.
+        entry: Its entry.
+        mention: The other promised date.
+        as_of: The report's date, ISO.
+
+    Returns:
+        The row. It keeps the business's group, name, and link, and has no status
+        (the business's own row carries "new" or "updated").
+    """
+    when = mention.when[:1].upper() + mention.when[1:]
+    span = (span_start(mention.when, mention.date, as_of), mention.date, when)
+    # A stage names one event; another promise is for something else ("would be completed in 2041").
+    what = "Expected" if entry.section is Section.EXPANSIONS else date_marks(entry, span, as_of)
+    dated = f"{what}: {when}" if what else when
+    sentence = describe(row["name"], row["place"], dated, "")
+    return {
+        **row, "start": span[0], "end": span[1], "exact": span[0] == span[1], "what": what, "date": when,
+        "dated": dated, "when": dated, "status": "", "extra": True,
+        "description": f'{sentence} "{mention.sentence}"',
+    }  # fmt: skip
 
 
 def later_line(row: dict) -> str:

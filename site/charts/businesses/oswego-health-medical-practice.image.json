@@ -51,20 +51,20 @@
     "lane": "",
     "name": "Oswego Health Medical Practice",
     "place": "Baldwinsville",
-    "start": "2026-03-02",
-    "end": "2026-03-02",
-    "exact": true,
+    "start": "2026-06-21",
+    "end": "2026-09-22",
+    "exact": false,
     "what": "Opening soon",
-    "date": "March 2, 2026",
-    "dated": "Opening soon: March 2, 2026",
-    "when": "March 2, 2026",
+    "date": "Summer 2026",
+    "dated": "Opening soon: Summer 2026",
+    "when": "Summer 2026",
     "status": "",
     "href": "",
-    "description": "Oswego Health Medical Practice (Baldwinsville), Opening soon: March 2, 2026.",
+    "description": "Oswego Health Medical Practice (Baldwinsville), Opening soon: Summer 2026.",
     "report": "2026-11-23",
     "label": "Opening soon",
     "order": 0,
-    "text": "Mar 2, 2026"
+    "text": "Summer 2026"
    }
   ]
  },
@@ -758,7 +758,7 @@
   },
   "width": 290
  },
- "description": "Calendar: each change in the state's reports, 2026. Oswego Health Medical Practice (Baldwinsville), Opening soon: March 2, 2026.",
+ "description": "Calendar: each change in the state's reports, 2026. Oswego Health Medical Practice (Baldwinsville), Opening soon: Summer 2026.",
  "resolve": {
   "axis": {
    "x": "independent"

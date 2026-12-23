@@ -27,6 +27,7 @@ Types are JSON types. A missing value is always `null`, never `""` or `0`; a lis
 | Field | Type | Meaning |
 |---|---|---|
 | `key` | string | Matching key from the name as printed, such as `TRADER JOE`. Repeated names get ` #2`. Name corrections never change it, so matching and profile addresses stay stable. |
+| `business_id` | string or null | The business's id across every report, such as `trader-joe`. It is the address of the business's page (`site/businesses/trader-joe.html`) and stays the same when the business is renamed or moved to another section. It is made from the name the first time the business is listed, with `-2` and so on for a second business of that name. `null` only in a report held back from publishing. |
 | `business` | string | Business name to show: as printed, unless `config/names.toml` corrects it |
 | `name_as_printed` | string | Business name exactly as the report prints it |
 | `section` | string | `expansions`, `layoffs`, or `labor_disputes` |
@@ -54,7 +55,7 @@ Types are JSON types. A missing value is always `null`, never `""` or `0`; a lis
 
 | Field | Type | Meaning |
 |---|---|---|
-| `kind` | string | `promise` when the sentence says something will happen by then (future wording such as "will" or "plans to" comes before the date, and the sentence is not reported speech such as "was announced"), else `stated` |
+| `kind` | string | `promise` when the sentence says something will happen by then, else `stated`. Future wording such as "will", "plans to", or "would" must come before the date, or the date must open the sentence with that wording later in the same clause ("By June 2027, about 3,000 construction workers will be on site"). Reported speech such as "was announced" promises nothing. |
 | `when` | string | The date as printed, such as `spring 2027` or `May 8, 2025` |
 | `date` | string | Last day of the period (ISO): "spring 2027" is `2027-06-20`, "March 2025" is `2025-03-31`, "in 2030" is `2030-12-31` |
 | `start` | string | First day the period could arrive (ISO): "spring 2027" is `2027-03-20`, "March 2025" is `2025-03-01`. The same as `date` for a full date or a year. |
@@ -102,7 +103,7 @@ CSV has no types: every value is text. A missing value is an empty cell, and `in
 
 | Column | Meaning |
 |---|---|
-| `key`, `business`, `section`, `stage`, `category`, `town`, `county` | As above |
+| `business_id`, `key`, `business`, `section`, `stage`, `category`, `town`, `county` | As above |
 | `addresses` | Addresses separated by `; ` |
 | `first_seen`, `last_seen` | First and last report ids with the entry |
 | `in_latest` | Whether the newest report lists it |
