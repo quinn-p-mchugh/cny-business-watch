@@ -33,7 +33,7 @@ So I made it easier to keep up with. I save each report here, compare it with th
 {% set jobs = [section("Hiring now", "Businesses hiring now"), section("Jobs announced, hiring later", "Businesses with jobs announced, hiring later")] | select | join(" · ") %}
 - **Looking for work:** {{ jobs or latest_report }}
 - **Researching a business:** [A page for every business](businesses/)
-- **Tracking layoffs and closings:** {{ section("Layoffs", "Layoffs in the latest report") or latest_report }}
+- **Tracking layoffs and closings:** {{ section("Layoffs and closings", "Layoffs and closings in the latest report") or latest_report }}
 - **Following the local economy:** {{ latest_report }}
 - **Reading past reports:** [All reports, with what changed in each](reports/)
 - **Using the data:** [Download every business as a spreadsheet (CSV file)](data/entries.csv) · [The code on GitHub](https://github.com/{{ repo }})
