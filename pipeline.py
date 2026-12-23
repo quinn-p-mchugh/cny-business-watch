@@ -38,7 +38,7 @@ from cbw.history import build_history, write_history_csv
 from cbw.knowledge import BUSINESS_CHARTS, profile_slugs, track_businesses, write_knowledge
 from cbw.maintainers import maintainer_notes
 from cbw.models import Report
-from cbw.newsletter.config import Settings, load_settings
+from cbw.newsletter.config import Settings, full_report_settings, load_settings
 from cbw.newsletter.digest import find_updates
 from cbw.newsletter.render import (
     NewsletterInput,
@@ -386,8 +386,8 @@ def build_report(
     maintainers.mkdir(parents=True, exist_ok=True)
     (maintainers / f"{ed.report_id}.md").write_text(maintainer_notes(ed), encoding="utf-8")
     shown = {
-        chart.name for chart in chosen_charts(inp, settings)
-    }  # in the report already, where the newsletter has them
+        chart.name for chart in chosen_charts(inp, full_report_settings(settings))
+    }  # in the report already, where the layout places them
     more_charts = [chart for chart in inp.charts if chart.name not in shown]
     notes = f"\n*For maintainers: [parser checks for this report](../maintainers/{ed.report_id}.html).*\n"
     extra = site_markdown(more_charts, ed.report_id) + notes  # the footer already links the table

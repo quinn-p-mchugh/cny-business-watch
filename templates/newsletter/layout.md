@@ -12,12 +12,14 @@
   They show right under the heading, and are left out along with the part when it's empty.
 
   The parts:
-    brief      "In 60 seconds": what changed, and the top item of each section
-    charts     the charts chosen in newsletter.toml, [charts] include
-    hiring, cutting, building    the sections set in newsletter.toml, [[audience]], by their id
+    brief      "In 60 seconds": what changed, naming every new business
+    calendar   the timeline of every dated entry
+    businesses the chart of businesses adding and cutting the most jobs (the newsletter leaves it
+               out; the draft's issue offers it with the other charts)
+    hiring, later, openings, cutting, building    the sections set in newsletter.toml, [[audience]], by their id
     events     job fairs, public hearings, and other dated events
-    changes    "Also changed": other updates, and businesses that left the report
-    rest       every other business; on the website's report page only
+    rest       "Other news": current entries that fit none of the sections
+    dropped    "Off the list": businesses the last report listed and this one doesn't
     promises   "Coming up": dates in the next few months
 
   Values filled in by cbw/newsletter/render.py:
@@ -28,7 +30,7 @@
     previous      the previous report: .date, .page; or none
     next          the next report: .date, .page; or none
     date          the report's date, written out
-    tags          each status with its mark, such as tags.new ("🆕 New"), tags.updated, tags.dropped
+    tags          each status with its mark, such as tags.new ("🆕 New"), tags.updated, tags.dropped, tags.listed
     warn_note     what a WARN notice is, with a link to the state's page
     survey_url    the reader survey's address, or "" (newsletter.toml, [survey] url)
     site_url      the website's address
@@ -56,43 +58,60 @@
 *Two minutes to help: [tell us what would make this more useful to you]({{ survey_url }}).*
 {% endif %}
 
-*CNY Business Watch is free, built, and maintained by Quinn McHugh, a Syracuse engineer who helps manufacturers and small businesses fix bottlenecks and automate routine work. [Learn more about Quinn's work](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm).*
+{% if full %}
 
-**How this works.** The New York State Department of Labor keeps a running list of Central New York businesses that are opening, growing, closing, or laying people off. We compare each report with the one before it, so you don't have to.
-
-- **{{ tags.new }}**: not in the previous report.
-- **{{ tags.updated }}**: a fact changed, such as a date, a job count, or a project's stage. The old value is crossed out.
-- **{{ tags.dropped }}**: the state stopped listing it. That usually means it's old news, not that plans fell through.
-- Everything else was in the previous report too and hasn't changed.
-
-{{ warn_note }} CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor.
+[What New, Updated, and Off the list mean](#how-this-works)
+{% endif %}
 
 {{ on_this_page }}
 {{ part("brief") }}
-{{ part("charts") }}
+{{ part("calendar") }}
+{% if not full %}
+{{ part("promises") }}
+{% else %}
+{{ part("businesses") }}
+{% endif %}
 {% call part("hiring") %}
-*Most useful for job seekers, recruiters, and career centers.*
+*Businesses with jobs you can apply for now. Useful if you're looking for work.*
 {% endcall %}
 {% call part("events") %}
 Dates and places are as the report gives them. Check with the business or organizer before you go. The state also keeps a [Central New York career fair directory](https://dol.ny.gov/central-ny-regional-career-fair-directory).
 {% endcall %}
+{% call part("later") %}
+*Businesses that say they'll add jobs, but may not be taking applications yet. Useful if you're planning your next job.*
+{% endcall %}
+{% call part("openings") %}
+*Stores, restaurants, offices, and plants that just opened, grew, or will open soon. Useful if you want somewhere new to go or sell to local businesses.*
+{% endcall %}
 {% call part("cutting") %}
-*Most useful for people affected, recruiters looking for experienced workers, and career centers.*
+*Businesses that are cutting jobs or closing for good. Useful if you work there, or if you want to hire people who did.*
 
 Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/rapid-response-help-workers-facing-layoffs) helps with unemployment, retraining, and finding work, and [Central New York's career centers](https://dol.ny.gov/nys-career-centers-central-new-york-p13cny-english), including CNY Works in Syracuse, are free. Larger layoffs show up first on the state's [WARN dashboard](https://dol.ny.gov/warn-dashboard).
 {% endcall %}
 {% call part("building") %}
-*Most useful for contractors, real estate professionals, and businesses looking for new customers.*
+*Buildings that are planned, approved, or being built. Useful if you work in construction or live nearby.*
 {% endcall %}
-{{ part("changes") }}
 {{ part("rest") }}
-{{ part("promises") }}
+{% call part("dropped") %}
+*Businesses in the last report that the state left out of this one. Most are old news.*
+{% endcall %}
 ---
 
 {% if not full %}
 **About this newsletter.** CNY Business Watch is built and maintained for free by Quinn McHugh, an engineer in Syracuse. Quinn works hands-on with manufacturers and small businesses to find the bottlenecks slowing them down, connect systems that don't talk to each other, automate routine work, and build dashboards that show capacity and throughput as it happens, without hiring a VP of Operations. If your team is hiring, growing, or stretched thin, or you recruit for one that is, [learn more about Quinn's work](https://quinnmakesmaps.com) or [book a free 15-minute chat](https://cal.com/quinnm).
 
 {% endif %}
+## How this works
+
+The New York State Department of Labor keeps a running list of Central New York businesses that are opening, growing, closing, or laying people off. We compare each report with the one before it, so you don't have to.
+
+- **{{ tags.new }}**: not in the previous report.
+- **{{ tags.updated }}**: a fact changed, such as a date, a job count, or a project's stage. The old value is crossed out.
+- **{{ tags.dropped }}**: the state stopped listing it. That usually means it's old news, not that plans fell through.
+- **{{ tags.listed }}**: in the previous report too, with no change.
+
+{{ warn_note }} CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor.
+
 Every item comes from the New York State Department of Labor's report on Central New York businesses. Past reports, every chart, and a searchable list of every business are at {{ site_url }}.
 
 {% if full %}

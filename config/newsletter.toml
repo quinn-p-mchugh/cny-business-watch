@@ -56,13 +56,9 @@ listed = "🟰"
 max_items = 5
 
 [changes]
-# "Also changed": the changes the sections above don't show. That is
-# updates no section takes (or that its limits cut), businesses that left
-# the report, and a count of wording-only edits. {since} becomes the last
-# report's date. The line under its "Off the list" heading is the
-# dropped_note sentence in templates/newsletter/sentences.md.
-enabled = true
-title = "Also changed since {since}"
+# How changes since the last report are shown. "Off the list" names the
+# businesses that left the report; the line under its "Never confirmed"
+# label is the dropped_note sentence in templates/newsletter/sentences.md.
 # Show changed values as "moved from ~~May 2026~~ to **June 2026**". The
 # words "from" and "to" stay, so lines read right where strikethrough is lost.
 redline = true
@@ -116,14 +112,12 @@ allowed_names = [
 table_views_label = "Search and sort these in a table:"
 
 [charts]
-# Charts in the newsletter, in order. Every chart is made for every report
-# and shown on the website; the ones not listed here are offered in the
-# draft issue, ready to paste in.
-#
-#   calendar   one timeline of every dated entry: job fairs, hiring, layoffs
-#              and projects
-#   businesses the businesses adding and cutting the most jobs
-include = ["calendar"]
+# Which charts the newsletter shows, and where, is set in
+# templates/newsletter/layout.md: {{ part("calendar") }} is one timeline of
+# every dated entry, and {{ part("businesses") }} the businesses adding and
+# cutting the most jobs. Every chart is made for every report and shown on
+# the website; the ones the layout leaves out are offered in the draft
+# issue, ready to paste in.
 # The calendar holds every dated entry. It opens on this window: days
 # before and after the report. On the website readers can drag or zoom to
 # any date; the newsletter's image shows the entries in this window.
@@ -168,8 +162,8 @@ max_items = 8
 # count 2, 9,000 about 4), times, for an updated business, the share of it
 # the change touches, from 0 to 1. A change in jobs or workers counts by how
 # much the figure moved (100 to 70 counts 0.3). The rest are set here.
-# "In 60 seconds", "Biggest change", and "Also changed" size items by jobs,
-# so businesses from different sections compare.
+# "In 60 seconds" sizes updated businesses by jobs, so businesses from
+# different sections compare.
 done = 1.0          # opened, closed, finished, or laid off
 warn = 1.0          # a WARN notice was filed
 section = 1.0       # moved between the report's sections
@@ -268,15 +262,50 @@ phrases = [
 # fair or opening from long ago doesn't mean the business is hiring now.
 max_age_days = 90
 
-[[audience.group]]
+[[audience]]
+id = "later"
 title = "Jobs announced, hiring later"
+brief_label = "Jobs announced"
+calendar_label = "Hiring, openings, and expansions"
+enabled = true
+words = 0
+focus = "which businesses say they will add jobs, how many, the pay when it's given, and when"
+sections = ["expansions"]
 fact_kinds = ["jobs_new"]
-stages = ["proposed", "planned", "approved", "under_construction", "opening_soon", "expanding", "funded", "acquired", "hiring"]
+fields = ["wage", "jobs_new", "role", "expected"]
+rank_by = "new_jobs"
+recent_only = true
+table_views = [{ label = "Most new jobs", kind = "Opening", sort = "jobs-desc" }]
+
+[[audience]]
+id = "openings"
+title = "Openings and expansions"
+brief_label = "Opening"
+calendar_label = "Hiring, openings, and expansions"
+enabled = true
+words = 0
+focus = "which stores, restaurants, offices, and plants just opened, grew, or will open soon, where, and when"
+sections = ["expansions"]
+fields = ["jobs_existing", "money", "expected"]
+rank_by = "jobs"
+recent_only = true
+table_views = [
+    { label = "Open now", kind = "Opening", stage = ["Opened", "Expanding", "Completed"] },
+    { label = "Opening soon", kind = "Opening", stage = "Opening soon" },
+]
+
+[[audience.group]]
+title = "Open now"
+stages = ["opened", "expanding", "completed"]
+
+[[audience.group]]
+title = "Opening soon"
+stages = ["opening_soon"]
 
 [[audience]]
 id = "cutting"
-title = "Layoffs"
-brief_label = "Layoff"
+title = "Layoffs and closings"
+brief_label = "Layoff or closing"
 calendar_label = "Layoffs and closings"
 enabled = true
 words = 0
@@ -284,18 +313,16 @@ focus = "which businesses are closing or laying people off, how many workers are
 sections = ["layoffs"]
 fields = ["jobs_lost", "warn", "reason", "expected"]
 rank_by = "workers_affected"
+recent_only = true
 table_views = [{ label = "Layoffs and closings, newest first", kind = "Closing", sort = "date-desc" }]
-# Layoffs dated more than this many days before the report are left out;
-# the "Past" heading says so.
-past_days = 90
 
 [[audience.group]]
-title = "Upcoming"
-when = "upcoming"
+title = "Layoffs"
+stages = ["laid_off"]
 
 [[audience.group]]
-title = "Past (last {days} days; earlier layoffs not included)"
-when = "past"
+title = "Closings"
+stages = ["closing", "closed"]
 
 [[audience]]
 id = "building"
@@ -304,21 +331,20 @@ brief_label = "Project"
 calendar_label = "Projects"
 enabled = true
 words = 0
-focus = "which projects are proposed, approved, under construction, or about to open, where, how big, and when"
+focus = "which projects are proposed, approved, or under construction, where, how big, and when"
 sections = ["expansions"]
-fact_kinds = ["money", "area_sqft", "acres", "housing_units", "rooms", "floors", "locations"]
 fields = ["money", "jobs_new", "expected", "next_step"]
 rank_by = "money"
 recent_only = true
 max_new = 6
 table_views = [
-    { label = "Approved or under construction", kind = "Opening", stage = ["Approved", "Under construction", "Opening soon", "Expanding"] },
+    { label = "Approved or under construction", kind = "Opening", stage = ["Approved", "Under construction"] },
     { label = "Proposed or planned", kind = "Opening", stage = ["Proposed", "Planned"] },
 ]
 
 [[audience.group]]
 title = "Approved or under construction"
-stages = ["approved", "under_construction", "opening_soon", "expanding"]
+stages = ["approved", "under_construction"]
 
 [[audience.group]]
 title = "Proposed or planned (watch for hearings)"

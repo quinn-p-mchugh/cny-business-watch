@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import html
 import re
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -128,7 +129,7 @@ def raw(name: str) -> str:
     return (TEMPLATES / name).read_text(encoding="utf-8")
 
 
-def parts(template: str, function: str = "part") -> tuple[str, ...]:
+def parts(template: str, function: str = "part", **flags: bool) -> tuple[str, ...]:
     """The names a template passes to one function, in the order they appear.
 
     The newsletter's layout places each part the code builds with a line
@@ -139,17 +140,54 @@ def parts(template: str, function: str = "part") -> tuple[str, ...]:
     Args:
         template: The template's path under `templates/`.
         function: The function's name in the template.
+        **flags: Values the template tests, such as `full=True`. A part inside
+            `{% if full %}` or `{% if not full %}` is kept only when the test
+            passes. With no flags, every part is read.
 
     Returns:
         Each name given as the function's first argument, in order.
     """
     source = (TEMPLATES / template).read_text(encoding="utf-8")
-    calls = _ENV.parse(source).find_all(nodes.Call)
-    return tuple(
-        str(call.args[0].value)
-        for call in calls
-        if isinstance(call.node, nodes.Name)
-        and call.node.name == function
-        and call.args
-        and isinstance(call.args[0], nodes.Const)
-    )
+    return tuple(_names(_ENV.parse(source), function, flags))
+
+
+def _names(node: nodes.Node, function: str, flags: dict[str, bool]) -> Iterator[str]:
+    """The names passed to `function` under one node, skipping branches the flags rule out; see `parts`.
+
+    Args:
+        node: A node of the parsed template.
+        function: The function's name in the template.
+        flags: Values the template tests.
+
+    Yields:
+        str: Each name, in the order it appears.
+    """
+    passed = _test(node.test, flags) if isinstance(node, nodes.If) else None
+    if isinstance(node, nodes.If) and passed is not None:
+        for child in node.body if passed else [*node.elif_, *node.else_]:
+            yield from _names(child, function, flags)
+        return
+    if isinstance(node, nodes.Call) and isinstance(node.node, nodes.Name) and node.node.name == function:
+        first = node.args[0] if node.args else None
+        if isinstance(first, nodes.Const):
+            yield str(first.value)
+    for child in node.iter_child_nodes():
+        yield from _names(child, function, flags)
+
+
+def _test(test: nodes.Node, flags: dict[str, bool]) -> bool | None:
+    """Whether an `{% if %}` test passes, when it tests one flag or its opposite.
+
+    Args:
+        test: The test.
+        flags: Values the template tests.
+
+    Returns:
+        True or False, or None for a test that isn't `name` or `not name` for a known flag.
+    """
+    if isinstance(test, nodes.Name) and test.name in flags:
+        return flags[test.name]
+    if isinstance(test, nodes.Not):
+        inner = _test(test.node, flags)
+        return None if inner is None else not inner
+    return None

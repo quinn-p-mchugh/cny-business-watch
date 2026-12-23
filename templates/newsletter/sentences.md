@@ -8,8 +8,8 @@
 
 {# ---- "In 60 seconds" (cbw/newsletter/digest.py, brief_section) ---- #}
 {% macro brief_heading() %}## In 60 seconds{% endmacro %}
-{# The label on the bullet for the update that matters most. #}
-{% macro biggest_change() %}Biggest change{% endmacro %}
+{# The label on a bullet for a business no section lists; it's in "Other news". #}
+{% macro other_label() %}Other news{% endmacro %}
 {% macro what_changed(counts) %}- **What changed:** {{ counts }}{% endmacro %}
 {#
   The counts since the last report. new, updated, and dropped are numbers; tags names each status
@@ -39,14 +39,14 @@
 {# When a list was cut: how many more the full report has. #}
 {% macro more_line(hidden, url) %}- And {{ hidden }} more in [the full report]({{ url }}).{% endmacro %}
 
-{# ---- "Also changed" (cbw/newsletter/digest.py, changes_section) ---- #}
+{# ---- Wording-only changes ("In 60 seconds") and "Off the list" (cbw/newsletter/digest.py) ---- #}
 {#
   How many businesses changed only their wording. full is true on the website's report page, whose quotes
   mark the changed words; report_url links the newsletter to that page.
 #}
 {% macro wording_only(n, full, report_url) %}*{{ n }} more {{ "business" if n == 1 else "businesses" }} had wording changes only. {% if full %}Their quotes in this report mark every word that changed.{% else %}[The full report]({{ report_url }}) marks every word that changed.{% endif %}*{% endmacro %}
-{# Under the "Off the list" heading. Leave the macro empty for no line. #}
-{% macro dropped_note() %}Businesses the report no longer lists. That usually means the state considers the item old news, not that plans changed. "Never confirmed" means the last report still listed it as not yet done.{% endmacro %}
+{# Under the "Never confirmed" label in "Off the list". Leave the macro empty for no line. #}
+{% macro dropped_note() %}The last report still listed these as not yet done.{% endmacro %}
 {# Businesses that left the report, in two groups. #}
 {% macro never_confirmed() %}Never confirmed{% endmacro %}
 {% macro happened() %}Happened, or old news{% endmacro %}
@@ -58,9 +58,9 @@
 {# The names of businesses that left, on one line, with how many more the full report lists. #}
 {% macro dropped_names(title, names, hidden, url) %}**{{ title }}:** {{ names }}{% if hidden > 0 %}, and {{ hidden }} more in [the full report]({{ url }}){% endif %}.{% endmacro %}
 
-{# ---- The full report's last list (cbw/newsletter/digest.py, rest_section) ---- #}
-{% macro rest_heading() %}## Everything else in this report{% endmacro %}
-{% macro rest_intro() %}Entries that fit none of the sections above, often older news the report still carries.{% endmacro %}
+{# ---- "Other news" (cbw/newsletter/digest.py, rest_section) ---- #}
+{% macro rest_heading() %}## Other news{% endmacro %}
+{% macro rest_intro() %}Current entries that fit none of the sections above. Older news the report still carries is in the searchable table.{% endmacro %}
 
 {# ---- "Coming up" (cbw/newsletter/sections.py, promises_section) ---- #}
 {% macro coming_up() %}## Coming up{% endmacro %}

@@ -177,11 +177,9 @@ class StatusMarks:
 
 @dataclass(frozen=True)
 class ChangeSettings:
-    """The "Also changed" part: updates not shown above, and items that left the report.
+    """How changes since the last report are shown, and the "Off the list" part.
 
     Attributes:
-        enabled: Whether to include the part.
-        title: Its heading; "{since}" becomes the previous report's date.
         redline: Strike through the old value and bold the new one
             ("moved from ~~May~~ to **June**"). The words still say "from"
             and "to", so the line reads right where the formatting is lost.
@@ -190,8 +188,6 @@ class ChangeSettings:
         max_dropped: Most items listed under each kind of dropped item.
     """
 
-    enabled: bool = True
-    title: str = "Also changed since {since}"
     redline: bool = True
     gap_days: int = 45
     max_dropped: int = 10
@@ -362,11 +358,12 @@ CALENDAR_CHART = "calendar"
 
 @dataclass(frozen=True)
 class ChartSettings:
-    """Which charts the draft includes, and how jobs figures are filtered.
+    """How jobs figures are filtered, and the calendar's window and groups.
+
+    Which charts the newsletter shows, and where, is set in
+    `templates/newsletter/layout.md`.
 
     Attributes:
-        include: Chart names, in order (see `cbw.charts.CHARTS`, plus "calendar").
-            Every other chart is offered in the draft issue to paste in.
         megaproject_jobs: Jobs figures above this are left out of jobs bars
             and named in the subtitle.
         recent_years: Jobs figures count only from entries that mention a
@@ -378,7 +375,6 @@ class ChartSettings:
             website, readers can drag or zoom to any date.
     """
 
-    include: tuple[str, ...] = (CALENDAR_CHART,)
     megaproject_jobs: int = 5000
     recent_years: int = 1
     calendar_groups: dict[str, tuple[str, ...]] = field(default_factory=dict)
@@ -387,33 +383,23 @@ class ChartSettings:
 
 
 def _charts(raw: dict) -> ChartSettings:
-    """Build and check the `[charts]` table.
+    """Build the `[charts]` table.
 
     Args:
         raw: The `[charts]` table.
 
     Returns:
         The chart settings.
-
-    Raises:
-        ConfigError: If a setting is invalid.
     """
-    from cbw.charts import CHARTS  # charts import Altair, which is slow to load
-
     raw = {**raw, "calendar_groups": {k: tuple(v) for k, v in raw.get("calendar_groups", {}).items()}}
     fields: dict[str, Any] = {k: tuple(v) if isinstance(v, list) else v for k, v in raw.items()}
-    settings = ChartSettings(**fields)
-    unknown = set(settings.include) - set(CHARTS) - {CALENDAR_CHART}
-    if unknown:
-        choices = [CALENDAR_CHART, *CHARTS]
-        raise ConfigError(f"[charts] include: unknown charts {sorted(unknown)}; choose from {choices}.")
-    return settings
+    return ChartSettings(**fields)
 
 
 SECTION_NAMES = (
-    "brief", "events", "charts", "changes", "rest", "promises",
+    "brief", "events", "rest", "dropped", "promises",
 )  # fmt: skip
-"""Parts of the newsletter the layout can place, besides the audiences' sections."""
+"""Parts of the newsletter the layout can place, besides the audiences' sections and the charts."""
 
 LAYOUT = "newsletter/layout.md"
 """The template that lays out the newsletter and the report page, and places each part."""
@@ -438,13 +424,15 @@ class Settings:
             data does not contain them.
         promises: Promises-to-watch settings.
         events: Job fairs and events settings.
-        changes: "What changed" settings.
+        changes: How changes are shown, and "Off the list" settings.
         survey: Reader survey link.
         brief_items: Most bullets in "In 60 seconds".
         table_views_label: The words before each line of table links.
         marks: Emoji for each status.
         order: The parts `templates/newsletter/layout.md` places, in its
-            order: names from `SECTION_NAMES` and audience ids.
+            order: names from `SECTION_NAMES`, chart names, and audience ids.
+            The newsletter's and the full report's can differ, where the
+            layout tests `full`.
         charts: Chart settings.
         llm: Model settings.
         ranking: How much each kind of change counts when ordering updates.
@@ -517,6 +505,7 @@ def full_report_settings(settings: Settings) -> Settings:
     return replace(
         settings,
         full=True,
+        order=parts(LAYOUT, full=True),
         repeat_businesses=False,  # each entry once, so each line's anchor id is unique
         max_new=NO_LIMIT,
         max_updated=NO_LIMIT,
@@ -633,20 +622,24 @@ def load_settings(path: Path) -> Settings:
 
 
 def layout_parts(audience_ids: set[str]) -> tuple[str, ...]:
-    """The parts `templates/newsletter/layout.md` places, in order.
+    """The parts `templates/newsletter/layout.md` places in the newsletter, in order.
+
+    Every part is checked, including those only the full report shows.
 
     Args:
         audience_ids: Every `[[audience]]` id, turned on or off.
 
     Returns:
-        Part names.
+        Part names, leaving out those inside `{% if full %}`.
 
     Raises:
         ConfigError: If the layout names a part that doesn't exist.
     """
-    order = parts(LAYOUT)
-    unknown = set(order) - set(SECTION_NAMES) - audience_ids
+    from cbw.charts import CHARTS  # charts import Altair, which is slow to load
+
+    charts = {CALENDAR_CHART, *CHARTS}
+    unknown = set(parts(LAYOUT)) - set(SECTION_NAMES) - charts - audience_ids
     if unknown:
-        choices = [*SECTION_NAMES, *sorted(audience_ids)]
+        choices = [*SECTION_NAMES, *sorted(charts), *sorted(audience_ids)]
         raise ConfigError(f"templates/newsletter/layout.md: unknown parts {sorted(unknown)}; choose from {choices}.")
-    return order
+    return parts(LAYOUT, full=False)

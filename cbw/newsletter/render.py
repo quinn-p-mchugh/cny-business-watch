@@ -20,7 +20,7 @@ from cbw.newsletter.digest import (
     blocks,
     brief_section,
     candidates,
-    changes_section,
+    dropped_section,
     find_updates,
     line_style,
     more_line,
@@ -136,8 +136,9 @@ def audience_section(
         audience: The audience.
         settings: Newsletter settings.
         writer: Model writer, for the optional paragraph (`words` above 0).
-        listed: Keys listed in earlier parts; skipped unless
-            `repeat_businesses`, and updated in place.
+        listed: Keys taken by earlier parts; skipped unless
+            `repeat_businesses`, and updated in place with every key this
+            section takes, even ones its limits leave out.
         updates: Field-level changes since the last report.
 
     Returns:
@@ -156,7 +157,10 @@ def audience_section(
     lines += _paragraph(inp, audience, settings, writer, [i for b in found for i in b.items])
     for block in found:
         lines += _block_lines(block, inp, audience, settings, updates)
-        listed.update(i.entry.key for i in block.items)
+    # Every business the section takes, including those its limits cut here, so no later part lists them.
+    full = full_report_settings(settings)
+    uncapped = next(a for a in full.audiences if a.id == audience.id)
+    listed.update(i.entry.key for b in blocks(items, uncapped, full, as_of, updates) for i in b.items)
     return lines
 
 
@@ -288,7 +292,7 @@ def render_newsletter(inp: NewsletterInput, settings: Settings) -> tuple[str, li
         previous=_report_link(inp.previous),
         next=_report_link(inp.next_report),
         date=long_date(inp.report.report_date),
-        tags={s: settings.marks.tag(s) for s in ("new", "updated", "dropped")},
+        tags={s: settings.marks.tag(s) for s in ("new", "updated", "dropped", "listed")},
         warn_note=WARN_NOTE[:1].upper() + WARN_NOTE[1:] + ".",
         survey_url=settings.survey.url,
         site_url=inp.site.url,
@@ -317,7 +321,13 @@ def _report_link(report: Report | None) -> dict[str, str] | None:
 
 
 def heading_id(heading: str) -> str:
-    """The id the website (kramdown) gives a heading, for links to it.
+    """The id the website gives a heading, for links to it.
+
+    GitHub Pages reads Markdown with kramdown's GFM parser, which makes an
+    id the way GitHub does (`generate_gfm_header_id` in kramdown-parser-gfm):
+    lowercase, every character but letters, digits, "_", "-", and spaces
+    taken out, then each space made a "-". An emoji at the start leaves a
+    leading "-".
 
     Args:
         heading: A heading's text, without the leading #s.
@@ -326,11 +336,12 @@ def heading_id(heading: str) -> str:
         The id.
 
     Examples:
-        >>> heading_id("Also changed since January 22, 2025")
-        'also-changed-since-january-22-2025'
+        >>> heading_id("What's happening when: job fairs, hiring")
+        'whats-happening-when-job-fairs-hiring'
+        >>> heading_id("➖ Off the list")
+        '-off-the-list'
     """
-    text = re.sub(r"[^a-zA-Z0-9 -]", "", heading).strip().lower().replace(" ", "-")
-    return re.sub(r"^[^a-z]+", "", text) or "section"
+    return re.sub(r"[^\w\- \t]", "", heading.lower()).replace(" ", "-").replace("\t", "-")
 
 
 def with_contents(text: str, full: bool) -> str:
@@ -375,7 +386,7 @@ def render_report(inp: NewsletterInput, settings: Settings) -> str:
 
 
 def chosen_charts(inp: NewsletterInput, settings: Settings) -> list[ChartInfo]:
-    """The charts `[charts] include` names, in that order.
+    """The charts `templates/newsletter/layout.md` places, in its order.
 
     Args:
         inp: Newsletter input.
@@ -385,8 +396,7 @@ def chosen_charts(inp: NewsletterInput, settings: Settings) -> list[ChartInfo]:
         Charts that exist for this report; names without data are skipped.
     """
     by_name = {c.name: c for c in inp.charts}
-    names = dict.fromkeys(n for n in settings.charts.include if n in by_name)
-    return [by_name[n] for n in names]
+    return [by_name[n] for n in dict.fromkeys(settings.order) if n in by_name]
 
 
 def chart_block(chart: ChartInfo, site: SiteInfo, alt: str = "", title: str = "") -> list[str]:
@@ -423,8 +433,8 @@ def _chart_addresses(chart: ChartInfo, site: SiteInfo) -> tuple[str, str]:
     return site.raw_url(rel), f"{site.url}/{rel.removeprefix('site/').removesuffix('.png')}.html"
 
 
-def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
-    """The charts chosen for the draft, each under its own heading.
+def chart_section(inp: NewsletterInput, settings: Settings, name: str) -> list[str]:
+    """One chart the layout places, under its own heading.
 
     The newsletter shows each as an image with short alt text: the items
     are listed in the sections below, so the alt text points there instead
@@ -434,12 +444,13 @@ def charts_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     Args:
         inp: Newsletter input.
         settings: Newsletter settings.
+        name: The chart's name, such as "calendar".
 
     Returns:
-        Markdown lines.
+        Markdown lines, or none when the report has no such chart.
     """
     lines: list[str] = []
-    for c in chosen_charts(inp, settings):
+    for c in (c for c in inp.charts if c.name == name):
         lines += [f"## {c.title}", ""]
         if settings.full:
             lines += chart_embed(c, inp.report.report_id)
@@ -478,7 +489,7 @@ def _part(
     """Build one part the layout names.
 
     Args:
-        name: A part's name: one of `SECTION_NAMES`, or an audience's id.
+        name: A part's name: one of `SECTION_NAMES`, a chart's name, or an audience's id.
         inp: Newsletter input.
         settings: Newsletter settings.
         writer: Model writer.
@@ -488,14 +499,15 @@ def _part(
     Returns:
         The part's Markdown lines.
     """
+    if name not in SECTION_NAMES and name in {c.name for c in inp.charts}:
+        return chart_section(inp, settings, name)
     if name not in SECTION_NAMES:
         chosen = [a for a in settings.audiences if a.id == name]  # none when the audience is turned off
         return [text for a in chosen for text in audience_section(inp, a, settings, writer, listed, updates)]
     parts = {
         "brief": lambda: brief_section(inp, settings, updates),
-        "changes": lambda: changes_section(inp, settings, updates, listed),
         "rest": lambda: rest_section(inp, settings, updates, listed),
-        "charts": lambda: charts_section(inp, settings),
+        "dropped": lambda: dropped_section(inp, settings),
         "promises": lambda: promises_section(inp, settings),
         "events": lambda: events_section(inp, settings),
     }

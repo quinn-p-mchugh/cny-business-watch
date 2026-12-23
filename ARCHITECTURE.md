@@ -104,7 +104,7 @@ Plain-text settings steer most of this, so new wording or a new audience needs n
 | `cbw/knowledge.py` | Business histories, profile pages (description, key facts, latest entry, timeline, history), graph, and `llms.txt` |
 | `cbw/newsletter/config.py` | Reads and checks `config/newsletter.toml` |
 | `cbw/newsletter/select.py` | Picks, ranks (`Ranker`), and formats each audience's entries |
-| `cbw/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "What changed", and the full report's links to the filtered table |
+| `cbw/newsletter/digest.py` | One line per business, subsections, "In 60 seconds", "Other news", "Off the list", and the full report's links to the filtered table |
 | `cbw/newsletter/timeline.py` | The calendar chart's rows, from the sections' own items, with each moved date's old span (`with_move`, using `cbw.changes.date_moved`); also each business page's timeline rows and chart (`business_rows`, `business_chart`), from the same functions |
 | `cbw/newsletter/sections.py` | Events and coming up, and what a future date marks (`future_mark`, shared with the calendar) |
 | `cbw/newsletter/openrouter.py` | Lists free models and calls them |
@@ -252,7 +252,7 @@ In words:
 - A **Comparison** says how a report differs from the one before it. `updated` lists entries where a fact changed and `reworded` those where only the wording did; `updated` is the one source for every "updated" count. `matches` pairs current keys with previous ones, including renames.
 - A **Track** follows one business across reports; each **Appearance** pairs a report with that business's entry. Tracks become profile pages and the graph.
 - **ChartContext** holds what charts are built from, including the links for drill-down; each chart comes back as a **ChartInfo** with its words (title, alt text, numbers as sentences) and files.
-- **Settings** is `config/newsletter.toml`, read and checked: audiences, chart choices, and AI model settings, plus the order of the newsletter's parts, read from `templates/newsletter/layout.md`.
+- **Settings** is `config/newsletter.toml`, read and checked: audiences, chart choices, and AI model settings, plus the order of the newsletter's parts, read from `templates/newsletter/layout.md` (the full report's order can differ where the layout tests `full`).
 
 Field definitions for the published JSON and CSV are in [site/DATA.md](site/DATA.md).
 

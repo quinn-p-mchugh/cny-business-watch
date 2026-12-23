@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 from urllib.parse import urlencode
@@ -99,7 +99,7 @@ def _too_old(entry: Entry, group: Group, as_of: str) -> bool:
     belongs to was promised for January.
 
     Args:
-        entry: An entry, as placed (see `as_placed`).
+        entry: An entry.
         group: The group, for its `max_age_days` and phrases.
         as_of: The report's date, ISO.
 
@@ -356,6 +356,35 @@ class LineStyle:
             "- **Carvana (Cicero)**, 🆕 New: $17 to $35 an hour; 200 full-time jobs."
             and, indented under it, "> Online used-car retailer Carvana plans ...".
         """
+        head, parts, quote = self._pieces(item, fields, show_status)
+        return _with_quote(f"- {head}", parts, quote, _since_note(item))
+
+    def folded(self, item: Item, fields: tuple[str, ...]) -> str:
+        """One business as a line that opens to the report's words, for the full report's unchanged businesses.
+
+        Args:
+            item: The item.
+            fields: What to show, from the audience.
+
+        Returns:
+            A `<details>` block: the line, and inside it the note on when it
+            last changed and the report's paragraph quoted.
+        """
+        head, parts, quote = self._pieces(item, fields, show_status=False)
+        note = _since_note(item)
+        return fold(head + (": " + " ".join(parts) if parts else ""), [*([note] if note else []), f"> {quote}"])
+
+    def _pieces(self, item: Item, fields: tuple[str, ...], show_status: bool) -> tuple[str, list[str], str]:
+        """What a line is made of: its head, the sentences after it, and the quote.
+
+        Args:
+            item: The item.
+            fields: What to show, from the audience.
+            show_status: False when the line sits under a status label already.
+
+        Returns:
+            The head (with the full report's anchor), the sentences, and the quote's text.
+        """
         e = item.entry
         quote = self.quote(e)
         if not self.full:
@@ -368,7 +397,24 @@ class LineStyle:
             parts.append(text[:1].upper() + text[1:] + ".")
         parts += _extras(e, fields, " ".join([*parts, quote]), self.as_of, self.grace_days)
         anchor = f'<span id="{entry_anchor(e)}"></span>' if self.full else ""
-        return _with_quote(f"- {anchor}{_head(item, self.marks, show_status)}", parts, quote, _since_note(item))
+        return anchor + _head(item, self.marks, show_status), parts, quote
+
+
+def fold(summary: str, body: list[str]) -> str:
+    """A line that opens to more, as an HTML `<details>` block the website's Markdown reader fills in.
+
+    `markdown="span"` and `markdown="1"` tell kramdown, which GitHub Pages
+    uses, to read the Markdown inside the HTML.
+
+    Args:
+        summary: The line always shown, in Markdown.
+        body: The paragraphs shown when it is opened, in Markdown.
+
+    Returns:
+        The block, ending with a blank line.
+    """
+    inside = "\n\n".join(body)
+    return f'<details markdown="1"><summary markdown="span">{summary}</summary>\n\n{inside}\n\n</details>\n'
 
 
 def line(item: Item, fields: tuple[str, ...], as_of: str) -> str:
@@ -465,6 +511,14 @@ def status_lines(items: list[Item], fields: tuple[str, ...], style: LineStyle, c
             text = f"**{marks.tag('listed')}:** {_names(group, since=True)}."
             lines += [f"- {text}"] if marks.style == "bullets" else ([""] if lines else []) + [text]
             continue
+        if status == "listed":  # the full report: each opens to its paragraph
+            lines += [
+                *([""] if lines else []),
+                f"**{marks.tag(status)}**",
+                "",
+                *(style.folded(i, fields) for i in group),
+            ]
+            continue
         body = [style.line(i, fields, show_status=False) for i in group]
         if marks.style == "bullets":
             lines.append(f"- **{marks.tag(status)}**")
@@ -524,32 +578,11 @@ def candidates(inp: NewsletterInput, audience: Audience, settings: Settings, upd
     items = [
         Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key))
         for e in report.entries
-        if matches(as_placed(e, updates), audience, settings)
+        if matches(e, audience, settings)
     ]
     if audience.recent_only:
         items = [i for i in items if is_recent(i.entry, year, settings.charts.recent_years, i.since)]
     return [i for i in items if in_window(i, audience, report.report_date)]
-
-
-def as_placed(entry: Entry, updates: Updates) -> Entry:
-    """The entry as sections should see it when placing it.
-
-    A business that just opened or finished is shown where it was last time,
-    as an update ("Went from planned to open ..."), so TTM's new plant stays under hiring and a
-    finished casino expansion under projects, instead of falling out of
-    every section because "opened" and "completed" are not stages they list.
-
-    Args:
-        entry: An entry in this report.
-        updates: Field-level changes.
-
-    Returns:
-        The entry, with its previous stage when it is updated and just reached a done stage.
-    """
-    old = updates.previous.get(entry.key)
-    if entry.key in updates.text and old and entry.stage in DONE and old.stage and old.stage not in DONE:
-        return replace(entry, stage=old.stage)
-    return entry
 
 
 def _ordered(items: list[Item], group: Group | None, audience: Audience, ranker: Ranker) -> list[Item]:
@@ -598,16 +631,12 @@ def _caps(group: Group | None, audience: Audience, settings: Settings) -> dict[s
     return {"new": pick("max_new"), "updated": pick("max_updated"), "listed": pick("max_listed")}
 
 
-def _limited(ordered: list[Item], caps: dict[str, int], settings: Settings) -> tuple[list[Item], int]:
+def _limited(ordered: list[Item], caps: dict[str, int]) -> tuple[list[Item], int]:
     """Keep each status up to its limit, in order; return the kept items and how many were cut.
-
-    Cut updates are not counted when the "changes" part is in the layout,
-    since it lists them in full ("Also changed").
 
     Args:
         ordered: Items in display order.
         caps: Limit by status (see `_caps`).
-        settings: Newsletter settings, to tell whether "Also changed" is in the layout.
 
     Returns:
         (kept items, how many more to mention in "And N more").
@@ -618,9 +647,7 @@ def _limited(ordered: list[Item], caps: dict[str, int], settings: Settings) -> t
         seen[item.status] += 1
         if seen[item.status] <= caps[item.status]:
             kept.append(item)
-    shown_later = "changes" in settings.order and settings.changes.enabled
-    cut = [i for i in ordered if i not in kept and not (shown_later and i.status == "updated")]
-    return kept, len(cut)
+    return kept, len(ordered) - len(kept)
 
 
 def blocks(
@@ -642,12 +669,12 @@ def blocks(
     updates = updates or Updates()
     ranker = Ranker(settings.ranking, updates.previous)
     if not audience.groups:
-        kept, hidden = _limited(_ordered(items, None, audience, ranker), _caps(None, audience, settings), settings)
+        kept, hidden = _limited(_ordered(items, None, audience, ranker), _caps(None, audience, settings))
         return [Block("", kept, hidden)] if kept else []
     placed: dict[int, list[Item]] = {}
     for item in items:
-        entry = as_placed(item.entry, updates)
-        upcoming = is_upcoming(item.entry, as_of)
+        entry = item.entry
+        upcoming = is_upcoming(entry, as_of)
         index = next(
             (n for n, g in enumerate(audience.groups) if g.fits(entry, upcoming) and not _too_old(entry, g, as_of)),
             None,
@@ -658,7 +685,7 @@ def blocks(
     for n, group in enumerate(audience.groups):
         if n in placed:
             caps = _caps(group, audience, settings)
-            kept, hidden = _limited(_ordered(placed[n], group, audience, ranker), caps, settings)
+            kept, hidden = _limited(_ordered(placed[n], group, audience, ranker), caps)
             out.append(Block(fill(group.title, days=audience.past_days), kept, hidden))
     return out
 
@@ -764,12 +791,17 @@ def table_views_line(views: tuple[TableView, ...], inp: NewsletterInput, setting
 
 
 def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[str]:
-    """The "In 60 seconds" part: what changed, then the top item of each section, grouped by status.
+    """The "In 60 seconds" part: what changed, then the new and updated businesses, grouped by status.
+
+    Every new business is named. Updated ones follow, biggest change first
+    (measured in jobs, so sections compare), up to `brief_items`.
+    Each bullet's label names the section the business is listed in:
+    "Hiring", "Layoff or closing", "Project". On a first report, with
+    nothing to compare, it gives the top item of each section instead.
 
     Like the sections below it, the bullets sit under "🆕 New" and
     "🔄 Updated" (as bold labels or parent bullets, per `[status_marks]
-    style`), so each bullet's label can name its topic: "Hiring",
-    "Layoff", "Project", "Biggest change".
+    style`).
 
     Args:
         inp: Newsletter input.
@@ -779,30 +811,86 @@ def brief_section(inp: NewsletterInput, settings: Settings, updates: Updates) ->
     Returns:
         Markdown lines.
     """
-    compare = not inp.comparison.baseline
     ranker = Ranker(settings.ranking, updates.previous)
-    picks = _section_picks(inp, settings, updates, ranker)
-    best = _biggest_update(inp, updates, {item.entry.key for item, _ in picks}, ranker)
-    if best:
-        fields = ("jobs_new", "wage", "jobs_lost", "money")
-        bullet = brief_bullet(say("biggest_change"), best, fields, settings.marks, updates.text[best.entry.key])
-        picks.append((best, bullet))
-    # Updates go biggest change first, measured in jobs so sections compare; the rest keep section order.
-    picks.sort(key=lambda p: (STATUS_ORDER[p[0].status], -ranker.importance(p[0], "jobs") * (p[0].status == "updated")))
-    counts = [say("what_changed", counts=counts_sentence(inp, updates, settings))] if compare else []
-    picks = picks[: max(0, settings.brief_items - len(counts))]
-    if not picks and not counts:
-        return []
-    lines = [say("brief_heading"), "", *counts]
-    if not compare:
-        return [*lines, *[b for _, b in picks], ""]
-    return [*lines, *_by_status([(item.status, b) for item, b in picks], settings.marks), ""]
+    if inp.comparison.baseline:
+        picks = _section_picks(inp, settings, updates, ranker)[: settings.brief_items]
+        return [say("brief_heading"), "", *[b for _, b in picks], ""] if picks else []
+    changed = _changed_picks(inp, settings, updates)
+    new = [p for p in changed if p[0].status == "new"]
+    updated = sorted((p for p in changed if p[0].status == "updated"), key=lambda p: ranker.key(p[0], "jobs"))
+    picks = [*new, *updated[: settings.brief_items]]
+    lines = [say("brief_heading"), "", say("what_changed", counts=counts_sentence(inp, updates, settings))]
+    lines += _by_status([(item.status, b) for item, b in picks], settings.marks)
+    if updates.wording_only:
+        n = len(updates.wording_only)
+        lines += ["", say("wording_only", n=n, full=settings.full, report_url=inp.report_url)]
+    return [*lines, ""]
+
+
+def placements(inp: NewsletterInput, settings: Settings, updates: Updates) -> dict[str, tuple[Item, Audience]]:
+    """The section each business is listed in, as the sections place them, with no limits.
+
+    Each business goes in the first section the layout places it in, as
+    the sections do. A business no section takes is left out.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings; the layout's order and each section's rules.
+        updates: Field-level changes.
+
+    Returns:
+        Each placed business's item and section, by entry key, in layout order.
+    """
+    from cbw.newsletter.config import full_report_settings  # every item, as the full report lists them
+
+    full = full_report_settings(settings)
+    by_id = {a.id: a for a in full.audiences}
+    placed: dict[str, tuple[Item, Audience]] = {}
+    for audience in (by_id[n] for n in full.order if n in by_id):
+        items = [i for i in candidates(inp, audience, full, updates) if i.entry.key not in placed]
+        for block in blocks(items, audience, full, inp.report.report_date, updates):
+            placed.update((i.entry.key, (i, audience)) for i in block.items)
+    return placed
+
+
+def _changed_picks(inp: NewsletterInput, settings: Settings, updates: Updates) -> list[tuple[Item, str]]:
+    """Every new and updated business, with its "In 60 seconds" bullet, in layout order.
+
+    A business no section takes is labeled "Other news", as the part that lists it.
+
+    Args:
+        inp: Newsletter input.
+        settings: Newsletter settings.
+        updates: Field-level changes.
+
+    Returns:
+        (item, bullet) pairs.
+    """
+    placed = placements(inp, settings, updates)
+    picks: list[tuple[Item, str]] = []
+    for item, audience in placed.values():
+        if item.status in ("new", "updated"):
+            label = audience.brief_label or audience.title
+            picks.append(
+                (item, brief_bullet(label, item, audience.fields, settings.marks, updates.text.get(item.entry.key, "")))
+            )
+    for e in inp.report.entries:
+        status = entry_status(e, inp.comparison)
+        if e.key not in placed and status in ("new", "updated"):
+            item = Item(e, status, inp.tracks.get(e.key), inp.profile_url(e.key))
+            picks.append(
+                (
+                    item,
+                    brief_bullet(say("other_label"), item, OTHER_FIELDS, settings.marks, updates.text.get(e.key, "")),
+                )
+            )
+    return picks
 
 
 def _section_picks(
     inp: NewsletterInput, settings: Settings, updates: Updates, ranker: Ranker
 ) -> list[tuple[Item, str]]:
-    """The top item of each section for "In 60 seconds", each business once, with its bullet.
+    """The top item of each section for a first report's "In 60 seconds", each business once, with its bullet.
 
     Args:
         inp: Newsletter input.
@@ -815,7 +903,6 @@ def _section_picks(
     """
     picks: list[tuple[Item, str]] = []
     used: set[str] = set()
-    compare = not inp.comparison.baseline
     for audience in settings.audiences:
         found = blocks(
             candidates(inp, audience, settings, updates), audience, settings, inp.report.report_date, updates
@@ -824,9 +911,8 @@ def _section_picks(
         if choices:
             top = min(choices, key=lambda i: ranker.key(i, audience.rank_by))
             used.add(top.entry.key)
-            update = updates.text.get(top.entry.key, "")
             label = audience.brief_label or audience.title
-            picks.append((top, brief_bullet(label, top, audience.fields, settings.marks, update, not compare)))
+            picks.append((top, brief_bullet(label, top, audience.fields, settings.marks, "", True)))
     return picks
 
 
@@ -851,23 +937,6 @@ def _by_status(picks: list[tuple[str, str]], marks: StatusMarks) -> list[str]:
         else:
             lines += ["", f"**{marks.tag(status)}**", "", *group]
     return lines
-
-
-def _biggest_update(inp: NewsletterInput, updates: Updates, used: set[str], ranker: Ranker) -> Item | None:
-    """The most important update not already in a bullet, measured in jobs (see `Ranker`).
-
-    Args:
-        inp: Newsletter input.
-        updates: Field-level changes.
-        used: Keys already in a bullet.
-        ranker: Orders items by importance.
-
-    Returns:
-        The item, or None when nothing else was updated.
-    """
-    by_key = inp.report.by_key()
-    items = [Item(by_key[k], "updated", url=inp.profile_url(k)) for k in updates.text if k not in used]
-    return min(items, key=lambda i: ranker.key(i, "jobs"), default=None)
 
 
 def _successor(inp: NewsletterInput, gone: Entry) -> str:
@@ -904,48 +973,21 @@ def _dropped_line(inp: NewsletterInput, e: Entry, pending: bool) -> str:
     return f"- {name_and_place(e, inp.profile_url(e.key, previous=True))}: {text}"
 
 
-def changes_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
-    """The "Also changed" part: updates no section above showed, and businesses that left the report.
-
-    The sections above carry most changes, each where it matters to its
-    readers. This part catches the rest, so no change is lost: updates that
-    fit no section or were cut by its limits, businesses the report no
-    longer lists (which no section can show), and a count of wording-only
-    edits.
+def dropped_section(inp: NewsletterInput, settings: Settings) -> list[str]:
+    """The "Off the list" part: businesses the previous report listed and this one doesn't.
 
     Args:
         inp: Newsletter input.
         settings: Newsletter settings.
-        updates: Field-level changes.
-        listed: Keys already shown in earlier parts.
 
     Returns:
-        Markdown lines, or none on a first report or when nothing is left to show.
+        Markdown lines, or none on a first report or when nothing left.
     """
-    cfg = settings.changes
-    if not cfg.enabled or inp.previous is None or inp.comparison.baseline:
+    if inp.previous is None or inp.comparison.baseline:
         return []
-    style = line_style(inp, settings, updates)
-    by_key, before = inp.report.by_key(), inp.previous.by_key()
-    ranker = Ranker(settings.ranking, updates.previous)
-    rest = sorted(
-        (k for k in updates.text if k not in listed), key=lambda k: ranker.key(Item(by_key[k], "updated"), "jobs")
-    )
+    before = inp.previous.by_key()
     gone = [before[k] for k in inp.comparison.removed if k in before]
-    if not rest and not gone and not updates.wording_only:
-        return []
-    lines = [f"## {fill(cfg.title, since=long_date(inp.previous.report_date))}", ""]
-    if rest:
-        lines += [f"### {settings.marks.tag('updated')}", ""]
-        fields = ("jobs_new", "wage", "jobs_lost", "money", "expected")
-        lines += [style.line(Item(by_key[k], "updated", url=inp.profile_url(k)), fields, False) for k in rest]
-        lines.append("")
-        listed.update(rest)
-    lines += _dropped_lines(inp, settings, gone)
-    if updates.wording_only:
-        n = len(updates.wording_only)
-        lines += [say("wording_only", n=n, full=settings.full, report_url=inp.report_url), ""]
-    return lines
+    return _dropped_lines(inp, settings, gone)
 
 
 def line_style(inp: NewsletterInput, settings: Settings, updates: Updates) -> LineStyle:
@@ -962,36 +1004,47 @@ def line_style(inp: NewsletterInput, settings: Settings, updates: Updates) -> Li
     return LineStyle(inp.report.report_date, settings.marks, updates, settings.full, settings.promises.grace_days)
 
 
+OTHER_FIELDS = ("wage", "jobs_new", "jobs_existing", "jobs_lost", "warn", "money", "reason", "expected")
+"""What a line in "Other news" shows: any figure, since its entries fit no one section."""
+
+
 def rest_section(inp: NewsletterInput, settings: Settings, updates: Updates, listed: set[str]) -> list[str]:
-    """The full report's last list: every entry no part above showed, so the report lists them all.
+    """The "Other news" part: current entries no section takes, and none of the parts above showed.
+
+    New and updated entries are always current. An unchanged one is left
+    out when it is old news (see `is_recent`); the searchable table still
+    lists it. The newsletter keeps to its limits, with "And N more".
 
     Args:
         inp: Newsletter input.
-        settings: Newsletter settings; only the full report has this part.
+        settings: Newsletter settings.
         updates: Field-level changes.
         listed: Keys already shown; updated in place.
 
     Returns:
-        Markdown lines, or none in the newsletter or when every entry was shown.
+        Markdown lines, or none when every current entry was shown.
     """
-    if not settings.full:
-        return []
-    rest = [e for e in inp.report.entries if e.key not in listed]
-    if not rest:
-        return []
-    items = [Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key)) for e in rest]
-    items.sort(key=lambda i: i.since_order)
-    fields = ("wage", "jobs_new", "jobs_existing", "jobs_lost", "warn", "money", "reason", "expected")
-    lines = [
-        say("rest_heading"),
-        "",
-        say("rest_intro"),
-        "",
-        *status_lines(items, fields, line_style(inp, settings, updates), not inp.comparison.baseline),
-        "",
+    year = int(inp.report.report_date[:4])
+    placed = placements(inp, settings, updates)  # a section takes these, even when its limits cut them here
+    items = [
+        Item(e, entry_status(e, inp.comparison), inp.tracks.get(e.key), inp.profile_url(e.key))
+        for e in inp.report.entries
+        if e.key not in listed and e.key not in placed
     ]
-    listed.update(e.key for e in rest)
-    return lines
+    items = [
+        i for i in items if i.status != "listed" or is_recent(i.entry, year, settings.charts.recent_years, i.since)
+    ]
+    if not items:
+        return []
+    items.sort(key=lambda i: (STATUS_ORDER[i.status], i.since_order))
+    caps = {"new": settings.max_new, "updated": settings.max_updated, "listed": settings.max_listed}
+    kept, hidden = _limited(items, caps)
+    style = line_style(inp, settings, updates)
+    lines = [say("rest_heading"), "", say("rest_intro"), ""]
+    lines += status_lines(kept, OTHER_FIELDS, style, not inp.comparison.baseline)
+    lines += ["", *more_line(hidden, inp.report_url)] if hidden else []
+    listed.update(i.entry.key for i in kept)
+    return [*lines, ""]
 
 
 def _dropped_names(inp: NewsletterInput, gone: list[Entry]) -> str:
@@ -1021,10 +1074,7 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
     if not gone:
         return []
     cfg = settings.changes
-    lines = [f"### {settings.marks.tag('dropped')}", ""]
-    note = say("dropped_note")
-    if note:
-        lines += [note, ""]
+    lines = [f"## {settings.marks.tag('dropped')}", ""]
     for title, pending in ((say("never_confirmed"), True), (say("happened"), False)):
         group = [e for e in gone if is_pending(e) == pending]
         if group and not pending and not settings.full:
@@ -1033,11 +1083,14 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
             hidden = len(group) - cfg.max_dropped
             lines += [say("dropped_names", title=title, names=names, hidden=hidden, url=inp.report_url), ""]
         elif group:
-            lines += [f"**{title}**", ""]
+            note = say("dropped_note") if pending else ""
+            lines += [f"**{title}**", "", *([note, ""] if note else [])]
             for e in group[: cfg.max_dropped]:
                 text = _dropped_line(inp, e, pending)
-                # The full report quotes each dropped entry's last paragraph.
-                lines.append(f"{text}\n\n  > {readable_text(e.text, e)}" if settings.full else text)
+                # The full report's line opens to the entry's last paragraph.
+                lines.append(
+                    fold(text.removeprefix("- "), [f"> {readable_text(e.text, e)}"]) if settings.full else text
+                )
             lines += more_line(len(group) - cfg.max_dropped, inp.report_url)
             lines.append("")
     return lines
