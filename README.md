@@ -141,6 +141,8 @@ One newsletter, with a section for each group of readers. Each section's filters
 | Layoffs | People affected, recruiters, and career centers | Layoffs and closings under "Upcoming" and "Past": workers affected, WARN notice, the reason given, when. Past ones more than 90 days old (`past_days`) are left out |
 | Projects and construction | Contractors, real estate, and businesses looking for customers | Projects by stage, largest investment first: cost, jobs, when, next step |
 
+Within a subsection, new businesses come first, then updated, then unchanged; dated subsections go by date. Within each status the biggest changes come first: an updated business counts its size, on a tenfold scale, times how much of it the change touches, with the weights in `[ranking]` in `newsletter.toml`. Ties go to the larger jobs figure, then dollars.
+
 ## Setup (one time, about 15 minutes)
 
 1. **Settings > Actions > General > Workflow permissions:** choose **Read and write permissions**.
