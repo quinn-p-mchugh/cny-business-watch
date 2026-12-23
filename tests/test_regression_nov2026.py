@@ -69,6 +69,10 @@ def test_towns_addresses_and_categories(nov2026):
     zerrillo = by_key["ZERRILLO GARDENS"]
     assert (zerrillo.town, zerrillo.workers_affected, zerrillo.category) == ("East Syracuse", 10, "Agriculture")
     assert by_key["AMERICAN FREIGHT FURNITURE AND MATTRESS"].addresses == ["4124 NYS 31", "2410 Erie Blvd. East"]
+    assert by_key["BURLINGTON STORES INC"].addresses == ["5671 Circle Drive East"]
+    # A job fair's place is not the business's: Embassy Suites for Micron, CNY Works for I-81 (checked in the PDF).
+    assert by_key["MICRON TECHNOLOGY INC"].addresses == []
+    assert by_key["INTERSTATE 81"].addresses == ["515 Oakwood Avenue", "217 Montgomery Street"]
     assert by_key["7 BREW"].town == "Oswego"
     assert by_key["7 BREW"].category == "Food and drink"
     assert sum(1 for e in nov2026.entries if e.town) >= 90

@@ -101,6 +101,8 @@
 
 ### Fixed
 
+- Business pages no longer give an event's place as the business's address. Micron's page showed Embassy Suites, where Bechtel held a job fair, and I-81's showed the CNY Works Career Center, where its job fair was held. An address in a sentence about a job fair or other event is now left out of the business's addresses. The words that mark an event (`[events] keywords`) moved from `newsletter.toml` to `config/events.toml`, so the parser and the newsletter's "Job fairs and other events" share one list.
+- A street name no longer stops at its first street word: Burlington's address was "5671 Circle" and is now "5671 Circle Drive East".
 - The labor disputes section's title is now "Labor Disputes/Union Activity", as DOL prints it, without spaces around the slash. A test checks that every section title matches DOL's heading.
 - A change line for a business that moved between sections read "Moved in the report moved from ...". It now reads "Moved in the report from ...".
 - A chart frame's title on a business page or report page now escapes `&` ("Barnes &amp; Noble" in the HTML), as HTML requires. It was written as it was.

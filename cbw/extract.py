@@ -140,7 +140,7 @@ _STREET_TYPE = (
 _ADDRESS = re.compile(
     r"\b\d{1,6}[A-Z]?(?:-\d+)?(?:\s+(?:and|&)\s+\d{1,6}[A-Z]?)?\s+"
     r"(?:(?:NYS|NY|State|US|U\.S\.)\s+(?:Route\s+)?\d+[A-Z]?|Route\s+\d+[A-Z]?"
-    rf"|(?:[NSEW]\.?\s+)?(?:[A-Z0-9][\w.'’-]*\s+){{0,4}}?{_STREET_TYPE})"
+    rf"|(?:[NSEW]\.?\s+)?(?:[A-Z0-9][\w.'’-]*\s+){{0,4}}{_STREET_TYPE})"
     r"(?:\s+(?:East|West|North|South|Extension))?(?![\w])"
 )
 

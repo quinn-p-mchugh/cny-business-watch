@@ -8,7 +8,7 @@ from datetime import date
 from cbw import extract
 from cbw.categories import categorize
 from cbw.dates import event_date, promised_date, stale_sentences
-from cbw.events import find_reason, reason_theme, stage_of
+from cbw.events import find_reason, reason_theme, stage_of, without_events
 from cbw.facts import extract_facts
 from cbw.layout import join_lines
 from cbw.models import Entry, Section
@@ -186,7 +186,7 @@ def enrich(entry: Entry, as_of: date) -> None:
     entry.county = extract.find_county(entry.text)
     entry.town = extract.find_town(entry.text, entry.county)
     entry.county = entry.county or extract.town_county(entry.town)
-    entry.addresses = extract.find_addresses(entry.text)
+    entry.addresses = extract.find_addresses(without_events(entry.text))  # a job fair's place is not the business's
     entry.category = categorize(entry.text)
     entry.expected_date, entry.expected_when = promised_date(entry.text, as_of)
     entry.event_date, entry.event_when = event_date(entry.text)

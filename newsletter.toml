@@ -194,16 +194,12 @@ recent_years = 1
 
 [events]
 # Job fairs, public hearings, and other dated events the report mentions,
-# date first. A sentence counts as an event when it contains one of the
-# keywords (case ignored). A job fair already held is a sign the employer
-# is hiring, so it lands under "Hiring now" instead (see its phrases).
+# date first. Which sentences count as events is set in config/events.toml,
+# [events] keywords, which the parser also uses. A job fair already held is
+# a sign the employer is hiring, so it lands under "Hiring now" instead (see
+# its phrases).
 enabled = true
 title = "Job fairs and other events"
-keywords = [
-    "job fair", "career fair", "hiring event", "hiring fair", "open interview", "open house",
-    "information session", "info session", "recruiting event", "recruitment event",
-    "public hearing", "public meeting",
-]
 # Above 0 to also list events held up to this many days before the report.
 past_days = 0
 max_items = 8

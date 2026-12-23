@@ -54,6 +54,7 @@ Scanned PDFs (pictures of pages with no text, such as photocopier scans) are not
 | An entry has the wrong industry | `config/categories.toml` | Add or move a keyword |
 | A building or office shows up as a town | `config/places.toml` | Add the word to `not_place_words` |
 | An entry has no town, though the text names one | `config/places.toml` | Add the place to its county in `[known_places]`, or a named site to `[landmarks]` |
+| A job fair or other event is missing from "Job fairs and other events", or its place shows as the business's address | `config/events.toml` | Add the event's word to `[events] keywords` |
 | An acronym is read as a company name | `cbw/extract.py` | Add it to `NOT_COMPANY_NAMES` |
 | A page's wording or layout is wrong (home, About, business pages, tables, chart pages, feed), or a fixed sentence in the newsletter | `templates/` | Edit the page's template. [templates/README.md](templates/README.md) says which file is which page. |
 

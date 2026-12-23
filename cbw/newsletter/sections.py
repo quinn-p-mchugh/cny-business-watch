@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from cbw.changes import DONE_STAGES
 from cbw.dates import DATE_PATTERN, earliest_date, is_overdue, period_end, split_sentences
-from cbw.events import stage_label
+from cbw.events import is_event, stage_label
 from cbw.models import Entry
 from cbw.newsletter.select import entry_status
 from cbw.newsletter.writer import fill
@@ -157,7 +157,7 @@ class Event:
     text: str
 
 
-def find_events(entries: list[Entry], keywords: tuple[str, ...]) -> list[Event]:
+def find_events(entries: list[Entry], keywords: tuple[str, ...] = ()) -> list[Event]:
     """Find sentences about events, such as "will hold a job fair ... on October 21, 2026".
 
     A matching sentence with no date of its own ("The job fair was held at
@@ -165,7 +165,8 @@ def find_events(entries: list[Entry], keywords: tuple[str, ...]) -> list[Event]:
 
     Args:
         entries: Report entries.
-        keywords: Phrases that mark an event, case ignored.
+        keywords: Phrases that mark an event, case ignored; by default
+            `[events] keywords` in `config/events.toml`, the parser's own.
 
     Returns:
         Events in report order.
@@ -174,7 +175,7 @@ def find_events(entries: list[Entry], keywords: tuple[str, ...]) -> list[Event]:
     for entry in entries:
         last: Event | None = None
         for sentence in split_sentences(entry.text):
-            if not any(k.lower() in sentence.lower() for k in keywords):
+            if not is_event(sentence, keywords):
                 last = None
                 continue
             match = next((m for m in DATE_PATTERN.finditer(sentence) if m.group("month_year")), None)
@@ -225,7 +226,7 @@ def events_section(inp: NewsletterInput, settings: Settings) -> list[str]:
     as_of = inp.edition.edition_date
     cutoff = (date.fromisoformat(as_of) - timedelta(days=cfg.past_days)).isoformat()
     entries = [e for e in inp.edition.entries if not settings.counties or e.county in settings.counties]
-    events = find_events(entries, cfg.keywords)
+    events = find_events(entries)
     upcoming = sorted((e for e in events if e.iso >= as_of), key=lambda e: e.iso)
     held = sorted((e for e in events if cutoff <= e.iso < as_of), key=lambda e: e.iso, reverse=True)
     undated = [e for e in events if not e.iso and entry_status(e.entry, inp.comparison) in ("new", "updated")]

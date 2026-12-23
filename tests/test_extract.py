@@ -73,6 +73,8 @@ def test_find_town(text, town):
         ("at 300 S. Warren Street in downtown Syracuse", ["300 S. Warren Street"]),
         ("at 4124 NYS 31 in Clay and at 2410 Erie Blvd. East", ["4124 NYS 31", "2410 Erie Blvd. East"]),
         ("at 7526 and 7546 Morgan Road in Clay", ["7526 and 7546 Morgan Road"]),
+        # "Circle" is a street word too; the name runs on to the last one (Burlington, report of November 23, 2026).
+        ("in the TL shopping plaza at 5671 Circle Drive East in Cicero", ["5671 Circle Drive East"]),
         ("will hire 40 people in Salina", []),
     ],
 )
