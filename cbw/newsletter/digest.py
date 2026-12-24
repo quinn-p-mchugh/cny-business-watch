@@ -289,21 +289,35 @@ def _extras(entry: Entry, fields: tuple[str, ...], said: str, as_of: str, grace_
         grace_days: Days after a promised date before it counts as passed.
 
     Returns:
-        Sentences such as "Reason given: a contract loss." or "Was expected
-        March 2, 2026; no update in the report yet."
+        Sentences such as "Reason given: a contract loss." or "Expected
+        March 2027."; a passed date goes on the warning line instead
+        (`LineStyle.warning`).
     """
     extra = []
     if "reason" in fields and entry.reason and entry.reason not in said:
         extra.append(say("reason", phrase=reason_phrase(entry.reason)))
-    overdue = bool(entry.expected_when) and is_overdue(entry.expected_date, as_of, grace_days)
-    if "expected" in fields and entry.expected_when and (overdue or entry.expected_when not in said):
-        # A passed date is said even when the quote has it: that it passed is the news.
-        extra.append(say("was_expected" if overdue else "expected", when=entry.expected_when))
+    overdue = _passed(entry, as_of, grace_days)
+    if "expected" in fields and entry.expected_when and not overdue and entry.expected_when not in said:
+        extra.append(say("expected", when=entry.expected_when))
     if "next_step" in fields:
         step = next_step(entry)
         if step and step not in said:
             extra.append(say("next_step", step=step))
     return extra
+
+
+def _passed(entry: Entry, as_of: str, grace_days: int) -> bool:
+    """Whether the entry's promised date passed more than `grace_days` before the report.
+
+    Args:
+        entry: An entry.
+        as_of: The report's date, ISO.
+        grace_days: Days after a promised date before it counts as passed.
+
+    Returns:
+        True when it has a promised date and it passed.
+    """
+    return bool(entry.expected_when) and is_overdue(entry.expected_date, as_of, grace_days)
 
 
 @dataclass(frozen=True)
@@ -318,6 +332,7 @@ class LineStyle:
             words that changed since the last report marked), give unchanged
             businesses full lines, and anchor each line for links.
         grace_days: Days after a promised date before a line calls it passed.
+        stale_days: Days unchanged before a line warns that it may be old news.
     """
 
     as_of: str
@@ -325,6 +340,38 @@ class LineStyle:
     updates: Updates = field(default_factory=Updates)
     full: bool = False
     grace_days: int = OVERDUE_GRACE_DAYS
+    stale_days: int = 365
+
+    def stale_since(self, item: Item) -> str:
+        """The report an unchanged business has been unchanged since, when that is longer than `stale_days`.
+
+        Args:
+            item: The item.
+
+        Returns:
+            The date in words, such as "December 19, 2024", or "".
+        """
+        if not item.since:
+            return ""
+        days = (date.fromisoformat(self.as_of) - date.fromisoformat(item.since)).days
+        return long_date(item.since) if days > self.stale_days else ""
+
+    def warning(self, item: Item, fields: tuple[str, ...]) -> str:
+        """A line under the business when it may be old news: its promised date passed, or it has long been unchanged.
+
+        Args:
+            item: The item.
+            fields: What the line shows; a passed date is said only when
+                "expected" is among them, as before.
+
+        Returns:
+            "*⚠ Was expected by 2025. Unchanged since the report of December
+            19, 2024.*", either half alone, or "" when neither applies.
+        """
+        e = item.entry
+        passed = e.expected_when if "expected" in fields and _passed(e, self.as_of, self.grace_days) else ""
+        since = self.stale_since(item)
+        return say("warning", passed=passed, since=since) if passed or since else ""
 
     def quote(self, entry: Entry) -> str:
         """The report's words for an entry: its first sentence, or in the full report its whole paragraph.
@@ -361,7 +408,7 @@ class LineStyle:
             and, indented under it, > "Online used-car retailer Carvana plans ..."
         """
         head, parts, quote = self._pieces(item, fields, show_status)
-        return _with_quote(f"- {head}", parts, quote, _since_note(item))
+        return _with_quote(f"- {head}", parts, quote, self.warning(item, fields))
 
     def folded(self, item: Item, fields: tuple[str, ...]) -> str:
         """One business as a line that opens to the report's words, for the full report's unchanged businesses.
@@ -371,12 +418,13 @@ class LineStyle:
             fields: What to show, from the audience.
 
         Returns:
-            A `<details>` block: the line, and inside it the note on when it
-            last changed and the report's paragraph quoted.
+            A `<details>` block: the line, with the warning on its own line
+            under it, always shown; inside it, the report's paragraph quoted.
         """
         head, parts, quote = self._pieces(item, fields, show_status=False)
-        note = _since_note(item)
-        return fold(head + (": " + " ".join(parts) if parts else ""), [*([note] if note else []), f"> {quote}"])
+        note = self.warning(item, fields)
+        summary = head + (": " + " ".join(parts) if parts else "") + (f"<br>{note}" if note else "")
+        return fold(summary, [f"> {quote}"])
 
     def _pieces(self, item: Item, fields: tuple[str, ...], show_status: bool) -> tuple[str, list[str], str]:
         """What a line is made of: its head, the sentences after it, and the quote.
@@ -463,19 +511,6 @@ def line(item: Item, fields: tuple[str, ...], as_of: str) -> str:
     return LineStyle(as_of).line(item, fields)
 
 
-def _since_note(item: Item) -> str:
-    """For an unchanged business, a note naming the report it has been unchanged since.
-
-    Args:
-        item: The item.
-
-    Returns:
-        "*(Unchanged since the report of December 19, 2024)*", or "" when the
-        business is not unchanged or its history is not known.
-    """
-    return say("unchanged_since", date=long_date(item.since)) if item.since else ""
-
-
 def _with_quote(head: str, parts: list[str], sentence: str, note: str = "") -> str:
     """A list line, then the report's sentence as a quote inside the same list item.
 
@@ -540,7 +575,7 @@ def status_lines(items: list[Item], fields: tuple[str, ...], style: LineStyle, c
         if not group:
             continue
         if status == "listed" and not style.full:
-            text = f"**{marks.tag('listed')}:** {_names(group, since=True)}."
+            text = f"**{marks.tag('listed')}:** {_names(group, style)}."
             lines += [f"- {text}"] if marks.style == "bullets" else ([""] if lines else []) + [text]
             continue
         if status == "listed":  # the full report: each opens to its paragraph
@@ -560,20 +595,21 @@ def status_lines(items: list[Item], fields: tuple[str, ...], style: LineStyle, c
     return lines
 
 
-def _names(items: list[Item], since: bool = False) -> str:
+def _names(items: list[Item], style: LineStyle | None = None) -> str:
     """Names (linked to their pages) and towns, joined: "Micron Technology Inc. (Clay), Rite Aid (Liverpool)".
 
     Args:
         items: Items to name.
-        since: Add the date each unchanged business has been unchanged
-            since: "Micron Technology Inc. (Clay, since November 23, 2026)".
+        style: When given, a business unchanged for longer than its
+            `stale_days` says since when: "Interstate 81 (Syracuse, ⚠
+            unchanged since December 19, 2024)".
 
     Returns:
         The names, comma-separated.
     """
     return ", ".join(
         linked(display_name(i.entry.business), i.url)
-        + say("place_and_since", place=where(i.entry), since=long_date(i.since) if since and i.since else "")
+        + say("place_and_since", place=where(i.entry), since=style.stale_since(i) if style else "")
         for i in items
     )
 
@@ -727,7 +763,7 @@ BRIEF_SENTENCE_CHARS = 160
 
 
 def brief_bullet(
-    label: str, item: Item, fields: tuple[str, ...], marks: StatusMarks, update: str = "", show_status: bool = False
+    label: str, item: Item, fields: tuple[str, ...], style: LineStyle, update: str = "", show_status: bool = False
 ) -> str:
     """One "In 60 seconds" bullet: the label, the business, what changed, its figures, and what it is.
 
@@ -737,7 +773,7 @@ def brief_bullet(
         label: The bullet's topic, such as "Hiring".
         item: The item.
         fields: Figures to show.
-        marks: Status marks.
+        style: How lines are written: its status marks, and when to warn.
         update: What changed, for an updated item.
         show_status: Show the status after the town.
 
@@ -751,7 +787,9 @@ def brief_bullet(
         parts.append(upper_first(text) + ".")
     sentence = short_sentence(item.entry, BRIEF_SENTENCE_CHARS)
     sentence = quoted(sentence) + full_entry_link(item, sentence)
-    return _with_quote(f"- **{label}:** {_head(item, marks, show_status)}", parts, sentence, _since_note(item))
+    return _with_quote(
+        f"- **{label}:** {_head(item, style.marks, show_status)}", parts, sentence, style.warning(item, fields)
+    )
 
 
 def report_gap(previous: Report | None, current: Report, gap_days: int) -> int:
@@ -900,12 +938,13 @@ def _changed_picks(inp: NewsletterInput, settings: Settings, updates: Updates) -
         (item, bullet) pairs.
     """
     placed = placements(inp, settings, updates)
+    style = line_style(inp, settings, updates)
     picks: list[tuple[Item, str]] = []
     for item, audience in placed.values():
         if item.status in ("new", "updated"):
             label = audience.brief_label or audience.title
             picks.append(
-                (item, brief_bullet(label, item, audience.fields, settings.marks, updates.text.get(item.entry.key, "")))
+                (item, brief_bullet(label, item, audience.fields, style, updates.text.get(item.entry.key, "")))
             )
     for e in inp.report.entries:
         status = entry_status(e, inp.comparison)
@@ -914,7 +953,7 @@ def _changed_picks(inp: NewsletterInput, settings: Settings, updates: Updates) -
             picks.append(
                 (
                     item,
-                    brief_bullet(say("other_label"), item, OTHER_FIELDS, settings.marks, updates.text.get(e.key, "")),
+                    brief_bullet(say("other_label"), item, OTHER_FIELDS, style, updates.text.get(e.key, "")),
                 )
             )
     return picks
@@ -934,6 +973,7 @@ def _section_picks(
     Returns:
         (item, bullet) pairs, in section order.
     """
+    style = line_style(inp, settings, updates)
     picks: list[tuple[Item, str]] = []
     used: set[str] = set()
     for audience in settings.audiences:
@@ -945,7 +985,7 @@ def _section_picks(
             top = min(choices, key=lambda i: ranker.key(i, audience.rank_by))
             used.add(top.entry.key)
             label = audience.brief_label or audience.title
-            picks.append((top, brief_bullet(label, top, audience.fields, settings.marks, "", True)))
+            picks.append((top, brief_bullet(label, top, audience.fields, style, "", True)))
     return picks
 
 
@@ -1034,7 +1074,8 @@ def line_style(inp: NewsletterInput, settings: Settings, updates: Updates) -> Li
     Returns:
         The line style.
     """
-    return LineStyle(inp.report.report_date, settings.marks, updates, settings.full, settings.promises.grace_days)
+    p = settings.promises
+    return LineStyle(inp.report.report_date, settings.marks, updates, settings.full, p.grace_days, p.stale_days)
 
 
 OTHER_FIELDS = ("wage", "jobs_new", "jobs_existing", "jobs_lost", "warn", "money", "reason", "expected")

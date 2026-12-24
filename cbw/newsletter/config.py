@@ -325,6 +325,8 @@ class PromiseSettings:
         grace_days: A promised date counts as passed only this many days
             after it, so news the report has not caught up with yet is not
             called a broken promise.
+        stale_days: A business unchanged for longer than this gets a
+            warning line: the report may be carrying old news.
     """
 
     enabled: bool = True
@@ -332,6 +334,7 @@ class PromiseSettings:
     max_upcoming: int = 8
     max_overdue: int = 6
     grace_days: int = OVERDUE_GRACE_DAYS
+    stale_days: int = 365
 
 
 @dataclass(frozen=True)
