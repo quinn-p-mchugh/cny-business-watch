@@ -148,6 +148,8 @@
 
 ### Fixed
 
+- A business's line that fills the width of the page no longer gets an empty line under it. The hidden "Copy link" icon took up room at the end of the line and pushed it onto a new line.
+
 - Business pages for businesses that share a name link to their own line in each report. The Starbucks page linked to another Starbucks's line in the report of January 22, 2025, and one Chick-fil-A page and the other two Starbucks pages had the same problem, because the anchor came from the entry key, which renumbers from report to report.
 
 - A layoff "between March 31, 2027 and April 14, 2027" is now one span, not two dates. The calendar draws one bar for it, the report and business pages say "Between March 31, 2027 and April 14, 2027", and it counts as passed only after April 14. Novanta and FedEx change. Syracuse Orthopedic Specialists' "between March 9 and 23, 2025" was read as no date at all and now has one (`RANGE_PATTERN` in `cbw/dates.py`).
