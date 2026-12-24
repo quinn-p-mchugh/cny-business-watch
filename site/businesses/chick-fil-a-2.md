@@ -16,7 +16,7 @@ title: "Chick-fil-A, Fairmount"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-chick-fil-a), the latest.*
+*From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-chick-fil-a-2), the latest.*
 
 > "A **Chick-fil-A** restaurant location is being proposed on West Genesee Street in Fairmount in the Camillus Commons Plaza (Onondaga County)."
 
@@ -30,11 +30,11 @@ title: "Chick-fil-A, Fairmount"
 
 ## History
 
-### [Report of December 14, 2026](../reports/2026-12-14.html#entry-chick-fil-a)
+### [Report of December 14, 2026](../reports/2026-12-14.html#entry-chick-fil-a-2)
 
 No change.
 
-### [Report of November 23, 2026](../reports/2026-11-23.html#entry-chick-fil-a)
+### [Report of November 23, 2026](../reports/2026-11-23.html#entry-chick-fil-a-2)
 
 Listed under "Expansions, Openings, Recalls".
 

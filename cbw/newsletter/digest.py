@@ -401,8 +401,23 @@ class LineStyle:
             text = "; ".join(figs)
             parts.append(upper_first(text) + ".")
         parts += _extras(e, fields, " ".join([*parts, quote]), self.as_of, self.grace_days)
-        anchor = f'<span id="{entry_anchor(e)}"></span>' if self.full else ""
-        return anchor + _head(item, self.marks, show_status), parts, quoted(quote) + link
+        return (anchor_span(e) if self.full else "") + _head(item, self.marks, show_status), parts, quoted(quote) + link
+
+
+def anchor_span(entry: Entry) -> str:
+    """An empty element that marks a business's line on the report page, for links to it.
+
+    The website's script (`templates/jekyll/default.html`) adds a "Copy link"
+    mark after the line, and opens the fold the line is in when a link
+    points to it.
+
+    Args:
+        entry: The business's entry.
+
+    Returns:
+        HTML, such as `<span id="entry-trader-joe"></span>`.
+    """
+    return f'<span id="{entry_anchor(entry)}"></span>'
 
 
 FOLD_STYLE = "margin: 0 0 0.75em 2em"
@@ -1108,10 +1123,9 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
             lines += [heading, "", *([note, ""] if note else [])]
             for e in group[: cfg.max_dropped]:
                 text = _dropped_line(inp, e, pending)
-                # The full report's line opens to the entry's last paragraph.
-                lines.append(
-                    fold(text.removeprefix("- "), [f"> {quoted(readable_text(e.text, e))}"]) if settings.full else text
-                )
+                # The full report's line opens to the entry's last paragraph, anchored for links.
+                summary = anchor_span(e) + text.removeprefix("- ")
+                lines.append(fold(summary, [f"> {quoted(readable_text(e.text, e))}"]) if settings.full else text)
             lines += more_line(len(group) - cfg.max_dropped, inp.report_url)
             lines.append("")
     return lines

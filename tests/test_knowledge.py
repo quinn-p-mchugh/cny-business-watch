@@ -322,3 +322,16 @@ def test_unchanged_since_skips_wording_edits_and_resets_on_a_fact():
     assert "Unchanged since" not in business_profile(track, "2026-11-01")
     (track,) = track_businesses(reports[:1])  # first listed in the latest report
     assert track.unchanged_since == ""
+
+
+def test_business_pages_link_to_their_own_line_in_each_report():
+    """Each line's anchor is its business's id, so two businesses with one name link to their own lines.
+
+    Before, the anchor came from the entry's key, which another Starbucks could hold in an earlier
+    report: the Starbucks page linked to a different Starbucks's line in the report of January 22, 2025.
+    """
+    import re
+
+    for page in sorted((ROOT / "site" / "businesses").glob("*.md")):
+        for anchor in re.findall(r"\.html#entry-([a-z0-9-]+)", page.read_text(encoding="utf-8")):
+            assert anchor == page.stem, f"{page.name} links to #entry-{anchor}"

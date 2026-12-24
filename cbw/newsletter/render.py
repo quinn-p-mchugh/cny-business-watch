@@ -325,8 +325,8 @@ def _report_link(report: Report | None) -> dict[str, str] | None:
     return {"date": long_date(report.report_date), "page": f"{report.report_id}.html"} if report else None
 
 
-def heading_id(heading: str) -> str:
-    """The id the website gives a heading, for links to it.
+def kramdown_id(heading: str) -> str:
+    """The id the website's Markdown reader gives a heading on its own.
 
     GitHub Pages reads Markdown with kramdown's GFM parser, which makes an
     id the way GitHub does (`generate_gfm_header_id` in kramdown-parser-gfm):
@@ -341,12 +341,60 @@ def heading_id(heading: str) -> str:
         The id.
 
     Examples:
-        >>> heading_id("What's happening when: job fairs, hiring")
-        'whats-happening-when-job-fairs-hiring'
-        >>> heading_id("➖ Off the list")
+        >>> kramdown_id("➖ Off the list")
         '-off-the-list'
     """
     return re.sub(r"[^\w\- \t]", "", heading.lower()).replace(" ", "-").replace("\t", "-")
+
+
+def heading_id(heading: str) -> str:
+    """The id a heading has on the website's report page, for links to it.
+
+    It is kramdown's id without the "-" an emoji leaves at either end, so a
+    link reads "#open-now", not "#-open-now". `with_contents` writes it on
+    each heading whose id kramdown would make differently.
+
+    Args:
+        heading: A heading's text, without the leading #s.
+
+    Returns:
+        The id.
+
+    Examples:
+        >>> heading_id("What's happening when: job fairs, hiring")
+        'whats-happening-when-job-fairs-hiring'
+        >>> heading_id("➖ Off the list")
+        'off-the-list'
+    """
+    return kramdown_id(heading).strip("-")
+
+
+def _with_ids(text: str) -> str:
+    """Give each second- and third-level heading whose id kramdown would start or end with "-" its `heading_id`.
+
+    kramdown reads `{#id}` at the end of a heading as the heading's id.
+
+    Args:
+        text: The page's Markdown.
+
+    Returns:
+        The Markdown with those headings' ids written out.
+    """
+
+    def with_id(match: re.Match[str]) -> str:
+        """One heading, with its id written out when kramdown's would differ.
+
+        Args:
+            match: A heading line: its #s, then its text.
+
+        Returns:
+            The heading line.
+        """
+        hashes, heading = match.group(1), match.group(2)
+        wanted = heading_id(heading)
+        return match.group(0) if wanted == kramdown_id(heading) else f"{hashes} {heading} {{#{wanted}}}"
+
+    return re.sub(r"^(#{2,3}) (.+)$", with_id, text, flags=re.MULTILINE)
 
 
 def with_contents(text: str, full: bool) -> str:
@@ -354,7 +402,8 @@ def with_contents(text: str, full: bool) -> str:
 
     The newsletter has no such line, and nor does a page with fewer than
     three headings. Blank lines left by parts with nothing to show are
-    taken out, so paragraphs stay one blank line apart.
+    taken out, so paragraphs stay one blank line apart. On the report page,
+    headings that start with an emoji get ids without a leading "-".
 
     Args:
         text: The filled-in layout, with `CONTENTS_MARK` where the line goes.
@@ -370,7 +419,8 @@ def with_contents(text: str, full: bool) -> str:
         mark = "**On this page:** " + " · ".join(f"[{h}](#{heading_id(h)})" for h in headings) + "\n"
     else:
         mark = ""
-    return re.sub(r"\n{3,}", "\n\n", before + mark + after)
+    page = re.sub(r"\n{3,}", "\n\n", before + mark + after)
+    return _with_ids(page) if full else page
 
 
 def render_report(inp: NewsletterInput, settings: Settings) -> str:

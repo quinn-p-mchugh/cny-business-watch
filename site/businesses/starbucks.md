@@ -16,7 +16,7 @@ title: "Starbucks, Camillus"
 
 ## Latest entry
 
-*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-starbucks-2). Later reports no longer list it.*
+*From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-starbucks). Later reports no longer list it.*
 
 > "A **Starbucks** coffee shop is being proposed for the Camillus Commons Plaza at 5241 W. Genesee Street (Onondaga County). The town of Camillus planning board is reviewing the site plan."
 
@@ -30,7 +30,7 @@ title: "Starbucks, Camillus"
 
 ## History
 
-### [Report of January 22, 2025](../reports/2025-01-22.html#entry-starbucks-2)
+### [Report of January 22, 2025](../reports/2025-01-22.html#entry-starbucks)
 
 No change.
 

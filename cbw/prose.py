@@ -281,7 +281,11 @@ def bold_name(sentence: str, entry: Entry) -> str:
 def entry_anchor(entry: Entry) -> str:
     """The id of an item's line on its report page, so other pages can link to it.
 
-    Keys are unique within a report, so the id is too.
+    It is the business's id (`Entry.business_id`, its page's address), so it
+    is the same in every report that lists the business: a link to its line
+    in one report points at another by changing the date. Business ids are
+    unique, so the id is unique within a report. Before the reports are
+    linked, the entry's key stands in.
 
     Args:
         entry: An item.
@@ -293,8 +297,10 @@ def entry_anchor(entry: Entry) -> str:
         >>> from cbw.models import Entry, Section
         >>> entry_anchor(Entry("TRADER JOE", "TRADER JOE'S", Section.EXPANSIONS, ""))
         'entry-trader-joe'
+        >>> entry_anchor(Entry("STARBUCKS", "STARBUCKS", Section.EXPANSIONS, "", business_id="starbucks-2"))
+        'entry-starbucks-2'
     """
-    return "entry-" + re.sub(r"[^a-z0-9]+", "-", entry.key.lower()).strip("-")
+    return "entry-" + (entry.business_id or re.sub(r"[^a-z0-9]+", "-", entry.key.lower()).strip("-"))
 
 
 REASON_STARTERS = ("due to ", "because of ", "as a result of ", "citing ", "amid ", "in response to ")
