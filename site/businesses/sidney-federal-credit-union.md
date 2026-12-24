@@ -13,13 +13,13 @@ title: "Sidney Federal Credit Union"
 - **Where:** Syracuse, Onondaga County
 - **Address:** 500 S. Salina St.
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-sidney-federal-credit-union), the latest.*
 
-> **Sidney Federal Credit Union** plans on opening a branch office in late summer 2026 on the first floor of the Chimes Building at 500 S. Salina St. in downtown Syracuse (Onondaga County). Customers will be advised by certified financial counselors and three full-time staff members.
+> "**Sidney Federal Credit Union** plans on opening a branch office in late summer 2026 on the first floor of the Chimes Building at 500 S. Salina St. in downtown Syracuse (Onondaga County). Customers will be advised by certified financial counselors and three full-time staff members."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Sidney Federal Credit Union plans on opening a branch office in late summer 2026 on the first floor of the Chimes Building at 500 S. Salina St. in downtown Syracuse (Onondaga County). Customers will be advised by certified financial counselors and three full-time staff members.
+> "Sidney Federal Credit Union plans on opening a branch office in late summer 2026 on the first floor of the Chimes Building at 500 S. Salina St. in downtown Syracuse (Onondaga County). Customers will be advised by certified financial counselors and three full-time staff members."

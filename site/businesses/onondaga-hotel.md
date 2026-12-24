@@ -12,13 +12,13 @@ title: "Onondaga Hotel"
 - **Industry:** Construction and development
 - **Where:** Syracuse, Onondaga County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-onondaga-hotel), the latest.*
 
-> A new 240-room **Onondaga Hotel** is being planned at the corner of East Fayette Street and South Warren Street in downtown Syracuse (Onondaga County). Sun Development and Management Companies would build the new hotel. Sun is one of the largest Hilton hotel developers in the nation. The project would result in 330 construction jobs and 52 permanent jobs.
+> "A new 240-room **Onondaga Hotel** is being planned at the corner of East Fayette Street and South Warren Street in downtown Syracuse (Onondaga County). Sun Development and Management Companies would build the new hotel. Sun is one of the largest Hilton hotel developers in the nation. The project would result in 330 construction jobs and 52 permanent jobs."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> A new 240-room Onondaga Hotel is being planned at the corner of East Fayette Street and South Warren Street in downtown Syracuse (Onondaga County). Sun Development and Management Companies would build the new hotel. Sun is one of the largest Hilton hotel developers in the nation. The project would result in 330 construction jobs and 52 permanent jobs.
+> "A new 240-room Onondaga Hotel is being planned at the corner of East Fayette Street and South Warren Street in downtown Syracuse (Onondaga County). Sun Development and Management Companies would build the new hotel. Sun is one of the largest Hilton hotel developers in the nation. The project would result in 330 construction jobs and 52 permanent jobs."

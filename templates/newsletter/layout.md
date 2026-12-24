@@ -105,10 +105,10 @@ Laid off or about to be? The state's [Rapid Response team](https://dol.ny.gov/ra
 
 We compare each of the state's reports with the one before it, so you don't have to.
 
-- **{{ tags.new }}**: not in the previous report.
-- **{{ tags.updated }}**: a fact changed, such as a date, a job count, or a project's stage. The old value is crossed out.
-- **{{ tags.dropped }}**: the state stopped listing it. That usually means it's old news, not that plans fell through.
-- **{{ tags.listed }}**: in the previous report too, with no change.
+- **{{ tags.new }}**: Not in the previous report.
+- **{{ tags.updated }}**: A fact changed, such as a date, a job count, or a project's stage. The old value is crossed out.
+- **{{ tags.dropped }}**: The state stopped listing it. That usually means it's old news, not that plans fell through.
+- **{{ tags.listed }}**: In the previous report too, with no change.
 
 {{ warn_note }} CNY Business Watch is independent. It is not affiliated with or endorsed by the Department of Labor.
 

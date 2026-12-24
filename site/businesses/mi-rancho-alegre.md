@@ -13,13 +13,13 @@ title: "Mi Rancho Alegre"
 - **Where:** Bridgeport, Onondaga County
 - **Address:** 7991 Route 31
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-mi-rancho-alegre), the latest.*
 
-> **Mi Rancho Alegre** Mexican restaurant opened in October 2026 at 7991 Route 31 in Bridgeport (Onondaga County). The restaurant features tacos, chimichangas, enchiladas, quesadillas, and specialty drinks, among other offerings.
+> "**Mi Rancho Alegre** Mexican restaurant opened in October 2026 at 7991 Route 31 in Bridgeport (Onondaga County). The restaurant features tacos, chimichangas, enchiladas, quesadillas, and specialty drinks, among other offerings."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Mi Rancho Alegre Mexican restaurant opened in October 2026 at 7991 Route 31 in Bridgeport (Onondaga County). The restaurant features tacos, chimichangas, enchiladas, quesadillas, and specialty drinks, among other offerings.
+> "Mi Rancho Alegre Mexican restaurant opened in October 2026 at 7991 Route 31 in Bridgeport (Onondaga County). The restaurant features tacos, chimichangas, enchiladas, quesadillas, and specialty drinks, among other offerings."

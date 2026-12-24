@@ -12,13 +12,13 @@ title: "Wendy's"
 - **Industry:** Food and drink
 - **Where:** Syracuse, Onondaga County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-wendy), the latest.*
 
-> A **Wendy's** fast-food restaurant opened in the Destiny USA mall in Syracuse (Onondaga County) on the second level.
+> "A **Wendy's** fast-food restaurant opened in the Destiny USA mall in Syracuse (Onondaga County) on the second level."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> A Wendy's fast-food restaurant opened in the Destiny USA mall in Syracuse (Onondaga County) on the second level.
+> "A Wendy's fast-food restaurant opened in the Destiny USA mall in Syracuse (Onondaga County) on the second level."

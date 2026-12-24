@@ -46,8 +46,10 @@ from cbw.prose import (
     long_date,
     name_and_place,
     pay_phrase,
+    quoted,
     readable_text,
     reason_phrase,
+    upper_first,
     where,
 )
 from cbw.templates import say
@@ -356,7 +358,7 @@ class LineStyle:
             Two lines: the business and what a reader acts on, then the report's
             words quoted under it, for example
             "- **Carvana (Cicero)**, 🆕 New: $17 to $35 an hour; 200 full-time jobs."
-            and, indented under it, "> Online used-car retailer Carvana plans ...".
+            and, indented under it, > "Online used-car retailer Carvana plans ..."
         """
         head, parts, quote = self._pieces(item, fields, show_status)
         return _with_quote(f"- {head}", parts, quote, _since_note(item))
@@ -385,20 +387,21 @@ class LineStyle:
             show_status: False when the line sits under a status label already.
 
         Returns:
-            The head (with the full report's anchor), the sentences, and the quote's text.
+            The head (with the full report's anchor), the sentences, and the
+            quote: DOL's words in quote marks, then a link to the full entry
+            when the newsletter shortens them.
         """
         e = item.entry
         quote = self.quote(e)
-        if not self.full:
-            quote += full_entry_link(item, quote)
+        link = "" if self.full else full_entry_link(item, quote)
         update = self.updates.text.get(e.key, "") if item.status == "updated" else ""
         parts = [update] if update else []
         figs = figures(e, fields)
         if figs:
             text = "; ".join(figs)
-            parts.append(text[:1].upper() + text[1:] + ".")
+            parts.append(upper_first(text) + ".")
         parts += _extras(e, fields, " ".join([*parts, quote]), self.as_of, self.grace_days)
-        return (anchor_span(e) if self.full else "") + _head(item, self.marks, show_status), parts, quote
+        return (anchor_span(e) if self.full else "") + _head(item, self.marks, show_status), parts, quoted(quote) + link
 
 
 def anchor_span(entry: Entry) -> str:
@@ -745,9 +748,9 @@ def brief_bullet(
     parts = [update] if update else []
     if figs:
         text = "; ".join(figs)
-        parts.append(text[:1].upper() + text[1:] + ".")
+        parts.append(upper_first(text) + ".")
     sentence = short_sentence(item.entry, BRIEF_SENTENCE_CHARS)
-    sentence += full_entry_link(item, sentence)
+    sentence = quoted(sentence) + full_entry_link(item, sentence)
     return _with_quote(f"- **{label}:** {_head(item, marks, show_status)}", parts, sentence, _since_note(item))
 
 
@@ -1122,7 +1125,7 @@ def _dropped_lines(inp: NewsletterInput, settings: Settings, gone: list[Entry]) 
                 text = _dropped_line(inp, e, pending)
                 # The full report's line opens to the entry's last paragraph, anchored for links.
                 summary = anchor_span(e) + text.removeprefix("- ")
-                lines.append(fold(summary, [f"> {readable_text(e.text, e)}"]) if settings.full else text)
+                lines.append(fold(summary, [f"> {quoted(readable_text(e.text, e))}"]) if settings.full else text)
             lines += more_line(len(group) - cfg.max_dropped, inp.report_url)
             lines.append("")
     return lines

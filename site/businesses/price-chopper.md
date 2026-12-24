@@ -17,7 +17,7 @@ title: "Price Chopper"
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-price-chopper). Later reports no longer list it.*
 
-> The **Price Chopper** grocery store on Route 31 in Clay (Onondaga County) will close on April 19, 2024. Its 103 employees have been offered jobs at its other store locations.
+> "The **Price Chopper** grocery store on Route 31 in Clay (Onondaga County) will close on April 19, 2024. Its 103 employees have been offered jobs at its other store locations."
 
 ## Timeline
 
@@ -37,4 +37,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> The Price Chopper grocery store on Route 31 in Clay (Onondaga County) will close on April 19, 2024. Its 103 employees have been offered jobs at its other store locations.
+> "The Price Chopper grocery store on Route 31 in Clay (Onondaga County) will close on April 19, 2024. Its 103 employees have been offered jobs at its other store locations."

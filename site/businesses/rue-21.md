@@ -17,7 +17,7 @@ title: "Rue 21"
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-rue-21). Later reports no longer list it.*
 
-> **Rue 21** clothing retail store at Destiny USA in Syracuse (Onondaga County) will close in June 2024 after filing for bankruptcy.
+> "**Rue 21** clothing retail store at Destiny USA in Syracuse (Onondaga County) will close in June 2024 after filing for bankruptcy."
 
 ## Timeline
 
@@ -37,4 +37,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> Rue 21 clothing retail store at Destiny USA in Syracuse (Onondaga County) will close in June 2024 after filing for bankruptcy.
+> "Rue 21 clothing retail store at Destiny USA in Syracuse (Onondaga County) will close in June 2024 after filing for bankruptcy."

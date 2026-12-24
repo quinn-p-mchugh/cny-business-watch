@@ -12,13 +12,13 @@ title: "Hart-Lyman Cos."
 - **Industry:** Retail
 - **Where:** Clay, Onondaga County
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
-- **Unchanged since:** the report of December 19, 2024
+- **Unchanged since:** The report of December 19, 2024
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-hart-lyman-cos), the latest.*
 
-> Central New York developer **Hart-Lyman Cos.** signed a contract to purchase the troubled Great Northern Mall in Clay (Onondaga County) and the deal to purchase the mall was completed at the end of July 2023. The developer wants to transform the mall into a "town center" with luxury apartments and townhomes, offices, a movie theater and hotels, high-end shops, and restaurants.
+> "Central New York developer **Hart-Lyman Cos.** signed a contract to purchase the troubled Great Northern Mall in Clay (Onondaga County) and the deal to purchase the mall was completed at the end of July 2023. The developer wants to transform the mall into a 'town center' with luxury apartments and townhomes, offices, a movie theater and hotels, high-end shops, and restaurants."
 
 ## Timeline
 
@@ -38,7 +38,7 @@ No change.
 
 Only the wording changed. No dates, figures, or stages changed.
 
-> Central New York developer Hart-Lyman Cos. ... and hotels, high-end shops, and restaurants. ~~The developer is also partnering with real estate company Conifer Realty on the project.~~
+> "Central New York developer Hart-Lyman Cos. ... and hotels, high-end shops, and restaurants. ~~The developer is also partnering with real estate company Conifer Realty on the project.~~"
 
 ### [Report of January 22, 2025](../reports/2025-01-22.html#entry-hart-lyman-cos)
 
@@ -48,4 +48,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Central New York developer Hart-Lyman Cos. signed a contract to purchase the troubled Great Northern Mall in Clay (Onondaga County) and the deal to purchase the mall was completed at the end of July 2023. The developer wants to transform the mall into a "town center" with luxury apartments and townhomes, offices, a movie theater and hotels, high-end shops, and restaurants. The developer is also partnering with real estate company Conifer Realty on the project.
+> "Central New York developer Hart-Lyman Cos. signed a contract to purchase the troubled Great Northern Mall in Clay (Onondaga County) and the deal to purchase the mall was completed at the end of July 2023. The developer wants to transform the mall into a 'town center' with luxury apartments and townhomes, offices, a movie theater and hotels, high-end shops, and restaurants. The developer is also partnering with real estate company Conifer Realty on the project."

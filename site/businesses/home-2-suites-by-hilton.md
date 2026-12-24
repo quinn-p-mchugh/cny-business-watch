@@ -18,7 +18,7 @@ title: "Home2 Suites by Hilton"
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-home-2-suites-by-hilton). Later reports no longer list it.*
 
-> Construction has started on a **Home2 Suites by Hilton** hotel at 241 Elwood Davis Road in Salina (Onondaga County). The 110-room extended stay hotel is expected to open in early 2025.
+> "Construction has started on a **Home2 Suites by Hilton** hotel at 241 Elwood Davis Road in Salina (Onondaga County). The 110-room extended stay hotel is expected to open in early 2025."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Construction has started on a Home2 Suites by Hilton hotel at 241 Elwood Davis Road in Salina (Onondaga County). The 110-room extended stay hotel is expected to open in early 2025.
+> "Construction has started on a Home2 Suites by Hilton hotel at 241 Elwood Davis Road in Salina (Onondaga County). The 110-room extended stay hotel is expected to open in early 2025."

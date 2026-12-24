@@ -108,13 +108,13 @@ def test_draft_without_a_key_reads_well_on_its_own(nov2026, monkeypatch):
     text, notes = render_newsletter(newsletter_input(nov2026), SETTINGS)
     intro = "This newsletter sorts the November 23, 2026 report by kind of news"
     assert intro in text and "New here? See [How this works](report#how-this-works)." in text
-    assert "## How this works" in text and "- **🔄 Updated**: a fact changed" in text
+    assert "## How this works" in text and "- **🔄 Updated**: A fact changed" in text
     assert "## In 60 seconds\n\n- **Hiring:** **Micron Technology Inc. (Clay)**: 9,000 direct jobs" in text
     opening = "- **Opening:** **Saab (DeWitt)**: Employs 650; $51 million U.S. Navy radar contract."
-    assert opening + "\n\n  > On August 18, 2026, defense" in text  # a first report: the top of each section
+    assert opening + '\n\n  > "On August 18, 2026, defense' in text  # a first report: the top of each section
     assert "(🆕 New)" not in text  # a first report has nothing to compare
     assert (
-        "- **Carvana (Cicero)**: $17 to $35 an hour; 200 full-time jobs.\n\n  > Online used-car retailer Carvana"
+        '- **Carvana (Cicero)**: $17 to $35 an hour; 200 full-time jobs.\n\n  > "Online used-car retailer Carvana'
         in text
     )
     body = text.split("\n---\n")[0]
@@ -395,7 +395,8 @@ def test_line_keeps_possessive_in_the_reports_sentence():
         name_as_printed="LOCKHEED MARTIN'S",
     )  # fmt: skip
     assert line(Item(entry, "new"), (), "2026-11-23") == (
-        "- **Lockheed Martin (Salina)**, 🆕 New\n\n  > The Navy awarded Lockheed Martin's plant in Salina a contract."
+        "- **Lockheed Martin (Salina)**, 🆕 New\n\n"
+        '  > "The Navy awarded Lockheed Martin\'s plant in Salina a contract."'
     )
 
 
@@ -409,11 +410,11 @@ def test_shortened_quote_links_to_the_full_entry():
     entry = Entry("ACME", "ACME", Section.EXPANSIONS, first + " It will train workers.", town="Salina")
     link = " [Read the full entry on Acme](acme.html)"
     item = Item(entry, "new", url="acme.html")
-    assert line(item, (), "2026-11-23").endswith("..." + link)  # cut: the link follows the "..."
+    assert line(item, (), "2026-11-23").endswith('..."' + link)  # cut: the link follows the "..."
     brief = brief_bullet("Project", item, (), StatusMarks())
-    assert brief.endswith("..." + link) and len(brief.split("\n  > ")[1]) < BRIEF_SENTENCE_CHARS + len(link) + 1
+    assert brief.endswith('..."' + link) and len(brief.split("\n  > ")[1]) < BRIEF_SENTENCE_CHARS + len(link) + 3
     whole = Entry("ACME", "ACME", Section.EXPANSIONS, "Acme will train workers.", town="Salina")
-    assert line(Item(whole, "new", url="acme.html"), (), "2026-11-23").endswith("> Acme will train workers.")
+    assert line(Item(whole, "new", url="acme.html"), (), "2026-11-23").endswith('> "Acme will train workers."')
     assert "Read DOL" not in line(Item(entry, "new"), (), "2026-11-23")  # no page, no link
     assert "Read DOL" not in LineStyle("2026-11-23", full=True).line(item, ())  # the full report quotes it all
 
@@ -525,12 +526,12 @@ def test_off_the_list_names_what_left():
     page = "https://o.github.io/r/businesses"
     dropped = "\n".join(dropped_section(inp, SETTINGS))
     assert dropped.startswith("## ➖ Off the list\n\n**❓ Never confirmed**\n\n")
-    assert "- **Baghdad**: last listed as opening soon, expected January 30, 2024." in dropped
+    assert "- **Baghdad**: Last listed as opening soon, expected January 30, 2024." in dropped
     assert f"**🗄️ Happened, or old news:** [Nexgen]({page}/nexgen.html)." in dropped  # names only in the newsletter
     full = "\n".join(dropped_section(inp, full_report_settings(SETTINGS)))
-    summary = f"**[Nexgen]({page}/nexgen.html)**: last listed as closed. Now mentioned under **Onsemi**.</summary>"
+    summary = f"**[Nexgen]({page}/nexgen.html)**: Last listed as closed. Now mentioned under **Onsemi**.</summary>"
     # The full report anchors each line that left, so a link can point to it.
-    assert f'{OPEN_FOLD}<span id="entry-nexgen"></span>{summary}\n\n> Nexgen closed its plant.' in full
+    assert f'{OPEN_FOLD}<span id="entry-nexgen"></span>{summary}\n\n> "Nexgen closed its plant."' in full
     # On the website a fold has no space under it, so the title after one gets some.
     assert '<p style="margin-top: 1em"><strong>🗄️ Happened, or old news</strong></p>' in full
 
@@ -562,15 +563,15 @@ def test_old_news_names_are_cut_at_max_dropped():
         (
             "labels",
             [
-                "**🆕 New**", "", "- **A (Clay)**\n\n  > A opened.", "", "**🔄 Updated**", "",
-                "- **B**: Now open.\n\n  > B opened.", "", "**🟰 Unchanged:** C (Salina).",
+                "**🆕 New**", "", '- **A (Clay)**\n\n  > "A opened."', "", "**🔄 Updated**", "",
+                '- **B**: Now open.\n\n  > "B opened."', "", "**🟰 Unchanged:** C (Salina).",
             ],
         ),
         (
             "bullets",
             [
-                "- **🆕 New**", "  - **A (Clay)**", "", "    > A opened.", "- **🔄 Updated**",
-                "  - **B**: Now open.", "", "    > B opened.", "- **🟰 Unchanged:** C (Salina).",
+                "- **🆕 New**", "  - **A (Clay)**", "", '    > "A opened."', "- **🔄 Updated**",
+                "  - **B**: Now open.", "", '    > "B opened."', "- **🟰 Unchanged:** C (Salina).",
             ],
         ),
     ],
@@ -590,11 +591,11 @@ def test_status_lines_put_changes_first_and_shorten_the_rest(style, expected):
     updates = Updates(text={"B": "Now open."})
     style_ = LineStyle("2026-11-23", StatusMarks(style=style), updates)
     assert status_lines(items, (), style_, compare=True) == expected
-    assert status_lines(items, (), style_, compare=False)[0] == "- **C (Salina)**\n\n  > C is open."
+    assert status_lines(items, (), style_, compare=False)[0] == '- **C (Salina)**\n\n  > "C is open."'
     full = status_lines(items, (), LineStyle("2026-11-23", StatusMarks(), updates, full=True), compare=True)
     # The report folds an unchanged business to one line that opens to the report's words.
     folded = OPEN_FOLD + '<span id="entry-c"></span>**C (Salina)**</summary>'
-    assert folded + "\n\n> C is open.\n\n</details>\n" in full
+    assert folded + '\n\n> "C is open."\n\n</details>\n' in full
 
 
 def test_limits_apply_per_status_and_finished_projects_move_to_openings():
@@ -914,7 +915,9 @@ def test_unchanged_businesses_say_since_when_newest_first():
     ]
     full = status_lines(items, (), LineStyle("2026-12-14", StatusMarks(), Updates(), full=True), compare=True)
     # Folded to its name; opened, the note comes first, in parentheses and italics.
-    note = "**Old (Clay)**</summary>\n\n*(Unchanged since the report of December 19, 2024)*\n\n> Old will open in Clay."
+    note = (
+        '**Old (Clay)**</summary>\n\n*(Unchanged since the report of December 19, 2024)*\n\n> "Old will open in Clay."'
+    )
     assert note in full[-1]
     assert Item(old, "new", tracks["OLD"]).since == ""  # only unchanged businesses get a date
 

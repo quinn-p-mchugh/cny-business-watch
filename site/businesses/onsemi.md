@@ -12,13 +12,13 @@ title: "onsemi"
 - **Industry:** Manufacturing
 - **Where:** DeWitt, Onondaga County
 - **Listed in:** 3 reports, January 22, 2025 to December 14, 2026
-- **Unchanged since:** the report of January 22, 2025
+- **Unchanged since:** The report of January 22, 2025
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-onsemi), the latest.*
 
-> **onsemi** has purchased the former NexGen Power Systems fabrication plant in DeWitt (Onondaga County) from New York State for $20 million. The company produces semiconductor chips that help power automobiles and industrial automation. It plans to hire 80 to 100 workers at the site to make semiconductor components. The company is already advertising job openings for engineers and technicians.
+> "**onsemi** has purchased the former NexGen Power Systems fabrication plant in DeWitt (Onondaga County) from New York State for $20 million. The company produces semiconductor chips that help power automobiles and industrial automation. It plans to hire 80 to 100 workers at the site to make semiconductor components. The company is already advertising job openings for engineers and technicians."
 
 ## Timeline
 
@@ -42,4 +42,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> onsemi has purchased the former NexGen Power Systems fabrication plant in DeWitt (Onondaga County) from New York State for $20 million. The company produces semiconductor chips that help power automobiles and industrial automation. It plans to hire 80 to 100 workers at the site to make semiconductor components. The company is already advertising job openings for engineers and technicians.
+> "onsemi has purchased the former NexGen Power Systems fabrication plant in DeWitt (Onondaga County) from New York State for $20 million. The company produces semiconductor chips that help power automobiles and industrial automation. It plans to hire 80 to 100 workers at the site to make semiconductor components. The company is already advertising job openings for engineers and technicians."

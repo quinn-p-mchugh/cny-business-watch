@@ -18,7 +18,7 @@ title: "WellNow Urgent Care"
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-wellnow-urgent-care). Later reports no longer list it.*
 
-> **WellNow Urgent Care** opened a new healthcare facility at 1092 NY Route 222 in Cortland (Cortland County) on July 22, 2024.
+> "**WellNow Urgent Care** opened a new healthcare facility at 1092 NY Route 222 in Cortland (Cortland County) on July 22, 2024."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> WellNow Urgent Care opened a new healthcare facility at 1092 NY Route 222 in Cortland (Cortland County) on July 22, 2024.
+> "WellNow Urgent Care opened a new healthcare facility at 1092 NY Route 222 in Cortland (Cortland County) on July 22, 2024."

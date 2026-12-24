@@ -17,7 +17,7 @@ title: "Erie Canal Pickleball Center"
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-erie-canal-pickleball-center). Later reports no longer list it.*
 
-> The new **Erie Canal Pickleball Center** in DeWitt (Onondaga County) will open on January 9, 2025, in the DeWitt Town Center. The facility will include nine indoor pickleball courts, a full-service restaurant and bar. Twenty people will be hired for full- and part-time jobs.
+> "The new **Erie Canal Pickleball Center** in DeWitt (Onondaga County) will open on January 9, 2025, in the DeWitt Town Center. The facility will include nine indoor pickleball courts, a full-service restaurant and bar. Twenty people will be hired for full- and part-time jobs."
 
 ## Timeline
 
@@ -33,10 +33,10 @@ title: "Erie Canal Pickleball Center"
 
 Expected date moved from ~~November 2024~~ to **January 9, 2025**.
 
-> ~~Work is ongoing at the~~ **The** new Erie Canal Pickleball Center in DeWitt (Onondaga ~~County). It~~ **County)** will open ~~in early November 2024~~ **on January 9, 2025,** in the DeWitt Town Center. The ... hired for full- and part-time jobs.
+> "~~Work is ongoing at the~~ **The** new Erie Canal Pickleball Center in DeWitt (Onondaga ~~County). It~~ **County)** will open ~~in early November 2024~~ **on January 9, 2025,** in the DeWitt Town Center. The ... hired for full- and part-time jobs."
 
 ### [Report of December 19, 2024](../reports/2024-12-19.html#entry-erie-canal-pickleball-center)
 
 Listed under "Expansions, Openings, Recalls".
 
-> Work is ongoing at the new Erie Canal Pickleball Center in DeWitt (Onondaga County). It will open in early November 2024 in the DeWitt Town Center. The facility will include nine indoor pickleball courts, a full-service restaurant and bar. Twenty people will be hired for full- and part-time jobs.
+> "Work is ongoing at the new Erie Canal Pickleball Center in DeWitt (Onondaga County). It will open in early November 2024 in the DeWitt Town Center. The facility will include nine indoor pickleball courts, a full-service restaurant and bar. Twenty people will be hired for full- and part-time jobs."

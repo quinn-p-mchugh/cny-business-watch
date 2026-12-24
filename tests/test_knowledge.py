@@ -143,7 +143,7 @@ def test_profile_order_latest_entry_and_history():
         "(../reports/2027-01-20.html#entry-acme-inc), the latest.*"
     ) in latest
     assert "change" not in latest.lower() and "~~" not in latest  # what changed is only in the history
-    assert "\n> **Acme Inc**" in latest  # DOL's words in a quote block, as in the newsletter
+    assert '\n> "**Acme Inc**' in latest  # DOL's words in a quote block, as in the newsletter
     history = page[page.index("## History") :]
     # Newest first; the latest report is listed even with no change, so readers see how long nothing changed.
     assert history.index("### [Report of January 20, 2027]") < history.index("### [Report of December 17, 2026]")
@@ -156,7 +156,7 @@ def test_profile_order_latest_entry_and_history():
     assert "~~March~~ **April**" in history
     assert "Changed since" not in history and "What changed" not in history
     assert "### [Report of January 20, 2027](../reports/2027-01-20.html#entry-acme-inc)\n\nNo change.\n" in history
-    assert 'Listed under "Expansions, Openings, Recalls".\n\n> Acme will open' in history  # the first report in full
+    assert 'Listed under "Expansions, Openings, Recalls".\n\n> "Acme will open' in history  # the first report in full
     gone = business_profile(track, "2027-02-20")  # no longer listed: its last entry still shows
     assert "January 20, 2027. Later reports no longer list it.*" in gone
 
@@ -240,7 +240,7 @@ def test_timeline_tells_each_business_story_by_year(four_reports):
     # The opening moved twice: summer 2026, then fall 2026, then December 18, 2026.
     assert groups("AQUARIUM") == {
         "2026": [
-            "December 18, 2026: Proposed, $85 million, hundreds of construction jobs. Earlier dates: summer 2026 "
+            "December 18, 2026: Proposed, $85 million, hundreds of construction jobs. Earlier dates: Summer 2026 "
             "(report of January 22, 2025); fall 2026 (report of November 23, 2026)."
         ]
     }
@@ -299,7 +299,7 @@ def test_unchanged_since_is_the_report_where_a_fact_last_changed(four_reports):
     assert tracks["AMERICAN FREIGHT FURNITURE AND MATTRESS"].unchanged_since == "2024-12-19"
     assert tracks["BYRNE DAIRY"].unchanged_since == "2025-01-22"
     page = business_profile(tracks["AMERICAN FREIGHT FURNITURE AND MATTRESS"], "2026-12-14")
-    assert "- **Unchanged since:** the report of December 19, 2024\n" in page
+    assert "- **Unchanged since:** The report of December 19, 2024\n" in page
 
 
 def test_unchanged_since_skips_wording_edits_and_resets_on_a_fact():

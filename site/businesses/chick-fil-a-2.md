@@ -12,13 +12,13 @@ title: "Chick-fil-A, Fairmount"
 - **Industry:** Food and drink
 - **Where:** Fairmount, Onondaga County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-chick-fil-a-2), the latest.*
 
-> A **Chick-fil-A** restaurant location is being proposed on West Genesee Street in Fairmount in the Camillus Commons Plaza (Onondaga County).
+> "A **Chick-fil-A** restaurant location is being proposed on West Genesee Street in Fairmount in the Camillus Commons Plaza (Onondaga County)."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> A Chick-fil-A restaurant location is being proposed on West Genesee Street in Fairmount in the Camillus Commons Plaza (Onondaga County).
+> "A Chick-fil-A restaurant location is being proposed on West Genesee Street in Fairmount in the Camillus Commons Plaza (Onondaga County)."

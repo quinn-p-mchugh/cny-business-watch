@@ -13,13 +13,13 @@ title: "Point Place Casino"
 - **Where:** Bridgeport, Madison County
 - **Address:** 450 State Route 31
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-point-place-casino), the latest.*
 
-> The Oneida Indian Nation-owned **Point Place Casino** at 450 State Route 31 in Bridgeport (Madison County) has undergone a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant.
+> "The Oneida Indian Nation-owned **Point Place Casino** at 450 State Route 31 in Bridgeport (Madison County) has undergone a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant."
 
 ## Timeline
 
@@ -39,7 +39,7 @@ No change.
 
 Went from expanding to complete.
 
-> The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion ... gaming floor and a new restaurant.
+> "The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) ~~is undergoing~~ **has undergone** a $50 million expansion. The expansion ... gaming floor and a new restaurant."
 
 ### [Report of January 22, 2025](../reports/2025-01-22.html#entry-point-place-casino)
 
@@ -49,4 +49,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) is undergoing a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant.
+> "The Oneida Indian Nation-owned Point Place Casino at 450 State Route 31 in Bridgeport (Madison County) is undergoing a $50 million expansion. The expansion includes a new 100-room hotel, a larger gaming floor and a new restaurant."
