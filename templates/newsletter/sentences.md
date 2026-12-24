@@ -21,17 +21,18 @@
 
 {# ---- A business's line (cbw/newsletter/digest.py) ---- #}
 {#
-  For a business with no change: the report where a fact last changed, or that first listed it.
-  Shown on its own line right under the business's line.
+  The line right under a business that may be old news. passed: its promised date, when that passed
+  ([promises] grace_days), or "". since: the report it has been unchanged since, when that is longer
+  than [promises] stale_days ago, or "". At least one is set.
 #}
-{% macro unchanged_since(date) %}*(Unchanged since the report of {{ date }})*{% endmacro %}
+{% macro warning(passed, since) %}*⚠ {% if passed %}Was expected {{ passed }}.{% endif %}{% if passed and since %} {% endif %}{% if since %}Unchanged since the report of {{ since }}.{% endif %}*{% endmacro %}
 {#
-  After a name in a line of names: its town, and for a business with no change the date it has been
-  unchanged since, as " (Clay, since December 19, 2024)". Either may be "". Starts with a space.
+  After a name in a line of names: its town, and for a business unchanged longer than [promises]
+  stale_days the date since, as " (Syracuse, ⚠ unchanged since December 19, 2024)". Either may be "".
+  Starts with a space.
 #}
-{% macro place_and_since(place, since) %}{% if place or since %} ({{ place }}{% if place and since %}, {% endif %}{% if since %}since {{ since }}{% endif %}){% endif %}{% endmacro %}
+{% macro place_and_since(place, since) %}{% if place or since %} ({{ place }}{% if place and since %}, {% endif %}{% if since %}⚠ unchanged since {{ since }}{% endif %}){% endif %}{% endmacro %}
 {% macro reason(phrase) %}Reason given: {{ phrase }}.{% endmacro %}
-{% macro was_expected(when) %}Was expected {{ when }}; no update in the report yet.{% endmacro %}
 {% macro expected(when) %}Expected {{ when }}.{% endmacro %}
 {% macro next_step(step) %}Next step: {{ step }}{% endmacro %}
 {# After a quote that isn't DOL's whole paragraph. Starts with a space. #}

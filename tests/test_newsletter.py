@@ -402,7 +402,6 @@ def test_line_keeps_possessive_in_the_reports_sentence():
 
 def test_shortened_quote_links_to_the_full_entry():
     from cbw.models import Entry, Section
-    from cbw.newsletter.config import StatusMarks
     from cbw.newsletter.digest import BRIEF_SENTENCE_CHARS, LineStyle, brief_bullet, line
     from cbw.newsletter.select import Item
 
@@ -411,7 +410,7 @@ def test_shortened_quote_links_to_the_full_entry():
     link = " [Read the full entry on Acme](acme.html)"
     item = Item(entry, "new", url="acme.html")
     assert line(item, (), "2026-11-23").endswith('..."' + link)  # cut: the link follows the "..."
-    brief = brief_bullet("Project", item, (), StatusMarks())
+    brief = brief_bullet("Project", item, (), LineStyle("2026-11-23"))
     assert brief.endswith('..."' + link) and len(brief.split("\n  > ")[1]) < BRIEF_SENTENCE_CHARS + len(link) + 3
     whole = Entry("ACME", "ACME", Section.EXPANSIONS, "Acme will train workers.", town="Salina")
     assert line(Item(whole, "new", url="acme.html"), (), "2026-11-23").endswith('> "Acme will train workers."')
@@ -454,8 +453,9 @@ def test_layoffs_and_closings_split_with_no_cutoff(nov2026, monkeypatch):
     assert "**Fulton Thermal Corp. (Pulaski)**" in layoffs  # May 2025: no 90-day cutoff any more
     assert "**Maurer Funeral Home (Baldwinsville)**" in closings and "**CountryMax (Cicero)**" in closings
     assert "Rapid Response team" in section[: section.index("### 📉 Layoffs")]  # the help note stays with layoffs
-    # A passed date shows on its own line, even though the quote gives it; the old list of passed dates is gone.
-    assert "**Crunch Fitness (DeWitt)**: Was expected September 18, 2026; no update in the report yet." in closings
+    # A passed date shows on the warning line under the business, even though the quote gives it; the old list
+    # of passed dates is gone.
+    assert "**Crunch Fitness (DeWitt)**  \n  *⚠ Was expected September 18, 2026.*" in closings
     assert "Promised dates that have passed" not in text
 
 
@@ -891,7 +891,7 @@ def test_calendar_shows_where_a_moved_date_was(nov2026):
     assert line in info.lines
 
 
-def test_unchanged_businesses_say_since_when_newest_first():
+def test_only_long_unchanged_businesses_get_a_warning_newest_first():
     from conftest import make_entry, make_report
 
     from cbw.knowledge import track_businesses
@@ -910,15 +910,17 @@ def test_unchanged_businesses_say_since_when_newest_first():
     items = [Item(e, "listed", tracks[e.key]) for e in (old, recent)]
     items.sort(key=lambda i: i.since_order)  # as `_ordered` and the full report's last list do
     style = LineStyle("2026-12-14", StatusMarks(), Updates())
+    # Unchanged under a year ([promises] stale_days, 365): no date. Over a year: a warning.
     assert status_lines(items, (), style, compare=True) == [
-        "**🟰 Unchanged:** Recent (Salina, since November 23, 2026), Old (Clay, since December 19, 2024)."
+        "**🟰 Unchanged:** Recent (Salina), Old (Clay, ⚠ unchanged since December 19, 2024)."
     ]
     full = status_lines(items, (), LineStyle("2026-12-14", StatusMarks(), Updates(), full=True), compare=True)
-    # Folded to its name; opened, the note comes first, in parentheses and italics.
+    # The warning shows under the name without opening the fold; only DOL's words are folded.
     note = (
-        '**Old (Clay)**</summary>\n\n*(Unchanged since the report of December 19, 2024)*\n\n> "Old will open in Clay."'
+        '**Old (Clay)**<br>*⚠ Unchanged since the report of December 19, 2024.*</summary>\n\n> "Old will open in Clay."'
     )
     assert note in full[-1]
+    assert "Recent (Salina)**</summary>" in full[-2]
     assert Item(old, "new", tracks["OLD"]).since == ""  # only unchanged businesses get a date
 
 

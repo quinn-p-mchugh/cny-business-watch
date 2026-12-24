@@ -183,6 +183,10 @@ max_overdue = 0
 # A promised date counts as passed only this many days after it, so news
 # the report has not caught up with yet is not called a broken promise.
 grace_days = 14
+# A business unchanged for longer than this many days gets a warning line
+# under it ("Unchanged since the report of ..."): the report may be
+# carrying old news. Shorter stretches of no change are normal and get no note.
+stale_days = 365
 
 # The sections, one block each. Place each with a line like
 # {% call part("hiring") %} in templates/newsletter/layout.md, where the
