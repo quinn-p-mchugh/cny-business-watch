@@ -12,13 +12,13 @@ title: "Golden Sun Bus Service"
 - **Industry:** Education and childcare
 - **Where:** Oswego County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-golden-sun-bus-service), the latest.*
 
-> **Golden Sun Bus Service** is looking to hire at least six new bus drivers or trainees by mid-July 2026. The company primarily transports students in the Fulton City School District (Oswego County).
+> "**Golden Sun Bus Service** is looking to hire at least six new bus drivers or trainees by mid-July 2026. The company primarily transports students in the Fulton City School District (Oswego County)."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Golden Sun Bus Service is looking to hire at least six new bus drivers or trainees by mid-July 2026. The company primarily transports students in the Fulton City School District (Oswego County).
+> "Golden Sun Bus Service is looking to hire at least six new bus drivers or trainees by mid-July 2026. The company primarily transports students in the Fulton City School District (Oswego County)."

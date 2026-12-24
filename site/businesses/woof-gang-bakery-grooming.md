@@ -17,7 +17,7 @@ title: "Woof Gang Bakery & Grooming"
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-woof-gang-bakery-grooming). Later reports no longer list it.*
 
-> **Woof Gang Bakery & Grooming**, a specialty national pet retailer of grooming services, pet foods, and supplies will open in the Towne Center at Fayetteville (Onondaga County).
+> "**Woof Gang Bakery & Grooming**, a specialty national pet retailer of grooming services, pet foods, and supplies will open in the Towne Center at Fayetteville (Onondaga County)."
 
 ## Timeline
 
@@ -37,4 +37,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Woof Gang Bakery & Grooming, a specialty national pet retailer of grooming services, pet foods, and supplies will open in the Towne Center at Fayetteville (Onondaga County).
+> "Woof Gang Bakery & Grooming, a specialty national pet retailer of grooming services, pet foods, and supplies will open in the Towne Center at Fayetteville (Onondaga County)."

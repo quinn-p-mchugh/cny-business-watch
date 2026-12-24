@@ -12,13 +12,13 @@ title: "Marquardt Switches"
 - **Industry:** Manufacturing
 - **Where:** Cazenovia, Madison County
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
-- **Unchanged since:** the report of December 19, 2024
+- **Unchanged since:** The report of December 19, 2024
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-marquardt-switches), the latest.*
 
-> Manufacturer **Marquardt Switches** in Cazenovia (Madison County) will transfer 180 of its local jobs to its plant in Irapuato, Mexico by mid-2025. It will retain 60 jobs at its Cazenovia plant. Low order levels and rising costs for materials, energy and personnel are some of the reasons for the transfer of jobs. The company produces electromechanical and electronic switches and switching systems for the automotive industry, household appliances, industrial applications, and power tools.
+> "Manufacturer **Marquardt Switches** in Cazenovia (Madison County) will transfer 180 of its local jobs to its plant in Irapuato, Mexico by mid-2025. It will retain 60 jobs at its Cazenovia plant. Low order levels and rising costs for materials, energy and personnel are some of the reasons for the transfer of jobs. The company produces electromechanical and electronic switches and switching systems for the automotive industry, household appliances, industrial applications, and power tools."
 
 ## Timeline
 
@@ -46,4 +46,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> Manufacturer Marquardt Switches in Cazenovia (Madison County) will transfer 180 of its local jobs to its plant in Irapuato, Mexico by mid-2025. It will retain 60 jobs at its Cazenovia plant. Low order levels and rising costs for materials, energy and personnel are some of the reasons for the transfer of jobs. The company produces electromechanical and electronic switches and switching systems for the automotive industry, household appliances, industrial applications, and power tools.
+> "Manufacturer Marquardt Switches in Cazenovia (Madison County) will transfer 180 of its local jobs to its plant in Irapuato, Mexico by mid-2025. It will retain 60 jobs at its Cazenovia plant. Low order levels and rising costs for materials, energy and personnel are some of the reasons for the transfer of jobs. The company produces electromechanical and electronic switches and switching systems for the automotive industry, household appliances, industrial applications, and power tools."

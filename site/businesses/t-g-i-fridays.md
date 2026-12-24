@@ -17,7 +17,7 @@ title: "T.G.I. Fridays"
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-t-g-i-fridays). Later reports no longer list it.*
 
-> **T.G.I. Fridays** restaurant at Destiny USA mall in Syracuse (Onondaga County) closed abruptly on October 24, 2024.
+> "**T.G.I. Fridays** restaurant at Destiny USA mall in Syracuse (Onondaga County) closed abruptly on October 24, 2024."
 
 ## Timeline
 
@@ -37,4 +37,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> T.G.I. Fridays restaurant at Destiny USA mall in Syracuse (Onondaga County) closed abruptly on October 24, 2024.
+> "T.G.I. Fridays restaurant at Destiny USA mall in Syracuse (Onondaga County) closed abruptly on October 24, 2024."

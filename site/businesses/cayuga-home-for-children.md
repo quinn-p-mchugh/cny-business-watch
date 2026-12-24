@@ -13,14 +13,14 @@ title: "Cayuga Home for Children"
 - **Where:** Auburn, Cayuga County
 - **Address:** 101 Hamilton Avenue
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
-- **WARN notice filed:** yes (a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) is the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees)
+- **Unchanged since:** The report of November 23, 2026
+- **WARN notice filed:** Yes (a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) is the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees)
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-cayuga-home-for-children), the latest.*
 
-> According to a WARN notice filed with the state, **Cayuga Home for Children** will lay off 14 employees on June 30, 2026. The layoff is due to contract loss/termination and economic funding loss. The social services organization is located at 101 Hamilton Avenue in Auburn (Cayuga County) and employs a total of 106 people.
+> "According to a WARN notice filed with the state, **Cayuga Home for Children** will lay off 14 employees on June 30, 2026. The layoff is due to contract loss/termination and economic funding loss. The social services organization is located at 101 Hamilton Avenue in Auburn (Cayuga County) and employs a total of 106 people."
 
 ## Timeline
 
@@ -40,4 +40,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> According to a WARN notice filed with the state, Cayuga Home for Children will lay off 14 employees on June 30, 2026. The layoff is due to contract loss/termination and economic funding loss. The social services organization is located at 101 Hamilton Avenue in Auburn (Cayuga County) and employs a total of 106 people.
+> "According to a WARN notice filed with the state, Cayuga Home for Children will lay off 14 employees on June 30, 2026. The layoff is due to contract loss/termination and economic funding loss. The social services organization is located at 101 Hamilton Avenue in Auburn (Cayuga County) and employs a total of 106 people."

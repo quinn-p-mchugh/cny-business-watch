@@ -12,13 +12,13 @@ title: "Clinton's Ditch Co-op"
 - **Industry:** Other
 - **Where:** Cicero, Onondaga County
 - **Listed in:** 4 reports, December 19, 2024 to December 14, 2026
-- **Unchanged since:** the report of December 19, 2024
+- **Unchanged since:** The report of December 19, 2024
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-clinton-ditch-co-operative-co), the latest.*
 
-> **Clinton's Ditch Co-op** on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
+> "**Clinton's Ditch Co-op** on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people."
 
 ## Timeline
 
@@ -46,4 +46,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Clinton's Ditch Co-op on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people.
+> "Clinton's Ditch Co-op on Pardee Road in Cicero (Onondaga County) is planning a $41 million expansion that will result in 15 new jobs. The company bottles Pepsi products and currently employs 299 people."

@@ -12,14 +12,14 @@ title: "Oswego Beverage Company"
 - **Industry:** Food and drink
 - **Where:** Oswego, Oswego County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
-- **WARN notice filed:** yes (a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) is the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees)
+- **Unchanged since:** The report of November 23, 2026
+- **WARN notice filed:** Yes (a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) is the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees)
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-oswego-beverage-company), the latest.*
 
-> Wholesaler **Oswego Beverage Company** has filed a WARN notice with the state for the sale of their business on August 28, 2026. The company is located at 1043 County Route 25 in Oswego (Oswego County). A total of 59 workers will be impacted at the site. Workers are part of the Teamsters Local 1149 union.
+> "Wholesaler **Oswego Beverage Company** has filed a WARN notice with the state for the sale of their business on August 28, 2026. The company is located at 1043 County Route 25 in Oswego (Oswego County). A total of 59 workers will be impacted at the site. Workers are part of the Teamsters Local 1149 union."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> Wholesaler Oswego Beverage Company has filed a WARN notice with the state for the sale of their business on August 28, 2026. The company is located at 1043 County Route 25 in Oswego (Oswego County). A total of 59 workers will be impacted at the site. Workers are part of the Teamsters Local 1149 union.
+> "Wholesaler Oswego Beverage Company has filed a WARN notice with the state for the sale of their business on August 28, 2026. The company is located at 1043 County Route 25 in Oswego (Oswego County). A total of 59 workers will be impacted at the site. Workers are part of the Teamsters Local 1149 union."

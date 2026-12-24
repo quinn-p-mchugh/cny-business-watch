@@ -12,13 +12,13 @@ title: "Limp Lizard Roadside Cantina"
 - **Industry:** Food and drink
 - **Where:** North Syracuse, Onondaga County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-limp-lizard-roadside-cantina), the latest.*
 
-> **Limp Lizard Roadside Cantina** closed its North Main Street barbeque restaurant in North Syracuse (Onondaga County) on May 21, 2026, due to constant staffing shortages.
+> "**Limp Lizard Roadside Cantina** closed its North Main Street barbeque restaurant in North Syracuse (Onondaga County) on May 21, 2026, due to constant staffing shortages."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> Limp Lizard Roadside Cantina closed its North Main Street barbeque restaurant in North Syracuse (Onondaga County) on May 21, 2026, due to constant staffing shortages.
+> "Limp Lizard Roadside Cantina closed its North Main Street barbeque restaurant in North Syracuse (Onondaga County) on May 21, 2026, due to constant staffing shortages."

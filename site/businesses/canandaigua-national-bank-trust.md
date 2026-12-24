@@ -13,13 +13,13 @@ title: "Canandaigua National Bank & Trust"
 - **Where:** DeWitt, Onondaga County
 - **Address:** 6805 E. Genesee Street; 7507 Oswego Road; 333 W. Washington St.; 8065 Brewerton Road
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-canandaigua-national-bank-trust), the latest.*
 
-> **Canandaigua National Bank & Trust** is proposing building a 5,100-square-foot bank at 6805 E. Genesee Street in DeWitt (Onondaga Cunty). They are also looking to build a branch at 7507 Oswego Road in Clay (Onondaga County), 333 W. Washington St., Suite 130 in Syracuse (Onondaga County) and 8065 Brewerton Road in Cicero (Onondaga County). The downtown Syracuse branch is the first one to open in January 2026.
+> "**Canandaigua National Bank & Trust** is proposing building a 5,100-square-foot bank at 6805 E. Genesee Street in DeWitt (Onondaga Cunty). They are also looking to build a branch at 7507 Oswego Road in Clay (Onondaga County), 333 W. Washington St., Suite 130 in Syracuse (Onondaga County) and 8065 Brewerton Road in Cicero (Onondaga County). The downtown Syracuse branch is the first one to open in January 2026."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Canandaigua National Bank & Trust is proposing building a 5,100-square-foot bank at 6805 E. Genesee Street in DeWitt (Onondaga Cunty). They are also looking to build a branch at 7507 Oswego Road in Clay (Onondaga County), 333 W. Washington St., Suite 130 in Syracuse (Onondaga County) and 8065 Brewerton Road in Cicero (Onondaga County). The downtown Syracuse branch is the first one to open in January 2026.
+> "Canandaigua National Bank & Trust is proposing building a 5,100-square-foot bank at 6805 E. Genesee Street in DeWitt (Onondaga Cunty). They are also looking to build a branch at 7507 Oswego Road in Clay (Onondaga County), 333 W. Washington St., Suite 130 in Syracuse (Onondaga County) and 8065 Brewerton Road in Cicero (Onondaga County). The downtown Syracuse branch is the first one to open in January 2026."

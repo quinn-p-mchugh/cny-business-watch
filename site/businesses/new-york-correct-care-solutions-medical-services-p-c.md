@@ -12,13 +12,13 @@ title: "New York Correct Care Solutions Medical Services, P.C."
 - **Industry:** Health care
 - **Where:** Onondaga County
 - **Listed in:** 2 reports, December 19, 2024 to January 22, 2025
-- **WARN notice filed:** yes (a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) is the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees)
+- **WARN notice filed:** Yes (a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) is the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees)
 
 ## Latest entry
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-new-york-correct-care-solutions-medical-services-p-c). Later reports no longer list it.*
 
-> **New York Correct Care Solutions Medical Services, P.C.** (WELLPATH, LLC) filed a WARN notice with the state giving notice that they will lay off 52 workers on August 30, 2024, due to a contract loss. The workers provided healthcare services at three Onondaga County Correctional Facility locations.
+> "**New York Correct Care Solutions Medical Services, P.C.** (WELLPATH, LLC) filed a WARN notice with the state giving notice that they will lay off 52 workers on August 30, 2024, due to a contract loss. The workers provided healthcare services at three Onondaga County Correctional Facility locations."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> New York Correct Care Solutions Medical Services, P.C. (WELLPATH, LLC) filed a WARN notice with the state giving notice that they will lay off 52 workers on August 30, 2024, due to a contract loss. The workers provided healthcare services at three Onondaga County Correctional Facility locations.
+> "New York Correct Care Solutions Medical Services, P.C. (WELLPATH, LLC) filed a WARN notice with the state giving notice that they will lay off 52 workers on August 30, 2024, due to a contract loss. The workers provided healthcare services at three Onondaga County Correctional Facility locations."

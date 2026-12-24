@@ -13,13 +13,13 @@ title: "Oswego Health Medical Practice"
 - **Where:** Baldwinsville, Onondaga County
 - **Address:** 3448 State Route 31
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-oswego-health-medical-practice), the latest.*
 
-> **Oswego Health Medical Practice** will open a primary care clinic on March 2, 2026, at 3448 State Route 31 in Baldwinsville in the Belgium Meadows Office Park (Onondaga County). The clinic will serve patients 5 years of age and older and will offer on-site laboratory services. In Summer 2026, the facility plans to add rotating specialty care hours with board-certified clinicians in orthopedics, general surgery and gastroenterology.
+> "**Oswego Health Medical Practice** will open a primary care clinic on March 2, 2026, at 3448 State Route 31 in Baldwinsville in the Belgium Meadows Office Park (Onondaga County). The clinic will serve patients 5 years of age and older and will offer on-site laboratory services. In Summer 2026, the facility plans to add rotating specialty care hours with board-certified clinicians in orthopedics, general surgery and gastroenterology."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> Oswego Health Medical Practice will open a primary care clinic on March 2, 2026, at 3448 State Route 31 in Baldwinsville in the Belgium Meadows Office Park (Onondaga County). The clinic will serve patients 5 years of age and older and will offer on-site laboratory services. In Summer 2026, the facility plans to add rotating specialty care hours with board-certified clinicians in orthopedics, general surgery and gastroenterology.
+> "Oswego Health Medical Practice will open a primary care clinic on March 2, 2026, at 3448 State Route 31 in Baldwinsville in the Belgium Meadows Office Park (Onondaga County). The clinic will serve patients 5 years of age and older and will offer on-site laboratory services. In Summer 2026, the facility plans to add rotating specialty care hours with board-certified clinicians in orthopedics, general surgery and gastroenterology."

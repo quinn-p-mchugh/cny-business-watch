@@ -13,13 +13,13 @@ title: "Syracuse Orthopedic Specialists, PC"
 - **Where:** East Syracuse, Onondaga County
 - **Address:** 5719 and 5786 Widewaters Parkway
 - **Listed in:** 2 reports, December 19, 2024 to January 22, 2025
-- **WARN notice filed:** yes (a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) is the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees)
+- **WARN notice filed:** Yes (a [WARN notice](https://dol.ny.gov/worker-adjustment-and-retraining-notification-warn) is the 90 days' notice New York requires before a closing, large layoff, or move at a business with 50 or more full-time employees)
 
 ## Latest entry
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-syracuse-orthopedic-specialists-pc). Later reports no longer list it.*
 
-> **Syracuse Orthopedic Specialists, PC** filed a WARN notice with the state informing them of the layoff of 66 workers due to economic reasons. The layoffs will occur between March 9 and 23, 2025. Impacted workers are located at two of their Onondaga County locations at 5719 and 5786 Widewaters Parkway in East Syracuse.
+> "**Syracuse Orthopedic Specialists, PC** filed a WARN notice with the state informing them of the layoff of 66 workers due to economic reasons. The layoffs will occur between March 9 and 23, 2025. Impacted workers are located at two of their Onondaga County locations at 5719 and 5786 Widewaters Parkway in East Syracuse."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> Syracuse Orthopedic Specialists, PC filed a WARN notice with the state informing them of the layoff of 66 workers due to economic reasons. The layoffs will occur between March 9 and 23, 2025. Impacted workers are located at two of their Onondaga County locations at 5719 and 5786 Widewaters Parkway in East Syracuse.
+> "Syracuse Orthopedic Specialists, PC filed a WARN notice with the state informing them of the layoff of 66 workers due to economic reasons. The layoffs will occur between March 9 and 23, 2025. Impacted workers are located at two of their Onondaga County locations at 5719 and 5786 Widewaters Parkway in East Syracuse."

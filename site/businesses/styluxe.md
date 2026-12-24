@@ -12,13 +12,13 @@ title: "Styluxe"
 - **Industry:** Retail
 - **Where:** Syracuse, Onondaga County
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-styluxe), the latest.*
 
-> **Styluxe**, a women's clothing store selling second-hand designer clothing and shoes, is closing its store at Destiny USA mall in Syracuse (Onondaga County).
+> "**Styluxe**, a women's clothing store selling second-hand designer clothing and shoes, is closing its store at Destiny USA mall in Syracuse (Onondaga County)."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Layoffs, Closings".
 
-> Styluxe, a women's clothing store selling second-hand designer clothing and shoes, is closing its store at Destiny USA mall in Syracuse (Onondaga County).
+> "Styluxe, a women's clothing store selling second-hand designer clothing and shoes, is closing its store at Destiny USA mall in Syracuse (Onondaga County)."

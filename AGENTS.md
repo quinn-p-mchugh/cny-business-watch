@@ -111,8 +111,9 @@ This covers the newsletter, the report, business pages, and chart text.
 - **Be consistent.** The same thing looks the same everywhere ([NN/g, consistency and standards](https://www.nngroup.com/articles/consistency-and-standards/)):
   - a status is always its emoji and its word ("🆕 New", "🔄 Updated", "➖ Off the list");
   - a business is always its bold name and town ("**Byrne Dairy & Deli (Camillus)**");
-  - DOL's sentence is always quoted under the line.
+  - DOL's sentence is always quoted under the line, in straight double quotes (`quoted` in `cbw/prose.py`). Double quotes inside DOL's words become single quotes, a quote within a quote; the words never change. **House rule.**
 - **Never use color or an emoji alone to carry meaning** ([WCAG 1.4.1](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html)).
+- **Capitalize after a label's colon.** The first word after a label, bold or not, starts with a capital: "**Status:** Opened", "**🆕 New**: Not in the previous report". Inside a sentence, capitalize only when a full sentence follows ([APA Style](https://apastyle.apa.org/learn/faqs/colon-use)), so "comes from one source: the report on..." stays lowercase. Proper names keep their own spelling, such as "onsemi". `tests/test_style.py` checks bold labels and quote marks in the published pages. **House rule.**
 - **Use the serial (Oxford) comma:** "jobs, workers, and pay" ([APA Style](https://apastyle.apa.org/style-grammar-guidelines/punctuation/serial-comma)).
 - **No em dashes, curly apostrophes, or ellipsis characters. House rule.** Write `'`, not `’`, and `...`, not `…`. Tests fail if one appears in the report, the newsletter, or a chart page. This covers the text we write; the website theme turning straight quotes curly when it displays them is fine.
 - **Dates:**

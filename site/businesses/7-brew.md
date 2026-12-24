@@ -13,13 +13,13 @@ title: "7 Brew"
 - **Where:** Oswego, Oswego County
 - **Address:** 240 Route 104 East
 - **Listed in:** 2 reports, November 23, 2026 to December 14, 2026
-- **Unchanged since:** the report of November 23, 2026
+- **Unchanged since:** The report of November 23, 2026
 
 ## Latest entry
 
 *From the state Department of Labor's [report of December 14, 2026](../reports/2026-12-14.html#entry-7-brew), the latest.*
 
-> **7 Brew** drive-thru coffee shop officially opened on September 14, 2026, at 240 Route 104 East in Oswego (Oswego County). The coffee shop employs 50 workers. In addition to coffee, the shop also offers energy drinks, flavored sparking waters, smoothies, lemonades and teas.
+> "**7 Brew** drive-thru coffee shop officially opened on September 14, 2026, at 240 Route 104 East in Oswego (Oswego County). The coffee shop employs 50 workers. In addition to coffee, the shop also offers energy drinks, flavored sparking waters, smoothies, lemonades and teas."
 
 ## Timeline
 
@@ -39,4 +39,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> 7 Brew drive-thru coffee shop officially opened on September 14, 2026, at 240 Route 104 East in Oswego (Oswego County). The coffee shop employs 50 workers. In addition to coffee, the shop also offers energy drinks, flavored sparking waters, smoothies, lemonades and teas.
+> "7 Brew drive-thru coffee shop officially opened on September 14, 2026, at 240 Route 104 East in Oswego (Oswego County). The coffee shop employs 50 workers. In addition to coffee, the shop also offers energy drinks, flavored sparking waters, smoothies, lemonades and teas."

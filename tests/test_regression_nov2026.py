@@ -142,5 +142,5 @@ def test_unrecognized_numbers_are_bold_in_the_quote(nov2026):
     from cbw.maintainers import section_unclassified
 
     text = "\n".join(section_unclassified(nov2026))
-    assert "- **Onondaga Community College (Syracuse)**\n\n  > The college is recruiting" in text
+    assert '- **Onondaga Community College (Syracuse)**\n\n  > "The college is recruiting' in text
     assert "spring semester in **26 of its departments**." in text

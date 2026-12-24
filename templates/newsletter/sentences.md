@@ -54,7 +54,7 @@
   One business that left: stage is its last stage in lowercase ("" for none), due its expected date or "",
   successor the business now mentioning it, or "".
 #}
-{% macro dropped(stage, due, successor) %}{% if stage %}last listed as {{ stage }}{% if due %}, expected {{ due }}{% endif %}.{% else %}no stage given.{% endif %}{% if successor %} Now mentioned under **{{ successor }}**.{% endif %}{% endmacro %}
+{% macro dropped(stage, due, successor) %}{% if stage %}Last listed as {{ stage }}{% if due %}, expected {{ due }}{% endif %}.{% else %}No stage given.{% endif %}{% if successor %} Now mentioned under **{{ successor }}**.{% endif %}{% endmacro %}
 {# The names of businesses that left, on one line, with how many more the full report lists. #}
 {% macro dropped_names(title, names, hidden, url) %}**{{ title }}:** {{ names }}{% if hidden > 0 %}, and {{ hidden }} more in [the full report]({{ url }}){% endif %}.{% endmacro %}
 

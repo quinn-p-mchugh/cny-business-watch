@@ -202,6 +202,40 @@ def join_words(items: list[str], last: str = "and") -> str:
     return ", ".join(items[:-1]) + f", {last} " + items[-1]
 
 
+def upper_first(text: str) -> str:
+    """The text with its first letter capitalized and the rest as written, for words after a label's colon.
+
+    Args:
+        text: The text.
+
+    Returns:
+        The text, starting with a capital.
+
+    Examples:
+        >>> upper_first("summer 2026 (report of January 22, 2025)")
+        'Summer 2026 (report of January 22, 2025)'
+    """
+    return text[:1].upper() + text[1:]
+
+
+def quoted(text: str) -> str:
+    """DOL's words in straight double quotes, with its own double quotes made single, as a quote within a quote.
+
+    Only the quote marks change; the words stay as DOL wrote them.
+
+    Args:
+        text: The report's words.
+
+    Returns:
+        The words in quotes.
+
+    Examples:
+        >>> print(quoted('It is a "fried chicken and bourbon joint".'))
+        "It is a 'fried chicken and bourbon joint'."
+    """
+    return '"' + text.replace('"', "'") + '"'
+
+
 ADDED_PAY = ("an additional", "additional", "another", "an extra", "extra")
 """Qualifiers that mark a pay figure as a premium on top of base pay."""
 

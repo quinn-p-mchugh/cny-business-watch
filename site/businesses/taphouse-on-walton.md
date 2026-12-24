@@ -18,7 +18,7 @@ title: "Taphouse on Walton"
 
 *From the state Department of Labor's [report of January 22, 2025](../reports/2025-01-22.html#entry-taphouse-on-walton). Later reports no longer list it.*
 
-> A new craft beer-centric bar called **Taphouse on Walton** opened on March 16, 2024, at 165 Walton Street in Syracuse's Armory Square (Onondaga County).
+> "A new craft beer-centric bar called **Taphouse on Walton** opened on March 16, 2024, at 165 Walton Street in Syracuse's Armory Square (Onondaga County)."
 
 ## Timeline
 
@@ -38,4 +38,4 @@ No change.
 
 Listed under "Expansions, Openings, Recalls".
 
-> A new craft beer-centric bar called Taphouse on Walton opened on March 16, 2024, at 165 Walton Street in Syracuse's Armory Square (Onondaga County).
+> "A new craft beer-centric bar called Taphouse on Walton opened on March 16, 2024, at 165 Walton Street in Syracuse's Armory Square (Onondaga County)."
