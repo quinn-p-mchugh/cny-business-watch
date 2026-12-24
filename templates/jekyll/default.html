@@ -24,15 +24,17 @@
       Links to one place on a report or business page. Each section heading and each business's line
       (marked by an empty <span id="entry-...">) gets a link icon that copies the address of that place.
       Its tip, on hover or keyboard focus, says "Copy link to section" or "Copy link to entry", and then
-      "Link copied". The icon is Primer Octicons' "link" (MIT license, https://github.com/primer/octicons). A link to a line inside a closed fold opens the fold, and the place linked to is highlighted.
+      "Link copied". The icon is Primer Octicons' "link" (MIT license, https://github.com/primer/octicons),
+      20px in a 24px square, the smallest target WCAG 2.2 allows (2.5.8); negative margins keep the line
+      height. A link to a line inside a closed fold opens the fold, and the place linked to is highlighted.
       To keep the page uncluttered, an icon shows only when the pointer is over its line, when it has
       keyboard focus, or after a tap on its line. Written here, not loaded from another server.
     {% endcomment %}
     <style>
-      .markdown-body .copy-link { position: relative; display: inline-block; margin-left: 0.4em; padding: 0 0.15em; line-height: 1; color: #57606a; opacity: 0; }
-      .copy-link svg { width: 0.8em; height: 0.8em; fill: currentColor; vertical-align: -0.05em; }
+      .markdown-body .copy-link { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px 0 -4px 0.2em; vertical-align: middle; color: #57606a; opacity: 0; }
+      .copy-link svg { width: 20px; height: 20px; fill: currentColor; }
       .copy-link:focus, .has-link:hover .copy-link, .has-link.tapped .copy-link { opacity: 1; }
-      .copy-tip { display: none; position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -0.4em); padding: 0.3em 0.6em; border-radius: 6px; background: #24292f; color: #fff; font-size: 13px; font-weight: normal; font-style: normal; line-height: 1.4; white-space: nowrap; z-index: 10; }
+      .copy-tip { display: none; position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -0.4em); padding: 0.3em 0.6em; border: 1px solid #d0d7de; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(31, 35, 40, 0.12); color: #24292f; font-size: 13px; font-weight: normal; font-style: normal; line-height: 1.4; white-space: nowrap; z-index: 10; }
       .copy-link:hover .copy-tip, .copy-link:focus .copy-tip, .copy-link.copied .copy-tip { display: block; }
       .linked { background-color: #fff8c5; }
       .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
