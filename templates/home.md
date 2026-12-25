@@ -23,7 +23,7 @@
 ## About
 Every month, the [New York State Department of Labor](https://dol.ny.gov/) publishes a report tracking business activity across Central New York (Onondaga, Cayuga, Cortland, Madison, and Oswego counties). Covering openings, hiring events, expansions, layoffs, and closings, it's one of the best early looks at where local jobs are headed and how our regional economy is evolving.
 
-But because the report is a lengthy PDF, it's tough to actually use. New updates aren't highlighted, meaning you have to compare files line-by-line to spot what changed - and once a new report comes out, the old one disappears, taking valuable historical insight with it.
+But because the report is a lengthy PDF, it's tough to actually use. New updates aren't highlighted, meaning you have to compare files line-by-line to spot what changed - and once a new report comes out, the old one disappears, taking valuable business history with it.
 
 This site takes that public data and makes it easy to keep up with. Each month, the state's report is archived here, compared against the previous edition to flag what's new, and organized with a dedicated page for each business All job counts, wages, and dates come directly from the state's report.{% if tracked %} So far, that includes **{{ tracked }}** businesses with **{{ listed }}** of them in the [latest report, from {{ latest_date }}]({{ latest_page }}).{% endif +%}
 
