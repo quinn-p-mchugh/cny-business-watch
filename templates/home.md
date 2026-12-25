@@ -25,7 +25,13 @@ Every month, the [New York State Department of Labor](https://dol.ny.gov/) publi
 
 But because the report is a lengthy PDF, it's tough to actually use. New updates aren't highlighted, meaning you have to compare files line-by-line to spot what changed - and once a new report comes out, the old one disappears, taking valuable business history with it.
 
-This site takes that public data and makes it easy to keep up with. Each month, the state's report is archived here, compared against the previous edition to flag what's new, and organized with a dedicated page for each business All job counts, wages, and dates come directly from the state's report.{% if tracked %} So far, that includes **{{ tracked }}** businesses with **{{ listed }}** of them in the [latest report, from {{ latest_date }}]({{ latest_page }}).{% endif +%}
+This site turns that public data into an easy-to-use tool:
+• **Job seekers** can spot growing companies and upcoming hiring events before roles hit major job boards.
+• **Local vendors and sales teams** can spot expanding businesses early and offer their services right when they're needed.
+• **Recruiters** can track layoffs and shifting talent needs across the region.
+• **Journalists, researchers, and curious locals** can follow regional economic trends and keep tabs on what's changing in their community.
+
+This site takes that public data and makes it easy to keep up with. Each month, the state's report is archived here, compared against the previous edition to flag what's new, and organized with a dedicated page for each business. All job counts, wages, and dates come directly from the state's report.{% if tracked %} So far, that includes **{{ tracked }}** businesses with **{{ listed }}** of them in the [latest report, from {{ latest_date }}]({{ latest_page }}).{% endif +%}
 
 ## Find what you need
 
