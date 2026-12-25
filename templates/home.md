@@ -31,7 +31,7 @@ This site turns that public data into an easy-to-use tool:
 - **Recruiters** can track layoffs and shifting talent needs across the region.
 - **Journalists, researchers, and curious locals** can follow regional economic trends and keep tabs on what's changing in their community.
 
-Each month, the state's report is archived here, compared against the previous edition to flag what's new, and organized with a dedicated page for each business. All job counts, wages, and dates come directly from the state's report.{% if tracked %} So far, that includes **{{ tracked }}** businesses with **{{ listed }}** of them in the [latest report, from {{ latest_date }}]({{ latest_page }}).{% endif +%}
+Each month, the state's report is archived here, compared against the previous edition to flag what's new, and organized with a dedicated page for each business. All job counts, wages, and dates come directly from the state's report. {% if tracked %}So far, that includes **{{ tracked }}** businesses with **{{ listed }}** of them in the [latest report, from {{ latest_date }}]({{ latest_page }}).{% endif +%}
 
 ## Find what you need
 
