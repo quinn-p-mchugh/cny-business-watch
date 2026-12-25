@@ -16,17 +16,16 @@
 {% macro section(title, text) %}{% if title in sections %}[{{ text }}]({{ sections[title] }}){% endif %}{% endmacro %}
 # {{ site_title }}
 
-**See which Central New York businesses are hiring, expanding, cutting jobs, or closing.**
+**See which Central New York businesses are opening, hiring, expanding, cutting jobs, or closing.**
 
-Free and independent. No sign-up needed.
+**[Read the latest report]({{ latest_page }})** or **[subscribe for updates on Substack]({{ subscribe_url }})**. It's free and always will be.
 
-Every few weeks, the New York State Department of Labor puts out a report on businesses in Cayuga, Cortland, Madison, Onondaga, and Oswego counties that are opening, expanding, laying people off, or closing. It's one of the best early looks at where local jobs are headed.
+## About
+Every month, the [New York State Department of Labor](https://dol.ny.gov/) publishes a report tracking business activity across Central New York (Onondaga, Cayuga, Cortland, Madison, and Oswego counties). Covering openings, hiring events, expansions, layoffs, and closings, it's one of the best early looks at where local jobs are headed and how our regional economy is evolving.
 
-The catch is that it's hard to follow. It's a long PDF that's tough to read on a phone. Each new report replaces the last one, so the older ones disappear. And nothing marks what changed, so you have to compare them line by line yourself.
+But because the report is a lengthy PDF, it's tough to actually use. New updates aren't highlighted, meaning you have to compare files line-by-line to spot what changed - and once a new report comes out, the old one disappears, taking valuable historical insight with it.
 
-So I made it easier to keep up with. I save each report here, compare it with the one before, and give every business its own page. The job counts, pay, and dates come straight from the state's report.{% if tracked %} So far, that's **{{ tracked }}** businesses, **{{ listed }}** of them in the [latest report, from {{ latest_date }}]({{ latest_page }}).{% endif +%}
-
-**[Read the {{ latest_date }} report]({{ latest_page }})**
+This site takes that public data and makes it easy to keep up with. Each month, the state's report is archived here, compared against the previous edition to flag what's new, and organized with a dedicated page for each business All job counts, wages, and dates come directly from the state's report.{% if tracked %} So far, that includes **{{ tracked }}** businesses with **{{ listed }}** of them in the [latest report, from {{ latest_date }}]({{ latest_page }}).{% endif +%}
 
 ## Find what you need
 
