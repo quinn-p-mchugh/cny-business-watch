@@ -2,6 +2,8 @@
 
 The wording and layout of the website's pages and the newsletter. Edit a file here to change what a page says or how it's laid out; no Python needed. `python pipeline.py build` fills them in and writes `site/`; `python pipeline.py newsletter` writes the newsletter from the same files.
 
+After you edit a page template on `main`, the **Rebuild site** workflow runs `build`, tests the result, commits it, and publishes it. Pull before your next local edit. If the run fails, nothing is published. Edits under `newsletter/` are not rebuilt this way: run both commands and commit what they write.
+
 They're [Jinja templates](https://jinja.palletsprojects.com/en/stable/templates/). Ordinary text is printed as it is. A few marks are Jinja's:
 
 - `{{ latest_date }}` is a value the code fills in, such as a date or a count. The comment at the top of each file lists its values and what each one means.

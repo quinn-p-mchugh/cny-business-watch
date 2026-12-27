@@ -1,0 +1,61 @@
+# Rebuilds site/ after someone edits a page template, so editing templates/
+# is enough to change the website.
+#
+# templates/newsletter/ is left out on purpose: its words also shape the
+# newsletter drafts and the golden report, so CI checks those edits instead.
+# ci.yml ignores the same paths as listed here, because until this run
+# commits, site/ is expected to be out of date. Keep the two lists matching.
+
+name: Rebuild site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "templates/*"
+      - "templates/business/**"
+      - "templates/chart/**"
+      - "templates/jekyll/**"
+      - "templates/table/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # the newest templates, even if more were pushed since this run started
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Build data, reports, and site
+        run: python pipeline.py build
+
+      - name: Test
+        # Nothing is committed, and so nothing is published, unless this passes.
+        run: python -m pytest -q
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data site
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Rebuild site after a template edit"
+          git pull --rebase --quiet
+          git push

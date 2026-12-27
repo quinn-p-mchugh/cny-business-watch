@@ -308,4 +308,6 @@ In words:
 7. The **Publish site** workflow starts when the watch run finishes. `pipeline.py images` draws each business's timeline image from the spec `build` saved beside its page (`site/charts/businesses/<slug>.image.json`); these images are never committed, since every report would add a new copy of all of them. Then it deploys `site/` to GitHub Pages.
 8. You paste the draft into Substack, review it, and publish.
 
+A page template edited on `main` takes a shorter path. The **Rebuild site** workflow runs `pipeline.py build` and the tests, commits the new `data/` and `site/`, and **Publish site** follows. Newsletter templates are not part of this.
+
 If anything needs a person (a failed download, a rejected upload, a report that failed the checks, or no new report for 45 days), the workflow opens an issue saying what and why. See [What needs you, and when](README.md#what-needs-you-and-when).

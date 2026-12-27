@@ -158,7 +158,8 @@ def test_scanned_pdf_is_named_as_such(tmp_path):
         archive_pdf(path.read_bytes(), "scan", tmp_path / "archive")
 
 
-def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
+def test_home_page_has_its_sections_links_and_counts():
+    """Check what the home page must contain, not its sentences, so rewording `templates/home.md` passes."""
     from cbw.site import Home
 
     eds = [make_report("2026-11-23", [])]
@@ -169,32 +170,25 @@ def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
     )
     index = index_markdown(SiteInfo("owner/repo"), eds, home)
     order = [
-        "**See which Central New York businesses are opening, hiring, expanding, cutting jobs, or closing.**",
-        "**[Read the latest report](reports/2026-11-23.html)**",
         "## Find what you need",
         "## Get each new report",
         "## How it's made",
-        "**Why I built this.**",
         "## Acknowledgements",
     ]
     assert [index.index(x) for x in order] == sorted(index.index(x) for x in order)
-    assert (
-        "So far, that includes **182** businesses with **104** of them in the "
-        "[latest report, from November 23, 2026](reports/2026-11-23.html)." in index
-    )
-    later = "[Businesses with jobs announced, hiring later](reports/2026-11-23.html#jobs-announced-hiring-later)"
-    assert later in index
-    assert "[How it works and how it's checked](about.html)" in index
-    assert "What's new" not in index
-    for task in (
-        "Looking for work",
-        "Researching a business",
-        "Tracking layoffs and closings",
-        "Following the local economy",
-        "Reading past reports",
-        "Using the data",
+    for count in ("**182**", "**104**"):
+        assert count in index
+    for target in (
+        "reports/2026-11-23.html",
+        "reports/2026-11-23.html#jobs-announced-hiring-later",
+        "businesses/",
+        "reports/",
+        "data/entries.csv",
+        "https://github.com/owner/repo",
+        "about.html",
+        "feed.xml",
     ):
-        assert f"- **{task}:** [" in index
+        assert f"]({target})" in index
 
 
 def test_about_page_says_how_reports_are_checked_and_where_to_report_mistakes():

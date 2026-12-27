@@ -58,13 +58,14 @@ In words: the system downloads DOL's PDF, works out what changed, and publishes 
 ```mermaid
 flowchart TB
     accTitle: Level 2, containers
-    accDescr: Three GitHub Actions workflows run the pipeline. Watch DOL report runs the pipeline command line on a schedule, reading DOL's site, the archive, and the settings, calling OpenRouter, writing data, site, and drafts back to the repository, and opening issues. Publish site deploys the site folder to GitHub Pages after each watch run. CI tests pull requests. The repository holds the archived PDFs, parsed data, site files, drafts, and plain-text settings.
+    accDescr: Four GitHub Actions workflows run the pipeline. Watch DOL report runs the pipeline command line on a schedule, reading DOL's site, the archive, and the settings, calling OpenRouter, writing data, site, and drafts back to the repository, and opening issues. Rebuild site runs the pipeline after a page template is edited and commits the result. Publish site deploys the site folder to GitHub Pages after each watch or rebuild run. CI tests pull requests. The repository holds the archived PDFs, parsed data, site files, drafts, and plain-text settings.
 
     subgraph github["GitHub"]
         direction TB
         subgraph actions["GitHub Actions"]
             watch["<b>Watch DOL report</b><br/>watch.yml<br/><i>weekday afternoons, twice</i>"]:::container
-            publish["<b>Publish site</b><br/>pages.yml<br/><i>after each watch run</i>"]:::container
+            publish["<b>Publish site</b><br/>pages.yml<br/><i>after each watch or rebuild run</i>"]:::container
+            rebuild["<b>Rebuild site</b><br/>rebuild.yml<br/><i>after a template edit</i>"]:::container
             ci["<b>CI</b><br/>ci.yml<br/><i>tests every pull request</i>"]:::container
         end
         cli["<b>pipeline.py</b><br/>Python command line:<br/>fetch, inbox, build, newsletter<br/><i>package: cbw/</i>"]:::container
@@ -84,6 +85,7 @@ flowchart TB
     ai["OpenRouter API"]:::external
 
     watch -- runs --> cli
+    rebuild -- runs --> cli
     cli -- "download" --> dol
     cli -- "paragraphs" --> ai
     cli -- "reads" --> archive & config
@@ -100,7 +102,8 @@ flowchart TB
 In words:
 
 - **Watch DOL report** (`.github/workflows/watch.yml`) runs the `pipeline.py` command line: `inbox` and `fetch` to archive a new PDF, `build` to re-parse every report and rewrite the data and site, and `newsletter` to write the draft. It commits the results and opens issues.
-- **Publish site** (`.github/workflows/pages.yml`) deploys `site/` to GitHub Pages after each watch run.
+- **Publish site** (`.github/workflows/pages.yml`) deploys `site/` to GitHub Pages after each watch or rebuild run.
+- **Rebuild site** (`.github/workflows/rebuild.yml`) runs `build` and the tests after a page template is edited on `main`, then commits the new `data/` and `site/`. Newsletter templates (`templates/newsletter/`) are left out; rebuild those by hand.
 - **CI** (`.github/workflows/ci.yml`) runs the tests and lint on every pull request.
 - **The repository** is the only storage. `archive/` holds DOL's PDFs, the source of everything else. `data/` and `site/` are rebuilt from the PDFs on every build. `config/` (including `newsletter.toml` and the AI prompts in `prompts/`) and `templates/` are plain-text settings anyone can edit on GitHub.
 
@@ -153,7 +156,7 @@ Within a subsection, new businesses come first, then updated, then unchanged; da
 ## Setup (one time, about 15 minutes)
 
 1. **Settings > Actions > General > Workflow permissions:** choose **Read and write permissions**.
-2. **Settings > Pages:** under "Build and deployment", set Source to **GitHub Actions**. Then **Actions > Publish site > Run workflow** once. The site appears at `https://<owner>.github.io/<repo>/` within a few minutes. (Not "Deploy from a branch": GitHub does not rebuild that kind of site when a workflow commits, so it would miss new reports. `.github/workflows/pages.yml` publishes after every watch run instead.)
+2. **Settings > Pages:** under "Build and deployment", set Source to **GitHub Actions**. Then **Actions > Publish site > Run workflow** once. The site appears at `https://<owner>.github.io/<repo>/` within a few minutes. (Not "Deploy from a branch": GitHub does not rebuild that kind of site when a workflow commits, so it would miss new reports. `.github/workflows/pages.yml` publishes after every watch and rebuild run instead.)
 3. **AI summaries (optional, free; off by default, turn on with `[llm] enabled = true` and `words` above 0):**
    1. Make an account at [openrouter.ai](https://openrouter.ai) and create an API key. No payment is needed for free models.
    2. In this repo, go to **Settings > Secrets and variables > Actions > New repository secret**. Name it `OPENROUTER_API_KEY` and paste the key.

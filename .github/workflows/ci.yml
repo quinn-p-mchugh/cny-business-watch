@@ -3,7 +3,18 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore: ["archive/**", "data/**", "site/**", "inbox/**", "newsletter/**"]
+    # The templates listed here are tested by rebuild.yml, after it rebuilds site/.
+    paths-ignore:
+      - "archive/**"
+      - "data/**"
+      - "site/**"
+      - "inbox/**"
+      - "newsletter/**"
+      - "templates/*"
+      - "templates/business/**"
+      - "templates/chart/**"
+      - "templates/jekyll/**"
+      - "templates/table/**"
   pull_request:
   workflow_dispatch:
   schedule:

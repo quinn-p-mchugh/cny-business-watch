@@ -2,15 +2,15 @@
 #
 # Pages' own "Deploy from a branch" mode does not rebuild when a workflow
 # pushes with GITHUB_TOKEN, so the site would miss every report the watch
-# workflow commits. This workflow runs after each watch run instead, and
-# on pushes to site/ by people. In Settings > Pages, set Source to
+# workflow commits. This workflow runs after each watch and rebuild run
+# instead, and on pushes to site/ by people. In Settings > Pages, set Source to
 # "GitHub Actions".
 
 name: Publish site
 
 on:
   workflow_run:
-    workflows: ["Watch DOL report"]
+    workflows: ["Watch DOL report", "Rebuild site"]
     types: [completed]
   push:
     branches: [main]
@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main # the watch run's new commit, not the commit that started it
+          ref: main # the earlier run's new commit, not the commit that started it
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
