@@ -169,8 +169,8 @@ def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
     )
     index = index_markdown(SiteInfo("owner/repo"), eds, home)
     order = [
-        "**See which Central New York businesses are hiring, expanding, cutting jobs, or closing.**",
-        "**[Read the November 23, 2026 report](reports/2026-11-23.html)**",
+        "**See which Central New York businesses are opening, hiring, expanding, cutting jobs, or closing.**",
+        "**[Read the latest report](reports/2026-11-23.html)**",
         "## Find what you need",
         "## Get each new report",
         "## How it's made",
@@ -179,7 +179,7 @@ def test_home_page_leads_with_what_it_is_then_where_to_go_then_how_its_made():
     ]
     assert [index.index(x) for x in order] == sorted(index.index(x) for x in order)
     assert (
-        "So far, that's **182** businesses, **104** of them in the "
+        "So far, that includes **182** businesses with **104** of them in the "
         "[latest report, from November 23, 2026](reports/2026-11-23.html)." in index
     )
     later = "[Businesses with jobs announced, hiring later](reports/2026-11-23.html#jobs-announced-hiring-later)"

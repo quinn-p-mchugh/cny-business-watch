@@ -49,6 +49,7 @@
 
 ### Changed
 
+- The home page's opening is reworded: the headline now includes "opening", links to the latest report and to Substack follow it, and an "About" section lists who the site helps and how.
 - A business's line on a report page is anchored by its business id (`#entry-<business_id>`, the same as its page's address), not by its entry key, so the anchor is the same in every report that lists it. Headings that start with an emoji get ids without a leading "-": `#open-now`, not `#-open-now`, and `#off-the-list`, not `#-off-the-list`. Links shared with the old ids for those headings now go to the top of the page.
 - DOL's words are in quote marks wherever they're quoted: the newsletter, the full report, business pages (including the word-by-word changes), the maintainers' notes, and the "What is happening" column of the searchable tables. A quote inside DOL's words takes single quotes ("a 'town center'"); the words themselves don't change (`quoted` in `cbw/prose.py`).
 - The first word after a label's colon is capitalized everywhere: "How this works" ("**🆕 New**: Not in the previous report"), "Off the list" lines ("Last listed as planned"), business pages ("**Unchanged since:** The report of...", "**WARN notice filed:** Yes", "Earlier dates: Summer 2026"), the tables' "Roles:" notes, and chart alt text ("Calendar: From September 15, 2026..."). A new test, `tests/test_style.py`, checks both rules on the published pages.

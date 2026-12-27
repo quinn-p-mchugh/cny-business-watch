@@ -1,16 +1,21 @@
 # CNY Business Watch
 
-**See which Central New York businesses are hiring, expanding, cutting jobs, or closing.**
+**See which Central New York businesses are opening, hiring, expanding, cutting jobs, or closing.**
 
-Free and independent. No sign-up needed.
+**[Read the latest report](reports/2026-12-14.html)** or **[subscribe for updates on Substack](https://cnybusinesswatch.substack.com)**. It's free and always will be.
 
-Every few weeks, the New York State Department of Labor puts out a report on businesses in Cayuga, Cortland, Madison, Onondaga, and Oswego counties that are opening, expanding, laying people off, or closing. It's one of the best early looks at where local jobs are headed.
+## About
+Every month, the [New York State Department of Labor](https://dol.ny.gov/) publishes a report tracking business activity across Central New York (Onondaga, Cayuga, Cortland, Madison, and Oswego counties). Covering openings, hiring events, expansions, layoffs, and closings, it's one of the best early looks at where local jobs are headed and how our regional economy is evolving.
 
-The catch is that it's hard to follow. It's a long PDF that's tough to read on a phone. Each new report replaces the last one, so the older ones disappear. And nothing marks what changed, so you have to compare them line by line yourself.
+But because the report is a lengthy PDF, it's tough to actually use. New updates aren't highlighted, meaning you have to compare files line-by-line to spot what changed - and once a new report comes out, the old one disappears, taking valuable business history with it. On top of that, important details like upcoming dates and job numbers are stuck in plain text rather than easy-to-read charts or calendars.
 
-So I made it easier to keep up with. I save each report here, compare it with the one before, and give every business its own page. The job counts, pay, and dates come straight from the state's report. So far, that's **183** businesses, **102** of them in the [latest report, from December 14, 2026](reports/2026-12-14.html).
+This site turns that public data into an easy-to-use tool:
+- **Job seekers** can pinpoint growing companies and upcoming hiring events before roles hit major job boards.
+- **Local vendors and sales teams** can spot expanding businesses early and offer their services right when they're needed.
+- **Recruiters** can track layoffs and shifting talent needs across the region.
+- **Journalists, researchers, and curious locals** can follow regional economic trends and keep tabs on the businesses changing in their community.
 
-**[Read the December 14, 2026 report](reports/2026-12-14.html)**
+Each month, the state's report is archived here, compared against the previous edition to flag what's new, turned into easy-to-scan visuals for key dates and numbers, and organized with a dedicated page for each business. All job counts, wages, and dates come directly from the state's report. So far, that includes **183** businesses with **102** of them in the [latest report, from December 14, 2026](reports/2026-12-14.html).
 
 ## Find what you need
 
