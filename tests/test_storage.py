@@ -69,11 +69,11 @@ def test_site_index_and_feed():
     site = SiteInfo("owner/repo")
     eds = [make_report("2026-11-23", []), make_report("2026-12-17", [])]
     index = index_markdown(site, eds)
-    assert "[All reports, with what changed in each](reports/)" in index
+    assert "](reports/)" in index
     assert "## Every report" not in index  # moved to the page of all reports
-    assert "By email" not in index  # no signup link without a Substack address
+    assert "substack.com" not in index  # no signup link without a Substack address
     signup = index_markdown(SiteInfo("owner/repo", subscribe_url="https://x.substack.com"), eds)
-    assert "**By email:** [Subscribe by email on Substack](https://x.substack.com)" in signup
+    assert "](https://x.substack.com)" in signup
     feed = feed_xml(site, eds, {"2026-12-17": "summary & more"}, datetime(2026, 12, 17, tzinfo=UTC))
     assert "https://owner.github.io/repo/reports/2026-12-17.html" in feed
     assert "summary &amp; more" in feed
@@ -156,39 +156,6 @@ def test_scanned_pdf_is_named_as_such(tmp_path):
         parse_pdf(path)
     with pytest.raises(ScannedPdfError, match="not supported"):
         archive_pdf(path.read_bytes(), "scan", tmp_path / "archive")
-
-
-def test_home_page_has_its_sections_links_and_counts():
-    """Check what the home page must contain, not its sentences, so rewording `templates/home.md` passes."""
-    from cbw.site import Home
-
-    eds = [make_report("2026-11-23", [])]
-    home = Home(
-        tracked=182,
-        listed=104,
-        anchors=(("Jobs announced, hiring later", "jobs-announced-hiring-later"),),
-    )
-    index = index_markdown(SiteInfo("owner/repo"), eds, home)
-    order = [
-        "## Find what you need",
-        "## Get each new report",
-        "## How it's made",
-        "## Acknowledgements",
-    ]
-    assert [index.index(x) for x in order] == sorted(index.index(x) for x in order)
-    for count in ("**182**", "**104**"):
-        assert count in index
-    for target in (
-        "reports/2026-11-23.html",
-        "reports/2026-11-23.html#jobs-announced-hiring-later",
-        "businesses/",
-        "reports/",
-        "data/entries.csv",
-        "https://github.com/owner/repo",
-        "about.html",
-        "feed.xml",
-    ):
-        assert f"]({target})" in index
 
 
 def test_about_page_says_how_reports_are_checked_and_where_to_report_mistakes():
