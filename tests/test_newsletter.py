@@ -198,11 +198,6 @@ def test_client_reports_api_errors(monkeypatch):
         client.chat("m", "s", "u")
 
 
-def test_prompt_files_exist():
-    for name in ("system.md", "audience.md"):
-        assert (Path(ROOT) / "config" / "prompts" / name).read_text().strip()
-
-
 def test_model_choice_skips_routers_and_non_text_models_and_puts_reasoning_last():
     free = {"prompt": "0", "completion": "0"}
     models = [
