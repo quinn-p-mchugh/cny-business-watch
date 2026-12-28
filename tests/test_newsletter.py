@@ -1,7 +1,5 @@
 """Tests for the newsletter: settings, model choice, paragraph checks, and the draft."""
 
-from pathlib import Path
-
 import pytest
 from conftest import ROOT
 
